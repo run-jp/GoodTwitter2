@@ -13,8 +13,11 @@ const _logger = new Logger("new-ui", "sidebar")
 /** The left navigation rail of the new web app. */
 const RAIL = "[data-app-frame-nav]"
 
-/** The account menu button at the bottom of the rail (account switcher, add account, logout). */
-const ACCOUNT_MENU_TRIGGER = `${RAIL} button[data-slot=xds-menu-trigger]`
+/**
+ * The account menu button at the bottom of the rail (account switcher, add account, logout).
+ * The "more" button uses the same slot, the account one is the one with the avatar.
+ */
+const ACCOUNT_MENU_TRIGGER = `${RAIL} button[data-slot=xds-menu-trigger]:has(img)`
 
 /** Graphql query that still answers with the classic `legacy` user object. */
 const USER_BY_SCREEN_NAME = "https://x.com/i/api/graphql/jMaTS-_Ea8vh9rpKggJbCQ/UserByScreenName"
@@ -219,42 +222,39 @@ function openAccountMenu(button: HTMLElement): void {
         return
     }
 
-    const before = new Set(Array.from(document.querySelectorAll("[role=menu]")))
     trigger.click()
 
     // the menu is positioned next to the hidden rail, move it below our button
     const place = (menu: HTMLElement) => {
+        // the positioner is the closest ancestor with an inline position
         let popover = menu
-        while (popover.parentElement && popover.parentElement != document.body && !/position/.test(popover.getAttribute("style") ?? ""))
+        while (popover.parentElement && popover.parentElement != document.body && !popover.style.position)
             popover = popover.parentElement
-        if (popover.parentElement == document.body)
+        if (!popover.style.position)
             popover = menu
 
+        let container = popover.offsetParent as HTMLElement ?? document.documentElement
+        if (container == document.body && getComputedStyle(document.body).position == "static")
+            container = document.documentElement
+
         const rect = button.getBoundingClientRect()
-        const parentRect = (popover.offsetParent ?? document.documentElement).getBoundingClientRect()
-        const width = popover.offsetWidth
+        const containerRect = container.getBoundingClientRect()
         popover.dataset.gt2AccSwitcher = ""
-        popover.style.setProperty("--gt2-acc-switcher-left", `${Math.max(8, rect.right - width) - parentRect.left}px`)
-        popover.style.setProperty("--gt2-acc-switcher-top", `${rect.bottom + 4 - parentRect.top}px`)
+        popover.style.setProperty("--gt2-acc-switcher-left", `${Math.max(8, rect.right - popover.offsetWidth) - containerRect.left}px`)
+        popover.style.setProperty("--gt2-acc-switcher-top", `${rect.bottom + 4 - containerRect.top}px`)
     }
 
-    const find = () => Array.from(document.querySelectorAll<HTMLElement>("[role=menu]"))
-        .find(m => !before.has(m))
-
-    const found = find()
-    if (found) {
-        place(found)
-        return
+    // the menu is labelled by its trigger
+    const started = Date.now()
+    const waitForMenu = () => {
+        const menu = Array.from(document.querySelectorAll<HTMLElement>(`[role=menu][aria-labelledby="${trigger.id}"]`))
+            .find(m => !m.hidden && m.offsetWidth > 0)
+        if (menu)
+            place(menu)
+        else if (Date.now() - started < 3000)
+            requestAnimationFrame(waitForMenu)
     }
-    const observer = new MutationObserver(() => {
-        const menu = find()
-        if (menu) {
-            observer.disconnect()
-            requestAnimationFrame(() => place(menu))
-        }
-    })
-    observer.observe(document.body, { childList: true, subtree: true })
-    setTimeout(() => observer.disconnect(), 3000)
+    requestAnimationFrame(waitForMenu)
 }
 
 
