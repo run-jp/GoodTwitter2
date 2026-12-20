@@ -213,16 +213,16 @@ export function removeSearch(): void {
  * Adds the twitter bird to the navbar.
  */
 function addBird(): void {
-    let bird = document.querySelector<HTMLElement>("header h1 svg")
-    if (!bird) {
-        _logger.error("couldn't find twitter bird")
-    } else {
+    // the logo may be rendered after the navbar elements
+    waitForElements("header h1 svg", bird => {
         let mockBird = document.querySelector(".gt2-nav-bird")
+        if (!mockBird || mockBird.querySelector("svg"))
+            return
 
         mockBird.insertAdjacentHTML("beforeend", bird.outerHTML)
         addLinkClickHandler(mockBird)
         _logger.debug("added twitter bird to navbar")
-    }
+    })
 }
 
 
