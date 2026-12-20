@@ -142,8 +142,28 @@ html.gt2-new-ui {
         }
     }
 
-    [data-page-header] [data-tab-underline] {
-        background-color: var(--color-accent);
+    // tab underlines like the classic UI: full width, 4px, in the accent color
+    [role=tab] {
+        > span.relative {
+            position: static !important;
+        }
+
+        span.bottom-0.origin-left {
+            background-color: var(--color-accent) !important;
+            border-radius: 0 !important;
+            height: 4px !important;
+        }
+    }
+
+    // other tabs (explore, notifications, profile, ...): the selected one bold in the accent color
+    &:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] {
+        color: var(--color-accent) !important;
+        font-weight: 700 !important;
+
+        * {
+            color: inherit !important;
+            font-weight: inherit !important;
+        }
     }
 
     // section headings in the sidebars are always bold (like the classic GT2 h2 rule)
