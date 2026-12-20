@@ -4,7 +4,7 @@ import { onNewUiLocationChange } from "./location"
 import { keepAlive } from "./keep-alive"
 import HomeSvg from "@icon/2022/home.svg"
 import NotificationsSvg from "@icon/2022/notifications.svg"
-import MailSvg from "@icon/2022/mail.svg"
+import ChatBubbleSvg from "@icon/2022/chat-bubble.svg"
 import SearchSvg from "@icon/2022/search.svg"
 import BirdSvg from "@icon/vendor/twitter-bird.svg"
 
@@ -32,7 +32,7 @@ export function initializeNewUiNavbar(): void {
         ? [
             { href: "/home", icon: HomeSvg, label: getLocalizedString("navHome") },
             { href: "/notifications", icon: NotificationsSvg, label: getLocalizedString("navNotifications") },
-            { href: "/i/chat", icon: MailSvg, label: getLocalizedString("navMessages") }
+            { href: "/i/chat", icon: ChatBubbleSvg, label: getLocalizedString("navMessages") }
         ]
         : [
             { href: "/explore", icon: SearchSvg, label: getLocalizedString("navExplore") }
