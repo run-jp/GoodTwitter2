@@ -111,8 +111,9 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
 .gt2-right-sidebar + div {
     padding-top: 0;
 
-    // spacer left behind by the search box
-    &:empty {
+    // spacer left behind by the search box (it may hold an empty text node)
+    &:empty,
+    &:not(:has(*)) {
         display: none;
     }
 
