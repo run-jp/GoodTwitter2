@@ -68,6 +68,11 @@ html.gt2-new-ui {
         }
 
         // the chat fills the viewport, minus the navbar
+        // (the chat app itself lives in a shadow root, see src/ts/new-ui/messages.ts)
+        [data-app-frame] {
+            --x-page-height: calc(100dvh - #{$navbar-height + $gap}) !important;
+        }
+
         [data-app-frame] .h-screen,
         [data-app-frame] .h-dvh,
         [data-app-frame] .h-svh {
