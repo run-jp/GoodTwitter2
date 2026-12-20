@@ -24,7 +24,7 @@
         "build:icon-maps": "bun tools/build/icons.create-maps.ts",
         "build:js": "rollup -c",
         "build:local": "bun run build && bun tools/build/local-bundle.ts",
-        "build:release": "bun run build && bun tools/build/local-bundle.ts --release",
+        "build:release": "GT2_READABLE_CSS=1 bun run build && GT2_READABLE_CSS=1 bun tools/build/release.ts",
         "i18n-add-new-strings": "bun tools/build/i18n.add-new-strings.ts"
     },
     "devDependencies": {

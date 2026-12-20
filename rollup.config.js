@@ -27,7 +27,7 @@ export default {
             plugins: [
                 inlineSvg(),
                 autoprefixer(),
-                cssnano()
+                ...(process.env.GT2_READABLE_CSS ? [] : [cssnano()])
             ]
         }),
         postcss({
@@ -37,7 +37,7 @@ export default {
                 inlineSvg(),
                 svgAsSelector(),
                 autoprefixer(),
-                cssnano()
+                ...(process.env.GT2_READABLE_CSS ? [] : [cssnano()])
             ],
             sourceMap: "inline"
         }),
