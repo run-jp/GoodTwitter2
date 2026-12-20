@@ -35,8 +35,17 @@ const outFile = release ? `${DIST}/release/goodtwitter2.user.js` : `${DIST}/good
 const releaseUrl = `https://github.com/${RELEASE_REPO}/releases/latest/download/goodtwitter2.user.js`
 
 const script = readFileSync(`${DIST}/goodtwitter2.user.js`, "utf8")
+// the inline source map is not needed in the bundle and makes up about half of the stylesheet
 const css = readFileSync(`${DIST}/goodtwitter2.style.css`, "utf8")
-const i18n = readFileSync(`${DIST}/goodtwitter2.i18n.js`, "utf8")
+    .replace(/\s*\/\*# sourceMappingURL=[^*]*\*\/\s*$/, "")
+const i18nSource = readFileSync(`${DIST}/goodtwitter2.i18n.js`, "utf8")
+
+// The i18n build is one long line; re-emit the strings indented so the bundle stays readable.
+const i18nWindow: { i18n?: unknown } = {}
+new Function("window", i18nSource)(i18nWindow)
+if (!i18nWindow.i18n)
+    throw new Error("i18n strings not found")
+const i18n = `(() => { window.i18n = ${JSON.stringify(i18nWindow.i18n, null, 4)} })();`
 
 const headerEnd = script.indexOf("// ==/UserScript==")
 if (headerEnd < 0)
