@@ -5,6 +5,7 @@ import { initializeNewUiSidebar } from "./sidebar"
 import { initializeNewUiFavicon } from "./favicon"
 import { initializeNewUiLocation } from "./location"
 import { keepAlive } from "./keep-alive"
+import { applyClassicTrendsTitle } from "../util/trends-title"
 import newUiCss from "../../style/new-ui/main.scss"
 
 
@@ -37,6 +38,8 @@ export function initializeNewUi(): void {
     keepAlive(() => {
         if (!document.documentElement.classList.contains("gt2-new-ui"))
             document.documentElement.classList.add("gt2-new-ui")
+        // <html> may be rendered again, which drops our attributes
+        applyClassicTrendsTitle()
         if (!style.isConnected) {
             (document.head ?? document.documentElement).append(style)
             _logger.debug("restored stylesheet")

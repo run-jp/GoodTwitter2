@@ -194,3 +194,13 @@ html.gt2-new-ui .gt2-left-sidebar {
         }
     }
 }
+
+// classic heading of the trends ("Trends for you", see src/ts/util/trends-title.ts)
+html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends, aside .sticky > section:has(a[href^="/explore"])) h2 {
+    font-size: 0 !important;
+
+    &::before {
+        content: var(--gt2-trends-title);
+        font-size: 17px;
+    }
+}

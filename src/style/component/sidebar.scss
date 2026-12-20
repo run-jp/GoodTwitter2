@@ -68,6 +68,20 @@
     }
 }
 
+// classic heading of the trends ("Trends for you", see src/ts/util/trends-title.ts)
+html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
+    font-size: 0 !important;
+
+    > * {
+        display: none !important;
+    }
+
+    &::before {
+        content: var(--gt2-trends-title);
+        font-size: incr(20px);
+    }
+}
+
 // right sidebar: keep the order of X (news, trends, who to follow, footer).
 // The trends are moved to the left sidebar, after which X may insert the news
 // at the end of the column, below the footer.

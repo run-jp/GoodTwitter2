@@ -13,6 +13,7 @@ import { watchForTweets } from "./util/timeline"
 import { addResizeHandler, addScrollHandler, addVisibilityChangeHandler } from "./util/responsive"
 import { initializeProfile } from "./component/profile"
 import { initializeNewUi, isNewUi } from "./new-ui"
+import { applyClassicTrendsTitle } from "./util/trends-title"
 
 
 (() => {
@@ -48,6 +49,7 @@ import { initializeNewUi, isNewUi } from "./new-ui"
     initializeInlineTranslation()
     initializeNavbar()
     initializeSidebar()
+    applyClassicTrendsTitle()
     initializeProfile()
 
     // handlers
