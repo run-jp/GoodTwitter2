@@ -55,8 +55,15 @@ body[data-page-pathname^="i/moment_maker"] {
 }
 
 // new chat app (/i/chat): fill the window below the navbar (see src/ts/util/chat.ts)
-body[data-page-type="messages"] [data-testid=xchatEmbedRoute] {
-    height: calc(100dvh - 78px);
+body[data-page-type="messages"] {
+    // the left sidebar is hidden here, so drop the room kept for it (sticky sidebars)
+    div[data-testid=primaryColumn] {
+        margin-left: 0 !important;
+    }
+
+    [data-testid=xchatEmbedRoute] {
+        height: calc(100dvh - 78px);
+    }
 }
 
 body[data-page-pathname="messages/settings"] {
