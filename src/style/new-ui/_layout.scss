@@ -1,0 +1,123 @@
+@use "./variables" as *;
+
+html.gt2-new-ui {
+    // <html> has its own (white) background and <body> can be shorter than the
+    // page, so both need the color
+    &,
+    body {
+        background-color: var(--color-bg) !important;
+    }
+
+    // room for the fixed navbar
+    [data-app-frame] {
+        padding-top: $navbar-height + $gap;
+    }
+
+    // the left rail is replaced by the navbar
+    [data-app-frame-nav] {
+        display: none !important;
+    }
+
+    // the rail column holds the left sidebar (or collapses), the content column is centered
+    [data-app-frame] > div {
+        grid-template-columns: 0 auto !important;
+        justify-content: center;
+
+        @media (min-width: $three-columns-min-width) {
+            column-gap: $gap;
+            grid-template-columns: $sidebar-width auto !important;
+        }
+    }
+
+    // keep the frame wide enough for three columns
+    [data-app-frame] {
+        @media (min-width: $three-columns-min-width) {
+            max-width: none !important;
+        }
+    }
+
+    // main column + right sidebar with classic widths
+    [data-app-frame] > div > .col-start-2 {
+        column-gap: $gap;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: var(--x-main-column-width) $sidebar-width !important;
+        }
+    }
+
+    main {
+        background-color: var(--color-elem);
+        border: 1px solid var(--color-gray-dark) !important;
+        border-radius: 4px;
+        overflow: clip;
+    }
+
+    // sticky headers sit below the navbar
+    [data-page-header] {
+        top: $navbar-height !important;
+    }
+
+    aside {
+        .sticky {
+            --sidebar-pad: 0px;
+            padding-top: 0;
+            top: $navbar-height + $gap !important;
+
+            // the navbar has its own search box
+            > div:first-child:has(input) {
+                display: none;
+            }
+
+            // no premium upsell
+            > section:has(a[href^="/i/premium_sign_up"]) {
+                display: none;
+            }
+
+            // classic order: who to follow, the footer, then news
+            > nav {
+                order: 2;
+            }
+
+            > section:has(a[href^="/i/trending"]) {
+                order: 3;
+            }
+        }
+
+        section {
+            background-color: var(--color-elem);
+            border-radius: 4px;
+        }
+    }
+
+    // trends are shown in the left sidebar (see src/ts/new-ui/sidebar.ts)
+    @media (min-width: $three-columns-min-width) {
+        body.gt2-opt-left-trends aside .sticky > section:has(a[href^="/explore"]) {
+            display: none;
+        }
+    }
+
+    body.gt2-opt-hide-trends aside .sticky > section:has(a[href^="/explore"]) {
+        display: none;
+    }
+
+    // timeline tabs in the accent color
+    [data-page-header] [role=tab][aria-selected=true] {
+        color: var(--color-accent);
+    }
+
+    [data-page-header] [data-tab-underline] {
+        background-color: var(--color-accent);
+    }
+
+    // section headings in the sidebars are always bold (like the classic GT2 h2 rule)
+    aside :is(h1, h2),
+    .gt2-left-sidebar :is(h1, h2) {
+        font-weight: 800 !important;
+    }
+
+    // trend / news titles and user names in the sidebars (X renders them at 500)
+    aside .font-medium.text-primary:not(h1, h2),
+    .gt2-left-sidebar .font-medium.text-primary:not(h1, h2) {
+        font-weight: 700 !important;
+    }
+}
