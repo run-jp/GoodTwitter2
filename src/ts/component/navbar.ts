@@ -8,6 +8,8 @@ import {
     waitForElements,
     watchForElementChanges
 } from "../util/util"
+import BirdSvg from "@icon/vendor/twitter-bird.svg"
+import { Settings } from "../util/settings"
 
 
 const _logger = new Logger("component", "navbar")
@@ -214,12 +216,14 @@ export function removeSearch(): void {
  */
 function addBird(): void {
     // the logo may be rendered after the navbar elements
-    waitForElements("header h1 svg", bird => {
+    waitForElements("header h1 svg", logo => {
         let mockBird = document.querySelector(".gt2-nav-bird")
         if (!mockBird || mockBird.querySelector("svg"))
             return
 
-        mockBird.insertAdjacentHTML("beforeend", bird.outerHTML)
+        // The bird option replaces the X logo with a css mask, which Firefox
+        // does not apply to svg paths, so the bird is inserted directly.
+        mockBird.insertAdjacentHTML("beforeend", Settings.get("birdIcon") ? BirdSvg : logo.outerHTML)
         addLinkClickHandler(mockBird)
         _logger.debug("added twitter bird to navbar")
     })
