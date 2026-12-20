@@ -107,15 +107,6 @@ html.gt2-new-ui {
             > section:has(a[href^="/i/premium_sign_up"]) {
                 display: none;
             }
-
-            // classic order: who to follow, the footer, then news
-            > nav {
-                order: 2;
-            }
-
-            > section:has(a[href^="/i/trending"]) {
-                order: 3;
-            }
         }
 
         section {
