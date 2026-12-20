@@ -1,4 +1,4 @@
-// Tweets and the composer, styled like the classic UI.
+// Tweets, lists and the composer, styled like the classic UI.
 
 html.gt2-new-ui main {
     article {
@@ -13,6 +13,21 @@ html.gt2-new-ui main {
 
         .text-secondary {
             color: var(--color-gray) !important;
+        }
+    }
+
+    // trends, news and who-to-follow lists (explore page etc.):
+    // titles and names in bold, section headings extra bold
+    [data-href] {
+        .text-body.font-medium.text-primary,
+        .text-body.font-semibold {
+            font-weight: 700 !important;
+        }
+    }
+
+    .text-headline1.font-semibold {
+        &, * {
+            font-weight: 800 !important;
         }
     }
 
