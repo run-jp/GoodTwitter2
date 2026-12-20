@@ -152,6 +152,13 @@ html.gt2-new-ui {
         font-weight: 800 !important;
     }
 
+    // section headings at the classic size
+    aside :is(h1, h2).text-headline2,
+    .gt2-left-sidebar :is(h1, h2).text-headline2 {
+        font-size: 20px !important;
+        line-height: 24px !important;
+    }
+
     // trend / news titles and user names in the sidebars (X renders them at 500)
     aside .font-medium.text-primary:not(h1, h2),
     .gt2-left-sidebar .font-medium.text-primary:not(h1, h2) {
