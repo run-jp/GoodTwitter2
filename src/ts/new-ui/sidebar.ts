@@ -3,6 +3,7 @@ import { Logger } from "../util/logger"
 import { dismissSidebarNotice, getLanguage, getLocalizedString, isLoggedIn, isSidebarNoticeDismissed } from "../util/util"
 import CloseSvg from "@icon/2022/close.svg"
 import CheckSvg from "@icon/2022/check.svg"
+import MoreHoriz from "@icon/2022/more-horiz.svg"
 import { Settings } from "../util/settings"
 import { keepAlive } from "./keep-alive"
 
@@ -11,6 +12,9 @@ const _logger = new Logger("new-ui", "sidebar")
 
 /** The left navigation rail of the new web app. */
 const RAIL = "[data-app-frame-nav]"
+
+/** The account menu button at the bottom of the rail (account switcher, add account, logout). */
+const ACCOUNT_MENU_TRIGGER = `${RAIL} button[data-slot=xds-menu-trigger]`
 
 /** Graphql query that still answers with the classic `legacy` user object. */
 const USER_BY_SCREEN_NAME = "https://x.com/i/api/graphql/jMaTS-_Ea8vh9rpKggJbCQ/UserByScreenName"
@@ -160,6 +164,7 @@ function renderProfileCard(sidebar: HTMLElement, info: NewUiUserInfo): void {
                     <a class="gt2-name" href="${href}"></a>
                     <a class="gt2-screenname" href="${href}"></a>
                 </div>
+                <button type="button" class="gt2-toggle-acc-switcher-dropdown" aria-haspopup="menu">${MoreHoriz}</button>
                 <div class="gt2-stats">
                     <a href="${href}"><span class="gt2-stats-label">${getLocalizedString("statsTweets")}</span><span class="gt2-stats-value" data-key="tweets"></span></a>
                     <a href="${href}/following"><span class="gt2-stats-label">${getLocalizedString("statsFollowing")}</span><span class="gt2-stats-value" data-key="following"></span></a>
@@ -181,6 +186,12 @@ function renderProfileCard(sidebar: HTMLElement, info: NewUiUserInfo): void {
         e.textContent = typeof value == "number" ? format.format(value) : ""
     })
 
+    const accSwitcher = sidebar.querySelector<HTMLElement>(".gt2-toggle-acc-switcher-dropdown")
+    const triggerLabel = document.querySelector(ACCOUNT_MENU_TRIGGER)?.getAttribute("aria-label")
+    if (triggerLabel)
+        accSwitcher.setAttribute("aria-label", triggerLabel)
+    accSwitcher.addEventListener("click", () => openAccountMenu(accSwitcher))
+
     // navigate inside the app where the rail has a matching link
     sidebar.querySelectorAll<HTMLAnchorElement>("a").forEach(a => {
         a.addEventListener("click", event => {
@@ -193,6 +204,57 @@ function renderProfileCard(sidebar: HTMLElement, info: NewUiUserInfo): void {
             }
         })
     })
+}
+
+
+/**
+ * Opens the account menu of the (hidden) rail and places it below the given button.
+ * The menu holds the account switcher, so it has to stay reachable without the rail.
+ * @param button the "..." button of the profile card
+ */
+function openAccountMenu(button: HTMLElement): void {
+    const trigger = document.querySelector<HTMLElement>(ACCOUNT_MENU_TRIGGER)
+    if (!trigger) {
+        _logger.error("couldn't find the account menu of the rail")
+        return
+    }
+
+    const before = new Set(Array.from(document.querySelectorAll("[role=menu]")))
+    trigger.click()
+
+    // the menu is positioned next to the hidden rail, move it below our button
+    const place = (menu: HTMLElement) => {
+        let popover = menu
+        while (popover.parentElement && popover.parentElement != document.body && !/position/.test(popover.getAttribute("style") ?? ""))
+            popover = popover.parentElement
+        if (popover.parentElement == document.body)
+            popover = menu
+
+        const rect = button.getBoundingClientRect()
+        const parentRect = (popover.offsetParent ?? document.documentElement).getBoundingClientRect()
+        const width = popover.offsetWidth
+        popover.dataset.gt2AccSwitcher = ""
+        popover.style.setProperty("--gt2-acc-switcher-left", `${Math.max(8, rect.right - width) - parentRect.left}px`)
+        popover.style.setProperty("--gt2-acc-switcher-top", `${rect.bottom + 4 - parentRect.top}px`)
+    }
+
+    const find = () => Array.from(document.querySelectorAll<HTMLElement>("[role=menu]"))
+        .find(m => !before.has(m))
+
+    const found = find()
+    if (found) {
+        place(found)
+        return
+    }
+    const observer = new MutationObserver(() => {
+        const menu = find()
+        if (menu) {
+            observer.disconnect()
+            requestAnimationFrame(() => place(menu))
+        }
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    setTimeout(() => observer.disconnect(), 3000)
 }
 
 
