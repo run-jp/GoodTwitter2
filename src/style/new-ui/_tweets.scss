@@ -27,7 +27,9 @@ html.gt2-new-ui main {
     }
 
     [data-composer] {
-        textarea {
+        // the text is drawn by a mirror element next to the (transparent) textarea,
+        // so both need the same size or the caret drifts away from the text
+        div:has(> textarea) > * {
             font-size: 20px !important;
             line-height: 24px !important;
         }
