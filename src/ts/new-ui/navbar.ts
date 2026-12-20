@@ -163,7 +163,13 @@ function highlightLocation(nav: HTMLElement, pathname: string): void {
  */
 function addSearchHandler(form: HTMLFormElement): void {
     const input = form.querySelector("input")
+    // like the classic UI, use the placeholder of the app's own search box ("Search" in the user's language)
     input.placeholder = getLocalizedString("navExplore")
+    keepAlive(() => {
+        const placeholder = document.querySelector<HTMLInputElement>("aside input[type=text][placeholder]")?.placeholder
+        if (placeholder && input.placeholder != placeholder)
+            input.placeholder = placeholder
+    })
 
     form.addEventListener("submit", event => {
         event.preventDefault()
