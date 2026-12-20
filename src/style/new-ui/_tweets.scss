@@ -1,0 +1,44 @@
+// Tweets and the composer, styled like the classic UI.
+
+html.gt2-new-ui main {
+    article {
+        // user names in bold
+        [data-anchor-to-hovered-child] .font-semibold {
+            font-weight: 700 !important;
+        }
+
+        .text-primary {
+            color: var(--color-text) !important;
+        }
+
+        .text-secondary {
+            color: var(--color-gray) !important;
+        }
+    }
+
+    // separator between tweets
+    li > div.isolate {
+        border-bottom-color: var(--color-gray-dark) !important;
+    }
+
+    // quoted tweets
+    [data-slot=embedded-tweet-frame] {
+        border-color: var(--color-gray-dark-2) !important;
+    }
+
+    [data-composer] {
+        textarea {
+            font-size: 20px !important;
+            line-height: 24px !important;
+        }
+
+        // the post button (the only text button of the composer)
+        button[data-slot=xds-button]:not(:has(svg)) {
+            font-weight: 700 !important;
+
+            &:disabled {
+                opacity: .5 !important;
+            }
+        }
+    }
+}
