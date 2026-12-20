@@ -10,6 +10,7 @@ const SHADOW_CSS = `
 .h-dvh, .h-screen, .h-svh { height: 100% !important; }
 .min-h-dvh, .min-h-screen, .min-h-svh { min-height: 100% !important; }
 .max-h-dvh, .max-h-screen, .max-h-svh { max-height: 100% !important; }
+[class*="h-[calc(100dvh"] { height: calc(100% - var(--dm-bottom-inset, 0px)) !important; }
 @media (min-width: 768px) {
     .md\\:h-dvh, .md\\:h-screen { height: 100% !important; }
 }`
