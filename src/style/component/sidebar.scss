@@ -71,6 +71,11 @@
 .gt2-right-sidebar + div {
     padding-top: 0;
 
+    // spacer left behind by the search box
+    &:empty {
+        display: none;
+    }
+
     [data-testid=super-upsell-UpsellCardRenderProperties] > div {
         border-width: 0;
     }
