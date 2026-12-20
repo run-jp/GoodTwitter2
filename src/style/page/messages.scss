@@ -61,8 +61,9 @@ body[data-page-type="messages"] {
         margin-left: 0 !important;
     }
 
+    // the app sets height: 100dvh inline
     [data-testid=xchatEmbedRoute] {
-        height: calc(100dvh - 78px);
+        height: calc(100dvh - 78px) !important;
     }
 }
 
