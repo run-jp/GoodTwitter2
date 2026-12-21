@@ -356,7 +356,8 @@ export function moveSidebarElements(targetSide: "left" | "right"): void {
     if (targetSide == "right") {
         const trends = elements.filter(e => e.classList.contains("gt2-sidebar-element-trends"))
         elements = elements.filter(e => !trends.includes(e))
-        sidebar.after(...trends)
+        // at the end, so the element right after our container stays the one X put there
+        sidebar.parentElement.append(...trends)
     }
     sidebar.append(...elements)
 
