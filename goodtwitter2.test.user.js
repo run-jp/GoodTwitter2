@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.4
+// @version       1.0.0-beta.6-run.6-test.5
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -10056,7 +10056,8 @@
 	  if (targetSide == "right") {
 	    const trends = elements.filter(e => e.classList.contains("gt2-sidebar-element-trends"));
 	    elements = elements.filter(e => !trends.includes(e));
-	    sidebar.after(...trends);
+	    // at the end, so the element right after our container stays the one X put there
+	    sidebar.parentElement.append(...trends);
 	  }
 	  sidebar.append(...elements);
 	  _logger$a.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
