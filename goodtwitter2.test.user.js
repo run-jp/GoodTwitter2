@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.5-test.1
+// @version       1.0.0-beta.6-run.6-test.1
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -7611,15 +7611,19 @@
 	 * @returns the root fiber, or null if it couldn't be found
 	 */
 	function getRootFiber() {
-	  var _root$_reactRootConta;
+	  var _root$_reactRootConta, _hostRoot$stateNode$c, _hostRoot$stateNode;
 	  const root = document.querySelector("#react-root");
 	  if (!root) return null;
 
 	  // @ts-ignore
 	  const legacyRoot = (_root$_reactRootConta = root._reactRootContainer) === null || _root$_reactRootConta === void 0 || (_root$_reactRootConta = _root$_reactRootConta._internalRoot) === null || _root$_reactRootConta === void 0 ? void 0 : _root$_reactRootConta.current;
 	  if (legacyRoot) return legacyRoot;
+
+	  // the container keeps the host root fiber it was created with. react swaps that fiber
+	  // with its alternate on every commit, so go through the fiber root to get the current one
 	  const key = Object.keys(root).find(e => e.startsWith("__reactContainer$"));
-	  return key ? root[key] : null;
+	  const hostRoot = key ? root[key] : null;
+	  return (_hostRoot$stateNode$c = hostRoot === null || hostRoot === void 0 || (_hostRoot$stateNode = hostRoot.stateNode) === null || _hostRoot$stateNode === void 0 ? void 0 : _hostRoot$stateNode.current) !== null && _hostRoot$stateNode$c !== void 0 ? _hostRoot$stateNode$c : hostRoot;
 	}
 	function* recursiveComponents2(instance, element) {
 	  if (instance.stateNode == element) yield instance;
@@ -11610,7 +11614,7 @@
 	  link.classList.add("gt2-new-ui-settings-entry");
 	  link.setAttribute("href", GT2_SETTINGS_PATH);
 	  link.removeAttribute("aria-current");
-	  const labelSpan = [...link.querySelectorAll("span")].find(e => e.children.length == 0 && e.textContent.trim().length > 0);
+	  const labelSpan = Array.from(link.querySelectorAll("span")).find(e => e.children.length == 0 && e.textContent.trim().length > 0);
 	  if (labelSpan) labelSpan.textContent = "GoodTwitter2";
 	  (_link$querySelector = link.querySelector("svg")) === null || _link$querySelector === void 0 || _link$querySelector.remove();
 	  list.append(item);
@@ -11772,7 +11776,7 @@
 	function addUiIndicatorToFooter(newUi) {
 	  const footer = document.querySelector("nav:has(a[href*=\"/tos\"]):not(.gt2-nav)");
 	  if (!footer || footer.querySelector(".gt2-ui-indicator")) return;
-	  const copyright = [...footer.children].find(e => e.textContent.includes("©"));
+	  const copyright = Array.from(footer.children).find(e => e.textContent.includes("©"));
 	  if (!copyright) return;
 
 	  // inside the copyright element, so it shares its font and doesn't change the footer's layout
