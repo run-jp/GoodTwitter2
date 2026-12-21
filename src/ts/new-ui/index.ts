@@ -5,6 +5,7 @@ import { initializeNewUiSidebar } from "./sidebar"
 import { initializeNewUiFavicon } from "./favicon"
 import { initializeNewUiLocation } from "./location"
 import { initializeNewUiMessages } from "./messages"
+import { initializeNewUiSettings } from "./settings"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
 import { addUiIndicatorToFooter } from "../util/ui-indicator"
@@ -59,5 +60,6 @@ export function initializeNewUi(): void {
     initializeNewUiSidebar()
     initializeNewUiFavicon()
     initializeNewUiMessages()
+    initializeNewUiSettings()
     keepAlive(() => addUiIndicatorToFooter(true))
 }
