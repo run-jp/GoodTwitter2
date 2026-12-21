@@ -248,3 +248,9 @@ html.gt2-new-ui [data-gt2-acc-switcher] {
     top: var(--gt2-acc-switcher-top) !important;
     transform: none !important;
 }
+
+// like the old UI (src/style/page/profile.scss): the profile is shown in the timeline column,
+// so hide the own profile card in the sidebar on profile pages
+html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile {
+    display: none;
+}
