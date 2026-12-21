@@ -36,6 +36,8 @@ twitter-default:
 
 # strings that are used on various parts within the script.
 script:
+  uiIndicatorNew: New UI
+  uiIndicatorOld: Old UI
   bornDate: Born $date$
   bornYear: Born $year$
   favorite: Favorite

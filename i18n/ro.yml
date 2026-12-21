@@ -34,6 +34,8 @@ twitter-default:
 
 # strings that are used on various parts within the script.
 script:
+  uiIndicatorNew: New UI # TODO translation missing!
+  uiIndicatorOld: Old UI # TODO translation missing!
   bornDate: S-a născut în data de $date$
   bornYear: S-a născut în anul $year$
   favorite: Favorit
