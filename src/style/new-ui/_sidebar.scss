@@ -9,6 +9,20 @@ html.gt2-new-ui .gt2-left-sidebar {
         display: block;
     }
 
+    // narrow windows: the card sits on top of the right sidebar, which has its own trends
+    &.gt2-in-right-sidebar {
+        display: block;
+        margin-bottom: $gap;
+
+        .gt2-left-sidebar-inner {
+            position: static;
+        }
+
+        .gt2-left-trends {
+            display: none;
+        }
+    }
+
     .gt2-dashboard-profile a {
         color: inherit;
         text-decoration: none;

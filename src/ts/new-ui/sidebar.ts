@@ -19,6 +19,9 @@ const RAIL = "[data-app-frame-nav]"
  */
 const ACCOUNT_MENU_TRIGGER = `${RAIL} button[data-slot=xds-menu-trigger]:has(img)`
 
+/** Minimum window width for the three column layout (same as `$three-columns-min-width` in the styles). */
+const THREE_COLUMNS_MIN_WIDTH = 1350
+
 /** Graphql query that still answers with the classic `legacy` user object. */
 const USER_BY_SCREEN_NAME = "https://x.com/i/api/graphql/jMaTS-_Ea8vh9rpKggJbCQ/UserByScreenName"
 
@@ -63,13 +66,37 @@ export function initializeNewUiSidebar(): void {
 
     let requested = false
 
-    keepAlive(() => {
-        // the grid that holds the rail and the content column
-        const grid = document.querySelector("[data-app-frame] > div")
-        if (grid && sidebar.parentElement != grid) {
-            grid.prepend(sidebar)
-            _logger.debug("added left sidebar")
+    // narrow windows have no left column: like the classic layout, show the card on top of the right sidebar
+    const threeColumns = window.matchMedia(`(min-width: ${THREE_COLUMNS_MIN_WIDTH}px)`)
+    const placeSidebar = () => {
+        if (threeColumns.matches) {
+            // the grid that holds the rail and the content column
+            const grid = document.querySelector("[data-app-frame] > div")
+            if (grid && sidebar.parentElement != grid) {
+                grid.prepend(sidebar)
+                _logger.debug("added left sidebar")
+            }
+            if (sidebar.classList.contains("gt2-in-right-sidebar"))
+                sidebar.classList.remove("gt2-in-right-sidebar")
+        } else {
+            const sticky = document.querySelector("[data-app-frame] aside .sticky")
+            if (sticky && sidebar.parentElement != sticky) {
+                // after the (hidden) search box, which has to stay the first child
+                const search = Array.from(sticky.children).find(e => e.matches("div:has(input)"))
+                if (search)
+                    search.after(sidebar)
+                else
+                    sticky.prepend(sidebar)
+                _logger.debug("added left sidebar to the right sidebar")
+            }
+            if (sticky && !sidebar.classList.contains("gt2-in-right-sidebar"))
+                sidebar.classList.add("gt2-in-right-sidebar")
         }
+    }
+    threeColumns.addEventListener("change", placeSidebar)
+
+    keepAlive(() => {
+        placeSidebar()
 
         if (Settings.get("leftTrends") && !Settings.get("hideTrends"))
             mirrorTrends(sidebar.querySelector(".gt2-left-trends"))
