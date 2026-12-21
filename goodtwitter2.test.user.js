@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.9
+// @version       1.0.0-beta.6-run.6-test.10
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -9198,7 +9198,6 @@
 	}
 
 	const _logger$b = new Logger("location");
-	let _lastPathname$1 = null;
 
 	/**
 	 * Entry function for all location adjustments.
@@ -9208,13 +9207,6 @@
 	    onLocationChange("pop");
 	  });
 	  onLocationChange("init");
-
-	  // Overriding History.pushState (see overrides.ts) only works when the script
-	  // runs in the page's world. Tampermonkey sometimes runs it in an isolated
-	  // world (e.g. on the first load after an update), so also watch the url.
-	  setInterval(() => {
-	    if (location.pathname != _lastPathname$1) onLocationChange("poll");
-	  }, 300);
 	  watchTitle();
 	  if (Settings.get("birdIcon")) watchFavicon();
 	}
@@ -9316,7 +9308,6 @@
 	 */
 	function onLocationChange(type) {
 	  _logger$b.info("location change: [".concat(type, "] ").concat(location.pathname));
-	  _lastPathname$1 = location.pathname;
 	  document.body.dataset.pagePathname = location.pathname.slice(1);
 
 	  // not logged in
@@ -9474,19 +9465,16 @@
 	    return Node_removeChild.call(this, child);
 	  };
 
-	  // location change: push
-	  const History_push = History.prototype.pushState;
-	  History.prototype.pushState = function () {
-	    History_push.apply(this, arguments);
-	    onLocationChange("push");
-	  };
-
-	  // location change: replace
-	  const History_replace = History.prototype.replaceState;
-	  History.prototype.replaceState = function () {
-	    History_replace.apply(this, arguments);
-	    onLocationChange("replace");
-	  };
+	  // location change: push / replace
+	  // The override runs in the page's world, since Tampermonkey may run this
+	  // script in an isolated world (e.g. on the first load after an update),
+	  // where overriding History here would not see the page's own navigations.
+	  window.addEventListener("gt2-location-change", event => {
+	    onLocationChange(event.detail);
+	  });
+	  GM_addElement("script", {
+	    textContent: /*javascript*/"\n            (() => {\n                for (const [name, type] of [[\"pushState\", \"push\"], [\"replaceState\", \"replace\"]]) {\n                    const original = History.prototype[name]\n                    History.prototype[name] = function() {\n                        const result = original.apply(this, arguments)\n                        window.dispatchEvent(new CustomEvent(\"gt2-location-change\", { detail: type }))\n                        return result\n                    }\n                }\n            })()"
+	  });
 
 	  // adjust scrollBy with GLOBAL_TOP_OFFSET
 	  GM_addElement("script", {
