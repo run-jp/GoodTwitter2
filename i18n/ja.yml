@@ -34,8 +34,8 @@ twitter-default:
 
 # strings that are used on various parts within the script.
 script:
-  uiIndicatorNew: 新UI
-  uiIndicatorOld: 旧UI
+  uiIndicatorNew: X 新UI
+  uiIndicatorOld: X 旧UI
   bornDate: "誕生日: $date$"
   bornYear: "誕生年: $year$"
   favorite: お気に入り

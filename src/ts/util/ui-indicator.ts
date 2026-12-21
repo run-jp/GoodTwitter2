@@ -2,7 +2,7 @@ import { getLocalizedString } from "./util"
 
 
 /**
- * Adds a line like "GoodTwitter2: Old UI" below the footer links in the right sidebar.
+ * Adds a line like "X old UI" below the footer links in the right sidebar.
  *
  * X switches accounts between its old and new frontends, which look the same with GT2 on,
  * so this shows which one is active (also useful for bug reports).
@@ -31,7 +31,7 @@ export function addUiIndicatorToFooter(newUi: boolean): void {
     if (link)
         label.style.color = getComputedStyle(link).color
     label.style.textDecoration = "none"
-    label.textContent = `GoodTwitter2: ${getLocalizedString(newUi ? "uiIndicatorNew" : "uiIndicatorOld")}`
+    label.textContent = getLocalizedString(newUi ? "uiIndicatorNew" : "uiIndicatorOld")
     indicator.append(label)
 
     footer.append(indicator)
