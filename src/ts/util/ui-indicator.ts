@@ -2,7 +2,8 @@ import { getLocalizedString } from "./util"
 
 
 /**
- * Adds a line like "X old UI" below the footer links in the right sidebar.
+ * Appends "(old UI)" / "(new UI)" to the copyright line in the right sidebar footer,
+ * e.g. "© 2026 X Corp. (new UI)".
  *
  * X switches accounts between its old and new frontends, which look the same with GT2 on,
  * so this shows which one is active (also useful for bug reports).
@@ -14,25 +15,13 @@ export function addUiIndicatorToFooter(newUi: boolean): void {
     if (!footer || footer.querySelector(".gt2-ui-indicator"))
         return
 
-    // copy the look of the first footer item (a wrapper with a link in it), so that
-    // font and left edge match the links. The copyright line has its own indent.
-    const item = footer.firstElementChild
-    const link = item?.querySelector("a")
+    const copyright = [...footer.children].find(e => e.textContent.includes("©"))
+    if (!copyright)
+        return
 
-    const indicator = document.createElement(item?.tagName == "DIV" ? "div" : "span")
-    indicator.className = `${item?.className ?? ""} gt2-ui-indicator`
-    // on its own line
-    indicator.style.flexBasis = "100%"
-
-    const label = document.createElement("span")
-    label.className = link?.className ?? ""
-    label.style.cursor = "default"
-    // the old UI colors links with a rule for <a>, which a <span> doesn't get
-    if (link)
-        label.style.color = getComputedStyle(link).color
-    label.style.textDecoration = "none"
-    label.textContent = getLocalizedString(newUi ? "uiIndicatorNew" : "uiIndicatorOld")
-    indicator.append(label)
-
-    footer.append(indicator)
+    // inside the copyright element, so it shares its font and doesn't change the footer's layout
+    const indicator = document.createElement("span")
+    indicator.className = "gt2-ui-indicator"
+    indicator.textContent = ` (${getLocalizedString(newUi ? "uiIndicatorNew" : "uiIndicatorOld")})`
+    copyright.append(indicator)
 }
