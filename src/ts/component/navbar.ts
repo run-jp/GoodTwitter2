@@ -41,7 +41,6 @@ function addNavbar(): void {
           <div class="gt2-nav-left"></div>
           <div class="gt2-nav-center">
             <a class="gt2-nav-bird" href="${loggedIn ? "/home" : "/"}"></a>
-            <span class="gt2-ui-indicator">${getLocalizedString("uiIndicatorOld")}</span>
           </div>
           <div class="gt2-nav-right">
             <div class="gt2-search"></div>

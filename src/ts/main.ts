@@ -1,4 +1,4 @@
-import { isLoggedIn } from "./util/util"
+import { isLoggedIn, waitForElements } from "./util/util"
 import { Settings } from "./util/settings"
 import { initializeStyle } from "./style"
 import { initializeInlineTranslation } from "./component/translation"
@@ -14,6 +14,7 @@ import { addResizeHandler, addScrollHandler, addVisibilityChangeHandler } from "
 import { initializeProfile } from "./component/profile"
 import { initializeNewUi, isNewUi } from "./new-ui"
 import { applyClassicTrendsTitle } from "./util/trends-title"
+import { addUiIndicatorToFooter } from "./util/ui-indicator"
 
 
 (() => {
@@ -51,6 +52,7 @@ import { applyClassicTrendsTitle } from "./util/trends-title"
     initializeSidebar()
     applyClassicTrendsTitle()
     initializeProfile()
+    waitForElements(`nav:has(a[href*="/tos"]):not(:has(.gt2-ui-indicator))`, () => addUiIndicatorToFooter(false), { waitOnce: false })
 
     // handlers
     addScrollHandler()

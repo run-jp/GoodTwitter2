@@ -7,6 +7,7 @@ import { initializeNewUiLocation } from "./location"
 import { initializeNewUiMessages } from "./messages"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
+import { addUiIndicatorToFooter } from "../util/ui-indicator"
 import newUiCss from "../../style/new-ui/main.scss"
 
 
@@ -58,4 +59,5 @@ export function initializeNewUi(): void {
     initializeNewUiSidebar()
     initializeNewUiFavicon()
     initializeNewUiMessages()
+    keepAlive(() => addUiIndicatorToFooter(true))
 }

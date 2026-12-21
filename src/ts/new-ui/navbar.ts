@@ -51,7 +51,6 @@ export function initializeNewUiNavbar(): void {
                 </div>
                 <div class="gt2-nav-center">
                     <a class="gt2-nav-bird" href="${loggedIn ? "/home" : "/"}" data-gt2-href="/home">${BirdSvg}</a>
-                    <span class="gt2-ui-indicator">${getLocalizedString("uiIndicatorNew")}</span>
                 </div>
                 <div class="gt2-nav-right">
                     <form class="gt2-search" role="search">
