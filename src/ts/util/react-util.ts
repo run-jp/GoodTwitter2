@@ -31,8 +31,11 @@ function getRootFiber(): any | null {
     if (legacyRoot)
         return legacyRoot
 
+    // the container keeps the host root fiber it was created with. react swaps that fiber
+    // with its alternate on every commit, so go through the fiber root to get the current one
     const key = Object.keys(root).find(e => e.startsWith("__reactContainer$"))
-    return key ? root[key] : null
+    const hostRoot = key ? root[key] : null
+    return hostRoot?.stateNode?.current ?? hostRoot
 }
 
 
