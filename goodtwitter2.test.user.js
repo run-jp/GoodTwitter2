@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.13
+// @version       1.0.0-beta.6-run.6-test.14
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -7600,6 +7600,140 @@
 
 	requireEs_array_unscopables_flat();
 
+	var es_json_stringify = {};
+
+	var arraySlice;
+	var hasRequiredArraySlice;
+
+	function requireArraySlice () {
+		if (hasRequiredArraySlice) return arraySlice;
+		hasRequiredArraySlice = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+
+		arraySlice = uncurryThis([].slice);
+		return arraySlice;
+	}
+
+	var getJsonReplacerFunction;
+	var hasRequiredGetJsonReplacerFunction;
+
+	function requireGetJsonReplacerFunction () {
+		if (hasRequiredGetJsonReplacerFunction) return getJsonReplacerFunction;
+		hasRequiredGetJsonReplacerFunction = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+		var isArray = requireIsArray();
+		var isCallable = requireIsCallable();
+		var classof = requireClassofRaw();
+		var toString = requireToString();
+
+		var push = uncurryThis([].push);
+
+		getJsonReplacerFunction = function (replacer) {
+		  if (isCallable(replacer)) return replacer;
+		  if (!isArray(replacer)) return;
+		  var rawLength = replacer.length;
+		  var keys = [];
+		  for (var i = 0; i < rawLength; i++) {
+		    var element = replacer[i];
+		    if (typeof element == 'string') push(keys, element);
+		    else if (typeof element == 'number' || classof(element) === 'Number' || classof(element) === 'String') push(keys, toString(element));
+		  }
+		  var keysLength = keys.length;
+		  var root = true;
+		  return function (key, value) {
+		    if (root) {
+		      root = false;
+		      return value;
+		    }
+		    if (isArray(this)) return value;
+		    for (var j = 0; j < keysLength; j++) if (keys[j] === key) return value;
+		  };
+		};
+		return getJsonReplacerFunction;
+	}
+
+	var hasRequiredEs_json_stringify;
+
+	function requireEs_json_stringify () {
+		if (hasRequiredEs_json_stringify) return es_json_stringify;
+		hasRequiredEs_json_stringify = 1;
+		var $ = require_export();
+		var getBuiltIn = requireGetBuiltIn();
+		var apply = requireFunctionApply();
+		var call = requireFunctionCall();
+		var uncurryThis = requireFunctionUncurryThis();
+		var fails = requireFails();
+		var isCallable = requireIsCallable();
+		var isSymbol = requireIsSymbol();
+		var arraySlice = requireArraySlice();
+		var getReplacerFunction = requireGetJsonReplacerFunction();
+		var NATIVE_SYMBOL = requireSymbolConstructorDetection();
+
+		var $String = String;
+		var $stringify = getBuiltIn('JSON', 'stringify');
+		var exec = uncurryThis(/./.exec);
+		var charAt = uncurryThis(''.charAt);
+		var charCodeAt = uncurryThis(''.charCodeAt);
+		var replace = uncurryThis(''.replace);
+		var numberToString = uncurryThis(1.1.toString);
+
+		var tester = /[\uD800-\uDFFF]/g;
+		var low = /^[\uD800-\uDBFF]$/;
+		var hi = /^[\uDC00-\uDFFF]$/;
+
+		var WRONG_SYMBOLS_CONVERSION = !NATIVE_SYMBOL || fails(function () {
+		  var symbol = getBuiltIn('Symbol')('stringify detection');
+		  // MS Edge converts symbol values to JSON as {}
+		  return $stringify([symbol]) !== '[null]'
+		    // WebKit converts symbol values to JSON as null
+		    || $stringify({ a: symbol }) !== '{}'
+		    // V8 throws on boxed symbols
+		    || $stringify(Object(symbol)) !== '{}';
+		});
+
+		// https://github.com/tc39/proposal-well-formed-stringify
+		var ILL_FORMED_UNICODE = fails(function () {
+		  return $stringify('\uDF06\uD834') !== '"\\udf06\\ud834"'
+		    || $stringify('\uDEAD') !== '"\\udead"';
+		});
+
+		var stringifyWithSymbolsFix = function (it, replacer) {
+		  var args = arraySlice(arguments);
+		  var $replacer = getReplacerFunction(replacer);
+		  if (!isCallable($replacer) && (it === undefined || isSymbol(it))) return; // IE8 returns string on undefined
+		  args[1] = function (key, value) {
+		    // some old implementations (like WebKit) could pass numbers as keys
+		    if (isCallable($replacer)) value = call($replacer, this, $String(key), value);
+		    if (!isSymbol(value)) return value;
+		  };
+		  return apply($stringify, null, args);
+		};
+
+		var fixIllFormed = function (match, offset, string) {
+		  var prev = charAt(string, offset - 1);
+		  var next = charAt(string, offset + 1);
+		  if ((exec(low, match) && !exec(hi, next)) || (exec(hi, match) && !exec(low, prev))) {
+		    return '\\u' + numberToString(charCodeAt(match, 0), 16);
+		  } return match;
+		};
+
+		if ($stringify) {
+		  // `JSON.stringify` method
+		  // https://tc39.es/ecma262/#sec-json.stringify
+		  $({ target: 'JSON', stat: true, arity: 3, forced: WRONG_SYMBOLS_CONVERSION || ILL_FORMED_UNICODE }, {
+		    // eslint-disable-next-line no-unused-vars -- required for `.length`
+		    stringify: function stringify(it, replacer, space) {
+		      var args = arraySlice(arguments);
+		      var result = apply(WRONG_SYMBOLS_CONVERSION ? stringifyWithSymbolsFix : $stringify, null, args);
+		      return ILL_FORMED_UNICODE && typeof result == 'string' ? replace(result, tester, fixIllFormed) : result;
+		    }
+		  });
+		}
+		return es_json_stringify;
+	}
+
+	requireEs_json_stringify();
+
 	const _logger$l = new Logger("react-util");
 
 	/**
@@ -7670,7 +7804,25 @@
 	    if (result[0]) break;
 	  }
 	  if (!result[0] && !quiet) _logger$l.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
-	  return result[1];
+	  return toScriptData(result[1]);
+	}
+
+	/**
+	 * Copies data read from the page into this script's world.
+	 *
+	 * In an isolated world (see pageView), Firefox refuses many operations on page
+	 * objects (e.g. array methods or concat calling back into this script), so
+	 * plain data like tweets and users is copied. Functions are kept as they are.
+	 */
+	function toScriptData(data) {
+	  // @ts-ignore
+	  if (!document.wrappedJSObject || data == null || typeof data != "object") return data;
+	  try {
+	    return JSON.parse(JSON.stringify(data));
+	  } catch (e) {
+	    _logger$l.warn("couldn't copy page data", e);
+	    return data;
+	  }
 	}
 	function getRootReactPropByName(propName) {
 	  var _getRootFiber;
@@ -8021,140 +8173,6 @@
 	    (_e$closest4 = e.closest("[role=button]")) === null || _e$closest4 === void 0 || _e$closest4.removeAttribute("data-gt2-bell-full-color");
 	  });
 	}
-
-	var es_json_stringify = {};
-
-	var arraySlice;
-	var hasRequiredArraySlice;
-
-	function requireArraySlice () {
-		if (hasRequiredArraySlice) return arraySlice;
-		hasRequiredArraySlice = 1;
-		var uncurryThis = requireFunctionUncurryThis();
-
-		arraySlice = uncurryThis([].slice);
-		return arraySlice;
-	}
-
-	var getJsonReplacerFunction;
-	var hasRequiredGetJsonReplacerFunction;
-
-	function requireGetJsonReplacerFunction () {
-		if (hasRequiredGetJsonReplacerFunction) return getJsonReplacerFunction;
-		hasRequiredGetJsonReplacerFunction = 1;
-		var uncurryThis = requireFunctionUncurryThis();
-		var isArray = requireIsArray();
-		var isCallable = requireIsCallable();
-		var classof = requireClassofRaw();
-		var toString = requireToString();
-
-		var push = uncurryThis([].push);
-
-		getJsonReplacerFunction = function (replacer) {
-		  if (isCallable(replacer)) return replacer;
-		  if (!isArray(replacer)) return;
-		  var rawLength = replacer.length;
-		  var keys = [];
-		  for (var i = 0; i < rawLength; i++) {
-		    var element = replacer[i];
-		    if (typeof element == 'string') push(keys, element);
-		    else if (typeof element == 'number' || classof(element) === 'Number' || classof(element) === 'String') push(keys, toString(element));
-		  }
-		  var keysLength = keys.length;
-		  var root = true;
-		  return function (key, value) {
-		    if (root) {
-		      root = false;
-		      return value;
-		    }
-		    if (isArray(this)) return value;
-		    for (var j = 0; j < keysLength; j++) if (keys[j] === key) return value;
-		  };
-		};
-		return getJsonReplacerFunction;
-	}
-
-	var hasRequiredEs_json_stringify;
-
-	function requireEs_json_stringify () {
-		if (hasRequiredEs_json_stringify) return es_json_stringify;
-		hasRequiredEs_json_stringify = 1;
-		var $ = require_export();
-		var getBuiltIn = requireGetBuiltIn();
-		var apply = requireFunctionApply();
-		var call = requireFunctionCall();
-		var uncurryThis = requireFunctionUncurryThis();
-		var fails = requireFails();
-		var isCallable = requireIsCallable();
-		var isSymbol = requireIsSymbol();
-		var arraySlice = requireArraySlice();
-		var getReplacerFunction = requireGetJsonReplacerFunction();
-		var NATIVE_SYMBOL = requireSymbolConstructorDetection();
-
-		var $String = String;
-		var $stringify = getBuiltIn('JSON', 'stringify');
-		var exec = uncurryThis(/./.exec);
-		var charAt = uncurryThis(''.charAt);
-		var charCodeAt = uncurryThis(''.charCodeAt);
-		var replace = uncurryThis(''.replace);
-		var numberToString = uncurryThis(1.1.toString);
-
-		var tester = /[\uD800-\uDFFF]/g;
-		var low = /^[\uD800-\uDBFF]$/;
-		var hi = /^[\uDC00-\uDFFF]$/;
-
-		var WRONG_SYMBOLS_CONVERSION = !NATIVE_SYMBOL || fails(function () {
-		  var symbol = getBuiltIn('Symbol')('stringify detection');
-		  // MS Edge converts symbol values to JSON as {}
-		  return $stringify([symbol]) !== '[null]'
-		    // WebKit converts symbol values to JSON as null
-		    || $stringify({ a: symbol }) !== '{}'
-		    // V8 throws on boxed symbols
-		    || $stringify(Object(symbol)) !== '{}';
-		});
-
-		// https://github.com/tc39/proposal-well-formed-stringify
-		var ILL_FORMED_UNICODE = fails(function () {
-		  return $stringify('\uDF06\uD834') !== '"\\udf06\\ud834"'
-		    || $stringify('\uDEAD') !== '"\\udead"';
-		});
-
-		var stringifyWithSymbolsFix = function (it, replacer) {
-		  var args = arraySlice(arguments);
-		  var $replacer = getReplacerFunction(replacer);
-		  if (!isCallable($replacer) && (it === undefined || isSymbol(it))) return; // IE8 returns string on undefined
-		  args[1] = function (key, value) {
-		    // some old implementations (like WebKit) could pass numbers as keys
-		    if (isCallable($replacer)) value = call($replacer, this, $String(key), value);
-		    if (!isSymbol(value)) return value;
-		  };
-		  return apply($stringify, null, args);
-		};
-
-		var fixIllFormed = function (match, offset, string) {
-		  var prev = charAt(string, offset - 1);
-		  var next = charAt(string, offset + 1);
-		  if ((exec(low, match) && !exec(hi, next)) || (exec(hi, match) && !exec(low, prev))) {
-		    return '\\u' + numberToString(charCodeAt(match, 0), 16);
-		  } return match;
-		};
-
-		if ($stringify) {
-		  // `JSON.stringify` method
-		  // https://tc39.es/ecma262/#sec-json.stringify
-		  $({ target: 'JSON', stat: true, arity: 3, forced: WRONG_SYMBOLS_CONVERSION || ILL_FORMED_UNICODE }, {
-		    // eslint-disable-next-line no-unused-vars -- required for `.length`
-		    stringify: function stringify(it, replacer, space) {
-		      var args = arraySlice(arguments);
-		      var result = apply(WRONG_SYMBOLS_CONVERSION ? stringifyWithSymbolsFix : $stringify, null, args);
-		      return ILL_FORMED_UNICODE && typeof result == 'string' ? replace(result, tester, fixIllFormed) : result;
-		    }
-		  });
-		}
-		return es_json_stringify;
-	}
-
-	requireEs_json_stringify();
 
 	const _logger$i = new Logger("request");
 
