@@ -338,8 +338,9 @@ function handleTrends(): void {
  */
 export function moveSidebarElements(targetSide: "left" | "right"): void {
     // check if there are elements to move
-    let opposite = targetSide == "left" ? "right" : "left"
-    if (document.querySelectorAll(`.gt2-${opposite}-sidebar > *`).length == 0)
+    if (targetSide == "left"
+        ? !document.querySelector(".gt2-left-sidebar-element:not(.gt2-left-sidebar > *)")
+        : !document.querySelector(".gt2-left-sidebar > *"))
         return
 
     let sidebar = document.querySelector(`.gt2-${targetSide}-sidebar`)
@@ -348,8 +349,16 @@ export function moveSidebarElements(targetSide: "left" | "right"): void {
         return
     }
 
-    let elements = document.querySelectorAll(".gt2-left-sidebar-element")
-    sidebar.append(...Array.from(elements))
+    let elements = Array.from(document.querySelectorAll(".gt2-left-sidebar-element"))
+
+    // in the right sidebar, the trends stay a sibling of the other boxes of X,
+    // so they keep their place in X's order (see style/component/sidebar.scss)
+    if (targetSide == "right") {
+        const trends = elements.filter(e => e.classList.contains("gt2-sidebar-element-trends"))
+        elements = elements.filter(e => !trends.includes(e))
+        sidebar.after(...trends)
+    }
+    sidebar.append(...elements)
 
     _logger.debug(`moved ${elements.length} elements to the ${targetSide} sidebar`)
 }

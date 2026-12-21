@@ -105,6 +105,8 @@
             border-radius: 21px;
             height: auto;
             margin-bottom: 0;
+            // X pads the search box and gives it a min height of 40px, which doesn't fit in the navbar
+            padding-top: 0 !important;
             position: relative;
             right: 10px;
             transition: all .2s ease-in-out;
@@ -114,6 +116,7 @@
                 color: var(--color-text);
                 font-size: 14px;
                 height: 32px;
+                min-height: 0 !important;
                 padding: 8px;
             }
 
@@ -125,6 +128,12 @@
                 > div:nth-child(1) > div {
                     background-color: var(--color-elem);
                     border: 0;
+                    min-height: 0 !important;
+
+                    // X's own border, the box already has one
+                    > div {
+                        border-width: 0 !important;
+                    }
                 }
 
                 > div:nth-child(2) > div {
