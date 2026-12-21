@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.11
+// @version       1.0.0-beta.6-run.6-test.12
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -7601,7 +7601,21 @@
 	requireEs_array_unscopables_flat();
 
 	const _logger$l = new Logger("react-util");
+
+	/**
+	 * Gets the page's view of an object.
+	 *
+	 * React keeps its data in expando properties of the page's DOM nodes. When
+	 * Tampermonkey runs this script in an isolated world (Firefox), those are only
+	 * visible through `wrappedJSObject`.
+	 */
+	function pageView(object) {
+	  var _object$wrappedJSObje;
+	  // @ts-ignore
+	  return (_object$wrappedJSObje = object === null || object === void 0 ? void 0 : object.wrappedJSObject) !== null && _object$wrappedJSObje !== void 0 ? _object$wrappedJSObje : object;
+	}
 	function reactPropExists(element, propName) {
+	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
 	  if (!key) _logger$l.error("Element has no react props: ", element);
 	  const reactProps = element[key];
@@ -7617,7 +7631,7 @@
 	 */
 	function getRootFiber() {
 	  var _root$_reactRootConta, _hostRoot$stateNode$c, _hostRoot$stateNode;
-	  const root = document.querySelector("#react-root");
+	  const root = pageView(document.querySelector("#react-root"));
 	  if (!root) return null;
 
 	  // @ts-ignore
@@ -7637,6 +7651,7 @@
 	}
 	function getReactPropByName(element, propName) {
 	  let quiet = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
 	  if (!key) {
 	    if (!quiet) _logger$l.error("Element has no react props: ", element);
@@ -9203,9 +9218,6 @@
 	 * Entry function for all location adjustments.
 	 */
 	function initializeLocation() {
-	  window.addEventListener("popstate", function () {
-	    onLocationChange("pop");
-	  });
 	  onLocationChange("init");
 	  watchTitle();
 	  if (Settings.get("birdIcon")) watchFavicon();
@@ -9465,16 +9477,29 @@
 	    return Node_removeChild.call(this, child);
 	  };
 
-	  // location change: push / replace
-	  // The override runs in the page's world, since Tampermonkey may run this
-	  // script in an isolated world (e.g. on the first load after an update),
-	  // where overriding History here would not see the page's own navigations.
-	  window.addEventListener("gt2-location-change", event => {
-	    onLocationChange(event.detail);
-	  });
-	  GM_addElement("script", {
-	    textContent: /*javascript*/"\n            (() => {\n                for (const [name, type] of [[\"pushState\", \"push\"], [\"replaceState\", \"replace\"]]) {\n                    const original = History.prototype[name]\n                    History.prototype[name] = function() {\n                        const result = original.apply(this, arguments)\n                        window.dispatchEvent(new CustomEvent(\"gt2-location-change\", { detail: type }))\n                        return result\n                    }\n                }\n            })()"
-	  });
+	  // location change: push / replace / back and forward
+	  // Tampermonkey may run this script in an isolated world (e.g. on the first
+	  // load after an update), where overriding History here would not see the
+	  // page's own navigations. The Navigation API sees them from any world.
+	  const navigation = window.navigation;
+	  if (navigation) {
+	    navigation.addEventListener("currententrychange", event => {
+	      var _event$navigationType;
+	      onLocationChange((_event$navigationType = event.navigationType) !== null && _event$navigationType !== void 0 ? _event$navigationType : "navigate");
+	    });
+	  } else {
+	    const History_push = History.prototype.pushState;
+	    History.prototype.pushState = function () {
+	      History_push.apply(this, arguments);
+	      onLocationChange("push");
+	    };
+	    const History_replace = History.prototype.replaceState;
+	    History.prototype.replaceState = function () {
+	      History_replace.apply(this, arguments);
+	      onLocationChange("replace");
+	    };
+	    window.addEventListener("popstate", () => onLocationChange("pop"));
+	  }
 
 	  // adjust scrollBy with GLOBAL_TOP_OFFSET
 	  GM_addElement("script", {
