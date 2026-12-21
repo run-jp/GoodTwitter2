@@ -6,6 +6,7 @@ import { initializeNewUiFavicon } from "./favicon"
 import { initializeNewUiLocation } from "./location"
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
+import { initializeNewUiColors } from "./colors"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
 import { addUiIndicatorToFooter } from "../util/ui-indicator"
@@ -55,6 +56,7 @@ export function initializeNewUi(): void {
         }
     })
 
+    initializeNewUiColors()
     initializeNewUiLocation()
     initializeNewUiNavbar()
     initializeNewUiSidebar()
