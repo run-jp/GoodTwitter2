@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.12
+// @version       1.0.0-beta.6-run.6-test.13
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -7693,7 +7693,10 @@
 	  if (Object.keys(reactProps).includes(propName)) return [true, reactProps[propName]];
 	  if (!reactProps.children || typeof reactProps.children == "function") return emptyResult;
 	  if (!Array.isArray(reactProps.children)) return _getReactPropByName(reactProps.children.props, propName);
-	  for (let e of reactProps.children.flat().filter(e => !!e) || []) {
+
+	  // Array.from: the children may be a page array (see pageView), whose own
+	  // methods can't call back into this script
+	  for (let e of Array.from(reactProps.children).flat().filter(e => !!e)) {
 	    const result = _getReactPropByName(e.props, propName);
 	    if (result[0]) return result;
 	  }
