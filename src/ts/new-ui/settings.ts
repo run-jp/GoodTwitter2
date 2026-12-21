@@ -96,8 +96,12 @@ function showPanel(): void {
     if (!pane)
         return
 
-    document.documentElement.dataset.gt2SettingsOpen = ""
-    pane.classList.add("gt2-new-ui-settings-pane")
+    // runs on every change of the document (keepAlive), so only write when needed:
+    // writing an attribute, even with the same value, is a change and would loop
+    if (!("gt2SettingsOpen" in document.documentElement.dataset))
+        document.documentElement.dataset.gt2SettingsOpen = ""
+    if (!pane.classList.contains("gt2-new-ui-settings-pane"))
+        pane.classList.add("gt2-new-ui-settings-pane")
     if (pane.querySelector(".gt2-new-ui-settings-panel"))
         return
 
@@ -111,7 +115,8 @@ function showPanel(): void {
 
 function closePanel(): void {
     _open = false
-    delete document.documentElement.dataset.gt2SettingsOpen
+    if ("gt2SettingsOpen" in document.documentElement.dataset)
+        delete document.documentElement.dataset.gt2SettingsOpen
     document.querySelectorAll(".gt2-new-ui-settings-panel").forEach(e => e.remove())
     document.querySelectorAll(".gt2-new-ui-settings-pane").forEach(e => e.classList.remove("gt2-new-ui-settings-pane"))
     _logger.debug("closed gt2 settings")
