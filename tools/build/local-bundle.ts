@@ -16,6 +16,12 @@
  *     Release build for this fork: keeps the name "GoodTwitter2" and updates
  *     itself from the latest release of RELEASE_REPO.
  *     Output: dist/release/goodtwitter2.user.js
+ *
+ *   bun tools/build/local-bundle.ts --test <suffix>
+ *     Test build for testers: "GoodTwitter2 (test)", updates itself from the
+ *     TEST_BRANCH branch of RELEASE_REPO, so Tampermonkey can replace it with
+ *     newer test builds while it stays apart from the released GoodTwitter2.
+ *     Output: dist/test/goodtwitter2.test.user.js
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import pkg from "../../package.json" with { type: "json" }
@@ -23,16 +29,30 @@ import pkg from "../../package.json" with { type: "json" }
 const DIST = "dist"
 const RELEASE_REPO = "run-jp/GoodTwitter2"
 
+const TEST_BRANCH = "test-builds"
+
 const args = process.argv.slice(2)
-const release = args[0] === "--release"
-const suffix = (release ? args[1] : args[0]) ?? "local"
-if (release && !args[1])
-    throw new Error("usage: local-bundle.ts --release <suffix>")
+const mode = args[0] === "--release" ? "release" : args[0] === "--test" ? "test" : "local"
+const suffix = (mode == "local" ? args[0] : args[1]) ?? "local"
+if (mode != "local" && !args[1])
+    throw new Error(`usage: local-bundle.ts --${mode} <suffix>`)
 
 const version = `${pkg.version}-${suffix}`
-const name = release ? "GoodTwitter2" : "GoodTwitter2 (local)"
-const outFile = release ? `${DIST}/release/goodtwitter2.user.js` : `${DIST}/goodtwitter2.local.user.js`
-const releaseUrl = `https://github.com/${RELEASE_REPO}/releases/latest/download/goodtwitter2.user.js`
+const name = {
+    release: "GoodTwitter2",
+    test: "GoodTwitter2 (test)",
+    local: "GoodTwitter2 (local)",
+}[mode]
+const outFile = {
+    release: `${DIST}/release/goodtwitter2.user.js`,
+    test: `${DIST}/test/goodtwitter2.test.user.js`,
+    local: `${DIST}/goodtwitter2.local.user.js`,
+}[mode]
+const updateUrl = {
+    release: `https://github.com/${RELEASE_REPO}/releases/latest/download/goodtwitter2.user.js`,
+    test: `https://raw.githubusercontent.com/${RELEASE_REPO}/${TEST_BRANCH}/goodtwitter2.test.user.js`,
+    local: null,
+}[mode]
 
 const script = readFileSync(`${DIST}/goodtwitter2.user.js`, "utf8")
 // the inline source map is not needed in the bundle and makes up about half of the stylesheet
@@ -59,13 +79,13 @@ let headerLines = script.slice(0, headerEnd)
         .replace(/^(\/\/ @name\s+).*$/, `$1${name}`)
         .replace(/^(\/\/ @version\s+).*$/, `$1${version}`))
 
-if (release) {
+if (updateUrl) {
     headerLines = headerLines
         .map(line => line.replace(/^(\/\/ @homepage\s+).*$/, `$1https://github.com/${RELEASE_REPO}`))
     const last = headerLines.at(-1) === "" ? headerLines.length - 1 : headerLines.length
     headerLines.splice(last, 0,
-        `// @updateURL     ${releaseUrl}`,
-        `// @downloadURL   ${releaseUrl}`)
+        `// @updateURL     ${updateUrl}`,
+        `// @downloadURL   ${updateUrl}`)
 }
 
 const header = headerLines.join("\n")
