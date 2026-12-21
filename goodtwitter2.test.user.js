@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.8
+// @version       1.0.0-beta.6-run.6-test.9
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -9198,6 +9198,7 @@
 	}
 
 	const _logger$b = new Logger("location");
+	let _lastPathname$1 = null;
 
 	/**
 	 * Entry function for all location adjustments.
@@ -9207,6 +9208,13 @@
 	    onLocationChange("pop");
 	  });
 	  onLocationChange("init");
+
+	  // Overriding History.pushState (see overrides.ts) only works when the script
+	  // runs in the page's world. Tampermonkey sometimes runs it in an isolated
+	  // world (e.g. on the first load after an update), so also watch the url.
+	  setInterval(() => {
+	    if (location.pathname != _lastPathname$1) onLocationChange("poll");
+	  }, 300);
 	  watchTitle();
 	  if (Settings.get("birdIcon")) watchFavicon();
 	}
@@ -9308,6 +9316,7 @@
 	 */
 	function onLocationChange(type) {
 	  _logger$b.info("location change: [".concat(type, "] ").concat(location.pathname));
+	  _lastPathname$1 = location.pathname;
 	  document.body.dataset.pagePathname = location.pathname.slice(1);
 
 	  // not logged in
