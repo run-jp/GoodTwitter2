@@ -11,7 +11,7 @@ twitter-default:
   contentWarningViolence: 暴力的
   contentWarningSensitiveContent: センシティブな内容
   joinDate: $date$からTwitterを利用しています
-  moreTweets: その他のツイート
+  moreTweets: もっと見つける
   navBookmarks: ブックマーク
   navCommunities: コミュニティ
   navMessages: メッセージ
@@ -69,8 +69,8 @@ settings:
     hidePromoteTweetButton: プロモートツイートボタンを隠す
     showMediaWithContentWarnings: コンテンツ警告のあるメディアを常に表示する
     hideTweetAnalytics: ツイート下部のアナリティクス(インプレッション数)を非表示にする
-    hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
-    hideMoreTweetsDesc: These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space. # TODO translation missing!
+    hideMoreTweets: ツイートページの「もっと見つける」を非表示にする
+    hideMoreTweetsDesc: 表示中のツイートとは関係のない、いま人気のツイートを並べて空きを埋めているだけの欄です。
 
   sidebars:
     stickySidebars: サイドバーの固定
@@ -101,8 +101,8 @@ settings:
     rosettaIcons: ロゼッタアイコンの変更
     rosettaIconsDesc: 2017年以前のロゼッタアイコン（ツイート下部のアイコン群）を使用します。
     favoriteLikes: いいね！をお気に入りに置き換える
-    birdIcon: Show normal twitter icon instead of memes from 2010 # TODO translation missing!
-    birdIconDesc: This also changes the favicon for now. # TODO translation missing!
+    birdIcon: X のロゴの代わりに Twitter の鳥アイコンを表示する
+    birdIconDesc: ファビコンも変わります。
 
   other:
     updateNotifications: GoodTwitter2の更新通知

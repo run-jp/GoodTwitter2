@@ -267,12 +267,16 @@ body:not(.gt2-opt-font-override) {
 
 // bunch up tweet interactions
 .gt2-opt-tweet-icons-pull-left {
-    [data-testid=primaryColumn] [data-testid=tweet] > div > div > div > div:nth-child(2) > div:nth-child(2) > div:last-child > div:last-child > div[role=group] {
-        justify-content: unset;
+    [data-testid=primaryColumn] [data-testid=tweet] div[role=group]:has([data-testid=reply]) {
+        justify-content: flex-start !important;
 
-        > *:not(:last-child) {
+        > * {
+            flex: 0 0 auto !important;
             margin-right: 20px;
-            max-width: 80px;
+        }
+
+        > :last-child {
+            margin-right: 0;
         }
     }
 }
