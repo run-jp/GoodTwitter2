@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.7
+// @version       1.0.0-beta.6-run.6-test.8
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -85,7 +85,8 @@
         "forceLatestDesc": "本来、最新ツイート表示モードを永続的に表示することはできません。この設定を有効にすると自動かつ強制的に最新ツイート表示モードに切り替えることができます。",
         "biggerPreviews": "プレビュー画像の表示を拡張する",
         "biggerPreviewsDesc": "ツイート内のプレビュー画像を完全表示します。",
-        "hideTranslateTweetButton": "ツイートを翻訳ボタンを非表示にする",
+        "hideTranslateTweetButton": "タイムラインの「ツイートを翻訳」ボタンを非表示にする",
+        "hideTranslateTweetButtonDesc": "X の自動翻訳がオフの言語のツイートで、本文の下に出るボタンです。自動翻訳は、訳されたツイートの「原文を表示」の横にある歯車から、言語ごとに切り替えられます。",
         "tweetIconsPullLeft": "ツイート下部のアイコンを左に寄せる",
         "hidePromoteTweetButton": "プロモートツイートボタンを隠す",
         "showMediaWithContentWarnings": "コンテンツ警告のあるメディアを常に表示する",
@@ -574,9 +575,9 @@
         "biggerPreviews": "预览更大尺寸的图片",
         "biggerPreviewsDesc": "推文中的长图会以其原始长度来显示",
         "hideTranslateTweetButton": "隐藏翻译推文按钮",
-        "hidePromoteTweetButton": "Hide “Promote Tweet” button",
-        "hideTweetAnalytics": "Hide public analytics for tweets",
-        "hideMoreTweetsDesc": "These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space.",
+        "tweetIconsPullLeft": "Bunch up tweet interaction buttons to the left",
+        "showMediaWithContentWarnings": "Always show media with content warnings",
+        "hideMoreTweets": "Hide “More Tweets” section on tweet page",
         "stickySidebars": "固定侧边栏",
         "smallSidebars": "更窄的侧边栏",
         "smallSidebarsDesc": "侧边栏的宽度将从350px变为290px。",
@@ -968,9 +969,9 @@
         "biggerPreviews": "Większy podgląd obrazków",
         "biggerPreviewsDesc": "Wysokie obrazki będą zawsze wyświetlane w ich pełnej wysokości.",
         "hideTranslateTweetButton": "Ukryj przycisk tłumaczenia tweetów",
-        "hidePromoteTweetButton": "Hide “Promote Tweet” button",
-        "hideTweetAnalytics": "Hide public analytics for tweets",
-        "hideMoreTweetsDesc": "These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space.",
+        "tweetIconsPullLeft": "Bunch up tweet interaction buttons to the left",
+        "showMediaWithContentWarnings": "Always show media with content warnings",
+        "hideMoreTweets": "Hide “More Tweets” section on tweet page",
         "stickySidebars": "Przylepne paski boczne",
         "smallSidebars": "Węższe paski boczne",
         "smallSidebarsDesc": "Paski boczne o szerokości 290px zamiast 350px.",
@@ -1346,7 +1347,8 @@
         "forceLatestDesc": "With this setting active, the “Following” tab will be selected everytime you visit /home.",
         "biggerPreviews": "Bigger image previews",
         "biggerPreviewsDesc": "Tall images in tweets are shown in their full height.",
-        "hideTranslateTweetButton": "Hide “Translate Tweet” button",
+        "hideTranslateTweetButton": "Hide the “Translate Tweet” button in timelines",
+        "hideTranslateTweetButtonDesc": "The button appears below tweets in languages that X does not translate automatically. To turn automatic translation on or off for a language, use the gear next to “Show original” on a translated tweet.",
         "tweetIconsPullLeft": "Bunch up tweet interaction buttons to the left",
         "hidePromoteTweetButton": "Hide “Promote Tweet” button",
         "showMediaWithContentWarnings": "Always show media with content warnings",
@@ -1419,9 +1421,10 @@
         "forceLatestDesc": "Att aktivera läget för senaste tweets är inte längre permanent. Med den här inställningen aktiv kommer sidan automatiskt byta tillbaka till läget Senaste Tweets.",
         "biggerPreviews": "Större Bildförhandsvisningar",
         "biggerPreviewsDesc": "Långa bilder i tweets visas i sin fulla längd.",
-        "tweetIconsPullLeft": "Bunch up tweet interaction buttons to the left",
-        "showMediaWithContentWarnings": "Always show media with content warnings",
-        "hideMoreTweets": "Hide “More Tweets” section on tweet page",
+        "hideTranslateTweetButtonDesc": "The button appears below tweets in languages that X does not translate automatically. To turn automatic translation on or off for a language, use the gear next to “Show original” on a translated tweet.",
+        "hidePromoteTweetButton": "Hide “Promote Tweet” button",
+        "hideTweetAnalytics": "Hide public analytics for tweets",
+        "hideMoreTweetsDesc": "These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space.",
         "stickySidebars": "Orörliga Sidofält",
         "smallSidebars": "Små Sidofält",
         "smallSidebarsDesc": "290px istället för 350px breda sidofält.",
