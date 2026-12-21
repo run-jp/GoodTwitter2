@@ -68,7 +68,7 @@ function addMenuEntry(): void {
     link.classList.add("gt2-new-ui-settings-entry")
     link.setAttribute("href", GT2_SETTINGS_PATH)
     link.removeAttribute("aria-current")
-    const labelSpan = [...link.querySelectorAll("span")].find(e => e.children.length == 0 && e.textContent.trim().length > 0)
+    const labelSpan = Array.from(link.querySelectorAll("span")).find(e => e.children.length == 0 && e.textContent.trim().length > 0)
     if (labelSpan)
         labelSpan.textContent = "GoodTwitter2"
     link.querySelector("svg")?.remove()

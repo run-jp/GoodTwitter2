@@ -15,7 +15,7 @@ export function addUiIndicatorToFooter(newUi: boolean): void {
     if (!footer || footer.querySelector(".gt2-ui-indicator"))
         return
 
-    const copyright = [...footer.children].find(e => e.textContent.includes("©"))
+    const copyright = Array.from(footer.children).find(e => e.textContent.includes("©"))
     if (!copyright)
         return
 
