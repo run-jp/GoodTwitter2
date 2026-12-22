@@ -64,6 +64,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "birdIcon",
     "updateNotifications",
     "expandTcoShortlinks",
+    "highlightLinkCards",
     "mobileRedirect",
 ]
 
@@ -147,6 +148,7 @@ function getSettingsHtml(): string {
                     ])}
                 </div>`)}
             ${getSettingToggleHtml("hideMoreTweets")}
+            ${getSettingToggleHtml("highlightLinkCards")}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderSidebars")}</div>

@@ -11,6 +11,7 @@ const INITIAL_SETTINGS = {
     showMediaWithContentWarnings: false,
     showMediaWithContentWarningsSel: 7,
     hideMoreTweets: false,
+    highlightLinkCards: false,
 
     // sidebars
     stickySidebars: true,

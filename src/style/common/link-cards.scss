@@ -1,0 +1,25 @@
+// make link cards easy to tell apart from photos (src/ts/component/link-cards.ts)
+.gt2-opt-highlight-link-cards {
+    // cards that open an external site
+    // square corners, while photos keep X's rounded ones (the small title label keeps its own)
+    [data-gt2-link-card] {
+        &,
+        & *:not(.rounded-xs) {
+            border-radius: 0 !important;
+        }
+
+        outline: 2px solid var(--color-accent);
+        outline-offset: -2px;
+    }
+
+    // "↗ example.com" below the card; X sets the gray color inline
+    [data-gt2-link-card-destination] {
+        &,
+        & * {
+            color: var(--color-accent) !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 22px !important;
+        }
+    }
+}

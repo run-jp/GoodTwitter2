@@ -1,3 +1,4 @@
+import { initializeLinkCardHighlight } from "./component/link-cards"
 import { isLoggedIn, waitForElements } from "./util/util"
 import { Settings } from "./util/settings"
 import { initializeStyle } from "./style"
@@ -48,6 +49,7 @@ import { addUiIndicatorToFooter } from "./util/ui-indicator"
 
     // components
     initializeInlineTranslation()
+    initializeLinkCardHighlight()
     initializeNavbar()
     initializeSidebar()
     applyClassicTrendsTitle()

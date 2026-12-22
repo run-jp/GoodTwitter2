@@ -36,6 +36,7 @@ twitter-default:
 script:
   uiIndicatorNew: 新UI
   settingNotOnNewUi: 新UIでは未対応
+  linkCardDestination: "↗ $domain$ へ"
   uiIndicatorOld: 旧UI
   bornDate: "誕生日: $date$"
   bornYear: "誕生年: $year$"
@@ -72,6 +73,8 @@ settings:
     hideTweetAnalytics: ツイート下部のアナリティクス(インプレッション数)を非表示にする
     hideMoreTweets: ツイートページの「もっと見つける」を非表示にする
     hideMoreTweetsDesc: 表示中のツイートとは関係のない、いま人気のツイートを並べて空きを埋めているだけの欄です。
+    highlightLinkCards: 外部リンクのカードを目立たせる
+    highlightLinkCardsDesc: リンクカード(押すと外部のサイトが開く画像)に色付きの枠を付け、下の「〜から」を「↗ 〜 へ」と行き先がわかる表示にします。写真と見分けやすくなります。
 
   sidebars:
     stickySidebars: サイドバーの固定

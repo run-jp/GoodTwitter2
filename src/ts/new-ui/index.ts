@@ -1,3 +1,4 @@
+import { initializeLinkCardHighlight } from "../component/link-cards"
 import { Logger } from "../util/logger"
 import { Settings } from "../util/settings"
 import { initializeNewUiNavbar } from "./navbar"
@@ -66,5 +67,6 @@ export function initializeNewUi(): void {
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
     initializeNewUiTcoExpansion()
+    initializeLinkCardHighlight()
     keepAlive(() => addUiIndicatorToFooter(true))
 }

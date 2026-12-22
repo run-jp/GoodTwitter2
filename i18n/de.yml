@@ -36,6 +36,7 @@ twitter-default:
 script:
   uiIndicatorNew: New UI # TODO translation missing!
   settingNotOnNewUi: Not supported on the new UI yet # TODO translation missing!
+  linkCardDestination: "↗ $domain$" # TODO translation missing!
   uiIndicatorOld: Old UI # TODO translation missing!
   bornDate: Geboren am $date$
   bornYear: Geboren $year$
@@ -72,6 +73,8 @@ settings:
     hideTweetAnalytics: Statistiken/Analytics für Tweets verstecken
     hideMoreTweets: „Mehr Tweets“-Abschnitt auf Tweetseiten verstecken
     hideMoreTweetsDesc: Diese zusätzlichen Tweets haben inhaltlich nichts mit dem aktuell betrachteten Tweet zu tun und sind nur dafür da, den evtl. leeren Raum unterhalb des Tweets zu füllen.
+    highlightLinkCards: Highlight link cards # TODO translation missing!
+    highlightLinkCardsDesc: Adds a colored border to link cards (images that open an external site) and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
     stickySidebars: Feste Seitenleisten
