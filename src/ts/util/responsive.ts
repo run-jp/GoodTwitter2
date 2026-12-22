@@ -2,7 +2,7 @@ import { getScrollbarWidth } from "../style"
 import { Logger } from "./logger"
 import { ESidebar, GM_KEYS } from "../constants"
 import { getSidebarType, isSet } from "./util"
-import { moveSidebarElements } from "../component/sidebar"
+import { moveSidebarElements, placeSidebarElements } from "../component/sidebar"
 import { Settings } from "./settings"
 
 const _logger = new Logger("responsive")
@@ -64,6 +64,8 @@ export function addResizeHandler(): void {
             moveSidebarElements("left")
         else if (isSet(type, ESidebar.Right))
             moveSidebarElements("right")
+        // recreate the elements if they were removed with the right sidebar
+        placeSidebarElements()
     }
 
     _logger.debug("adding resize event handler")

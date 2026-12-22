@@ -121,21 +121,38 @@ function addRightSidebar(): void {
  * If the there isn't enough screen space available, they get added to the one on the right.
  */
 function addSidebarElements(): void {
-    let insertAt = isSet(getSidebarType(), ESidebar.Left) ? ".gt2-left-sidebar" : ".gt2-right-sidebar"
+    waitForElements(".gt2-left-sidebar, .gt2-right-sidebar", () => placeSidebarElements(), { waitOnce: false })
+}
 
-    waitForElements(insertAt, sidebar => {
-        if (sidebar.querySelector(".gt2-dashboard-profile"))
-            return
 
-        sidebar.replaceChildren()
-        sidebar.insertAdjacentHTML("afterbegin", /*html*/`
-            ${getUpdateNoticeHtml()}
-            ${getDashboardProfileHtml()}
-            ${getLegacyProfileInfoHtml()}`)
-        _logger.debug("added static elements to", insertAt)
+/**
+ * Puts the static elements (update notice, profile card ...) into the sidebar
+ * that fits the current window width, creating them if they don't exist.
+ *
+ * Called when a sidebar appears and when the window is resized: the side
+ * depends on the width at that time, and the elements may have been removed
+ * with the right sidebar (e.g. on the settings page).
+ */
+export function placeSidebarElements(): void {
+    const side = isSet(getSidebarType(), ESidebar.Left) ? "left" : "right"
+    const sidebar = document.querySelector(`.gt2-${side}-sidebar`)
+    if (!sidebar || sidebar.querySelector(".gt2-dashboard-profile"))
+        return
 
-        addClickHandlersToDashboardProfile()
-    }, { waitOnce: false })
+    // the elements are still in the other sidebar
+    if (document.querySelector(".gt2-dashboard-profile")) {
+        moveSidebarElements(side)
+        return
+    }
+
+    sidebar.replaceChildren()
+    sidebar.insertAdjacentHTML("afterbegin", /*html*/`
+        ${getUpdateNoticeHtml()}
+        ${getDashboardProfileHtml()}
+        ${getLegacyProfileInfoHtml()}`)
+    _logger.debug(`added static elements to the ${side} sidebar`)
+
+    addClickHandlersToDashboardProfile()
 }
 
 
