@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.20
+// @version       1.0.0-beta.6-run.6-test.21
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -86,7 +86,7 @@
         "biggerPreviews": "プレビュー画像の表示を拡張する",
         "biggerPreviewsDesc": "ツイート内のプレビュー画像を完全表示します。",
         "hideTranslateTweetButton": "手動翻訳のボタンを非表示にする",
-        "hideTranslateTweetButtonDesc": "X は外国語のツイートを自動で翻訳しますが、自動翻訳は言語ごとにオフにできます。オフにした言語のツイートには、手動で翻訳するためのボタンが出ます(タイムラインでは GoodTwitter2 の「ツイートを翻訳」、ツイートのページでは X の「翻訳を表示」)。この設定をオンにすると、これらのボタンを隠します。自動で訳されたツイートの「原文を表示」は隠しません。自動翻訳の切り替えは、訳されたツイートの「原文を表示」の横にある歯車からできます。",
+        "hideTranslateTweetButtonDesc": "X は外国語のツイートを自動翻訳しますが、言語ごとに自動翻訳をオフ(手動翻訳)にできます(自動翻訳の切り替えは、訳されたツイートの「原文を表示」の横にある歯車から設定可能)。自動翻訳をオフにした言語のツイートには、手動で翻訳するための手動翻訳ボタンが表示されます(タイムラインでは GoodTwitter2 の「ツイートを翻訳」、ツイートのページでは X の「翻訳を表示」)。このチェックボックスをオンにすると、それらの手動翻訳ボタンを隠します(自動で訳されたツイートの「原文を表示」は隠しません)。このチェックボックスを変更したら、F5キーなどでページを再読み込みさせてください",
         "tweetIconsPullLeft": "ツイート下部のアイコンを左に寄せる",
         "hidePromoteTweetButton": "プロモートツイートボタンを隠す",
         "showMediaWithContentWarnings": "コンテンツ警告のあるメディアを常に表示する",
@@ -1348,7 +1348,7 @@
         "biggerPreviews": "Bigger image previews",
         "biggerPreviewsDesc": "Tall images in tweets are shown in their full height.",
         "hideTranslateTweetButton": "Hide the buttons for manual translation",
-        "hideTranslateTweetButtonDesc": "X translates tweets in other languages automatically, but automatic translation can be turned off per language. Tweets in those languages get buttons to translate them manually (GoodTwitter2’s “Translate Tweet” in timelines, X’s “Show translation” on the tweet page). Turn this on to hide those buttons. “Show original” on automatically translated tweets stays. To turn automatic translation on or off, use the gear next to “Show original” on a translated tweet.",
+        "hideTranslateTweetButtonDesc": "X translates tweets in other languages automatically, but automatic translation can be turned off (manual translation) per language (switch it with the gear next to “Show original” on a translated tweet). Tweets in languages with automatic translation turned off show buttons to translate them manually (GoodTwitter2’s “Translate Tweet” in timelines, X’s “Show translation” on the tweet page). Check this box to hide those manual translation buttons (“Show original” on automatically translated tweets stays). After changing this box, reload the page (e.g. with F5).",
         "tweetIconsPullLeft": "Bunch up tweet interaction buttons to the left",
         "hidePromoteTweetButton": "Hide “Promote Tweet” button",
         "showMediaWithContentWarnings": "Always show media with content warnings",
