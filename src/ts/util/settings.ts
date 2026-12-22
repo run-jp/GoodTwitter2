@@ -118,6 +118,14 @@ export class Settings {
     private static setInDom<K extends SettingsKey, V extends SettingsType[K]>(key: K, value: V): void {
         const className = Settings.getClassName(key, value)
 
+        // a number setting has its value in the class name: drop the class of the previous value
+        if (typeof value === "number") {
+            const prefix = Settings.getClassName(key, false as V) + "-"
+            Array.from(document.body.classList)
+                .filter(c => c.startsWith(prefix) && c != className)
+                .forEach(c => document.body.classList.remove(c))
+        }
+
         if (value) document.body.classList.add(className)
         else document.body.classList.remove(className)
     }

@@ -58,6 +58,7 @@ export function addSettingsMenuEntry(): void {
 // settings that also work on the new x.com web app
 const NEW_UI_SETTINGS: SettingsKey[] = [
     "forceLatest",
+    "hideFollowSuggestions",
     "hideTrends",
     "leftTrends",
     "colorOverride",

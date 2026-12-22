@@ -1,0 +1,57 @@
+@use "sass:math";
+// @option hideFollowSuggestions (new UI)
+// The selections are bit masks, which come as body classes like
+// gt2-opt-hide-follow-suggestions-timeline-sel-5 (see Settings.getClassName).
+
+// body selector for every value of `$key` that has `$bit` set
+@function sel($key, $bit, $max) {
+    $list: ();
+    @for $value from 1 through $max {
+        @if math.div($value - $value % $bit, $bit) % 2 == 1 {
+            $list: append($list, "body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-#{$key}-sel-#{$value}", comma);
+        }
+    }
+    @return $list;
+}
+
+// Timeline modules are rows of a virtual list (absolutely placed). A hidden row (or one of
+// height 0) keeps its space, so the row is shrunk to 1px instead.
+@mixin collapsed-row {
+    height: 1px !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+}
+
+html.gt2-new-ui {
+    // timeline (home, lists, ...): users, topics, lists
+    @each $bit, $href in (1: "/i/connect_people", 2: "/i/topics/picker", 4: "/i/lists/suggested") {
+        &:not([data-gt2-page=profile]) {
+            #{sel("timeline", $bit, 7)} {
+                main li[data-index]:has(a[href^="#{$href}"]) {
+                    @include collapsed-row;
+                }
+            }
+        }
+    }
+
+    // profile page: the "Who to follow" row below the profile header
+    &[data-gt2-page=profile] {
+        #{sel("profile", 1, 1)} {
+            main li[data-index]:has(a[href^="/i/connect_people"]) {
+                @include collapsed-row;
+            }
+        }
+    }
+
+    // right sidebar: users, topics
+    #{sel("sidebar", 1, 3)} {
+        aside section:has([data-who-to-follow]) {
+            display: none !important;
+        }
+    }
+    #{sel("sidebar", 2, 3)} {
+        aside section:has(a[href^="/i/topics/"]) {
+            display: none !important;
+        }
+    }
+}
