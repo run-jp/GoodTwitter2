@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.014
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.015
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
