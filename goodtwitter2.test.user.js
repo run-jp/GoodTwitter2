@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.15
+// @version       1.0.0-beta.6-run.6-test.16
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -10004,24 +10004,33 @@
 	 * If the there isn't enough screen space available, they get added to the one on the right.
 	 */
 	function addSidebarElements() {
-	  // the side depends on the window width at the time the sidebar appears,
-	  // not at startup (the window may have been resized since)
-	  waitForElements(".gt2-left-sidebar, .gt2-right-sidebar", sidebar => {
-	    const side = isSet(getSidebarType(), ESidebar.Left) ? "left" : "right";
-	    if (!sidebar.matches(".gt2-".concat(side, "-sidebar")) || sidebar.querySelector(".gt2-dashboard-profile")) return;
-
-	    // the elements are still in the other sidebar
-	    if (document.querySelector(".gt2-dashboard-profile")) {
-	      moveSidebarElements(side);
-	      return;
-	    }
-	    sidebar.replaceChildren();
-	    sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n            ".concat(getUpdateNoticeHtml$1(), "\n            ").concat(getDashboardProfileHtml(), "\n            ").concat(getLegacyProfileInfoHtml()));
-	    _logger$a.debug("added static elements to the ".concat(side, " sidebar"));
-	    addClickHandlersToDashboardProfile();
-	  }, {
+	  waitForElements(".gt2-left-sidebar, .gt2-right-sidebar", () => placeSidebarElements(), {
 	    waitOnce: false
 	  });
+	}
+
+	/**
+	 * Puts the static elements (update notice, profile card ...) into the sidebar
+	 * that fits the current window width, creating them if they don't exist.
+	 *
+	 * Called when a sidebar appears and when the window is resized: the side
+	 * depends on the width at that time, and the elements may have been removed
+	 * with the right sidebar (e.g. on the settings page).
+	 */
+	function placeSidebarElements() {
+	  const side = isSet(getSidebarType(), ESidebar.Left) ? "left" : "right";
+	  const sidebar = document.querySelector(".gt2-".concat(side, "-sidebar"));
+	  if (!sidebar || sidebar.querySelector(".gt2-dashboard-profile")) return;
+
+	  // the elements are still in the other sidebar
+	  if (document.querySelector(".gt2-dashboard-profile")) {
+	    moveSidebarElements(side);
+	    return;
+	  }
+	  sidebar.replaceChildren();
+	  sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n        ".concat(getUpdateNoticeHtml$1(), "\n        ").concat(getDashboardProfileHtml(), "\n        ").concat(getLegacyProfileInfoHtml()));
+	  _logger$a.debug("added static elements to the ".concat(side, " sidebar"));
+	  addClickHandlersToDashboardProfile();
 	}
 
 	/**
@@ -10268,6 +10277,8 @@
 	    // sidebar
 	    const type = getSidebarType();
 	    if (isSet(type, ESidebar.Left)) moveSidebarElements("left");else if (isSet(type, ESidebar.Right)) moveSidebarElements("right");
+	    // recreate the elements if they were removed with the right sidebar
+	    placeSidebarElements();
 	  }
 	  _logger$9.debug("adding resize event handler");
 	  window.addEventListener("resize", resizeHandler);
