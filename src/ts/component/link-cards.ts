@@ -37,7 +37,14 @@ export function initializeLinkCardHighlight(): void {
             return
         scheduled = true
         setTimeout(update, 100)
-    }).observe(document.documentElement, { childList: true, characterData: true, subtree: true })
+    }).observe(document.documentElement, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        // t.co links are expanded later by changing only their href
+        attributes: true,
+        attributeFilter: ["href"],
+    })
     update()
 }
 
@@ -62,14 +69,20 @@ function highlight(card: Element, from: HTMLAnchorElement | null): void {
     } catch {
         return
     }
-    // wait until a t.co link is expanded
-    if (host == "t.co" || host == "x.com" || host == "twitter.com")
-        return
-
     // the element holding the text
     let label: Element = from
     while (label.children.length == 1)
         label = label.firstElementChild
+
+    // The link can still be a t.co link (GT2 cannot always expand it, e.g. when it runs
+    // isolated from the page in Firefox). X's own line names the site ("From example.com"),
+    // so take the domain from there.
+    if (isTwitterHost(host)) {
+        const shown = label.textContent.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}/i)?.[0]?.toLowerCase().replace(/^www\./, "")
+        if (!shown || isTwitterHost(shown))
+            return
+        host = shown
+    }
     const text = getLocalizedString("linkCardDestination").replace("$domain$", host)
     if (label.textContent != text) {
         label.textContent = text
@@ -82,4 +95,9 @@ function highlight(card: Element, from: HTMLAnchorElement | null): void {
         if (el.style.getPropertyValue("color") != "var(--color-accent)")
             el.style.setProperty("color", "var(--color-accent)", "important")
     }
+}
+
+
+function isTwitterHost(host: string): boolean {
+    return host == "t.co" || host == "x.com" || host == "twitter.com"
 }
