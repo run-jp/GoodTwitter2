@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.26
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.001
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -4410,6 +4410,52 @@
 
 	requireEs_array_push();
 
+	var es_regexp_test = {};
+
+	var hasRequiredEs_regexp_test;
+
+	function requireEs_regexp_test () {
+		if (hasRequiredEs_regexp_test) return es_regexp_test;
+		hasRequiredEs_regexp_test = 1;
+		// TODO: Remove from `core-js@4` since it's moved to entry points
+		requireEs_regexp_exec();
+		var $ = require_export();
+		var call = requireFunctionCall();
+		var isCallable = requireIsCallable();
+		var anObject = requireAnObject();
+		var toString = requireToString();
+
+		var DELEGATES_TO_EXEC = function () {
+		  var execCalled = false;
+		  var re = /[ac]/;
+		  re.exec = function () {
+		    execCalled = true;
+		    return /./.exec.apply(this, arguments);
+		  };
+		  return re.test('abc') === true && execCalled;
+		}();
+
+		var nativeTest = /./.test;
+
+		// `RegExp.prototype.test` method
+		// https://tc39.es/ecma262/#sec-regexp.prototype.test
+		$({ target: 'RegExp', proto: true, forced: !DELEGATES_TO_EXEC }, {
+		  test: function (S) {
+		    var R = anObject(this);
+		    var string = toString(S);
+		    var exec = R.exec;
+		    if (!isCallable(exec)) return call(nativeTest, R, string);
+		    var result = call(exec, R, string);
+		    if (result === null) return false;
+		    anObject(result);
+		    return true;
+		  }
+		});
+		return es_regexp_test;
+	}
+
+	requireEs_regexp_test();
+
 	var es_regexp_toString = {};
 
 	var hasRequiredEs_regexp_toString;
@@ -6601,6 +6647,20 @@
 	    return ".gt2-matches-nothing";
 	  }
 	  return "[".concat(match[1], "]");
+	}
+
+	/**
+	 * Gets the link to the release notes of the given version.
+	 * The repository comes from the `@homepage` of our own script header,
+	 * so builds from forks link to their own releases.
+	 * Test builds have no release of their own and link to the releases page.
+	 * @param version the script version
+	 */
+	function getChangelogUrl(version) {
+	  var _homepage, _GM_info$scriptMetaSt, _homepage$match$, _homepage$match;
+	  const homepage = (_homepage = GM_info.script.homepage) !== null && _homepage !== void 0 ? _homepage : (_GM_info$scriptMetaSt = GM_info.scriptMetaStr) === null || _GM_info$scriptMetaSt === void 0 || (_GM_info$scriptMetaSt = _GM_info$scriptMetaSt.match(/^\/\/\s*@homepage(?:URL)?\s+(\S+)/m)) === null || _GM_info$scriptMetaSt === void 0 ? void 0 : _GM_info$scriptMetaSt[1];
+	  const repo = (_homepage$match$ = homepage === null || homepage === void 0 || (_homepage$match = homepage.match(/^https:\/\/github\.com\/[^/]+\/[^/#?]+/)) === null || _homepage$match === void 0 ? void 0 : _homepage$match[0]) !== null && _homepage$match$ !== void 0 ? _homepage$match$ : "https://github.com/Bl4Cc4t/GoodTwitter2";
+	  return /-test\.\d+$/.test(version) ? "".concat(repo, "/releases") : "".concat(repo, "/releases/tag/v").concat(version);
 	}
 
 	var es_array_reduce = {};
@@ -9906,7 +9966,7 @@
 	  if (!Settings.get("updateNotifications") || isSidebarNoticeDismissed(key)) {
 	    return "";
 	  }
-	  return /*html*/"\n        <div\n          class=\"gt2-sidebar-notice gt2-update-notice gt2-left-sidebar-element\"\n          data-notice-id=\"gt2-update-".concat(version, "\"\n        >\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <div class=\"gt2-sidebar-notice-close\">\n                    <div class=\"gt2-icon-hover-dummy\"></div>\n                    ").concat(CloseSvg, "\n                </div>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, " ").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a\n                    href=\"https://github.com/Bl4Cc4t/GoodTwitter2/releases/tag/v").concat(version, "\"\n                    target=\"_blank\"\n                >\n                    ").concat(getLocalizedString("updatedInfoChangelog"), "\n                </a>\n            </div>\n        </div>");
+	  return /*html*/"\n        <div\n          class=\"gt2-sidebar-notice gt2-update-notice gt2-left-sidebar-element\"\n          data-notice-id=\"gt2-update-".concat(version, "\"\n        >\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <div class=\"gt2-sidebar-notice-close\">\n                    <div class=\"gt2-icon-hover-dummy\"></div>\n                    ").concat(CloseSvg, "\n                </div>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, " ").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a\n                    href=\"").concat(getChangelogUrl(version), "\"\n                    target=\"_blank\"\n                >\n                    ").concat(getLocalizedString("updatedInfoChangelog"), "\n                </a>\n            </div>\n        </div>");
 	}
 
 	/**
@@ -10435,52 +10495,6 @@
 	    waitOnce: false
 	  });
 	}
-
-	var es_regexp_test = {};
-
-	var hasRequiredEs_regexp_test;
-
-	function requireEs_regexp_test () {
-		if (hasRequiredEs_regexp_test) return es_regexp_test;
-		hasRequiredEs_regexp_test = 1;
-		// TODO: Remove from `core-js@4` since it's moved to entry points
-		requireEs_regexp_exec();
-		var $ = require_export();
-		var call = requireFunctionCall();
-		var isCallable = requireIsCallable();
-		var anObject = requireAnObject();
-		var toString = requireToString();
-
-		var DELEGATES_TO_EXEC = function () {
-		  var execCalled = false;
-		  var re = /[ac]/;
-		  re.exec = function () {
-		    execCalled = true;
-		    return /./.exec.apply(this, arguments);
-		  };
-		  return re.test('abc') === true && execCalled;
-		}();
-
-		var nativeTest = /./.test;
-
-		// `RegExp.prototype.test` method
-		// https://tc39.es/ecma262/#sec-regexp.prototype.test
-		$({ target: 'RegExp', proto: true, forced: !DELEGATES_TO_EXEC }, {
-		  test: function (S) {
-		    var R = anObject(this);
-		    var string = toString(S);
-		    var exec = R.exec;
-		    if (!isCallable(exec)) return call(nativeTest, R, string);
-		    var result = call(exec, R, string);
-		    if (result === null) return false;
-		    anObject(result);
-		    return true;
-		  }
-		});
-		return es_regexp_test;
-	}
-
-	requireEs_regexp_test();
 
 	var web_queueMicrotask = {};
 
@@ -11467,7 +11481,7 @@
 	  if (!Settings.get("updateNotifications") || isSidebarNoticeDismissed(key)) return "";
 
 	  // the version comes from our own script header
-	  return /*html*/"\n        <div class=\"gt2-update-notice\" data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"https://github.com/Bl4Cc4t/GoodTwitter2/releases\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
+	  return /*html*/"\n        <div class=\"gt2-update-notice\" data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"").concat(getChangelogUrl(version), "\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
 	}
 
 	const _logger$3 = new Logger("new-ui", "favicon");
