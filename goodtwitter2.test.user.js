@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.004
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.005
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -11535,41 +11535,50 @@
 	 */
 	function initializeNewUiLatestTweets() {
 	  if (!Settings.get("forceLatest")) return;
-	  let observer = null;
+	  let stop = null;
 	  onNewUiLocationChange(pathname => {
-	    var _observer;
-	    (_observer = observer) === null || _observer === void 0 || _observer.disconnect();
-	    observer = null;
+	    var _stop;
+	    (_stop = stop) === null || _stop === void 0 || _stop();
+	    stop = null;
 	    if (pathname != "/home") return;
+
+	    // The tabs may be rendered on the server and become interactive only after
+	    // hydration, which also resets them. So keep switching for a few seconds,
+	    // until the user picks a tab themselves.
 	    const selector = "main [role=tablist] > [role=tab][data-pinned-timeline=following]";
+	    let lastClick = 0;
 	    const trySwitch = () => {
 	      const tab = document.querySelector(selector);
-	      if (!tab) return false;
-	      if (tab.getAttribute("aria-selected") != "true") {
-	        tab.click();
-	        _logger$3.debug("switched to the following timeline");
-	      }
-	      return true;
+	      if (!tab || tab.getAttribute("aria-selected") == "true" || Date.now() - lastClick < 300) return;
+	      lastClick = Date.now();
+	      tab.click();
+	      _logger$3.debug("switched to the following timeline");
 	    };
-	    if (trySwitch()) return;
-
-	    // the tabs are rendered after the page change
-	    observer = new MutationObserver(() => {
-	      if (trySwitch()) {
-	        var _observer2;
-	        (_observer2 = observer) === null || _observer2 === void 0 || _observer2.disconnect();
-	        observer = null;
-	      }
-	    });
+	    const onUserInput = event => {
+	      var _closest, _ref, _stop2;
+	      if ((_closest = (_ref = event.target).closest) !== null && _closest !== void 0 && _closest.call(_ref, "main [role=tablist]")) (_stop2 = stop) === null || _stop2 === void 0 || _stop2();
+	    };
+	    const observer = new MutationObserver(trySwitch);
 	    observer.observe(document.documentElement, {
 	      childList: true,
-	      subtree: true
+	      subtree: true,
+	      attributes: true,
+	      attributeFilter: ["aria-selected"]
 	    });
-	    setTimeout(() => {
-	      var _observer3;
-	      (_observer3 = observer) === null || _observer3 === void 0 || _observer3.disconnect();
-	      observer = null;
-	    }, 10000);
+	    document.addEventListener("pointerdown", onUserInput, true);
+	    document.addEventListener("keydown", onUserInput, true);
+	    const timeout = setTimeout(() => {
+	      var _stop3;
+	      return (_stop3 = stop) === null || _stop3 === void 0 ? void 0 : _stop3();
+	    }, 8000);
+	    stop = () => {
+	      observer.disconnect();
+	      document.removeEventListener("pointerdown", onUserInput, true);
+	      document.removeEventListener("keydown", onUserInput, true);
+	      clearTimeout(timeout);
+	      stop = null;
+	    };
+	    trySwitch();
 	  });
 	}
 
