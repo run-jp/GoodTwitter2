@@ -55,10 +55,23 @@ export function addSettingsMenuEntry(): void {
  * @param additionalHtml additional HTML to add between the toggle and the description
  * @returns the HTML of the toggle setting
  */
+// settings that also work on the new x.com web app
+const NEW_UI_SETTINGS: SettingsKey[] = [
+    "hideTrends",
+    "leftTrends",
+    "colorOverride",
+    "birdIcon",
+    "updateNotifications",
+    "mobileRedirect",
+]
+
+
 function getSettingToggleHtml(name: SettingsKey, additionalHtml=""): string {
     let description = `${name}Desc`
+    const unsupported = document.documentElement.classList.contains("gt2-new-ui")
+        && !NEW_UI_SETTINGS.includes(name)
     return /*html*/`
-        <div class="gt2-setting">
+        <div class="gt2-setting ${unsupported ? "gt2-setting-new-ui-unsupported" : ""}">
             <div>
                 <span>${getLocalizedString(name)}</span>
                 <div class="gt2-setting-toggle ${Settings.get(name) ? "gt2-active" : ""}" data-setting-name="${name}">
@@ -66,6 +79,7 @@ function getSettingToggleHtml(name: SettingsKey, additionalHtml=""): string {
                     <div>${CheckSvg}</div>
               </div>
             </div>
+            ${unsupported ? /*html*/`<span class="gt2-setting-new-ui-note">${getLocalizedString("settingNotOnNewUi")}</span>` : ""}
             ${additionalHtml}
             ${hasLocalizedString(description) ? /*html*/`<span>${getLocalizedString(description)}</span>` : ""}
         </div>`

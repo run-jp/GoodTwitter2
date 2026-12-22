@@ -23,6 +23,16 @@ html.gt2-new-ui {
         }
 
         @include settings-panel;
+
+        // settings that do nothing on the new web app yet
+        .gt2-setting-new-ui-unsupported > div > span {
+            opacity: 0.5;
+        }
+
+        .gt2-setting-new-ui-note {
+            color: var(--color-gray, rgb(83, 100, 113));
+            font-size: 13px;
+        }
     }
 
     // highlight the GT2 entry instead of the page the router still shows

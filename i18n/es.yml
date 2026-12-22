@@ -35,6 +35,7 @@ twitter-default:
 # strings that are used on various parts within the script.
 script:
   uiIndicatorNew: New UI # TODO translation missing!
+  settingNotOnNewUi: Not supported on the new UI yet # TODO translation missing!
   uiIndicatorOld: Old UI # TODO translation missing!
   bornDate: "Fecha de nacimiento: $date$"
   bornYear: "Fecha de nacimiento: $year$"
