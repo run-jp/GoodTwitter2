@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: Bố cục trang hồ sơ cũ
     squareAvatars: Hình đại diện vuông
-    disableHexagonAvatars: Tắt hình đại diện lục giác
     leftMedia: Đa phương tiện ở bên trái
     leftMediaDesc: Hiển thị khung đa phương tiện ở thanh bên trái.
     profileMediaRedirect: Chuyển hướng đến /media khi truy cập trang hồ sơ.

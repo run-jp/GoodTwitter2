@@ -87,7 +87,6 @@ settings:
   profile:
     legacyProfile: Старий дизайн профіля
     squareAvatars: Квадтратні аватари
-    disableHexagonAvatars: Вимкнути шестикутні аватари
     enableQuickBlock: Увімкнути швидке блокування
     enableQuickBlockDesc: Наведіть і тримайте протягом 3 секунд курсор миші на кнопкі «Читати», для блокування профіля
     leftMedia: Медіа-контейнер зліва

@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: Antic disseny de perfil
     squareAvatars: Avatars quadrats
-    disableHexagonAvatars: Desactiva els avatars hexagonals
     leftMedia: Multimèdia a la barra lateral esquerra
     leftMediaDesc: Mostra el contenidor de multimèdia dels perfils a la barra lateral esquerra.
     profileMediaRedirect: Redirecciona a /media quan visitis pàgines de perfil

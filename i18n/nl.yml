@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: Verouderde profiellay-out
     squareAvatars: Vierkante Avatars
-    disableHexagonAvatars: Zeshoekige avatars uitschakelen
     leftMedia: Media in de linkerzijbalk
     leftMediaDesc: Toon de mediacontainer op profielpagina's in de linkerzijbalk.
     profileMediaRedirect: Redirect to /media when visiting profile pages. # TODO translation missing!

@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: Diseño Clásico de Perfil
     squareAvatars: Avatares Cuadrados
-    disableHexagonAvatars: Desactivar los avatares hexagonales
     leftMedia: Hacer las barras laterales de contenido multimedia hacia la izquierda
     leftMediaDesc: Muestra el contenido multimedia de los perfiles de la barra lateral hacia la izquierda.
     profileMediaRedirect: Redireccionar a "Fotos y videos" del perfil al visitar un perfil

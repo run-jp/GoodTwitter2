@@ -87,7 +87,6 @@ settings:
   profile:
     legacyProfile: Legacy profile layout
     squareAvatars: Square avatars
-    disableHexagonAvatars: Disable hexagon avatars
     leftMedia: Left sidebar media
     leftMediaDesc: Show the media container on profile pages in the left sidebar.
     profileMediaRedirect: Redirect to /media when visiting profile pages

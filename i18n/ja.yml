@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: プロフィールページを旧UIのレイアウトに変更する
     squareAvatars: 四角いアイコン表示
-    disableHexagonAvatars: 六角形アイコンを無効化する
     leftMedia: メディアを左に表示する
     leftMediaDesc: プロフィールページのメディアのプレビュー画像を左サイドバーに表示します。
     profileMediaRedirect: プロフィールページアクセス時にメディア欄にリダイレクトする

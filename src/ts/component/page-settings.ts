@@ -144,7 +144,6 @@ function getSettingsHtml(): string {
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
             ${getSettingToggleHtml("legacyProfile")}
             ${getSettingToggleHtml("squareAvatars")}
-            ${getSettingToggleHtml("disableHexagonAvatars")}
             ${getSettingToggleHtml("leftMedia")}
             ${getSettingToggleHtml("profileMediaRedirect")}
             <div class="gt2-settings-separator"></div>

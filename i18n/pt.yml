@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: Layout de Perfil Legado
     squareAvatars: Avatares Quadrados
-    disableHexagonAvatars: Disable hexagon avatars # TODO translation missing!
     leftMedia: Mídia na barra lateral esquerda
     leftMediaDesc: Mostrar o contêiner de mídia do perfil na barra lateral esquerda.
     profileMediaRedirect: Redirect to /media when visiting profile pages. # TODO translation missing!

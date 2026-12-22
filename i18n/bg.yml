@@ -87,7 +87,6 @@ settings:
   profile:
     legacyProfile: Legacy profile layout
     squareAvatars: Квадратни снимки на профила
-    disableHexagonAvatars: Изключване на шестоъгълни профилни снимки
     enableQuickBlock: Включване на Quickblock (бързо блокиране)
     enableQuickBlockDesc: Задръжте мишката над бутона за следване за 3 секунди, за да блокирате даден профил.
     leftMedia: Медия в левия панел

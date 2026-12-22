@@ -87,7 +87,6 @@ settings:
   profile:
     legacyProfile: Стари изглед профила
     squareAvatars: Квадратни аватари
-    disableHexagonAvatars: Онемогућите шестоугаоне аватаре
     enableQuickBlock: Омогућите брзо блокирање
     enableQuickBlockDesc: Задржите показивач миша преко дугмета за праћење 3 секунде да бисте блокирали профил.
     leftMedia: Медији са леве бочне траке

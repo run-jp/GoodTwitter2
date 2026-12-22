@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: 예전 프로필 레이아웃
     squareAvatars: 사각형 프로필 사진
-    disableHexagonAvatars: 육각형 프로필 사진 비활성화
     leftMedia: 왼쪽 사이드바 미디어
     leftMediaDesc: 프로필 페이지의 왼쪽 사이드바에 미디어 모음을 추가합니다.
     profileMediaRedirect: 프로필 페이지 방문시 /media 주소로 이동

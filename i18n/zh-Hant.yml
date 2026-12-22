@@ -84,7 +84,6 @@ settings:
   profile:
     legacyProfile: 舊版個人資料外觀
     squareAvatars: 方形頭像
-    disableHexagonAvatars: 停用六邊形投向
     enableQuickBlock: 啟用快速封鎖
     enableQuickBlockDesc: 在「跟隨」按鈕上停留三秒鐘以封鎖該使用者
     leftMedia: 左側媒體

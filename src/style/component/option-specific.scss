@@ -161,13 +161,6 @@ body:not(.gt2-opt-small-sidebars) {
     }
 }
 
-// disable hexagonal avatars OFF
-body:not(.gt2-opt-disable-hexagon-avatars) {
-    .gt2-legacy-profile-nav-avatar[data-gt2-avatar-hex=true] img {
-        clip-path: url("#hex-hw-shapeclip-clipconfig");
-    }
-}
-
 // font global override
 .gt2-opt-font-override {
     &,

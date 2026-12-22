@@ -111,7 +111,6 @@ function rebuildLegacyProfilePage(): void {
 
         // avatar
         const avatarElement = document.querySelector<HTMLElement>(".gt2-legacy-profile-nav-avatar")
-        avatarElement.dataset.gt2AvatarHex = String(userInfo.profile_image_shape == "Hexagon")
         avatarElement.querySelector("img")
             .setAttribute("src", userInfo.profile_image_url_https.replace(REGEX.AVATAR_SUFFIX, "_400x400"))
 
