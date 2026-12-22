@@ -1,6 +1,6 @@
 import { GM_KEYS, PUBLIC_BEARER } from "../constants"
 import { Logger } from "../util/logger"
-import { dismissSidebarNotice, getLanguage, getLocalizedString, isLoggedIn, isSidebarNoticeDismissed } from "../util/util"
+import { dismissSidebarNotice, getChangelogUrl, getLanguage, getLocalizedString, isLoggedIn, isSidebarNoticeDismissed } from "../util/util"
 import CloseSvg from "@icon/2022/close.svg"
 import CheckSvg from "@icon/2022/check.svg"
 import MoreHoriz from "@icon/2022/more-horiz.svg"
@@ -375,7 +375,7 @@ function getUpdateNoticeHtml(): string {
             <div class="gt2-sidebar-notice-content">
                 ${CheckSvg}
                 <span>${getLocalizedString("updatedInfo").replace("$version$", `v${version}`)}<br />
-                <a href="https://github.com/Bl4Cc4t/GoodTwitter2/releases" target="_blank" rel="noopener">${getLocalizedString("updatedInfoChangelog")}</a></span>
+                <a href="${getChangelogUrl(version)}" target="_blank" rel="noopener">${getLocalizedString("updatedInfoChangelog")}</a></span>
             </div>
         </div>`
 }

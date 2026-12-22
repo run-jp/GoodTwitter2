@@ -2,6 +2,7 @@ import { Logger } from "../util/logger"
 import { reactPropExists } from "../util/react-util"
 import { Settings } from "../util/settings"
 import {
+    getChangelogUrl,
     addClickHandlerToMockElement,
     dismissSidebarNotice,
     getCurrentUserInfo,
@@ -182,7 +183,7 @@ function getUpdateNoticeHtml(): string {
             <div class="gt2-sidebar-notice-content">
                 ${CheckSvg} ${getLocalizedString("updatedInfo").replace("$version$", `v${version}`)}<br />
                 <a
-                    href="https://github.com/Bl4Cc4t/GoodTwitter2/releases/tag/v${version}"
+                    href="${getChangelogUrl(version)}"
                     target="_blank"
                 >
                     ${getLocalizedString("updatedInfoChangelog")}

@@ -369,3 +369,21 @@ export function getSvgSelector(svg: string): string {
 
     return `[${match[1]}]`
 }
+
+
+/**
+ * Gets the link to the release notes of the given version.
+ * The repository comes from the `@homepage` of our own script header,
+ * so builds from forks link to their own releases.
+ * Test builds have no release of their own and link to the releases page.
+ * @param version the script version
+ */
+export function getChangelogUrl(version: string): string {
+    const homepage = (GM_info.script as any).homepage
+        ?? GM_info.scriptMetaStr?.match(/^\/\/\s*@homepage(?:URL)?\s+(\S+)/m)?.[1]
+    const repo = homepage?.match(/^https:\/\/github\.com\/[^/]+\/[^/#?]+/)?.[0]
+        ?? "https://github.com/Bl4Cc4t/GoodTwitter2"
+    return /-test\.\d+$/.test(version)
+        ? `${repo}/releases`
+        : `${repo}/releases/tag/v${version}`
+}
