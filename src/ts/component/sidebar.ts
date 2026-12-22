@@ -32,7 +32,6 @@ export function initializeSidebar(): void {
     addRightSidebar()
     addSidebarElements()
     handleTrends()
-    handleProfileMedia()
     handleListenLiveInSpaces()
     handleGetVerified()
 
@@ -379,60 +378,6 @@ export function moveSidebarElements(targetSide: "left" | "right"): void {
     sidebar.append(...elements)
 
     _logger.debug(`moved ${elements.length} elements to the ${targetSide} sidebar`)
-}
-
-
-/**
- * Handles the profile page media element.
- */
-function handleProfileMedia(): void {
-    let mediaSelector = `
-        [data-testid=sidebarColumn] div:nth-child(1) > a[href*="/photo/"],
-        [data-testid=sidebarColumn] div:nth-child(1) > a[href*="/video/"]`
-    waitForElements(mediaSelector, media => {
-        let container = document.querySelector(".gt2-sidebar-element-profile-media")
-        let placeLeft = Settings.get("leftMedia")
-
-        // add container element if it does not exist
-        if (!container) {
-            let sidebar = document.querySelector(`.gt2-${placeLeft && isSet(getSidebarType(), ESidebar.Left) ? "left" : "right"}-sidebar`)
-
-            if (!sidebar) {
-                _logger.error("sidebar not found")
-                return
-            }
-            sidebar.insertAdjacentHTML("beforeend", /*html*/`
-                <div class="gt2-sidebar-element-profile-media ${placeLeft ? "gt2-left-sidebar-element" : ""}"></div>`)
-            container = document.querySelector(".gt2-sidebar-element-profile-media")
-        }
-
-        let containerIsLeft = container.classList.contains("gt2-left-sidebar-element")
-
-        // move container to left sidebar if needed
-        if (placeLeft && !containerIsLeft) {
-            _logger.debug("moving profile media to left sidebar")
-            document.querySelector(".gt2-left-sidebar")
-                .append(container)
-        }
-
-        // move container to right sidebar if needed
-        else if (!placeLeft && containerIsLeft) {
-            _logger.debug("moving profile media to right sidebar")
-            document.querySelector(".gt2-right-sidebar")
-                .append(container)
-        }
-
-        // replace content
-        let mediaElement = media
-            .parentElement
-            .parentElement
-            .parentElement
-            .parentElement
-            .parentElement
-            .parentElement
-            .parentElement
-        container.replaceChildren(mediaElement)
-    }, { waitOnce: false })
 }
 
 

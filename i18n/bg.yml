@@ -89,8 +89,6 @@ settings:
     squareAvatars: Квадратни снимки на профила
     enableQuickBlock: Включване на Quickblock (бързо блокиране)
     enableQuickBlockDesc: Задръжте мишката над бутона за следване за 3 секунди, за да блокирате даден профил.
-    leftMedia: Медия в левия панел
-    leftMediaDesc: Показване на медията в левия панел при преглед на профил.
     profileMediaRedirect: Винаги позване първо на медията при посещение на профил
 
   global-look:

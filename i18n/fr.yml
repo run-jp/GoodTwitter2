@@ -84,8 +84,6 @@ settings:
   profile:
     legacyProfile: Affichage du profil de l'ancien Twitter
     squareAvatars: Avatars Carrés
-    leftMedia: Afficher les médias à gauche
-    leftMediaDesc: Déplace le bloc des médias à gauche lorsque vous êtes sur un profil.
     profileMediaRedirect: Rediriger vers /media lorsque vous visitez un profil.
 
   global-look:

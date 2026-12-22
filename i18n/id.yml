@@ -84,8 +84,6 @@ settings:
   profile:
     legacyProfile: Tampilan profil lawas
     squareAvatars: Avatar kotak
-    leftMedia: Bilah media sisi kiri
-    leftMediaDesc: Tampilkan wadah media pada halaman profil di bilah sisi kiri.
     profileMediaRedirect: Alihkan ke /media ketika mengunjungi halaman profil.
 
   global-look:

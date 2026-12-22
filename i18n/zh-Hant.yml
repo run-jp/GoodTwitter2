@@ -86,8 +86,6 @@ settings:
     squareAvatars: 方形頭像
     enableQuickBlock: 啟用快速封鎖
     enableQuickBlockDesc: 在「跟隨」按鈕上停留三秒鐘以封鎖該使用者
-    leftMedia: 左側媒體
-    leftMediaDesc: 在個人資料左側顯示媒體。
     profileMediaRedirect: 在查看個人資料時自動導向至 /media
 
   global-look:

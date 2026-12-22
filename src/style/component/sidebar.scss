@@ -32,8 +32,7 @@
     }
 
     // moved elements
-    .gt2-sidebar-element-trends,
-    .gt2-sidebar-element-profile-media > * {
+    .gt2-sidebar-element-trends {
         background-color: var(--color-elem);
         border: solid 1px var(--color-gray-dark);
         border-radius: 0;
@@ -42,14 +41,6 @@
     // content order
     .gt2-legacy-profile-info {
         order: 1;
-    }
-
-    .gt2-sidebar-element-profile-media {
-        order: 2;
-
-        > * {
-            margin: 0;
-        }
     }
 
     .gt2-sidebar-notice {

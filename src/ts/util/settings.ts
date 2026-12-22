@@ -22,7 +22,6 @@ const INITIAL_SETTINGS = {
     // profile
     legacyProfile: false,
     squareAvatars: false,
-    leftMedia: false,
     profileMediaRedirect: false,
 
     // global look

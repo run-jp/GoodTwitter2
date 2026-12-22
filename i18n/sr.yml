@@ -89,8 +89,6 @@ settings:
     squareAvatars: Квадратни аватари
     enableQuickBlock: Омогућите брзо блокирање
     enableQuickBlockDesc: Задржите показивач миша преко дугмета за праћење 3 секунде да бисте блокирали профил.
-    leftMedia: Медији са леве бочне траке
-    leftMediaDesc: Прикажи медијски контејнер на страницама профила на левој бочној траци.
     profileMediaRedirect: Преусмерите на /media када посећујете странице профила
 
   global-look:

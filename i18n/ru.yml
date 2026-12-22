@@ -84,8 +84,6 @@ settings:
   profile:
     legacyProfile: Старый дизайн профиля
     squareAvatars: Квадратные аватары
-    leftMedia: Медиа-контейнер слева
-    leftMediaDesc: Отображать медиа-контейнер на странице профиля в левой боковой панели.
     profileMediaRedirect: Открывать сразу /media при посещении профилей пользователей
 
   global-look:

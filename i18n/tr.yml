@@ -84,8 +84,6 @@ settings:
   profile:
     legacyProfile: Eski profil düzeni
     squareAvatars: Kare avatarlar
-    leftMedia: Sol kenar çubuğu medyası
-    leftMediaDesc: Medya kapsayıcısını sol kenar çubuğundaki profil sayfalarında göster.
     profileMediaRedirect: Redirect to /media when visiting profile pages. # TODO translation missing!
 
   global-look:

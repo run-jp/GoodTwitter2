@@ -84,8 +84,6 @@ settings:
   profile:
     legacyProfile: Design de Profil Clasic
     squareAvatars: Avatare Pătrate
-    leftMedia: Conținut media în bara laterală de stânga
-    leftMediaDesc: Afișează containerul media pe paginile de profil în bara laterală de stânga.
     profileMediaRedirect: Redirecționează către /media atunci când vizitați paginile de profil
 
   global-look:

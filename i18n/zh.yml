@@ -84,8 +84,6 @@ settings:
   profile:
     legacyProfile: 以传统方式显示个人资料
     squareAvatars: 正方形头像
-    leftMedia: Left sidebar media # TODO translation missing!
-    leftMediaDesc: Show the media container on profile pages in the left sidebar. # TODO translation missing!
     profileMediaRedirect: Redirect to /media when visiting profile pages. # TODO translation missing!
 
   global-look:
