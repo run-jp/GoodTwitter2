@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.007
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.008
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -12129,8 +12129,8 @@
 	 * Replaces t.co links with the urls they point to.
 	 *
 	 * Links in the tweet text carry the full url in their title. Link cards do not,
-	 * so their urls are read from the app's Relay store, which holds the url
-	 * entities of the loaded tweets. No requests are made.
+	 * nor do some tweet texts and profile bios, so their urls are read from the app's
+	 * Relay store, which holds the url entities of the loaded data. No requests are made.
 	 * @option expandTcoShortlinks
 	 */
 	function initializeNewUiTcoExpansion() {
@@ -12170,9 +12170,10 @@
 	      const fiberKey = Object.keys(el).find(k => k.startsWith("__reactFiber$"));
 	      let fiber = fiberKey ? el[fiberKey] : null;
 	      while (fiber && !_relayEnvironment) {
-	        var _fiber$memoizedProps;
+	        var _fiber$memoizedProps, _value$environment;
 	        const value = (_fiber$memoizedProps = fiber.memoizedProps) === null || _fiber$memoizedProps === void 0 ? void 0 : _fiber$memoizedProps.value;
-	        if (value && typeof value == "object" && typeof value.getEnvironmentForActor == "function") _relayEnvironment = value.environment;
+	        // the context of react-relay ({ environment, getEnvironmentForActor })
+	        if (value && typeof value == "object" && "getEnvironmentForActor" in value && typeof ((_value$environment = value.environment) === null || _value$environment === void 0 ? void 0 : _value$environment.getStore) == "function") _relayEnvironment = value.environment;
 	        fiber = fiber.return;
 	      }
 	      if (!_relayEnvironment) {
@@ -12181,10 +12182,11 @@
 	      }
 	    }
 	    const source = _relayEnvironment.getStore().getSource();
+	    // url entities of tweets, link cards (entity_set) and profile bios
 	    for (const id of Array.from(source.getRecordIDs())) {
-	      if (!id.includes(":url_entities:")) continue;
+	      if (!id.includes(":url")) continue;
 	      const record = source.get(id);
-	      if (record !== null && record !== void 0 && record.url && record !== null && record !== void 0 && record.expanded_url) urls.set(String(record.url), String(record.expanded_url));
+	      if (typeof (record === null || record === void 0 ? void 0 : record.url) == "string" && typeof (record === null || record === void 0 ? void 0 : record.expanded_url) == "string") urls.set(record.url, record.expanded_url);
 	    }
 	  } catch (e) {
 	    _logger$3.error("couldn't read the url entities", e);
