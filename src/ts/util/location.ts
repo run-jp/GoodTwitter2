@@ -17,10 +17,6 @@ const _logger = new Logger("location")
  * Entry function for all location adjustments.
  */
 export function initializeLocation(): void {
-    window.addEventListener("popstate", function() {
-        onLocationChange("pop")
-    })
-
     onLocationChange("init")
     watchTitle()
     if (Settings.get("birdIcon"))

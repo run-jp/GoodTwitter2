@@ -4,7 +4,21 @@ import { Logger } from "./logger"
 const _logger = new Logger("react-util")
 
 
+/**
+ * Gets the page's view of an object.
+ *
+ * React keeps its data in expando properties of the page's DOM nodes. When
+ * Tampermonkey runs this script in an isolated world (Firefox), those are only
+ * visible through `wrappedJSObject`.
+ */
+function pageView<T>(object: T): T {
+    // @ts-ignore
+    return object?.wrappedJSObject ?? object
+}
+
+
 export function reactPropExists(element: Element, propName: string): boolean {
+    element = pageView(element)
     const key = Object.keys(element).find(e => e.startsWith("__reactProps"))
 
     if (!key)
@@ -22,7 +36,7 @@ export function reactPropExists(element: Element, propName: string): boolean {
  * @returns the root fiber, or null if it couldn't be found
  */
 function getRootFiber(): any | null {
-    const root = document.querySelector("#react-root")
+    const root = pageView(document.querySelector("#react-root"))
     if (!root)
         return null
 
@@ -49,6 +63,7 @@ function* recursiveComponents2(instance, element) {
 }
 
 export function getReactPropByName<T>(element: Element, propName: string, quiet = false): T | null {
+    element = pageView(element)
     const key = Object.keys(element).find(e => e.startsWith("__reactProps"))
 
     if (!key) {
@@ -78,7 +93,27 @@ export function getReactPropByName<T>(element: Element, propName: string, quiet 
     if (!result[0] && !quiet)
         _logger.error(`Error getting react prop "${propName}" from element: `, element)
 
-    return result[1]
+    return toScriptData(result[1])
+}
+
+
+/**
+ * Copies data read from the page into this script's world.
+ *
+ * In an isolated world (see pageView), Firefox refuses many operations on page
+ * objects (e.g. array methods or concat calling back into this script), so
+ * plain data like tweets and users is copied. Functions are kept as they are.
+ */
+function toScriptData<T>(data: T): T {
+    // @ts-ignore
+    if (!document.wrappedJSObject || data == null || typeof data != "object")
+        return data
+    try {
+        return JSON.parse(JSON.stringify(data))
+    } catch (e) {
+        _logger.warn("couldn't copy page data", e)
+        return data
+    }
 }
 
 export function getRootReactPropByName<T>(propName: string, quiet = false): T | null {
@@ -117,7 +152,9 @@ function _getReactPropByName<T>(reactProps: ReactProps, propName: string): [bool
     if (!Array.isArray(reactProps.children))
         return _getReactPropByName<T>(reactProps.children.props, propName)
 
-    for (let e of reactProps.children.flat().filter(e => !!e) || []) {
+    // Array.from: the children may be a page array (see pageView), whose own
+    // methods can't call back into this script
+    for (let e of Array.from(reactProps.children).flat().filter(e => !!e)) {
         const result = _getReactPropByName<T>(e.props, propName)
         if (result[0])
             return result

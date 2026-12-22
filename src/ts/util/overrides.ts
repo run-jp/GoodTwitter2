@@ -30,18 +30,27 @@ export function overrideFunctions(): void {
         return Node_removeChild.call(this, child)
     }
 
-    // location change: push
-    const History_push = History.prototype.pushState
-    History.prototype.pushState = function() {
-        History_push.apply(this, arguments)
-        onLocationChange("push")
-    }
-
-    // location change: replace
-    const History_replace = History.prototype.replaceState
-    History.prototype.replaceState = function() {
-        History_replace.apply(this, arguments)
-        onLocationChange("replace")
+    // location change: push / replace / back and forward
+    // Tampermonkey may run this script in an isolated world (e.g. on the first
+    // load after an update), where overriding History here would not see the
+    // page's own navigations. The Navigation API sees them from any world.
+    const navigation = (window as any).navigation
+    if (navigation) {
+        navigation.addEventListener("currententrychange", (event: any) => {
+            onLocationChange(event.navigationType ?? "navigate")
+        })
+    } else {
+        const History_push = History.prototype.pushState
+        History.prototype.pushState = function() {
+            History_push.apply(this, arguments)
+            onLocationChange("push")
+        }
+        const History_replace = History.prototype.replaceState
+        History.prototype.replaceState = function() {
+            History_replace.apply(this, arguments)
+            onLocationChange("replace")
+        }
+        window.addEventListener("popstate", () => onLocationChange("pop"))
     }
 
     // adjust scrollBy with GLOBAL_TOP_OFFSET
