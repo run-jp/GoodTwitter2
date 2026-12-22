@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.003
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.004
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -6609,7 +6609,7 @@
 	  }
 	}
 
-	const _logger$m = new Logger("util");
+	const _logger$n = new Logger("util");
 
 	/**
 	 * Checks if the current user is logged in.
@@ -6636,20 +6636,20 @@
 	 */
 	function getLocalizedString(key) {
 	  if (!i18n) {
-	    _logger$m.error("error getting i18n data.");
+	    _logger$n.error("error getting i18n data.");
 	    return key;
 	  }
 	  let lang = getLanguage();
 	  if (!Object.keys(i18n).includes(lang)) {
-	    _logger$m.warn("the language file for ".concat(lang, " does not exist yet. falling back to english."));
+	    _logger$n.warn("the language file for ".concat(lang, " does not exist yet. falling back to english."));
 	    lang = "en";
 	  }
 	  if (!Object.keys(i18n[lang]).includes(key)) {
 	    if (!hasLocalizedString(key)) {
-	      _logger$m.error("the string \"".concat(key, "\" does not exist."));
+	      _logger$n.error("the string \"".concat(key, "\" does not exist."));
 	      return null;
 	    }
-	    _logger$m.warn("the language file for ".concat(lang, " does not contain a translation for the string \"").concat(key, "\". falling back to english."));
+	    _logger$n.warn("the language file for ".concat(lang, " does not contain a translation for the string \"").concat(key, "\". falling back to english."));
 	    lang = "en";
 	  }
 	  return i18n[lang][key];
@@ -6783,7 +6783,7 @@
 	      }
 	    }
 	  } catch (e) {
-	    _logger$m.error(e);
+	    _logger$n.error(e);
 	  }
 	  if (user) {
 	    window.userInfo = {
@@ -6798,9 +6798,9 @@
 	        following: user.friends_count
 	      }
 	    };
-	    _logger$m.info("got user info", window.userInfo);
+	    _logger$n.info("got user info", window.userInfo);
 	  } else {
-	    _logger$m.error("match of __INITIAL_STATE__ unsuccessful, falling back to default values");
+	    _logger$n.error("match of __INITIAL_STATE__ unsuccessful, falling back to default values");
 	    window.userInfo = {
 	      bannerUrl: "",
 	      avatarUrl: DEFAULT_AVATAR_URL,
@@ -6871,7 +6871,7 @@
 	  let notices = GM_getValue(GM_KEYS.DISMISSED_SIDEBAR_NOTICES, []);
 	  notices.push(key);
 	  GM_setValue(GM_KEYS.DISMISSED_SIDEBAR_NOTICES, notices);
-	  _logger$m.debug("dismissed sidebar notice with key: ", key);
+	  _logger$n.debug("dismissed sidebar notice with key: ", key);
 	}
 
 	/**
@@ -6884,20 +6884,20 @@
 	  if (!tcoUrl.includes("//t.co/")) return;
 	  const url = urls.find(e => e.url == tcoUrl);
 	  if (!url) {
-	    _logger$m.error("expandTcoShortlinks: error getting url object", anchor, tcoUrl);
+	    _logger$n.error("expandTcoShortlinks: error getting url object", anchor, tcoUrl);
 	    return;
 	  }
 	  if (!url.expanded_url) {
-	    _logger$m.error("expandTcoShortlinks: url object has no expanded_url", anchor, url);
+	    _logger$n.error("expandTcoShortlinks: url object has no expanded_url", anchor, url);
 	    return;
 	  }
 	  anchor.setAttribute("href", url.expanded_url);
-	  _logger$m.debug("expanded", tcoUrl, "to", url.expanded_url);
+	  _logger$n.debug("expanded", tcoUrl, "to", url.expanded_url);
 	}
 	function getSvgSelector(svg) {
 	  const match = svg.match(/(d="[^"]+")/);
 	  if (!match) {
-	    _logger$m.error("Error extracting svg selector from svg:", svg);
+	    _logger$n.error("Error extracting svg selector from svg:", svg);
 	    return ".gt2-matches-nothing";
 	  }
 	  return "[".concat(match[1], "]");
@@ -7684,7 +7684,7 @@
 
 	requireEs_json_stringify();
 
-	const _logger$l = new Logger("react-util");
+	const _logger$m = new Logger("react-util");
 
 	/**
 	 * Gets the page's view of an object.
@@ -7701,7 +7701,7 @@
 	function reactPropExists(element, propName) {
 	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
-	  if (!key) _logger$l.error("Element has no react props: ", element);
+	  if (!key) _logger$m.error("Element has no react props: ", element);
 	  const reactProps = element[key];
 	  return _getReactPropByName(reactProps, propName)[0];
 	}
@@ -7738,12 +7738,12 @@
 	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
 	  if (!key) {
-	    if (!quiet) _logger$l.error("Element has no react props: ", element);
+	    if (!quiet) _logger$m.error("Element has no react props: ", element);
 	    return null;
 	  }
 	  const root = getRootFiber();
 	  if (!root) {
-	    if (!quiet) _logger$l.error("couldn't find the react root");
+	    if (!quiet) _logger$m.error("couldn't find the react root");
 	    return null;
 	  }
 	  let result = [false, null];
@@ -7753,7 +7753,7 @@
 	    result = _getReactPropByName(component.props || [], propName);
 	    if (result[0]) break;
 	  }
-	  if (!result[0] && !quiet) _logger$l.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
+	  if (!result[0] && !quiet) _logger$m.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
 	  return toScriptData(result[1]);
 	}
 
@@ -7770,7 +7770,7 @@
 	  try {
 	    return JSON.parse(JSON.stringify(data));
 	  } catch (e) {
-	    _logger$l.warn("couldn't copy page data", e);
+	    _logger$m.warn("couldn't copy page data", e);
 	    return data;
 	  }
 	}
@@ -7780,13 +7780,13 @@
 	  const root = document.querySelector("#react-root");
 	  const component = (_getRootFiber = getRootFiber()) === null || _getRootFiber === void 0 ? void 0 : _getRootFiber.child;
 	  if (!component) {
-	    if (!quiet) _logger$l.error("Error getting react prop \"".concat(propName, "\": couldn't find the react root"));
+	    if (!quiet) _logger$m.error("Error getting react prop \"".concat(propName, "\": couldn't find the react root"));
 	    return null;
 	  }
 	  let result = [false, null];
 	  result = _getReactPropByName(component.pendingProps, propName);
 	  if (!result[0]) result = _getReactPropByName(component.props || [], propName);
-	  if (!result[0] && !quiet) _logger$l.error("Error getting react prop \"".concat(propName, "\" from element:"), root, component);
+	  if (!result[0] && !quiet) _logger$m.error("Error getting react prop \"".concat(propName, "\" from element:"), root, component);
 	  return result[1];
 	}
 	function _getReactPropByName(reactProps, propName) {
@@ -7805,7 +7805,7 @@
 	  return emptyResult;
 	}
 
-	const _logger$k = new Logger("tweet");
+	const _logger$l = new Logger("tweet");
 
 	/**
 	 * Gets the tweet id of a given tweet article element.
@@ -7816,13 +7816,13 @@
 	  if (document.body.dataset.pageType == "tweet") return location.pathname.replace(/.*\/status\/(\d+)/, "$1");
 
 	  // error
-	  _logger$k.error("Not on a tweet page");
+	  _logger$l.error("Not on a tweet page");
 	  return null;
 	}
 	function getTweetData(element) {
 	  var tweet = getReactPropByName(element, "tweet");
 	  if (tweet) return tweet;
-	  _logger$k.error("Error getting tweet data from react props for element: ", element);
+	  _logger$l.error("Error getting tweet data from react props for element: ", element);
 	  return null;
 	}
 
@@ -7835,7 +7835,7 @@
 	    var _element$parentElemen;
 	    const tweet = getTweetData(element.closest("[data-testid=tweet]"));
 	    if (!(tweet !== null && tweet !== void 0 && tweet.source)) {
-	      _logger$k.warn("tweet with id ".concat(tweetId, " has no source label."));
+	      _logger$l.warn("tweet with id ".concat(tweetId, " has no source label."));
 	      return;
 	    }
 	    (_element$parentElemen = element.parentElement) === null || _element$parentElemen === void 0 || _element$parentElemen.insertAdjacentHTML("afterend", /*html*/"\n            <span class=\"gt2-tweet-source\">".concat(tweet.source, "</span>"));
@@ -7849,7 +7849,7 @@
 	  let moreTweetsLocalized = getLocalizedString("moreTweets").trim();
 	  waitForElements("[data-testid=cellInnerDiv] h2 span", header => {
 	    if (header.innerText.match(moreTweetsLocalized)) {
-	      _logger$k.debug("found more tweets header, adding label");
+	      _logger$l.debug("found more tweets header, adding label");
 	      header.closest("[data-testid=cellInnerDiv]").classList.add("gt2-timeline-elem-more-tweets-header");
 	    }
 	  });
@@ -7861,7 +7861,7 @@
 	function scrollTweetUp(amount) {
 	  waitForElements("[data-testid=tweet][tabindex=\"-1\"] > :nth-child(1)", () => {
 	    window.scroll(0, window.scrollY - amount);
-	    _logger$k.debug("scrolled up ".concat(amount, "px to make up for the added navbar height"));
+	    _logger$l.debug("scrolled up ".concat(amount, "px to make up for the added navbar height"));
 	  });
 	}
 
@@ -7869,7 +7869,7 @@
 
 	var NotificationAddSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M22 5v2h-3v3h-2V7h-3V5h3V2h2v3h3zm-.86 13h-4.241c-.464 2.281-2.482 4-4.899 4s-4.435-1.719-4.899-4H2.87L4 9.05C4.51 5.02 7.93 2 12 2v2C8.94 4 6.36 6.27 5.98 9.3L5.13 16h13.73l-.38-3h2.02l.64 5zm-6.323 0H9.183c.412 1.164 1.51 2 2.817 2s2.405-.836 2.817-2z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$j = new Logger("style");
+	const _logger$k = new Logger("style");
 
 	/**
 	 * Entry function for all style adjustments.
@@ -7881,11 +7881,11 @@
 	    // X now renders the post button near-black/white (e.g. 15, 20, 25): keep the default blue for grayish colors
 	    let [r, g, b, a] = bgColor.replace(/rgba\((.*)\)/, "$1").split(",").map(v => parseFloat(v));
 	    if (Math.max(r, g, b) - Math.min(r, g, b) < 40 || a === 0) {
-	      _logger$j.debug("ignored neutral accent color \"".concat(bgColor, "\""));
+	      _logger$k.debug("ignored neutral accent color \"".concat(bgColor, "\""));
 	      return;
 	    }
 	    document.documentElement.style.setProperty("--color-raw-accent-normal", bgColor);
-	    _logger$j.debug("set --color-raw-accent-normal to \"".concat(bgColor, "\""));
+	    _logger$k.debug("set --color-raw-accent-normal to \"".concat(bgColor, "\""));
 	  }, {
 	    waitOnce: false
 	  });
@@ -7896,7 +7896,7 @@
 	    let fontSizeCurrent = document.documentElement.style.getPropertyValue("--font-size");
 	    if (fontSize != fontSizeCurrent) {
 	      document.documentElement.style.setProperty("--font-size", fontSize);
-	      _logger$j.debug("set --font-size to \"".concat(fontSize, "\""));
+	      _logger$k.debug("set --font-size to \"".concat(fontSize, "\""));
 	    }
 	  });
 
@@ -7921,25 +7921,25 @@
 	  // scrollbar width
 	  let scrollbarWidth = getScrollbarWidth();
 	  document.documentElement.style.setProperty("--scrollbar-width", "".concat(scrollbarWidth, "px"));
-	  _logger$j.debug("set --scrollbar-width to \"".concat(scrollbarWidth, "px\""));
+	  _logger$k.debug("set --scrollbar-width to \"".concat(scrollbarWidth, "px\""));
 
 	  // @option fontOverride
 	  if (Settings.get("fontOverride")) {
 	    let fontOverride = Settings.get("fontOverrideValue");
 	    document.documentElement.style.setProperty("--font-family-override", fontOverride);
-	    _logger$j.debug("set --font-family-override to \"".concat(fontOverride, "\""));
+	    _logger$k.debug("set --font-family-override to \"".concat(fontOverride, "\""));
 	  }
 
 	  // @option colorOverride
 	  if (Settings.get("colorOverride")) {
 	    let colorOverride = Settings.get("colorOverrideValue");
 	    document.documentElement.style.setProperty("--color-raw-accent-override", colorOverride);
-	    _logger$j.debug("set --color-raw-accent-override to \"".concat(colorOverride, "\""));
+	    _logger$k.debug("set --color-raw-accent-override to \"".concat(colorOverride, "\""));
 	  }
 
 	  // add stylesheet
 	  GM_addStyle(GM_getResourceText(RESOURCE.CSS)).classList.add("gt2-style");
-	  _logger$j.debug("added stylesheet");
+	  _logger$k.debug("added stylesheet");
 
 	  // additional rules
 	  setAdditionalStyleRules();
@@ -8036,7 +8036,7 @@
 	          return p + (m.sensitive_media_warning[c] ? Math.pow(2, i) : 0);
 	        }, 0);
 	      }).reduce((p, c) => p | c);
-	      _logger$j.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
+	      _logger$k.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
 	      if ((score & opt) == score) {
 	        tweetArticle.setAttribute("data-gt2-show-media", "1");
 	      }
@@ -8104,7 +8104,7 @@
 	  });
 	}
 
-	const _logger$i = new Logger("request");
+	const _logger$j = new Logger("request");
 
 	/**
 	 * Gets the default request headers.
@@ -8132,7 +8132,7 @@
 	 */
 	function getTweetTranslation(tweetId, callback) {
 	  if (typeof tweetId != "string" || tweetId == "") {
-	    _logger$i.error("getTweetTranslation: given tweetId \"".concat(tweetId, "\" is invalid."));
+	    _logger$j.error("getTweetTranslation: given tweetId \"".concat(tweetId, "\" is invalid."));
 	    return;
 	  }
 	  GM_xmlhttpRequest({
@@ -8152,12 +8152,12 @@
 	      if (res.status == 200) {
 	        callback(JSON.parse(res.response));
 	      } else {
-	        _logger$i.error("Error occurred while translating.", res);
+	        _logger$j.error("Error occurred while translating.", res);
 	        callback(null);
 	      }
 	    },
 	    onerror: function onerror(res) {
-	      _logger$i.error("Error occurred while translating.", res);
+	      _logger$j.error("Error occurred while translating.", res);
 	      callback(null);
 	    }
 	  });
@@ -8170,12 +8170,12 @@
 	 */
 	function getProfileTranslation(userId, callback) {
 	  {
-	    _logger$i.error("getProfileTranslation: given userId \"".concat(userId, "\" is invalid."));
+	    _logger$j.error("getProfileTranslation: given userId \"".concat(userId, "\" is invalid."));
 	    return;
 	  }
 	}
 
-	const _logger$h = new Logger("location.page");
+	const _logger$i = new Logger("location.page");
 
 	/**
 	 * Checks if the current location is in a given path object.
@@ -8231,7 +8231,7 @@
 	    richHistory = getRootReactPropByName("history", true);
 	  } catch (e) {
 	    // the react root can't be read (newer react version, or the userscript sandbox hides it)
-	    _logger$h.debug("couldn't get the react history, falling back to popstate", e);
+	    _logger$i.debug("couldn't get the react history, falling back to popstate", e);
 	  }
 	  if (richHistory) {
 	    try {
@@ -8240,7 +8240,7 @@
 	      });
 	      return;
 	    } catch (e) {
-	      _logger$h.debug("react history push failed, falling back to popstate", e);
+	      _logger$i.debug("react history push failed, falling back to popstate", e);
 	    }
 	  }
 
@@ -8260,12 +8260,12 @@
 	function addLinkClickHandler(element, url) {
 	  if (!url) {
 	    if (element.nodeName != "A") {
-	      _logger$h.error("Cannot add link handler to an element without a provided link", element);
+	      _logger$i.error("Cannot add link handler to an element without a provided link", element);
 	      return;
 	    }
 	    url = element.getAttribute("href");
 	  }
-	  _logger$h.debug("adding click handler to element", element);
+	  _logger$i.debug("adding click handler to element", element);
 	  element.addEventListener("click", event => {
 	    // let the browser handle new tab/window clicks
 	    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
@@ -8274,7 +8274,7 @@
 	  });
 	}
 
-	const _logger$g = new Logger("component", "translation");
+	const _logger$h = new Logger("component", "translation");
 
 	/**
 	 * Entry function for the inline translation component.
@@ -8309,7 +8309,7 @@
 	    let tweetLang = e.getAttribute("lang");
 	    if (tweetLang != getLanguage() && tweetLang != "und") {
 	      e.insertAdjacentHTML("afterend", /*html*/"\n                <div class=\"gt2-translate-tweet\">\n                    ".concat(getLocalizedString("translateTweet"), "\n                </div>"));
-	      _logger$g.debug("added translate button to element: ", e);
+	      _logger$h.debug("added translate button to element: ", e);
 	    }
 	  }, {
 	    waitOnce: false
@@ -8330,7 +8330,7 @@
 	  while ((prev = prev.previousElementSibling) != null) {
 	    if (prev.matches(".gt2-translate-tweet, [role=button]")) prev.classList.remove("gt2-hidden");
 	  }
-	  _logger$g.debug("translation hidden", target);
+	  _logger$h.debug("translation hidden", target);
 	}
 
 	/**
@@ -8347,7 +8347,7 @@
 	  if (target.parentElement.querySelector(".gt2-translated-tweet")) {
 	    target.classList.add("gt2-hidden");
 	    target.parentElement.querySelectorAll(".gt2-translated-tweet, .gt2-translated-tweet-info").forEach(e => e.classList.remove("gt2-hidden"));
-	    _logger$g.debug("translation shown", target);
+	    _logger$h.debug("translation shown", target);
 	    return;
 	  }
 	  let isQuotedTweet = (target === null || target === void 0 || (_target$closest = target.closest("div[aria-labelledby]")) === null || _target$closest === void 0 ? void 0 : _target$closest.closest("article[data-testid=tweet]")) != null;
@@ -8356,13 +8356,13 @@
 
 	  // quoted tweet
 	  if (isQuotedTweet) {
-	    _logger$g.debug("translating quoted tweet...");
+	    _logger$h.debug("translating quoted tweet...");
 	    getTweetTranslation(tweet.quoted_status.id_str, response => onTweetTranslationRequest(target, tweet.quoted_status.lang, response));
 	  }
 
 	  // normal tweet
 	  else {
-	    _logger$g.debug("translating normal tweet...");
+	    _logger$h.debug("translating normal tweet...");
 	    getTweetTranslation(tweet.id_str, response => onTweetTranslationRequest(target, tweet.lang, response));
 	  }
 	}
@@ -8375,7 +8375,7 @@
 	 */
 	function onTweetTranslationRequest(target, sourceLanguage, response) {
 	  var _response$result;
-	  _logger$g.debug("got translation response", response);
+	  _logger$h.debug("got translation response", response);
 	  let html = response !== null && response !== void 0 && (_response$result = response.result) !== null && _response$result !== void 0 && _response$result.text ? getTranslationHtml({
 	    translation: response.result.text,
 	    entities: response.result.entities,
@@ -8408,8 +8408,8 @@
 	  let target = event.target;
 	  if (!target.matches(".gt2-translate-profile")) return;
 	  event.preventDefault();
-	  _logger$g.debug("translating profile...");
-	  _logger$g.error("NOT IMPLEMENTED");
+	  _logger$h.debug("translating profile...");
+	  _logger$h.error("NOT IMPLEMENTED");
 	  let userId;
 	  getProfileTranslation(userId);
 	}
@@ -8422,10 +8422,10 @@
 	function getTranslationHtml(translation) {
 	  let tl = translation.translation;
 	  if (translation.entities) {
-	    _logger$g.debug("adding entities to translation...");
+	    _logger$h.debug("adding entities to translation...");
 	    tl = tl.populateWithEntities(translation.entities);
 	  }
-	  _logger$g.debug("replacing emojis...");
+	  _logger$h.debug("replacing emojis...");
 	  tl = tl.replaceEmojis();
 	  let info = getLocalizedReplaceableString("translatedTweetInfo", {
 	    lang: translation.localizedSourceLanguage,
@@ -8511,13 +8511,13 @@
 
 	var BirdSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.803.162-1.227.162-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$f = new Logger("component", "navbar");
+	const _logger$g = new Logger("component", "navbar");
 
 	/**
 	 * Entry function for adding the navbar component.
 	 */
 	function initializeNavbar() {
-	  _logger$f.debug("initializing navbar");
+	  _logger$g.debug("initializing navbar");
 	  addNavbar();
 	  addSearch();
 	}
@@ -8526,12 +8526,12 @@
 	 * Adds the navbar to the page.
 	 */
 	function addNavbar() {
-	  _logger$f.debug("waiting for header to appear");
+	  _logger$g.debug("waiting for header to appear");
 	  waitForElements("nav > [data-testid]", () => {
 	    if (document.querySelector(".gt2-nav")) return;
 	    let loggedIn = isLoggedIn();
 	    document.querySelector("main").insertAdjacentHTML("beforebegin", /*html*/"\n        <nav class=\"gt2-nav\">\n          <div class=\"gt2-nav-left\"></div>\n          <div class=\"gt2-nav-center\">\n            <a class=\"gt2-nav-bird\" href=\"".concat(loggedIn ? "/home" : "/", "\"></a>\n          </div>\n          <div class=\"gt2-nav-right\">\n            <div class=\"gt2-search\"></div>\n            ").concat(loggedIn ? "\n            <div class=\"gt2-toggle-navbar-dropdown\">\n              <img src=\"".concat(getCurrentUserInfo().avatarUrl, "\" />\n            </div>\n            <div class=\"gt2-compose\">").concat(getLocalizedString("composeNewTweet"), "</div>") : "", "\n          </div>\n        </nav>\n        <div class=\"gt2-search-overflow-hider\"></div>"));
-	    _logger$f.debug("added navbar");
+	    _logger$g.debug("added navbar");
 	    let navbarElementsToAdd = [];
 
 	    // home, notifications, messages (and explore on smaller screens)
@@ -8600,7 +8600,7 @@
 	  let elem = document.querySelector(".gt2-nav a[href^='/".concat(location.pathname.split("/")[1], "']"));
 	  if (elem) {
 	    elem.classList.add("active");
-	    _logger$f.debug("highlighted location on navbar element:", elem);
+	    _logger$g.debug("highlighted location on navbar element:", elem);
 	  }
 	}
 
@@ -8612,7 +8612,7 @@
 	function addOrUpdateNavbarElement(selector, localizedString) {
 	  let origElem = document.querySelector("header ".concat(selector));
 	  if (!origElem) {
-	    _logger$f.error("Error finding navbar element with selector \"".concat(selector, "\""));
+	    _logger$g.error("Error finding navbar element with selector \"".concat(selector, "\""));
 	    return;
 	  }
 	  let mockElem = document.querySelector(".gt2-nav ".concat(selector));
@@ -8620,7 +8620,7 @@
 	  // mock element does not exist
 	  if (!mockElem) {
 	    document.querySelector(".gt2-nav-left").insertAdjacentHTML("beforeend", origElem.outerHTML);
-	    _logger$f.debug("added navbar element with selector \"".concat(selector, "\""));
+	    _logger$g.debug("added navbar element with selector \"".concat(selector, "\""));
 	    mockElem = document.querySelector(".gt2-nav ".concat(selector));
 
 	    // click handler
@@ -8630,7 +8630,7 @@
 	  // mock element already exists
 	  else {
 	    mockElem.innerHTML = origElem.innerHTML;
-	    _logger$f.debug("updated navbar element with selector \"".concat(selector, "\""));
+	    _logger$g.debug("updated navbar element with selector \"".concat(selector, "\""));
 	  }
 	  mockElem.firstElementChild.setAttribute("data-gt2-color-override-ignore", "");
 	  mockElem.firstElementChild.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-nav-header\">".concat(localizedString, "</div>"));
@@ -8640,20 +8640,20 @@
 	 * Adds the search box to the navbar.
 	 */
 	function addSearch() {
-	  _logger$f.debug("waiting for search to appear");
+	  _logger$g.debug("waiting for search to appear");
 	  waitForElements(".gt2-search", mockSearch => {
 	    waitForElements("[data-testid=sidebarColumn] [data-testid=SearchBox_Search_Input]", search => {
 	      var _search$closest;
 	      let searchContainer = (_search$closest = search.closest("form")) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 ? void 0 : _search$closest.parentElement;
 	      if (!searchContainer) {
-	        _logger$f.error("search container not found");
+	        _logger$g.error("search container not found");
 	        return;
 	      }
 
 	      // replace mock search
 	      let hadInput = mockSearch.querySelector("input") != null;
 	      mockSearch.replaceChildren(searchContainer);
-	      _logger$f.debug(hadInput ? "updated search in navbar" : "added search to navbar");
+	      _logger$g.debug(hadInput ? "updated search in navbar" : "added search to navbar");
 	    }, {
 	      waitOnce: false
 	    });
@@ -8669,7 +8669,7 @@
 	  let search = document.querySelector(".gt2-search");
 	  if (search) {
 	    search.replaceChildren();
-	    _logger$f.debug("removed search");
+	    _logger$g.debug("removed search");
 	  }
 	}
 
@@ -8686,7 +8686,7 @@
 	    // does not apply to svg paths, so the bird is inserted directly.
 	    mockBird.insertAdjacentHTML("beforeend", Settings.get("birdIcon") ? BirdSvg : logo.outerHTML);
 	    addLinkClickHandler(mockBird);
-	    _logger$f.debug("added twitter bird to navbar");
+	    _logger$g.debug("added twitter bird to navbar");
 	  });
 	}
 
@@ -8695,7 +8695,7 @@
 	 */
 	function dropdownToggledHandler() {
 	  let info = getCurrentUserInfo();
-	  _logger$f.debug("dropdown menu toggled");
+	  _logger$g.debug("dropdown menu toggled");
 
 	  // open "more menu"
 	  let moreMenuButton = document.querySelector("header [data-testid=AppTabBar_More_Menu]");
@@ -8733,7 +8733,7 @@
 	      let mockElem = moreMenu.querySelector(elem.selector);
 	      mockElem.firstElementChild.insertAdjacentHTML("beforeend", /*html*/"<span>".concat(elem.localizedString, "</span>"));
 	      addClickHandlerToMockElement(mockElem, origElem, () => moreMenuButton.click());
-	      _logger$f.debug("added dropdown element with selector \"".concat(elem.selector, "\""));
+	      _logger$g.debug("added dropdown element with selector \"".concat(elem.selector, "\""));
 	    }
 
 	    // expand sections
@@ -8753,7 +8753,7 @@
 	        target.dispatchEvent(new MouseEvent("click", {
 	          ctrlKey: true
 	        }));
-	        _logger$f.debug("middle clicked dropdown element", target.closest("a"));
+	        _logger$g.debug("middle clicked dropdown element", target.closest("a"));
 	      }
 	    });
 	  });
@@ -8835,7 +8835,7 @@
 
 	var WestSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$e = new Logger("component", "page-settings");
+	const _logger$f = new Logger("component", "page-settings");
 
 	/**
 	 * Inserts the GT2 settings menu item into the list of subsettings.
@@ -8845,7 +8845,7 @@
 	  waitForElements(selector, e => {
 	    if (!document.querySelector(".gt2-toggle-settings")) {
 	      e.insertAdjacentHTML("beforeend", /*html*/"\n                <a class=\"gt2-toggle-settings\" href=\"/settings/gt2\">\n                    <div>\n                        <span>GoodTwitter2</span>\n                        ".concat(ChevronRightSvg, "\n                    </div>\n                </a>"));
-	      _logger$e.debug("added gt2 settings menu entry");
+	      _logger$f.debug("added gt2 settings menu entry");
 	      e.addEventListener("click", event => {
 	        let target = event.target;
 	        let menuElement = target.closest(".gt2-toggle-settings");
@@ -8873,7 +8873,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "mobileRedirect"];
+	const NEW_UI_SETTINGS = ["forceLatest", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "mobileRedirect"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -8924,7 +8924,7 @@
 	      settingsContainer.insertAdjacentHTML("beforeend", "<section></section>");
 	      renderSettings(settingsContainer.lastElementChild, "afterbegin");
 	    }
-	    _logger$e.debug("added gt2 settings to ", settingsContainer);
+	    _logger$f.debug("added gt2 settings to ", settingsContainer);
 	  });
 	}
 
@@ -8989,9 +8989,9 @@
 	  }).on("change", color => {
 	    let val = color.toRGBA().toString(0).slice(5, -4);
 	    Settings.set("colorOverrideValue", val);
-	    _logger$e.debug("color picked: ".concat(val));
+	    _logger$f.debug("color picked: ".concat(val));
 	  });
-	  _logger$e.debug("color pickr initialized.");
+	  _logger$f.debug("color pickr initialized.");
 	}
 
 	/**
@@ -9003,10 +9003,10 @@
 	    let isDisabled = e.classList.contains("gt2-disabled");
 	    if (Settings.get("hideTrends") && !isDisabled) {
 	      e.classList.add("gt2-disabled");
-	      _logger$e.debug("disabled component ", e);
+	      _logger$f.debug("disabled component ", e);
 	    } else if (!Settings.get("hideTrends") && isDisabled) {
 	      e.classList.remove("gt2-disabled");
-	      _logger$e.debug("enabled component ", e);
+	      _logger$f.debug("enabled component ", e);
 	    }
 	  });
 
@@ -9031,16 +9031,16 @@
 	function hideBasedOnToggle(toggle, selector) {
 	  let target = document.querySelector(selector);
 	  if (!target) {
-	    _logger$e.warn("Element with selector \"".concat(selector, "\" does not exist (yet)"));
+	    _logger$f.warn("Element with selector \"".concat(selector, "\" does not exist (yet)"));
 	    return;
 	  }
 	  let isHidden = target.classList.contains("gt2-hidden");
 	  if (Settings.get(toggle) && isHidden) {
 	    target.classList.remove("gt2-hidden");
-	    _logger$e.debug("revealed component ", target);
+	    _logger$f.debug("revealed component ", target);
 	  } else if (!Settings.get(toggle) && !isHidden) {
 	    target.classList.add("gt2-hidden");
-	    _logger$e.debug("hid component ", target);
+	    _logger$f.debug("hid component ", target);
 	  }
 	}
 
@@ -9063,13 +9063,13 @@
 	  // multi selection
 	  if (settingSel) {
 	    Settings.xor(settingName, parseInt(settingSel));
-	    _logger$e.debug("setting selection changed: ".concat(settingName, " = ").concat(Settings.get(settingName)));
+	    _logger$f.debug("setting selection changed: ".concat(settingName, " = ").concat(Settings.get(settingName)));
 	  }
 
 	  // normal toggle
 	  else {
 	    Settings.toggle(settingName);
-	    _logger$e.debug("setting toggled: ".concat(settingName));
+	    _logger$f.debug("setting toggled: ".concat(settingName));
 	  }
 
 	  // disable toggles if needed
@@ -9084,10 +9084,10 @@
 	  let target = event.target;
 	  let settingName = target.closest("[data-setting-name]").getAttribute("data-setting-name");
 	  Settings.set(settingName, target.value);
-	  _logger$e.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
+	  _logger$f.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
 	}
 
-	const _logger$d = new Logger("timeline");
+	const _logger$e = new Logger("timeline");
 
 	/**
 	 * Enables the "Latest Tweets" timeline mode.
@@ -9134,7 +9134,7 @@
 	    const entry = getReactPropByName(cell, "entry", true);
 	    if (!entry) return;
 	    if ((entry === null || entry === void 0 || (_entry$itemMetadata = entry.itemMetadata) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.clientEventInfo) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.details) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.conversationDetails) === null || _entry$itemMetadata === void 0 ? void 0 : _entry$itemMetadata.conversationSection) == "RelatedTweet") {
-	      _logger$d.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
+	      _logger$e.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
 	      cell.remove();
 	    }
 	  }, {
@@ -9142,7 +9142,7 @@
 	  });
 	}
 
-	const _logger$c = new Logger("chat");
+	const _logger$d = new Logger("chat");
 
 	// the chat (DM) app renders into a shadow root, so the page stylesheet does not reach it.
 	// it sizes itself with the viewport height, which does not leave room for the navbar,
@@ -9162,11 +9162,11 @@
 	  style.className = "gt2-shadow-style";
 	  style.textContent = SHADOW_CSS;
 	  root.append(style);
-	  _logger$c.debug("added style to the chat app");
+	  _logger$d.debug("added style to the chat app");
 	  return true;
 	}
 
-	const _logger$b = new Logger("location");
+	const _logger$c = new Logger("location");
 
 	/**
 	 * Entry function for all location adjustments.
@@ -9184,7 +9184,7 @@
 	function setPageType(type) {
 	  if (document.body.dataset.pageType != type) {
 	    document.body.dataset.pageType = type;
-	    _logger$b.debug("page type set to: ".concat(type));
+	    _logger$c.debug("page type set to: ".concat(type));
 	  }
 	}
 
@@ -9193,7 +9193,7 @@
 	 */
 	function resetPageType() {
 	  delete document.body.dataset.pageType;
-	  _logger$b.debug("reset page type");
+	  _logger$c.debug("reset page type");
 	}
 
 	/**
@@ -9201,7 +9201,7 @@
 	 */
 	function setErrorPage() {
 	  document.body.dataset.pageError = "true";
-	  _logger$b.debug("on error page");
+	  _logger$c.debug("on error page");
 	}
 
 	/**
@@ -9224,7 +9224,7 @@
 	  watchForElementChanges("head [rel=\"shortcut icon\"]:not(.gt2-favicon)", favicon => {
 	    var _document$querySelect;
 	    const href = favicon.getAttribute("href").replace(".3", ".2");
-	    _logger$b.debug("resetting favicon to twitter bird:", href);
+	    _logger$c.debug("resetting favicon to twitter bird:", href);
 	    (_document$querySelect = document.querySelector(".gt2-favicon")) === null || _document$querySelect === void 0 || _document$querySelect.remove();
 	    favicon.insertAdjacentHTML("beforebegin", /*html*/"<link rel=\"shortcut icon\" class=\"gt2-favicon\" href=\"".concat(href, "\">"));
 	  });
@@ -9237,7 +9237,7 @@
 	function changeTitle(newTitle) {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$b.error("title element not found.");
+	    _logger$c.error("title element not found.");
 	    return;
 	  }
 	  let newContent = title.textContent.replace(/(\(.*\) )?.*/, "$1".concat(newTitle, " / Twitter"));
@@ -9245,7 +9245,7 @@
 	    title.setAttribute("content-old", title.textContent);
 	    title.textContent = newContent;
 	    title.setAttribute("content", newContent);
-	    _logger$b.debug("title changed to \"".concat(newContent, "\""));
+	    _logger$c.debug("title changed to \"".concat(newContent, "\""));
 	  }
 	}
 
@@ -9255,7 +9255,7 @@
 	function resetTitle() {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$b.error("title element not found.");
+	    _logger$c.error("title element not found.");
 	    return;
 	  }
 	  let oldContent = title.getAttribute("content-old");
@@ -9263,7 +9263,7 @@
 	    title.setAttribute("content", oldContent);
 	    title.removeAttribute("content-old");
 	    title.textContent = oldContent;
-	    _logger$b.debug("reset title to: ", oldContent);
+	    _logger$c.debug("reset title to: ", oldContent);
 	  }
 	}
 
@@ -9273,7 +9273,7 @@
 	 * @param type type of the change event
 	 */
 	function onLocationChange(type) {
-	  _logger$b.info("location change: [".concat(type, "] ").concat(location.pathname));
+	  _logger$c.info("location change: [".concat(type, "] ").concat(location.pathname));
 	  document.body.dataset.pagePathname = location.pathname.slice(1);
 
 	  // not logged in
@@ -9372,14 +9372,14 @@
 	  else if (onPage(["404"])) {
 	    setErrorPage();
 	  } else if (onModal()) {
-	    _logger$b.debug("on modal");
+	    _logger$c.debug("on modal");
 	  }
 
 	  // unhandled / not important
 	  else if (onPage(["hashtag", "i", "places", "notifications"]) || onPage({
 	    "*": ["communities", "followers", "followers_you_follow", "following", "lists", "moments", "status", "topics"]
 	  })) {
-	    _logger$b.warn("on unhandled page");
+	    _logger$c.warn("on unhandled page");
 	    resetPageType();
 	  }
 
@@ -9392,13 +9392,13 @@
 	    // @option profileMediaRedirect
 	    if (Settings.get("profileMediaRedirect") && !location.pathname.endsWith("/media")) {
 	      waitForElements("[href$=\"/media\"][aria-selected=false]", e => e.click());
-	      _logger$b.debug("redirected to /media page");
+	      _logger$c.debug("redirected to /media page");
 	    }
 	  }
 
 	  // unhandled modals
 	  else {
-	    _logger$b.warn("on unhandled modal");
+	    _logger$c.warn("on unhandled modal");
 	    // resetPageType()
 	  }
 	}
@@ -9846,13 +9846,13 @@
 
 	var MoonSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M 13.277344 24 C 16.976562 24 20.355469 22.316406 22.597656 19.554688 C 22.929688 19.148438 22.566406 18.550781 22.054688 18.648438 C 16.234375 19.757812 10.886719 15.292969 10.886719 9.417969 C 10.886719 6.03125 12.699219 2.917969 15.644531 1.242188 C 16.097656 0.984375 15.984375 0.296875 15.46875 0.199219 C 14.746094 0.0664062 14.011719 0 13.277344 0 C 6.652344 0 1.277344 5.367188 1.277344 12 C 1.277344 18.625 6.644531 24 13.277344 24 Z M 13.277344 24 \"/>\n    </g>\n</svg>\n";
 
-	const _logger$a = new Logger("component/sidebar");
+	const _logger$b = new Logger("component/sidebar");
 
 	/**
 	 * Initializes the sidebars by adding them and watching the elements for changes.
 	 */
 	function initializeSidebar() {
-	  _logger$a.debug("initializing sidebar");
+	  _logger$b.debug("initializing sidebar");
 	  addLeftSidebar();
 	  addRightSidebar();
 	  addSidebarElements();
@@ -9911,7 +9911,7 @@
 	  waitForElements("main > div > div > div", mainView => {
 	    if (document.querySelector(".gt2-left-sidebar")) return;
 	    mainView.insertAdjacentHTML("afterbegin", /*html*/"\n            <div class=\"gt2-left-sidebar-container\">\n                <div class=\"gt2-left-sidebar\"></div>\n            </div>");
-	    _logger$a.debug("added left sidebar");
+	    _logger$b.debug("added left sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -9924,7 +9924,7 @@
 	  waitForElements("div[data-testid=sidebarColumn] > div > div:nth-child(2) > div > div > div", container => {
 	    if (document.querySelector(".gt2-right-sidebar") || container.matches("[role=progressbar]")) return;
 	    container.insertAdjacentHTML("afterbegin", /*html*/"<div class=\"gt2-right-sidebar\"></div>");
-	    _logger$a.debug("added right sidebar");
+	    _logger$b.debug("added right sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -9961,7 +9961,7 @@
 	  }
 	  sidebar.replaceChildren();
 	  sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n        ".concat(getUpdateNoticeHtml$1(), "\n        ").concat(getDashboardProfileHtml(), "\n        ").concat(getLegacyProfileInfoHtml()));
-	  _logger$a.debug("added static elements to the ".concat(side, " sidebar"));
+	  _logger$b.debug("added static elements to the ".concat(side, " sidebar"));
 	  addClickHandlersToDashboardProfile();
 	}
 
@@ -9993,7 +9993,7 @@
 	 * Adds click handlers to the dshboard profile for soft links.
 	 */
 	function addClickHandlersToDashboardProfile() {
-	  _logger$a.debug("adding click handlers to dashboard profile");
+	  _logger$b.debug("adding click handlers to dashboard profile");
 	  document.querySelectorAll(".gt2-dashboard-profile a").forEach(e => addLinkClickHandler(e));
 	}
 
@@ -10021,7 +10021,7 @@
 	      // hide trends
 	      if (Settings.get("hideTrends")) {
 	        trendContainer.remove();
-	        _logger$a.debug("removed trends");
+	        _logger$b.debug("removed trends");
 	        return;
 	      }
 	      trendSection.classList.add("gt2-trends-handled");
@@ -10036,14 +10036,14 @@
 	          // replace existing trends
 	          if (leftSidebarTrends) {
 	            leftSidebarTrends.replaceWith(trendContainer);
-	            _logger$a.debug("replaced existing trends in left sidebar");
+	            _logger$b.debug("replaced existing trends in left sidebar");
 	          }
 
 	          // move trends
 	          else {
 	            var _document$querySelect;
 	            (_document$querySelect = document.querySelector(".gt2-left-sidebar")) === null || _document$querySelect === void 0 || _document$querySelect.append(trendContainer);
-	            _logger$a.debug("moved trends to left sidebar");
+	            _logger$b.debug("moved trends to left sidebar");
 	          }
 	        }
 	      }
@@ -10073,7 +10073,7 @@
 	  if (targetSide == "left" ? !document.querySelector(".gt2-left-sidebar-element:not(.gt2-left-sidebar > *)") : !document.querySelector(".gt2-left-sidebar > *")) return;
 	  let sidebar = document.querySelector(".gt2-".concat(targetSide, "-sidebar"));
 	  if (!sidebar) {
-	    _logger$a.error("".concat(targetSide, " sidebar not found while trying to move elements."));
+	    _logger$b.error("".concat(targetSide, " sidebar not found while trying to move elements."));
 	    return;
 	  }
 	  let elements = Array.from(document.querySelectorAll(".gt2-left-sidebar-element"));
@@ -10087,7 +10087,7 @@
 	    sidebar.parentElement.append(...trends);
 	  }
 	  sidebar.append(...elements);
-	  _logger$a.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
+	  _logger$b.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
 	}
 	function handleListenLiveInSpaces() {
 	  const key = "listen-live-in-spaces";
@@ -10114,7 +10114,7 @@
 	  container.classList.add("gt2-sidebar-element-".concat(key), "gt2-sidebar-notice");
 	  container.dataset.noticeId = key;
 	  if (isSidebarNoticeDismissed(key)) {
-	    _logger$a.debug("removing sidebar notice with key \"".concat(key, "\""));
+	    _logger$b.debug("removing sidebar notice with key \"".concat(key, "\""));
 	    container.remove();
 	    return;
 	  }
@@ -10123,7 +10123,7 @@
 	  container.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-sidebar-notice-close\">\n            <div class=\"gt2-icon-hover-dummy\"></div>\n            ".concat(CloseSvg, "\n        </div>"));
 	}
 
-	const _logger$9 = new Logger("responsive");
+	const _logger$a = new Logger("responsive");
 
 	/**
 	 * Adds an event handler for document scroll events.
@@ -10152,7 +10152,7 @@
 	    }
 	  }
 	  let previousY = window.scrollY;
-	  _logger$9.debug("adding scroll event handler");
+	  _logger$a.debug("adding scroll event handler");
 	  document.addEventListener("scroll", scrollHandler);
 	}
 
@@ -10171,7 +10171,7 @@
 	    // recreate the elements if they were removed with the right sidebar
 	    placeSidebarElements();
 	  }
-	  _logger$9.debug("adding resize event handler");
+	  _logger$a.debug("adding resize event handler");
 	  window.addEventListener("resize", resizeHandler);
 	  resizeHandler();
 	}
@@ -10317,9 +10317,9 @@
 
 	requireEs_string_trimStart();
 
-	const _logger$8 = new Logger("component", "profile");
+	const _logger$9 = new Logger("component", "profile");
 	function initializeProfile() {
-	  _logger$8.debug("initializing profile page");
+	  _logger$9.debug("initializing profile page");
 	  addLegacyProfileHeaderSkeleton();
 	  if (Settings.get("legacyProfile")) rebuildLegacyProfilePage();else if (Settings.get("expandTcoShortlinks")) expandProfileTcoShortlinks();
 	}
@@ -10355,13 +10355,13 @@
 	 */
 	function rebuildLegacyProfilePage() {
 	  var _document$querySelect2;
-	  _logger$8.debug("rebuilding legacy profile page");
+	  _logger$9.debug("rebuilding legacy profile page");
 	  let userInfo;
 	  watchForMultipleElementChanges("[data-testid=UserName]", ".gt2-legacy-profile-info", userNameElement => {
 	    var _userInfo$profile_ban;
 	    userInfo = getReactPropByName(userNameElement, "user", true);
 	    if (!userInfo) return;
-	    _logger$8.debug("found changed userName element", userInfo);
+	    _logger$9.debug("found changed userName element", userInfo);
 
 	    // avatar
 	    const avatarElement = document.querySelector(".gt2-legacy-profile-nav-avatar");
@@ -10436,7 +10436,7 @@
 
 	  // items
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserProfileHeader_Items]", ".gt2-legacy-profile-items", (source, destination) => {
-	    _logger$8.debug("found items element");
+	    _logger$9.debug("found items element");
 	    destination.replaceChildren(source.cloneNode(true));
 
 	    // go over all links
@@ -10463,7 +10463,7 @@
 
 	  // description
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserDescription]", ".gt2-legacy-profile-description", (source, destination) => {
-	    _logger$8.debug("found description element", source, destination);
+	    _logger$9.debug("found description element", source, destination);
 	    destination.replaceChildren(source.cloneNode(true));
 
 	    // go over all links
@@ -10494,7 +10494,7 @@
 	  // followers you follow
 	  (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren("");
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]", ".gt2-legacy-profile-followers-you-follow", (source, destination) => {
-	    _logger$8.debug("found followers you follow element");
+	    _logger$9.debug("found followers you follow element");
 	    destination.replaceChildren(source.cloneNode(true));
 	  }, {
 	    waitOnce: false,
@@ -10860,7 +10860,7 @@
 
 	requireWeb_queueMicrotask();
 
-	const _logger$7 = new Logger("new-ui", "keep-alive");
+	const _logger$8 = new Logger("new-ui", "keep-alive");
 	const _tasks = [];
 	let _scheduled = false;
 	let _observer = null;
@@ -10900,11 +10900,11 @@
 	  try {
 	    task();
 	  } catch (e) {
-	    _logger$7.error(e);
+	    _logger$8.error(e);
 	  }
 	}
 
-	const _logger$6 = new Logger("new-ui", "location");
+	const _logger$7 = new Logger("new-ui", "location");
 	const _listeners = [];
 	const OVERLAY_PAGE_TYPES = ["compose", "settings"];
 	let _lastPathname = null;
@@ -10929,7 +10929,7 @@
 	  const check = () => {
 	    if (location.pathname == _lastPathname) return;
 	    _lastPathname = location.pathname;
-	    _logger$6.info("location change: ".concat(location.pathname, " (").concat(getPageType(location.pathname), ")"));
+	    _logger$7.info("location change: ".concat(location.pathname, " (").concat(getPageType(location.pathname), ")"));
 	    _listeners.forEach(l => l(location.pathname));
 	  };
 
@@ -10994,7 +10994,7 @@
 
 	var SearchSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$5 = new Logger("new-ui", "navbar");
+	const _logger$6 = new Logger("new-ui", "navbar");
 
 	/** The left navigation rail of the new web app. */
 	const RAIL$1 = "[data-app-frame-nav]";
@@ -11045,7 +11045,7 @@
 	    // get in the way of the hydration of the app's own markup
 	    if (!nav.isConnected && document.body) {
 	      document.body.append(nav);
-	      _logger$5.debug("added navbar");
+	      _logger$6.debug("added navbar");
 	    }
 	    // keep badges and avatar in sync with the rail
 	    syncWithRail(nav);
@@ -11209,7 +11209,7 @@
 	  menu.querySelector(".gt2-nav-dropdown-logout").textContent = getLocalizedString("navLogout");
 	}
 
-	const _logger$4 = new Logger("new-ui", "sidebar");
+	const _logger$5 = new Logger("new-ui", "sidebar");
 
 	/** The left navigation rail of the new web app. */
 	const RAIL = "[data-app-frame-nav]";
@@ -11255,7 +11255,7 @@
 	      const grid = document.querySelector("[data-app-frame] > div");
 	      if (grid && sidebar.parentElement != grid) {
 	        grid.prepend(sidebar);
-	        _logger$4.debug("added left sidebar");
+	        _logger$5.debug("added left sidebar");
 	      }
 	      if (sidebar.classList.contains("gt2-in-right-sidebar")) sidebar.classList.remove("gt2-in-right-sidebar");
 	    } else {
@@ -11264,7 +11264,7 @@
 	        // after the (hidden) search box, which has to stay the first child
 	        const search = Array.from(sticky.children).find(e => e.matches("div:has(input)"));
 	        if (search) search.after(sidebar);else sticky.prepend(sidebar);
-	        _logger$4.debug("added left sidebar to the right sidebar");
+	        _logger$5.debug("added left sidebar to the right sidebar");
 	      }
 	      if (sticky && !sidebar.classList.contains("gt2-in-right-sidebar")) sidebar.classList.add("gt2-in-right-sidebar");
 	    }
@@ -11305,7 +11305,7 @@
 	  var _document$cookie$matc;
 	  const csrf = (_document$cookie$matc = document.cookie.match(/ct0=([^;]+)/)) === null || _document$cookie$matc === void 0 ? void 0 : _document$cookie$matc[1];
 	  if (!csrf) {
-	    _logger$4.error("no csrf token found");
+	    _logger$5.error("no csrf token found");
 	    return;
 	  }
 	  const variables = encodeURIComponent(JSON.stringify({
@@ -11324,7 +11324,7 @@
 	    },
 	    onload: res => {
 	      if (res.status != 200) {
-	        _logger$4.error("user request failed with status ".concat(res.status));
+	        _logger$5.error("user request failed with status ".concat(res.status));
 	        return;
 	      }
 	      try {
@@ -11334,7 +11334,7 @@
 	        const user = (_json$data$user$resul = json === null || json === void 0 || (_json$data = json.data) === null || _json$data === void 0 || (_json$data = _json$data.user) === null || _json$data === void 0 ? void 0 : _json$data.result) !== null && _json$data$user$resul !== void 0 ? _json$data$user$resul : json === null || json === void 0 || (_json$data2 = json.data) === null || _json$data2 === void 0 ? void 0 : _json$data2.user;
 	        const legacy = user === null || user === void 0 ? void 0 : user.legacy;
 	        if (!legacy) {
-	          _logger$4.error("unexpected user response", json);
+	          _logger$5.error("unexpected user response", json);
 	          return;
 	        }
 	        callback({
@@ -11347,7 +11347,7 @@
 	          followers: legacy.followers_count
 	        });
 	      } catch (e) {
-	        _logger$4.error(e);
+	        _logger$5.error(e);
 	      }
 	    }
 	  });
@@ -11400,7 +11400,7 @@
 	function openAccountMenu(button) {
 	  const trigger = document.querySelector(ACCOUNT_MENU_TRIGGER);
 	  if (!trigger) {
-	    _logger$4.error("couldn't find the account menu of the rail");
+	    _logger$5.error("couldn't find the account menu of the rail");
 	    return;
 	  }
 	  trigger.click();
@@ -11459,7 +11459,7 @@
 	  copy.querySelectorAll("button").forEach(b => b.remove());
 	  container.replaceChildren(copy);
 	  container.hidden = false;
-	  _logger$4.debug("updated trends in left sidebar");
+	  _logger$5.debug("updated trends in left sidebar");
 	}
 
 	/**
@@ -11499,7 +11499,7 @@
 	  return /*html*/"\n        <div class=\"gt2-update-notice\" data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"").concat(getChangelogUrl(version), "\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
 	}
 
-	const _logger$3 = new Logger("new-ui", "favicon");
+	const _logger$4 = new Logger("new-ui", "favicon");
 
 	/**
 	 * Replaces the X favicon with the Twitter bird.
@@ -11521,8 +11521,55 @@
 	    const icons = head.querySelectorAll("link[rel~=icon]");
 	    if (icons[icons.length - 1] != link) {
 	      head.append(link);
-	      _logger$3.debug("set favicon to the twitter bird");
+	      _logger$4.debug("set favicon to the twitter bird");
 	    }
+	  });
+	}
+
+	const _logger$3 = new Logger("new-ui", "timeline");
+
+	/**
+	 * Switches the home timeline to "Following" each time the home page is opened.
+	 * The user can still switch back to "For you" afterwards.
+	 * @option forceLatest
+	 */
+	function initializeNewUiLatestTweets() {
+	  if (!Settings.get("forceLatest")) return;
+	  let observer = null;
+	  onNewUiLocationChange(pathname => {
+	    var _observer;
+	    (_observer = observer) === null || _observer === void 0 || _observer.disconnect();
+	    observer = null;
+	    if (pathname != "/home") return;
+	    const selector = "main [role=tablist] > [role=tab][data-pinned-timeline=following]";
+	    const trySwitch = () => {
+	      const tab = document.querySelector(selector);
+	      if (!tab) return false;
+	      if (tab.getAttribute("aria-selected") != "true") {
+	        tab.click();
+	        _logger$3.debug("switched to the following timeline");
+	      }
+	      return true;
+	    };
+	    if (trySwitch()) return;
+
+	    // the tabs are rendered after the page change
+	    observer = new MutationObserver(() => {
+	      if (trySwitch()) {
+	        var _observer2;
+	        (_observer2 = observer) === null || _observer2 === void 0 || _observer2.disconnect();
+	        observer = null;
+	      }
+	    });
+	    observer.observe(document.documentElement, {
+	      childList: true,
+	      subtree: true
+	    });
+	    setTimeout(() => {
+	      var _observer3;
+	      (_observer3 = observer) === null || _observer3 === void 0 || _observer3.disconnect();
+	      observer = null;
+	    }, 10000);
 	  });
 	}
 
@@ -11812,6 +11859,7 @@
 	  initializeNewUiFavicon();
 	  initializeNewUiMessages();
 	  initializeNewUiSettings();
+	  initializeNewUiLatestTweets();
 	  keepAlive(() => addUiIndicatorToFooter(true));
 	}
 
