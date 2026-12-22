@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.011
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.012
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -8967,6 +8967,8 @@
 	  while (label.children.length == 1) label = label.firstElementChild;
 	  label.textContent = getLocalizedString("linkCardDestination").replace("$domain$", host);
 	  from.classList.add("gt2-link-card-destination");
+	  // the new UI colors the text with an !important rule in a cascade layer, which beats our stylesheet
+	  for (const el of [from, label]) el.style.setProperty("color", "var(--color-accent)", "important");
 	  _logger$n.debug("link card destination:", host);
 	}
 
