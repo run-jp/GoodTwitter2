@@ -65,6 +65,7 @@ settings:
 
   tweets:
     hideTranslateTweetButton: 隱藏翻譯此推文按鈕
+    hideTranslateTweetButtonDesc: X translates tweets in other languages automatically, but automatic translation can be turned off (manual translation) per language (switch it with the gear next to “Show original” on a translated tweet). Tweets in languages with automatic translation turned off show buttons to translate them manually (GoodTwitter2’s “Translate Tweet” in timelines, X’s “Show translation” on the tweet page). Check this box to hide those manual translation buttons (“Show original” on automatically translated tweets stays). After changing this box, reload the page (e.g. with F5). # TODO translation missing!
     tweetIconsPullLeft: 將推文互動按鈕移至左側
     hidePromoteTweetButton: 停用「推廣推文」按鈕
     showMediaWithContentWarnings: 總是顯示敏感內容媒體警告

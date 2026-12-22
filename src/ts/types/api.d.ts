@@ -22,6 +22,15 @@ declare namespace TwitterApi {
     }
 
     namespace v2 {
+        /** response of POST https://api.x.com/2/grok/translation.json */
+        interface GrokTranslation {
+            result?: {
+                content_type: string
+                text: string
+                entities?: Entities
+            }
+        }
+
         namespace search {
             interface adaptive {
                 globalObjects: {
@@ -38,7 +47,7 @@ declare namespace TwitterApi {
         entities: Entities
         sourceLanguage: string
         localizedSourceLanguage: string
-        translationSource: "Google"
+        translationSource: string
     }
 
     interface ProfileTranslation extends Translation {

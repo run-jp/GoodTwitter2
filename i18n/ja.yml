@@ -64,7 +64,8 @@ settings:
     biggerPreviewsDesc: ツイート内のプレビュー画像を完全表示します。
 
   tweets:
-    hideTranslateTweetButton: ツイートを翻訳ボタンを非表示にする
+    hideTranslateTweetButton: 手動翻訳のボタンを非表示にする
+    hideTranslateTweetButtonDesc: X は外国語のツイートを自動翻訳しますが、言語ごとに自動翻訳をオフ(手動翻訳)にできます(自動翻訳の切り替えは、訳されたツイートの「原文を表示」の横にある歯車から設定可能)。自動翻訳をオフにした言語のツイートには、手動で翻訳するための手動翻訳ボタンが表示されます(タイムラインでは GoodTwitter2 の「ツイートを翻訳」、ツイートのページでは X の「翻訳を表示」)。このチェックボックスをオンにすると、それらの手動翻訳ボタンを隠します(自動で訳されたツイートの「原文を表示」は隠しません)。このチェックボックスを変更したら、F5キーなどでページを再読み込みさせてください
     tweetIconsPullLeft: ツイート下部のアイコンを左に寄せる
     hidePromoteTweetButton: プロモートツイートボタンを隠す
     showMediaWithContentWarnings: コンテンツ警告のあるメディアを常に表示する

@@ -39,6 +39,12 @@ function addInlineTranslateTweetButton(): void {
         if (e.parentElement.querySelectorAll(":scope > [role=button]").length)
         return
 
+        // X shows its own "Show translation" button on the focused tweet
+        let article = e.closest("article[data-testid=tweet]")
+        let isQuotedTweet = e.closest("div[aria-labelledby]")?.closest("article[data-testid=tweet]") == article
+        if (article?.matches("[tabindex='-1']") && !isQuotedTweet)
+            return
+
         let tweetLang = e.getAttribute("lang")
         if (tweetLang != getLanguage() && tweetLang != "und") {
             e.insertAdjacentHTML("afterend", /*html*/`
@@ -109,13 +115,13 @@ function translateTweetHandler(event: MouseEvent): void {
     if (isQuotedTweet) {
         _logger.debug("translating quoted tweet...")
 
-        getTweetTranslation(tweet.quoted_status.id_str, response => onTweetTranslationRequest(target, response))
+        getTweetTranslation(tweet.quoted_status.id_str, response => onTweetTranslationRequest(target, tweet.quoted_status.lang, response))
     }
 
     // normal tweet
     else {
         _logger.debug("translating normal tweet...")
-        getTweetTranslation(tweet.id_str, response => onTweetTranslationRequest(target, response))
+        getTweetTranslation(tweet.id_str, response => onTweetTranslationRequest(target, tweet.lang, response))
     }
 }
 
@@ -123,21 +129,42 @@ function translateTweetHandler(event: MouseEvent): void {
 /**
  * Callback function for tweet translation requests.
  * @param target the target element
- * @param response the API response
+ * @param sourceLanguage the language code of the tweet
+ * @param response the API response, null on error
  */
-function onTweetTranslationRequest(target: Element, response: TwitterApi.v1_1.translateTweet) {
+function onTweetTranslationRequest(target: Element, sourceLanguage: string, response: TwitterApi.v2.GrokTranslation | null) {
     _logger.debug("got translation response", response)
 
-    let html = response.translationState == "Success"
-        ? getTranslationHtml(response)
+    let html = response?.result?.text
+        ? getTranslationHtml({
+            translation: response.result.text,
+            entities: response.result.entities,
+            sourceLanguage,
+            localizedSourceLanguage: getLocalizedLanguageName(sourceLanguage),
+            translationSource: "Grok"
+        })
         : /*html*/`
             <div class="gt2-translated-tweet-info">Tweet translation</div>
-            <div class="gt2-translated-tweet">API error translating tweet (status: ${response.translationState})</div>`
+            <div class="gt2-translated-tweet">API error translating tweet</div>`
 
     target.classList.add("gt2-hidden")
     target.insertAdjacentHTML("afterend", html)
     target.parentElement.querySelectorAll(`.gt2-translated-tweet a[href^="/"]`)
         .forEach(e => addLinkClickHandler(e))
+}
+
+
+/**
+ * Gets the name of a language in the current display language.
+ * @param lang language code, e.g. "en"
+ * @returns the localized name, e.g. "英語", or the code if unknown
+ */
+function getLocalizedLanguageName(lang: string): string {
+    try {
+        return new Intl.DisplayNames([getLanguage()], { type: "language" }).of(lang) ?? lang
+    } catch {
+        return lang
+    }
 }
 
 

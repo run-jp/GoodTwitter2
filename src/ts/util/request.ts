@@ -139,41 +139,44 @@ export function blockUser(userId: string, doBlock: boolean, callback: () => void
 
 
 /**
- * Gets the translation of tweet.
+ * Gets the translation of a tweet, using the same Grok translation API as
+ * X's own "Show translation" button.
  * @param tweetId the id of the tweet
  * @param callback the function to execute on success
  */
 export function getTweetTranslation(
     tweetId: string,
-    callback: (result: TwitterApi.v1_1.translateTweet) => void
+    callback: (result: TwitterApi.v2.GrokTranslation) => void
 ): void {
     if (typeof tweetId != "string" || tweetId == "") {
         _logger.error(`getTweetTranslation: given tweetId "${tweetId}" is invalid.`)
         return
     }
 
-    let urlEnd = Object.entries({
-        tweetId: tweetId,
-        destinationLanguage: "None",
-        translationSource: "Some(Google)",
-        feature: "None",
-        timeout: "None",
-        onlyCached: "None/translation/service/translateTweet"
-    }).map(e => `${e[0]}=${e[1]}`).join(",")
-
-
     GM_xmlhttpRequest({
-        method: "GET",
-        url: `https://twitter.com/i/api/1.1/strato/column/None/${urlEnd}`,
+        method: "POST",
+        url: "https://api.x.com/2/grok/translation.json",
         headers: getRequestHeaders({
-            referer: `https://twitter.com/i/status/${tweetId}`
+            origin: "https://x.com",
+            "content-type": "application/json",
+            "x-twitter-auth-type": "OAuth2Session"
+        }),
+        data: JSON.stringify({
+            content_type: "POST",
+            id: tweetId,
+            dst_lang: getLanguage()
         }),
         onload: function(res) {
             if (res.status == 200) {
-                callback(JSON.parse(res.response) as TwitterApi.v1_1.translateTweet)
+                callback(JSON.parse(res.response) as TwitterApi.v2.GrokTranslation)
             } else {
                 _logger.error("Error occurred while translating.", res)
+                callback(null)
             }
+        },
+        onerror: function(res) {
+            _logger.error("Error occurred while translating.", res)
+            callback(null)
         }
     })
 }

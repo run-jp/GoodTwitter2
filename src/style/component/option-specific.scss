@@ -249,6 +249,13 @@ body:not(.gt2-opt-font-override) {
     [data-testid=tweet] div[lang] + div[role=button] {
         display: none;
     }
+
+    // X's own "Show translation" button (Grok icon + button) above the text.
+    // When the tweet is translated, the row also has "Show original" and the
+    // auto translation settings, so it is left alone.
+    [data-testid=tweet] div[dir=ltr]:has(> svg[viewBox="0 0 33 32"] + button:last-child) {
+        display: none;
+    }
 }
 
 // hide promote tweet button
