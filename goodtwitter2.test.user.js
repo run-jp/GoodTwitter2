@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.02-test.001
+// @version       1.0.0-beta.6-run.2026.12.22.02-test.002
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -4228,6 +4228,71 @@
 	}
 
 	requireEs_string_startsWith();
+
+	var es_string_match = {};
+
+	var hasRequiredEs_string_match;
+
+	function requireEs_string_match () {
+		if (hasRequiredEs_string_match) return es_string_match;
+		hasRequiredEs_string_match = 1;
+		var call = requireFunctionCall();
+		var uncurryThis = requireFunctionUncurryThis();
+		var fixRegExpWellKnownSymbolLogic = requireFixRegexpWellKnownSymbolLogic();
+		var anObject = requireAnObject();
+		var isObject = requireIsObject();
+		var toLength = requireToLength();
+		var toString = requireToString();
+		var requireObjectCoercible = requireRequireObjectCoercible();
+		var getMethod = requireGetMethod();
+		var advanceStringIndex = requireAdvanceStringIndex();
+		var getRegExpFlags = requireRegexpGetFlags();
+		var regExpExec = requireRegexpExecAbstract();
+
+		var stringIndexOf = uncurryThis(''.indexOf);
+
+		// @@match logic
+		fixRegExpWellKnownSymbolLogic('match', function (MATCH, nativeMatch, maybeCallNative) {
+		  return [
+		    // `String.prototype.match` method
+		    // https://tc39.es/ecma262/#sec-string.prototype.match
+		    function match(regexp) {
+		      var O = requireObjectCoercible(this);
+		      var matcher = isObject(regexp) ? getMethod(regexp, MATCH) : undefined;
+		      return matcher ? call(matcher, regexp, O) : new RegExp(regexp)[MATCH](toString(O));
+		    },
+		    // `RegExp.prototype[@@match]` method
+		    // https://tc39.es/ecma262/#sec-regexp.prototype-@@match
+		    function (string) {
+		      var rx = anObject(this);
+		      var S = toString(string);
+		      var res = maybeCallNative(nativeMatch, rx, S);
+
+		      if (res.done) return res.value;
+
+		      var flags = toString(getRegExpFlags(rx));
+
+		      if (stringIndexOf(flags, 'g') === -1) return regExpExec(rx, S);
+
+		      var fullUnicode = stringIndexOf(flags, 'u') !== -1;
+		      rx.lastIndex = 0;
+		      var A = [];
+		      var n = 0;
+		      var result;
+		      while ((result = regExpExec(rx, S)) !== null) {
+		        var matchStr = toString(result[0]);
+		        A[n] = matchStr;
+		        if (matchStr === '') rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode);
+		        n++;
+		      }
+		      return n === 0 ? null : A;
+		    }
+		  ];
+		});
+		return es_string_match;
+	}
+
+	requireEs_string_match();
 
 	var esnext_iterator_constructor = {};
 
@@ -8481,71 +8546,6 @@
 
 	requireEs_string_includes();
 
-	var es_string_match = {};
-
-	var hasRequiredEs_string_match;
-
-	function requireEs_string_match () {
-		if (hasRequiredEs_string_match) return es_string_match;
-		hasRequiredEs_string_match = 1;
-		var call = requireFunctionCall();
-		var uncurryThis = requireFunctionUncurryThis();
-		var fixRegExpWellKnownSymbolLogic = requireFixRegexpWellKnownSymbolLogic();
-		var anObject = requireAnObject();
-		var isObject = requireIsObject();
-		var toLength = requireToLength();
-		var toString = requireToString();
-		var requireObjectCoercible = requireRequireObjectCoercible();
-		var getMethod = requireGetMethod();
-		var advanceStringIndex = requireAdvanceStringIndex();
-		var getRegExpFlags = requireRegexpGetFlags();
-		var regExpExec = requireRegexpExecAbstract();
-
-		var stringIndexOf = uncurryThis(''.indexOf);
-
-		// @@match logic
-		fixRegExpWellKnownSymbolLogic('match', function (MATCH, nativeMatch, maybeCallNative) {
-		  return [
-		    // `String.prototype.match` method
-		    // https://tc39.es/ecma262/#sec-string.prototype.match
-		    function match(regexp) {
-		      var O = requireObjectCoercible(this);
-		      var matcher = isObject(regexp) ? getMethod(regexp, MATCH) : undefined;
-		      return matcher ? call(matcher, regexp, O) : new RegExp(regexp)[MATCH](toString(O));
-		    },
-		    // `RegExp.prototype[@@match]` method
-		    // https://tc39.es/ecma262/#sec-regexp.prototype-@@match
-		    function (string) {
-		      var rx = anObject(this);
-		      var S = toString(string);
-		      var res = maybeCallNative(nativeMatch, rx, S);
-
-		      if (res.done) return res.value;
-
-		      var flags = toString(getRegExpFlags(rx));
-
-		      if (stringIndexOf(flags, 'g') === -1) return regExpExec(rx, S);
-
-		      var fullUnicode = stringIndexOf(flags, 'u') !== -1;
-		      rx.lastIndex = 0;
-		      var A = [];
-		      var n = 0;
-		      var result;
-		      while ((result = regExpExec(rx, S)) !== null) {
-		        var matchStr = toString(result[0]);
-		        A[n] = matchStr;
-		        if (matchStr === '') rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode);
-		        n++;
-		      }
-		      return n === 0 ? null : A;
-		    }
-		  ];
-		});
-		return es_string_match;
-	}
-
-	requireEs_string_match();
-
 	var esnext_iterator_find = {};
 
 	var es_iterator_find = {};
@@ -8966,12 +8966,19 @@
 	  } catch (_unused) {
 	    return;
 	  }
-	  // wait until a t.co link is expanded
-	  if (host == "t.co" || host == "x.com" || host == "twitter.com") return;
-
 	  // the element holding the text
 	  let label = from;
 	  while (label.children.length == 1) label = label.firstElementChild;
+
+	  // The link can still be a t.co link (GT2 cannot always expand it, e.g. when it runs
+	  // isolated from the page in Firefox). X's own line names the site ("From example.com"),
+	  // so take the domain from there.
+	  if (isTwitterHost(host)) {
+	    var _label$textContent$ma;
+	    const shown = (_label$textContent$ma = label.textContent.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}/i)) === null || _label$textContent$ma === void 0 || (_label$textContent$ma = _label$textContent$ma[0]) === null || _label$textContent$ma === void 0 ? void 0 : _label$textContent$ma.toLowerCase().replace(/^www\./, "");
+	    if (!shown || isTwitterHost(shown)) return;
+	    host = shown;
+	  }
 	  const text = getLocalizedString("linkCardDestination").replace("$domain$", host);
 	  if (label.textContent != text) {
 	    label.textContent = text;
@@ -8982,6 +8989,9 @@
 	  for (const el of [from, label]) {
 	    if (el.style.getPropertyValue("color") != "var(--color-accent)") el.style.setProperty("color", "var(--color-accent)", "important");
 	  }
+	}
+	function isTwitterHost(host) {
+	  return host == "t.co" || host == "x.com" || host == "twitter.com";
 	}
 
 	var es_array_reduce = {};
