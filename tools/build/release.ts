@@ -26,7 +26,12 @@ if (!suffix)
 if (!process.env.GT2_READABLE_CSS)
     throw new Error("build with GT2_READABLE_CSS=1 (bun run build:release)")
 
-const version = `${pkg.version}-${suffix}`
+// date versions: <package version>-run.YYYY.MM.DD.NN (NN = build of the day).
+// Tampermonkey compares only the first number after "run." as a number and the
+// rest as text, so month, day and NN must always have two digits.
+if (/^\d{4}\./.test(suffix) && !/^\d{4}\.\d{2}\.\d{2}\.\d{2}$/.test(suffix))
+    throw new Error(`date versions must be YYYY.MM.DD.NN with two-digit MM, DD and NN: ${suffix}`)
+const version = /^\d{4}\./.test(suffix) ? `${pkg.version}-run.${suffix}` : `${pkg.version}-${suffix}`
 const download = `https://github.com/${RELEASE_REPO}/releases/download/v${version}`
 const latest = `https://github.com/${RELEASE_REPO}/releases/latest/download/goodtwitter2.user.js`
 

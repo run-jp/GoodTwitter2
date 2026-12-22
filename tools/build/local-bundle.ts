@@ -37,7 +37,18 @@ const suffix = (mode == "local" ? args[0] : args[1]) ?? "local"
 if (mode != "local" && !args[1])
     throw new Error(`usage: local-bundle.ts --${mode} <suffix>`)
 
-const version = `${pkg.version}-${suffix}`
+// date versions: <package version>-run.YYYY.MM.DD.NN (NN = release of the day),
+// test builds add the base release and -test.NN: 2026.12.22.01-test.001.
+// Tampermonkey compares only the first number after "run." as a number and the
+// rest as text, so month, day and NN always have two digits, the test number three.
+const DATE = /^\d{4}\.\d{2}\.\d{2}\.\d{2}$/
+const DATE_TEST = /^\d{4}\.\d{2}\.\d{2}\.\d{2}-test\.\d{3}$/
+const isDate = /^\d{4}\./.test(suffix)
+if (isDate && !(mode == "test" ? DATE_TEST : DATE).test(suffix))
+    throw new Error(`expected ${mode == "test" ? "YYYY.MM.DD.NN-test.NNN" : "YYYY.MM.DD.NN"} (two-digit MM, DD, NN): ${suffix}`)
+if (mode == "test" && !isDate && !/-test\.\d{2}$/.test(suffix))
+    throw new Error(`test builds end with -test.NN (two digits): ${suffix}`)
+const version = isDate ? `${pkg.version}-run.${suffix}` : `${pkg.version}-${suffix}`
 const name = {
     release: "GoodTwitter2",
     test: "GoodTwitter2 (test)",
