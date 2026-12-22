@@ -8,7 +8,6 @@ const INITIAL_SETTINGS = {
     // tweets
     hideTranslateTweetButton: false,
     tweetIconsPullLeft: false,
-    hidePromoteTweetButton: false,
     showMediaWithContentWarnings: false,
     showMediaWithContentWarningsSel: 7,
     hideMoreTweets: false,

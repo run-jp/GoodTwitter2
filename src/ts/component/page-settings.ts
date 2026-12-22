@@ -119,7 +119,6 @@ function getSettingsHtml(): string {
             <div class="gt2-settings-sub-header">${getLocalizedString("statsTweets")}</div>
             ${getSettingToggleHtml("hideTranslateTweetButton")}
             ${getSettingToggleHtml("tweetIconsPullLeft")}
-            ${getSettingToggleHtml("hidePromoteTweetButton")}
             ${getSettingToggleHtml("showMediaWithContentWarnings", /*html*/`
                 <div
                     data-multi-selection-name="showMediaWithContentWarningsBox"
