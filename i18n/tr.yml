@@ -79,7 +79,6 @@ settings:
     hideTrends: Trendleri gizle
     leftTrends: Trendler sol kenar çubuğunda
     leftTrendsDesc: Trendleri sol kenar çubuğunda göster.
-    show5Trends: Her zaman 5 trend göster
 
   profile:
     legacyProfile: Eski profil düzeni

@@ -138,7 +138,6 @@ function getSettingsHtml(): string {
             ${getSettingToggleHtml("smallSidebars")}
             ${getSettingToggleHtml("hideTrends")}
             ${getSettingToggleHtml("leftTrends")}
-            ${getSettingToggleHtml("show5Trends")}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
@@ -310,7 +309,7 @@ function initializeColorPickr(): void {
  */
 function disableTogglesIfNeeded(): void {
     // other trend related toggles are not needed when the trends are disabled
-    document.querySelectorAll("div[data-setting-name=leftTrends], div[data-setting-name=show5Trends]")
+    document.querySelectorAll("div[data-setting-name=leftTrends]")
         .forEach(e => {
             let isDisabled = e.classList.contains("gt2-disabled")
 

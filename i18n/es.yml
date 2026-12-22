@@ -79,7 +79,6 @@ settings:
     hideTrends: Ocultar las Tendencias
     leftTrends: Barra lateral de Tendencias hacia la izquierda
     leftTrendsDesc: Muestra las tendencias de la barra lateral hacia la izquierda.
-    show5Trends: Mostrar siempre las 5 Tendencias
 
   profile:
     legacyProfile: Diseño Clásico de Perfil

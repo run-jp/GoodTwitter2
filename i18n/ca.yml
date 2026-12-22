@@ -79,7 +79,6 @@ settings:
     hideTrends: Amaga les tendències
     leftTrends: Tendències de la barra lateral esquerra
     leftTrendsDesc: Mostra les tendències a la barra lateral esquerra.
-    show5Trends: Mostra sempre 5 tendències
 
   profile:
     legacyProfile: Antic disseny de perfil

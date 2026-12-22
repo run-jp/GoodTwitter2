@@ -79,7 +79,6 @@ settings:
     hideTrends: Ascunde Tendințele
     leftTrends: Bara laterală de Tendințe în stânga
     leftTrendsDesc: Arată tendințele în bara laterală de stânga.
-    show5Trends: Afișează întotdeauna 5 Tendințe
 
   profile:
     legacyProfile: Design de Profil Clasic

@@ -79,7 +79,6 @@ settings:
     hideTrends: Verberg Trends
     leftTrends: Linker Zijbalk Trends
     leftTrendsDesc: Toon de trends in de linker zijbalk.
-    show5Trends: Toon altijd 5 Trends
 
   profile:
     legacyProfile: Verouderde profiellay-out

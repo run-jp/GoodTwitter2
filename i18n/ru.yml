@@ -79,7 +79,6 @@ settings:
     hideTrends: Скрыть «Что нового?» (тренды)
     leftTrends: «Что нового?» слева
     leftTrendsDesc: Отображать «Что нового?» в левой колонке.
-    show5Trends: Всегда показывать 5 тем в «Что нового?»
 
   profile:
     legacyProfile: Старый дизайн профиля

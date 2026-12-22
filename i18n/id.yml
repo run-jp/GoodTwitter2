@@ -79,7 +79,6 @@ settings:
     hideTrends: Sembunyikan tren
     leftTrends: Bilah sisi tren kiri
     leftTrendsDesc: Tampilkan tren di bilah sisi kiri.
-    show5Trends: Selalu munculkan 5 tren
 
   profile:
     legacyProfile: Tampilan profil lawas

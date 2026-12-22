@@ -79,7 +79,6 @@ settings:
     hideTrends: Ẩn xu hướng
     leftTrends: Xu hướng ở bên trái
     leftTrendsDesc: Hiển thị mục xu hướng ở thanh bên trái.
-    show5Trends: Luôn hiển thị 5 xu hướng
 
   profile:
     legacyProfile: Bố cục trang hồ sơ cũ

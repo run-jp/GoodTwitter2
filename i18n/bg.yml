@@ -82,7 +82,6 @@ settings:
     hideTrends: Скрий тенденциите
     leftTrends: Актуални теми вляво
     leftTrendsDesc: Покажи актуалните теми в левият панел.
-    show5Trends: Винаги показвай 5 актуални теми
 
   profile:
     legacyProfile: Legacy profile layout

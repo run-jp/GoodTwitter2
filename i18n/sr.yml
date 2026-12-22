@@ -82,7 +82,6 @@ settings:
     hideTrends: Сакриј „Шта је ново?“
     leftTrends: Трендови на левој бочној траци
     leftTrendsDesc: Прикажите трендове на левој бочној траци.
-    show5Trends: Увек покажите 5 трендова
 
   profile:
     legacyProfile: Стари изглед профила

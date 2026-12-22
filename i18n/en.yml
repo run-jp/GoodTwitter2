@@ -82,7 +82,6 @@ settings:
     hideTrends: Hide trends
     leftTrends: Left sidebar trends
     leftTrendsDesc: Show the trends in the left sidebar.
-    show5Trends: Always show 5 trends
 
   profile:
     legacyProfile: Legacy profile layout
