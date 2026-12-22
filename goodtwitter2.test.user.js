@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.001
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.002
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -6208,6 +6208,253 @@
 
 	requireEs_object_assign();
 
+	var esnext_iterator_filter = {};
+
+	var es_iterator_filter = {};
+
+	var defineBuiltIns;
+	var hasRequiredDefineBuiltIns;
+
+	function requireDefineBuiltIns () {
+		if (hasRequiredDefineBuiltIns) return defineBuiltIns;
+		hasRequiredDefineBuiltIns = 1;
+		var defineBuiltIn = requireDefineBuiltIn();
+
+		defineBuiltIns = function (target, src, options) {
+		  for (var key in src) defineBuiltIn(target, key, src[key], options);
+		  return target;
+		};
+		return defineBuiltIns;
+	}
+
+	var iteratorCloseAll;
+	var hasRequiredIteratorCloseAll;
+
+	function requireIteratorCloseAll () {
+		if (hasRequiredIteratorCloseAll) return iteratorCloseAll;
+		hasRequiredIteratorCloseAll = 1;
+		var iteratorClose = requireIteratorClose();
+
+		iteratorCloseAll = function (iters, kind, value) {
+		  for (var i = iters.length - 1; i >= 0; i--) {
+		    if (iters[i] === undefined) continue;
+		    try {
+		      value = iteratorClose(iters[i].iterator, kind, value);
+		    } catch (error) {
+		      kind = 'throw';
+		      value = error;
+		    }
+		  }
+		  if (kind === 'throw') throw value;
+		  return value;
+		};
+		return iteratorCloseAll;
+	}
+
+	var iteratorCreateProxy;
+	var hasRequiredIteratorCreateProxy;
+
+	function requireIteratorCreateProxy () {
+		if (hasRequiredIteratorCreateProxy) return iteratorCreateProxy;
+		hasRequiredIteratorCreateProxy = 1;
+		var call = requireFunctionCall();
+		var create = requireObjectCreate();
+		var createNonEnumerableProperty = requireCreateNonEnumerableProperty();
+		var defineBuiltIns = requireDefineBuiltIns();
+		var wellKnownSymbol = requireWellKnownSymbol();
+		var InternalStateModule = requireInternalState();
+		var getMethod = requireGetMethod();
+		var IteratorPrototype = requireIteratorsCore().IteratorPrototype;
+		var createIterResultObject = requireCreateIterResultObject();
+		var iteratorClose = requireIteratorClose();
+		var iteratorCloseAll = requireIteratorCloseAll();
+
+		var TO_STRING_TAG = wellKnownSymbol('toStringTag');
+		var ITERATOR_HELPER = 'IteratorHelper';
+		var WRAP_FOR_VALID_ITERATOR = 'WrapForValidIterator';
+		var NORMAL = 'normal';
+		var THROW = 'throw';
+		var setInternalState = InternalStateModule.set;
+
+		var createIteratorProxyPrototype = function (IS_ITERATOR) {
+		  var getInternalState = InternalStateModule.getterFor(IS_ITERATOR ? WRAP_FOR_VALID_ITERATOR : ITERATOR_HELPER);
+
+		  return defineBuiltIns(create(IteratorPrototype), {
+		    next: function next() {
+		      var state = getInternalState(this);
+		      // for simplification:
+		      //   for `%WrapForValidIteratorPrototype%.next` or with `state.returnHandlerResult` our `nextHandler` returns `IterResultObject`
+		      //   for `%IteratorHelperPrototype%.next` - just a value
+		      if (IS_ITERATOR) return state.nextHandler();
+		      if (state.done) return createIterResultObject(undefined, true);
+		      try {
+		        var result = state.nextHandler();
+		        return state.returnHandlerResult ? result : createIterResultObject(result, state.done);
+		      } catch (error) {
+		        state.done = true;
+		        throw error;
+		      }
+		    },
+		    'return': function () {
+		      var state = getInternalState(this);
+		      var iterator = state.iterator;
+		      state.done = true;
+		      if (IS_ITERATOR) {
+		        var returnMethod = getMethod(iterator, 'return');
+		        return returnMethod ? call(returnMethod, iterator) : createIterResultObject(undefined, true);
+		      }
+		      if (state.inner) try {
+		        iteratorClose(state.inner.iterator, NORMAL);
+		      } catch (error) {
+		        return iteratorClose(iterator, THROW, error);
+		      }
+		      if (state.openIters) try {
+		        iteratorCloseAll(state.openIters, NORMAL);
+		      } catch (error) {
+		        return iteratorClose(iterator, THROW, error);
+		      }
+		      if (iterator) iteratorClose(iterator, NORMAL);
+		      return createIterResultObject(undefined, true);
+		    }
+		  });
+		};
+
+		var WrapForValidIteratorPrototype = createIteratorProxyPrototype(true);
+		var IteratorHelperPrototype = createIteratorProxyPrototype(false);
+
+		createNonEnumerableProperty(IteratorHelperPrototype, TO_STRING_TAG, 'Iterator Helper');
+
+		iteratorCreateProxy = function (nextHandler, IS_ITERATOR, RETURN_HANDLER_RESULT) {
+		  var IteratorProxy = function Iterator(record, state) {
+		    if (state) {
+		      state.iterator = record.iterator;
+		      state.next = record.next;
+		    } else state = record;
+		    state.type = IS_ITERATOR ? WRAP_FOR_VALID_ITERATOR : ITERATOR_HELPER;
+		    state.returnHandlerResult = !!RETURN_HANDLER_RESULT;
+		    state.nextHandler = nextHandler;
+		    state.counter = 0;
+		    state.done = false;
+		    setInternalState(this, state);
+		  };
+
+		  IteratorProxy.prototype = IS_ITERATOR ? WrapForValidIteratorPrototype : IteratorHelperPrototype;
+
+		  return IteratorProxy;
+		};
+		return iteratorCreateProxy;
+	}
+
+	var callWithSafeIterationClosing;
+	var hasRequiredCallWithSafeIterationClosing;
+
+	function requireCallWithSafeIterationClosing () {
+		if (hasRequiredCallWithSafeIterationClosing) return callWithSafeIterationClosing;
+		hasRequiredCallWithSafeIterationClosing = 1;
+		var anObject = requireAnObject();
+		var iteratorClose = requireIteratorClose();
+
+		// call something on iterator step with safe closing on error
+		callWithSafeIterationClosing = function (iterator, fn, value, ENTRIES) {
+		  try {
+		    return ENTRIES ? fn(anObject(value)[0], value[1]) : fn(value);
+		  } catch (error) {
+		    iteratorClose(iterator, 'throw', error);
+		  }
+		};
+		return callWithSafeIterationClosing;
+	}
+
+	var iteratorHelperThrowsOnInvalidIterator;
+	var hasRequiredIteratorHelperThrowsOnInvalidIterator;
+
+	function requireIteratorHelperThrowsOnInvalidIterator () {
+		if (hasRequiredIteratorHelperThrowsOnInvalidIterator) return iteratorHelperThrowsOnInvalidIterator;
+		hasRequiredIteratorHelperThrowsOnInvalidIterator = 1;
+		// Should throw an error on invalid iterator
+		// https://issues.chromium.org/issues/336839115
+		iteratorHelperThrowsOnInvalidIterator = function (methodName, argument) {
+		  // eslint-disable-next-line es/no-iterator -- required for testing
+		  var method = typeof Iterator == 'function' && Iterator.prototype[methodName];
+		  if (method) try {
+		    method.call({ next: null }, argument).next();
+		  } catch (error) {
+		    return true;
+		  }
+		};
+		return iteratorHelperThrowsOnInvalidIterator;
+	}
+
+	var hasRequiredEs_iterator_filter;
+
+	function requireEs_iterator_filter () {
+		if (hasRequiredEs_iterator_filter) return es_iterator_filter;
+		hasRequiredEs_iterator_filter = 1;
+		var $ = require_export();
+		var call = requireFunctionCall();
+		var aCallable = requireACallable();
+		var anObject = requireAnObject();
+		var getIteratorDirect = requireGetIteratorDirect();
+		var createIteratorProxy = requireIteratorCreateProxy();
+		var callWithSafeIterationClosing = requireCallWithSafeIterationClosing();
+		var IS_PURE = requireIsPure();
+		var iteratorClose = requireIteratorClose();
+		var iteratorHelperThrowsOnInvalidIterator = requireIteratorHelperThrowsOnInvalidIterator();
+		var iteratorHelperWithoutClosingOnEarlyError = requireIteratorHelperWithoutClosingOnEarlyError();
+
+		var FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE && !iteratorHelperThrowsOnInvalidIterator('filter', function () { /* empty */ });
+		var filterWithoutClosingOnEarlyError = !IS_PURE && !FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR
+		  && iteratorHelperWithoutClosingOnEarlyError('filter', TypeError);
+
+		var FORCED = IS_PURE || FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR || filterWithoutClosingOnEarlyError;
+
+		var IteratorProxy = createIteratorProxy(function () {
+		  var iterator = this.iterator;
+		  var predicate = this.predicate;
+		  var next = this.next;
+		  var result, done, value;
+		  while (true) {
+		    result = anObject(call(next, iterator));
+		    done = this.done = !!result.done;
+		    if (done) return;
+		    value = result.value;
+		    if (callWithSafeIterationClosing(iterator, predicate, [value, this.counter++], true)) return value;
+		  }
+		});
+
+		// `Iterator.prototype.filter` method
+		// https://tc39.es/ecma262/#sec-iterator.prototype.filter
+		$({ target: 'Iterator', proto: true, real: true, forced: FORCED }, {
+		  filter: function filter(predicate) {
+		    anObject(this);
+		    try {
+		      aCallable(predicate);
+		    } catch (error) {
+		      iteratorClose(this, 'throw', error);
+		    }
+
+		    if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
+
+		    return new IteratorProxy(getIteratorDirect(this), {
+		      predicate: predicate
+		    });
+		  }
+		});
+		return es_iterator_filter;
+	}
+
+	var hasRequiredEsnext_iterator_filter;
+
+	function requireEsnext_iterator_filter () {
+		if (hasRequiredEsnext_iterator_filter) return esnext_iterator_filter;
+		hasRequiredEsnext_iterator_filter = 1;
+		// TODO: Remove from `core-js@4`
+		requireEs_iterator_filter();
+		return esnext_iterator_filter;
+	}
+
+	requireEsnext_iterator_filter();
+
 	const INITIAL_SETTINGS = {
 	  // timeline
 	  forceLatest: false,
@@ -6251,7 +6498,12 @@
 	class Settings {
 	  static get data() {
 	    let value = INITIAL_SETTINGS;
-	    Object.assign(value, GM_getValue(GM_KEYS.SETTINGS, {}));
+	    const stored = GM_getValue(GM_KEYS.SETTINGS, {});
+	    // only take known settings, and drop removed ones from the storage
+	    const unknownKeys = Object.keys(stored).filter(k => !(k in INITIAL_SETTINGS));
+	    unknownKeys.forEach(k => delete stored[k]);
+	    Object.assign(value, stored);
+	    if (unknownKeys.length) GM_setValue(GM_KEYS.SETTINGS, value);
 	    return new Proxy(value, {
 	      set(target, prop, value) {
 	        target[prop] = value;
@@ -6908,253 +7160,6 @@
 	}
 
 	requireEs_parseFloat();
-
-	var esnext_iterator_filter = {};
-
-	var es_iterator_filter = {};
-
-	var defineBuiltIns;
-	var hasRequiredDefineBuiltIns;
-
-	function requireDefineBuiltIns () {
-		if (hasRequiredDefineBuiltIns) return defineBuiltIns;
-		hasRequiredDefineBuiltIns = 1;
-		var defineBuiltIn = requireDefineBuiltIn();
-
-		defineBuiltIns = function (target, src, options) {
-		  for (var key in src) defineBuiltIn(target, key, src[key], options);
-		  return target;
-		};
-		return defineBuiltIns;
-	}
-
-	var iteratorCloseAll;
-	var hasRequiredIteratorCloseAll;
-
-	function requireIteratorCloseAll () {
-		if (hasRequiredIteratorCloseAll) return iteratorCloseAll;
-		hasRequiredIteratorCloseAll = 1;
-		var iteratorClose = requireIteratorClose();
-
-		iteratorCloseAll = function (iters, kind, value) {
-		  for (var i = iters.length - 1; i >= 0; i--) {
-		    if (iters[i] === undefined) continue;
-		    try {
-		      value = iteratorClose(iters[i].iterator, kind, value);
-		    } catch (error) {
-		      kind = 'throw';
-		      value = error;
-		    }
-		  }
-		  if (kind === 'throw') throw value;
-		  return value;
-		};
-		return iteratorCloseAll;
-	}
-
-	var iteratorCreateProxy;
-	var hasRequiredIteratorCreateProxy;
-
-	function requireIteratorCreateProxy () {
-		if (hasRequiredIteratorCreateProxy) return iteratorCreateProxy;
-		hasRequiredIteratorCreateProxy = 1;
-		var call = requireFunctionCall();
-		var create = requireObjectCreate();
-		var createNonEnumerableProperty = requireCreateNonEnumerableProperty();
-		var defineBuiltIns = requireDefineBuiltIns();
-		var wellKnownSymbol = requireWellKnownSymbol();
-		var InternalStateModule = requireInternalState();
-		var getMethod = requireGetMethod();
-		var IteratorPrototype = requireIteratorsCore().IteratorPrototype;
-		var createIterResultObject = requireCreateIterResultObject();
-		var iteratorClose = requireIteratorClose();
-		var iteratorCloseAll = requireIteratorCloseAll();
-
-		var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-		var ITERATOR_HELPER = 'IteratorHelper';
-		var WRAP_FOR_VALID_ITERATOR = 'WrapForValidIterator';
-		var NORMAL = 'normal';
-		var THROW = 'throw';
-		var setInternalState = InternalStateModule.set;
-
-		var createIteratorProxyPrototype = function (IS_ITERATOR) {
-		  var getInternalState = InternalStateModule.getterFor(IS_ITERATOR ? WRAP_FOR_VALID_ITERATOR : ITERATOR_HELPER);
-
-		  return defineBuiltIns(create(IteratorPrototype), {
-		    next: function next() {
-		      var state = getInternalState(this);
-		      // for simplification:
-		      //   for `%WrapForValidIteratorPrototype%.next` or with `state.returnHandlerResult` our `nextHandler` returns `IterResultObject`
-		      //   for `%IteratorHelperPrototype%.next` - just a value
-		      if (IS_ITERATOR) return state.nextHandler();
-		      if (state.done) return createIterResultObject(undefined, true);
-		      try {
-		        var result = state.nextHandler();
-		        return state.returnHandlerResult ? result : createIterResultObject(result, state.done);
-		      } catch (error) {
-		        state.done = true;
-		        throw error;
-		      }
-		    },
-		    'return': function () {
-		      var state = getInternalState(this);
-		      var iterator = state.iterator;
-		      state.done = true;
-		      if (IS_ITERATOR) {
-		        var returnMethod = getMethod(iterator, 'return');
-		        return returnMethod ? call(returnMethod, iterator) : createIterResultObject(undefined, true);
-		      }
-		      if (state.inner) try {
-		        iteratorClose(state.inner.iterator, NORMAL);
-		      } catch (error) {
-		        return iteratorClose(iterator, THROW, error);
-		      }
-		      if (state.openIters) try {
-		        iteratorCloseAll(state.openIters, NORMAL);
-		      } catch (error) {
-		        return iteratorClose(iterator, THROW, error);
-		      }
-		      if (iterator) iteratorClose(iterator, NORMAL);
-		      return createIterResultObject(undefined, true);
-		    }
-		  });
-		};
-
-		var WrapForValidIteratorPrototype = createIteratorProxyPrototype(true);
-		var IteratorHelperPrototype = createIteratorProxyPrototype(false);
-
-		createNonEnumerableProperty(IteratorHelperPrototype, TO_STRING_TAG, 'Iterator Helper');
-
-		iteratorCreateProxy = function (nextHandler, IS_ITERATOR, RETURN_HANDLER_RESULT) {
-		  var IteratorProxy = function Iterator(record, state) {
-		    if (state) {
-		      state.iterator = record.iterator;
-		      state.next = record.next;
-		    } else state = record;
-		    state.type = IS_ITERATOR ? WRAP_FOR_VALID_ITERATOR : ITERATOR_HELPER;
-		    state.returnHandlerResult = !!RETURN_HANDLER_RESULT;
-		    state.nextHandler = nextHandler;
-		    state.counter = 0;
-		    state.done = false;
-		    setInternalState(this, state);
-		  };
-
-		  IteratorProxy.prototype = IS_ITERATOR ? WrapForValidIteratorPrototype : IteratorHelperPrototype;
-
-		  return IteratorProxy;
-		};
-		return iteratorCreateProxy;
-	}
-
-	var callWithSafeIterationClosing;
-	var hasRequiredCallWithSafeIterationClosing;
-
-	function requireCallWithSafeIterationClosing () {
-		if (hasRequiredCallWithSafeIterationClosing) return callWithSafeIterationClosing;
-		hasRequiredCallWithSafeIterationClosing = 1;
-		var anObject = requireAnObject();
-		var iteratorClose = requireIteratorClose();
-
-		// call something on iterator step with safe closing on error
-		callWithSafeIterationClosing = function (iterator, fn, value, ENTRIES) {
-		  try {
-		    return ENTRIES ? fn(anObject(value)[0], value[1]) : fn(value);
-		  } catch (error) {
-		    iteratorClose(iterator, 'throw', error);
-		  }
-		};
-		return callWithSafeIterationClosing;
-	}
-
-	var iteratorHelperThrowsOnInvalidIterator;
-	var hasRequiredIteratorHelperThrowsOnInvalidIterator;
-
-	function requireIteratorHelperThrowsOnInvalidIterator () {
-		if (hasRequiredIteratorHelperThrowsOnInvalidIterator) return iteratorHelperThrowsOnInvalidIterator;
-		hasRequiredIteratorHelperThrowsOnInvalidIterator = 1;
-		// Should throw an error on invalid iterator
-		// https://issues.chromium.org/issues/336839115
-		iteratorHelperThrowsOnInvalidIterator = function (methodName, argument) {
-		  // eslint-disable-next-line es/no-iterator -- required for testing
-		  var method = typeof Iterator == 'function' && Iterator.prototype[methodName];
-		  if (method) try {
-		    method.call({ next: null }, argument).next();
-		  } catch (error) {
-		    return true;
-		  }
-		};
-		return iteratorHelperThrowsOnInvalidIterator;
-	}
-
-	var hasRequiredEs_iterator_filter;
-
-	function requireEs_iterator_filter () {
-		if (hasRequiredEs_iterator_filter) return es_iterator_filter;
-		hasRequiredEs_iterator_filter = 1;
-		var $ = require_export();
-		var call = requireFunctionCall();
-		var aCallable = requireACallable();
-		var anObject = requireAnObject();
-		var getIteratorDirect = requireGetIteratorDirect();
-		var createIteratorProxy = requireIteratorCreateProxy();
-		var callWithSafeIterationClosing = requireCallWithSafeIterationClosing();
-		var IS_PURE = requireIsPure();
-		var iteratorClose = requireIteratorClose();
-		var iteratorHelperThrowsOnInvalidIterator = requireIteratorHelperThrowsOnInvalidIterator();
-		var iteratorHelperWithoutClosingOnEarlyError = requireIteratorHelperWithoutClosingOnEarlyError();
-
-		var FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE && !iteratorHelperThrowsOnInvalidIterator('filter', function () { /* empty */ });
-		var filterWithoutClosingOnEarlyError = !IS_PURE && !FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR
-		  && iteratorHelperWithoutClosingOnEarlyError('filter', TypeError);
-
-		var FORCED = IS_PURE || FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR || filterWithoutClosingOnEarlyError;
-
-		var IteratorProxy = createIteratorProxy(function () {
-		  var iterator = this.iterator;
-		  var predicate = this.predicate;
-		  var next = this.next;
-		  var result, done, value;
-		  while (true) {
-		    result = anObject(call(next, iterator));
-		    done = this.done = !!result.done;
-		    if (done) return;
-		    value = result.value;
-		    if (callWithSafeIterationClosing(iterator, predicate, [value, this.counter++], true)) return value;
-		  }
-		});
-
-		// `Iterator.prototype.filter` method
-		// https://tc39.es/ecma262/#sec-iterator.prototype.filter
-		$({ target: 'Iterator', proto: true, real: true, forced: FORCED }, {
-		  filter: function filter(predicate) {
-		    anObject(this);
-		    try {
-		      aCallable(predicate);
-		    } catch (error) {
-		      iteratorClose(this, 'throw', error);
-		    }
-
-		    if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
-
-		    return new IteratorProxy(getIteratorDirect(this), {
-		      predicate: predicate
-		    });
-		  }
-		});
-		return es_iterator_filter;
-	}
-
-	var hasRequiredEsnext_iterator_filter;
-
-	function requireEsnext_iterator_filter () {
-		if (hasRequiredEsnext_iterator_filter) return esnext_iterator_filter;
-		hasRequiredEsnext_iterator_filter = 1;
-		// TODO: Remove from `core-js@4`
-		requireEs_iterator_filter();
-		return esnext_iterator_filter;
-	}
-
-	requireEsnext_iterator_filter();
 
 	var esnext_iterator_map = {};
 
@@ -10911,9 +10916,9 @@
 	/**
 	 * Watches for client side navigations.
 	 *
-	 * The userscript runs in an isolated world, so overriding `history.pushState`
-	 * does not catch the page's own navigations. Instead the title and the url
-	 * are observed.
+	 * The userscript may run in an isolated world, where overriding `history.pushState`
+	 * does not catch the page's own navigations. The Navigation API sees them from any world.
+	 * Browsers without it fall back to checking the url every 500ms.
 	 */
 	function initializeNewUiLocation() {
 	  const check = () => {
@@ -10931,9 +10936,14 @@
 	    if (!OVERLAY_PAGE_TYPES.includes(type) || pageType == null) pageType = type;
 	    if (document.documentElement.dataset.gt2Page != pageType) document.documentElement.dataset.gt2Page = pageType;
 	  });
-	  window.addEventListener("popstate", check);
+	  const navigation = window.navigation;
+	  if (navigation) {
+	    navigation.addEventListener("currententrychange", check);
+	  } else {
+	    window.addEventListener("popstate", check);
+	    setInterval(check, 500);
+	  }
 	  keepAlive(check);
-	  setInterval(check, 500);
 	  check();
 	}
 
