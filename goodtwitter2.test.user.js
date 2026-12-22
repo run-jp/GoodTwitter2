@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.005
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.006
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -8873,7 +8873,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["forceLatest", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "mobileRedirect"];
+	const NEW_UI_SETTINGS = ["forceLatest", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "mobileRedirect"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -11583,6 +11583,23 @@
 	}
 
 	/**
+	 * Replaces t.co links with the urls they point to.
+	 * The new web app puts the full url in the title of the link.
+	 * @option expandTcoShortlinks
+	 */
+	function initializeNewUiTcoExpansion() {
+	  if (!Settings.get("expandTcoShortlinks")) return;
+	  keepAlive(() => {
+	    document.querySelectorAll("a[href^=\"https://t.co/\"][title^=\"http\"]").forEach(anchor => {
+	      const url = anchor.title;
+	      if (!/^https?:\/\//.test(url)) return;
+	      _logger$3.debug("expanded", anchor.getAttribute("href"), "to", url);
+	      anchor.setAttribute("href", url);
+	    });
+	  });
+	}
+
+	/**
 	 * Fits the chat (DM) app below the navbar.
 	 */
 	function initializeNewUiMessages() {
@@ -11869,6 +11886,7 @@
 	  initializeNewUiMessages();
 	  initializeNewUiSettings();
 	  initializeNewUiLatestTweets();
+	  initializeNewUiTcoExpansion();
 	  keepAlive(() => addUiIndicatorToFooter(true));
 	}
 
