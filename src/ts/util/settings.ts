@@ -52,14 +52,10 @@ export type SettingsKey = keyof SettingsType
  */
 export class Settings {
     private static get data(): SettingsType {
-        let value = INITIAL_SETTINGS
-        const stored = GM_getValue(GM_KEYS.SETTINGS, {})
-        // only take known settings, and drop removed ones from the storage
-        const unknownKeys = Object.keys(stored).filter(k => !(k in INITIAL_SETTINGS))
-        unknownKeys.forEach(k => delete stored[k])
-        Object.assign(value, stored)
-        if (unknownKeys.length)
-            GM_setValue(GM_KEYS.SETTINGS, value)
+        let value = { ...INITIAL_SETTINGS }
+        // Unknown keys are kept, so that a tab still running an older or newer version
+        // does not drop the settings it does not know when it saves. They are not put in the DOM.
+        Object.assign(value, GM_getValue(GM_KEYS.SETTINGS, {}))
         return new Proxy(value, {
             set(target: SettingsType, prop, value): boolean {
                 target[prop] = value
@@ -73,9 +69,10 @@ export class Settings {
      * Sets all currently active settings in the DOM.
      */
     static setAllInDom(): void {
+        const data = Settings.data
         let key: SettingsKey
-        for (key in Settings.data) {
-            Settings.setInDom(key, Settings.data[key])
+        for (key of Object.keys(INITIAL_SETTINGS) as SettingsKey[]) {
+            Settings.setInDom(key, data[key])
         }
     }
 
