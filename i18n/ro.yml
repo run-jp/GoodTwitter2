@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Setează un font personalizat pentru a înlocui fontul implicit. Asta merge doar când ai fontul instalat.
     colorOverride: Folosește o culoare personalizată
     colorOverrideDesc: Setează o culoare personalizată pentru a înlocui culoarea implicită.
-    hideMessageBox: Ascunde Caseta de Mesaje
-    hideMessageBoxDesc: Ascunde cel nou, prezent tot timpul, caseta de mesaje în colțul de dreapta-jos.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Pictograme Rosetta
     rosettaIconsDesc: Folosește pictogramele Rosetta din pre-2017.
     favoriteLikes: Înlocuiți Aprecierile cu Favorite

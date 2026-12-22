@@ -190,7 +190,7 @@ function getSettingsHtml(): string {
                     <input type="text" value="${Settings.get("fontOverrideValue")}">
                 </div>`)}
             ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
-            ${getSettingToggleHtml("hideMessageBox")}
+            ${getSettingToggleHtml("hideGrokChatButtons")}
             ${getSettingToggleHtml("rosettaIcons")}
             ${getSettingToggleHtml("favoriteLikes")}
             ${getSettingToggleHtml("birdIcon")}

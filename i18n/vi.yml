@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Thay thế phông chữ mặc định. Chỉ hoạt động nếu thiết bị của bạn có cài đặt phông chữ này.
     colorOverride: Dùng màu tuỳ chỉnh
     colorOverrideDesc: Thay thế màu chủ đạo mặc định.
-    hideMessageBox: Ẩn hộp tin nhắn
-    hideMessageBoxDesc: Ẩn hộp tin nhắn luôn xuất hiện ở góc dưới bên phải màn hình.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Biểu tượng Rosetta
     rosettaIconsDesc: Sử dụng biểu tượng Rosetta từ năm 2017 về trước
     favoriteLikes: Thay thế thích với yêu thích (chỉ biểu tượng)

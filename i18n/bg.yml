@@ -98,8 +98,8 @@ settings:
     fontOverrideDesc: Избор на собствен шрифт вместо този по подразбиране. Работи само ако имате инсталиран шрифта.
     colorOverride: Използване на собствен цвят
     colorOverrideDesc: Избор на собствен цвят вместо този по подразбиране.
-    hideMessageBox: Скриване на панела със съобщения
-    hideMessageBoxDesc: Скриване на постоянно видимият панел за съобщения в долния десен ъгъл.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Икони Rosetta
     rosettaIconsDesc: Използване на Rosetta шрифт с икони от преди 2017 година.
     favoriteLikes: Замяна на "харесвания" с "добавяне в любими" (засега само икони)

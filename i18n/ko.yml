@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: 기본 폰트 대신 사용할 폰트를 지정합니다. 설치된 폰트를 지정해야 동작합니다.
     colorOverride: 사용자 지정 색상 사용
     colorOverrideDesc: 기본 색상을 대체할 색상을 지정합니다.
-    hideMessageBox: 메세지 상자 숨기기
-    hideMessageBoxDesc: 우측 하단에 항상 떠있는 메세지 상자를 숨깁니다.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: 로제타 아이콘
     rosettaIconsDesc: 2017년 이전 로제타 아이콘 폰트 사용하기
     favoriteLikes: 좋아요를 관심글로 바꾸기

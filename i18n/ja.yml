@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: デフォルトのフォントを設定したカスタムフォントに変更します。この機能は設定したフォントがインストールされている場合にのみ機能します。
     colorOverride: カスタムカラーを使用する
     colorOverrideDesc: デフォルトのカラーを設定したカスタムカラーで上書きします。
-    hideMessageBox: メッセージボックスを非表示にする
-    hideMessageBoxDesc: 右下の隅に常に表示される新しいメッセージボックスを非表示にします。
+    hideGrokChatButtons: Grok とチャットのボタンを非表示にする
+    hideGrokChatButtonsDesc: 画面の右下に出る Grok とチャットのボタンを非表示にします。
     rosettaIcons: ロゼッタアイコンの変更
     rosettaIconsDesc: 2017年以前のロゼッタアイコン（ツイート下部のアイコン群）を使用します。
     favoriteLikes: いいね！をお気に入りに置き換える

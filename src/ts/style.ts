@@ -217,17 +217,6 @@ function showMediaWithContentWarnings(): void {
  * Mostly based on user specified options.
  */
 function setAdditionalStyleRules(): void {
-    // @option hideMessageBox: minimize DMDrawer
-    if (Settings.get("hideMessageBox")) {
-        waitForElements(`[data-testid=DMDrawer] path[d^="M12 19.344l-8.72"]`, e => {
-            let button = e.closest("[role=button]") as HTMLElement
-            if (button) {
-                button.click()
-                _logger.debug("minimized DMDrawer")
-            }
-        })
-    }
-
     // @option hideFollowSuggestions
     if (Settings.get("hideFollowSuggestions")) {
         hideFollowSuggestions()

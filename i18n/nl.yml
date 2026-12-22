@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Stel een aangepast lettertype in om het standaardlettertype te overschrijven. Dit werkt alleen als je het lettertype hebt geïnstalleerd.
     colorOverride: Aangepaste kleur gebruiken
     colorOverrideDesc: Stel een aangepaste kleur in om de standaardkleur te overschrijven.
-    hideMessageBox: Verberg Berichtenbox
-    hideMessageBoxDesc: Verbergt de nieuwe, altijd aanwezige berichtenbox in de rechterbenedenhoek.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Rosetta-pictogrammen
     rosettaIconsDesc: Gebruik het Rosetta-pictogramlettertype van vóór 2017
     favoriteLikes: Vervang vind-ik-leuks door favorieten (voor nu alleen pictogrammen)

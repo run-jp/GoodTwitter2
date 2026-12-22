@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Schriftart, die anstelle des Systemstandards benutzt wird. Funktioniert nur, wenn die Schriftart auch installiert ist.
     colorOverride: Akzentfarbe
     colorOverrideDesc: Eigene Farbe, die als Akzentton verwendet wird.
-    hideMessageBox: Nachrichten-Box verstecken
-    hideMessageBoxDesc: Versteckt die neue, immer präsente Box unten rechts.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Rosetta Icons
     rosettaIconsDesc: Ersetzt manche Icons mit denen der Rosetta-Schriftart von vor 2017
     favoriteLikes: Ersetzt „Gefällt mir“-Angaben durch Favoriten

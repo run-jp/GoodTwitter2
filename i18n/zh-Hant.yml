@@ -95,8 +95,8 @@ settings:
     fontOverrideDesc: 使用自訂的字體以複寫預設字體。僅能使用以安裝的字體。
     colorOverride: 使用自訂顏色
     colorOverrideDesc: 使用自訂的顏色以複寫預設顏色。
-    hideMessageBox: 隱藏訊息視窗
-    hideMessageBoxDesc: 隱藏新款位於右下角的訊息視窗
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: 羅塞塔圖示
     rosettaIconsDesc: 使用 2017 年前舊款的羅賽塔圖示
     favoriteLikes: 以星號取代愛心圖示

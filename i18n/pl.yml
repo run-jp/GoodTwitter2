@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Set a custom font to override the default one. This works only if you have the font installed. # TODO translation missing!
     colorOverride: Use custom color # TODO translation missing!
     colorOverrideDesc: Set a custom color to override the default one. # TODO translation missing!
-    hideMessageBox: Ukryj pole wiadomości
-    hideMessageBoxDesc: Ukrywa nowy ekran wiadomości, widoczny stale w prawym dolnym rogu.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Rosetta icons # TODO translation missing!
     rosettaIconsDesc: Use the pre 2017 Rosetta icon font # TODO translation missing!
     favoriteLikes: Replace likes with favorites (only icons for now) # TODO translation missing!

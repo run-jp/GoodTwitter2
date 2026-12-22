@@ -33,7 +33,7 @@ const INITIAL_SETTINGS = {
     fontOverrideValue: "Arial",
     colorOverride: false,
     colorOverrideValue: "85, 102, 68",
-    hideMessageBox: true,
+    hideGrokChatButtons: false,
     rosettaIcons: false,
     favoriteLikes: false,
     birdIcon: true,

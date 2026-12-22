@@ -98,8 +98,8 @@ settings:
     fontOverrideDesc: Установити свій шрифт замість шрифта по замовчуванням. Це працює тільки з установленними шрифтами
     colorOverride: Використовувати свой колір
     colorOverrideDesc: Установити свій колір замість цвета по замовчуванням
-    hideMessageBox: Сховати меню «Повідомлення»
-    hideMessageBoxDesc: Сховати нове меню «Повідомлення», постійно відображаються у правому нижньому углу
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Іконки Rosetta
     rosettaIconsDesc: Використовувати іконки з шрифту Rosetta, Який використовувався до 2017 року
     favoriteLikes: Замінити Лайки на Вибране

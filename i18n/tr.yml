@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Varsayılan yazı tipi yerine kişisel yazı tipi kullan. Yazı tipi indirilmiş olmalıdır.
     colorOverride: Kişisel renk kullan
     colorOverrideDesc: Varsayılan renkler yerine kişisel renkleri kullan.
-    hideMessageBox: Mesaj kutusunu gizle
-    hideMessageBoxDesc: Sağ alt köşedeki sürekli gözüken mesajlar kutusunu gizler.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Rosetta simgeleri
     rosettaIconsDesc: 2017 öncesi Rosetta simgesi yazı tipini kullan
     favoriteLikes: Kalbi yıldız ile değiştir (şimdilik sadece simge olarak)

@@ -98,8 +98,8 @@ settings:
     fontOverrideDesc: Подесите прилагођени фонт који ће заменити подразумевани. Ово ради само ако имате инсталиран фонт.
     colorOverride: Користите прилагођену боју
     colorOverrideDesc: Подесите прилагођену боју која ће заменити подразумевану.
-    hideMessageBox: Сакриј оквир за поруке
-    hideMessageBoxDesc: Сакрива нови, увек присутан оквир за поруку у доњем десном углу.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Икони Rosetta
     rosettaIconsDesc: Користите иконе из фонта Rosetta коришћеног пре 2017
     favoriteLikes: Замените лајкове са омиљеним (за сада само иконе)

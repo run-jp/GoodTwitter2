@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Permet de choisir une police personnalisée pour remplacer celle par défaut. Fonctionne uniquement si vous avez la police d'installée.
     colorOverride: Utiliser une couleur personnalisée
     colorOverrideDesc: Permet de choisir une couleur personnalisée pour remplacer celle par défaut.
-    hideMessageBox: Cacher la boîte de Messages
-    hideMessageBoxDesc: Cache la nouvelle boîte de Messages constante dans le coin inférieur droit.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Icônes Rosetta
     rosettaIconsDesc: Utiliser les icônes Rosetta (icônes pré-2017)
     favoriteLikes: Remplacer les "j'aime" par les anciens "favoris" (effectue uniquement un changement d'icône pour le moment)

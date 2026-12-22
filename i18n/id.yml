@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Setel font khusus untuk mengganti font default. Ini hanya berfungsi jika Anda telah menginstal font.
     colorOverride: Gunakan warna kustom
     colorOverrideDesc: Tetapkan warna khusus untuk mengganti warna default.
-    hideMessageBox: Sembunyikan kotak pesan
-    hideMessageBoxDesc: Menyembunyikan kotak pesan baru yang selalu ada di sudut kanan bawah.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Ikon Rosetta
     rosettaIconsDesc: Gunakan font ikon Rosetta pra-2017
     favoriteLikes: Mengganti suka dengan favorit (hanya ikonnya saja untuk saat ini)

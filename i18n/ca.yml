@@ -93,8 +93,8 @@ settings:
     fontOverrideDesc: Extableix una font personalitzada que substitueixi la preestablerta. Només funciona si tens la font instal·lada.
     colorOverride: Utilitza un color personalitzat
     colorOverrideDesc: Estableix un color personalitzat que substitueixi el preestablert.
-    hideMessageBox: Amaga la caixa de missatges
-    hideMessageBoxDesc: Amaga el quadre de missatge nou, sempre present, del extrem inferior dret.
+    hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
+    hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Icones de Rosetta
     rosettaIconsDesc: Utilitza Rosetta, la font d'icones d'abans de 2017
     favoriteLikes: Substitueix agradaments amb favorits (només icones de moment)
