@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.015
+// @version       1.0.0-beta.6-run.2026.12.22.02-test.001
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -8941,7 +8941,10 @@
 	  }).observe(document.documentElement, {
 	    childList: true,
 	    characterData: true,
-	    subtree: true
+	    subtree: true,
+	    // t.co links are expanded later by changing only their href
+	    attributes: true,
+	    attributeFilter: ["href"]
 	  });
 	  update();
 	}
