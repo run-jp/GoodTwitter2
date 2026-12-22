@@ -11,7 +11,7 @@ const _logger = new Logger("react-util")
  * Tampermonkey runs this script in an isolated world (Firefox), those are only
  * visible through `wrappedJSObject`.
  */
-function pageView<T>(object: T): T {
+export function pageView<T>(object: T): T {
     // @ts-ignore
     return object?.wrappedJSObject ?? object
 }

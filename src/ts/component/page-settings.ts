@@ -63,6 +63,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "colorOverride",
     "birdIcon",
     "updateNotifications",
+    "expandTcoShortlinks",
     "mobileRedirect",
 ]
 

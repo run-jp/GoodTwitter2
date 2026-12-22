@@ -4,7 +4,7 @@ import { initializeNewUiNavbar } from "./navbar"
 import { initializeNewUiSidebar } from "./sidebar"
 import { initializeNewUiFavicon } from "./favicon"
 import { initializeNewUiLocation } from "./location"
-import { initializeNewUiLatestTweets } from "./timeline"
+import { initializeNewUiLatestTweets, initializeNewUiTcoExpansion } from "./timeline"
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
 import { initializeNewUiColors } from "./colors"
@@ -65,5 +65,6 @@ export function initializeNewUi(): void {
     initializeNewUiMessages()
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
+    initializeNewUiTcoExpansion()
     keepAlive(() => addUiIndicatorToFooter(true))
 }
