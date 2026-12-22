@@ -25,9 +25,9 @@ export function onNewUiLocationChange(listener: LocationListener): void {
 /**
  * Watches for client side navigations.
  *
- * The userscript runs in an isolated world, so overriding `history.pushState`
- * does not catch the page's own navigations. Instead the title and the url
- * are observed.
+ * The userscript may run in an isolated world, where overriding `history.pushState`
+ * does not catch the page's own navigations. The Navigation API sees them from any world.
+ * Browsers without it fall back to checking the url every 500ms.
  */
 export function initializeNewUiLocation(): void {
     const check = () => {
@@ -49,9 +49,14 @@ export function initializeNewUiLocation(): void {
             document.documentElement.dataset.gt2Page = pageType
     })
 
-    window.addEventListener("popstate", check)
+    const navigation = (window as any).navigation
+    if (navigation) {
+        navigation.addEventListener("currententrychange", check)
+    } else {
+        window.addEventListener("popstate", check)
+        setInterval(check, 500)
+    }
     keepAlive(check)
-    setInterval(check, 500)
     check()
 }
 

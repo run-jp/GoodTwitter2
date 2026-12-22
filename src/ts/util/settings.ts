@@ -53,7 +53,13 @@ export type SettingsKey = keyof SettingsType
 export class Settings {
     private static get data(): SettingsType {
         let value = INITIAL_SETTINGS
-        Object.assign(value, GM_getValue(GM_KEYS.SETTINGS, {}))
+        const stored = GM_getValue(GM_KEYS.SETTINGS, {})
+        // only take known settings, and drop removed ones from the storage
+        const unknownKeys = Object.keys(stored).filter(k => !(k in INITIAL_SETTINGS))
+        unknownKeys.forEach(k => delete stored[k])
+        Object.assign(value, stored)
+        if (unknownKeys.length)
+            GM_setValue(GM_KEYS.SETTINGS, value)
         return new Proxy(value, {
             set(target: SettingsType, prop, value): boolean {
                 target[prop] = value
