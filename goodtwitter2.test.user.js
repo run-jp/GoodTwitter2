@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.01-test.006
+// @version       1.0.0-beta.6-run.2026.12.22.01-test.007
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -11526,6 +11526,549 @@
 	  });
 	}
 
+	var esnext_map_deleteAll = {};
+
+	var mapHelpers;
+	var hasRequiredMapHelpers;
+
+	function requireMapHelpers () {
+		if (hasRequiredMapHelpers) return mapHelpers;
+		hasRequiredMapHelpers = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+
+		// eslint-disable-next-line es/no-map -- safe
+		var MapPrototype = Map.prototype;
+
+		mapHelpers = {
+		  // eslint-disable-next-line es/no-map -- safe
+		  Map: Map,
+		  set: uncurryThis(MapPrototype.set),
+		  get: uncurryThis(MapPrototype.get),
+		  has: uncurryThis(MapPrototype.has),
+		  remove: uncurryThis(MapPrototype['delete']),
+		  proto: MapPrototype
+		};
+		return mapHelpers;
+	}
+
+	var aMap;
+	var hasRequiredAMap;
+
+	function requireAMap () {
+		if (hasRequiredAMap) return aMap;
+		hasRequiredAMap = 1;
+		var has = requireMapHelpers().has;
+
+		// Perform ? RequireInternalSlot(M, [[MapData]])
+		aMap = function (it) {
+		  has(it);
+		  return it;
+		};
+		return aMap;
+	}
+
+	var hasRequiredEsnext_map_deleteAll;
+
+	function requireEsnext_map_deleteAll () {
+		if (hasRequiredEsnext_map_deleteAll) return esnext_map_deleteAll;
+		hasRequiredEsnext_map_deleteAll = 1;
+		var $ = require_export();
+		var aMap = requireAMap();
+		var remove = requireMapHelpers().remove;
+
+		// `Map.prototype.deleteAll` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  deleteAll: function deleteAll(/* ...elements */) {
+		    var collection = aMap(this);
+		    var allDeleted = true;
+		    var wasDeleted;
+		    for (var k = 0, len = arguments.length; k < len; k++) {
+		      wasDeleted = remove(collection, arguments[k]);
+		      allDeleted = allDeleted && wasDeleted;
+		    } return !!allDeleted;
+		  }
+		});
+		return esnext_map_deleteAll;
+	}
+
+	requireEsnext_map_deleteAll();
+
+	var esnext_map_emplace = {};
+
+	var hasRequiredEsnext_map_emplace;
+
+	function requireEsnext_map_emplace () {
+		if (hasRequiredEsnext_map_emplace) return esnext_map_emplace;
+		hasRequiredEsnext_map_emplace = 1;
+		var $ = require_export();
+		var aMap = requireAMap();
+		var MapHelpers = requireMapHelpers();
+
+		var get = MapHelpers.get;
+		var has = MapHelpers.has;
+		var set = MapHelpers.set;
+
+		// `Map.prototype.emplace` method
+		// https://github.com/tc39/proposal-upsert
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  emplace: function emplace(key, handler) {
+		    var map = aMap(this);
+		    var value, inserted;
+		    if (has(map, key)) {
+		      value = get(map, key);
+		      if ('update' in handler) {
+		        value = handler.update(value, key, map);
+		        set(map, key, value);
+		      } return value;
+		    }
+		    inserted = handler.insert(key, map);
+		    set(map, key, inserted);
+		    return inserted;
+		  }
+		});
+		return esnext_map_emplace;
+	}
+
+	requireEsnext_map_emplace();
+
+	var esnext_map_every = {};
+
+	var iterateSimple;
+	var hasRequiredIterateSimple;
+
+	function requireIterateSimple () {
+		if (hasRequiredIterateSimple) return iterateSimple;
+		hasRequiredIterateSimple = 1;
+		var call = requireFunctionCall();
+
+		iterateSimple = function (record, fn, ITERATOR_INSTEAD_OF_RECORD) {
+		  var iterator = ITERATOR_INSTEAD_OF_RECORD ? record : record.iterator;
+		  var next = record.next;
+		  var step, result;
+		  while (!(step = call(next, iterator)).done) {
+		    result = fn(step.value);
+		    if (result !== undefined) return result;
+		  }
+		};
+		return iterateSimple;
+	}
+
+	var mapIterate;
+	var hasRequiredMapIterate;
+
+	function requireMapIterate () {
+		if (hasRequiredMapIterate) return mapIterate;
+		hasRequiredMapIterate = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+		var iterateSimple = requireIterateSimple();
+		var MapHelpers = requireMapHelpers();
+
+		var Map = MapHelpers.Map;
+		var MapPrototype = MapHelpers.proto;
+		var forEach = uncurryThis(MapPrototype.forEach);
+		var entries = uncurryThis(MapPrototype.entries);
+		var next = entries(new Map()).next;
+
+		mapIterate = function (map, fn, interruptible) {
+		  return interruptible ? iterateSimple({ iterator: entries(map), next: next }, function (entry) {
+		    return fn(entry[1], entry[0]);
+		  }) : forEach(map, fn);
+		};
+		return mapIterate;
+	}
+
+	var hasRequiredEsnext_map_every;
+
+	function requireEsnext_map_every () {
+		if (hasRequiredEsnext_map_every) return esnext_map_every;
+		hasRequiredEsnext_map_every = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		// `Map.prototype.every` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  every: function every(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    return iterate(map, function (value, key) {
+		      if (!boundFunction(value, key, map)) return false;
+		    }, true) !== false;
+		  }
+		});
+		return esnext_map_every;
+	}
+
+	requireEsnext_map_every();
+
+	var esnext_map_filter = {};
+
+	var hasRequiredEsnext_map_filter;
+
+	function requireEsnext_map_filter () {
+		if (hasRequiredEsnext_map_filter) return esnext_map_filter;
+		hasRequiredEsnext_map_filter = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var MapHelpers = requireMapHelpers();
+		var iterate = requireMapIterate();
+
+		var Map = MapHelpers.Map;
+		var set = MapHelpers.set;
+
+		// `Map.prototype.filter` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  filter: function filter(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    var newMap = new Map();
+		    iterate(map, function (value, key) {
+		      if (boundFunction(value, key, map)) set(newMap, key, value);
+		    });
+		    return newMap;
+		  }
+		});
+		return esnext_map_filter;
+	}
+
+	requireEsnext_map_filter();
+
+	var esnext_map_find = {};
+
+	var hasRequiredEsnext_map_find;
+
+	function requireEsnext_map_find () {
+		if (hasRequiredEsnext_map_find) return esnext_map_find;
+		hasRequiredEsnext_map_find = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		// `Map.prototype.find` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  find: function find(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    var result = iterate(map, function (value, key) {
+		      if (boundFunction(value, key, map)) return { value: value };
+		    }, true);
+		    return result && result.value;
+		  }
+		});
+		return esnext_map_find;
+	}
+
+	requireEsnext_map_find();
+
+	var esnext_map_findKey = {};
+
+	var hasRequiredEsnext_map_findKey;
+
+	function requireEsnext_map_findKey () {
+		if (hasRequiredEsnext_map_findKey) return esnext_map_findKey;
+		hasRequiredEsnext_map_findKey = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		// `Map.prototype.findKey` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  findKey: function findKey(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    var result = iterate(map, function (value, key) {
+		      if (boundFunction(value, key, map)) return { key: key };
+		    }, true);
+		    return result && result.key;
+		  }
+		});
+		return esnext_map_findKey;
+	}
+
+	requireEsnext_map_findKey();
+
+	var esnext_map_includes = {};
+
+	var sameValueZero;
+	var hasRequiredSameValueZero;
+
+	function requireSameValueZero () {
+		if (hasRequiredSameValueZero) return sameValueZero;
+		hasRequiredSameValueZero = 1;
+		// `SameValueZero` abstract operation
+		// https://tc39.es/ecma262/#sec-samevaluezero
+		sameValueZero = function (x, y) {
+		  // eslint-disable-next-line no-self-compare -- NaN check
+		  return x === y || x !== x && y !== y;
+		};
+		return sameValueZero;
+	}
+
+	var hasRequiredEsnext_map_includes;
+
+	function requireEsnext_map_includes () {
+		if (hasRequiredEsnext_map_includes) return esnext_map_includes;
+		hasRequiredEsnext_map_includes = 1;
+		var $ = require_export();
+		var sameValueZero = requireSameValueZero();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		// `Map.prototype.includes` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  includes: function includes(searchElement) {
+		    return iterate(aMap(this), function (value) {
+		      if (sameValueZero(value, searchElement)) return true;
+		    }, true) === true;
+		  }
+		});
+		return esnext_map_includes;
+	}
+
+	requireEsnext_map_includes();
+
+	var esnext_map_keyOf = {};
+
+	var hasRequiredEsnext_map_keyOf;
+
+	function requireEsnext_map_keyOf () {
+		if (hasRequiredEsnext_map_keyOf) return esnext_map_keyOf;
+		hasRequiredEsnext_map_keyOf = 1;
+		var $ = require_export();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		// `Map.prototype.keyOf` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  keyOf: function keyOf(searchElement) {
+		    var result = iterate(aMap(this), function (value, key) {
+		      if (value === searchElement) return { key: key };
+		    }, true);
+		    return result && result.key;
+		  }
+		});
+		return esnext_map_keyOf;
+	}
+
+	requireEsnext_map_keyOf();
+
+	var esnext_map_mapKeys = {};
+
+	var hasRequiredEsnext_map_mapKeys;
+
+	function requireEsnext_map_mapKeys () {
+		if (hasRequiredEsnext_map_mapKeys) return esnext_map_mapKeys;
+		hasRequiredEsnext_map_mapKeys = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var MapHelpers = requireMapHelpers();
+		var iterate = requireMapIterate();
+
+		var Map = MapHelpers.Map;
+		var set = MapHelpers.set;
+
+		// `Map.prototype.mapKeys` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  mapKeys: function mapKeys(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    var newMap = new Map();
+		    iterate(map, function (value, key) {
+		      set(newMap, boundFunction(value, key, map), value);
+		    });
+		    return newMap;
+		  }
+		});
+		return esnext_map_mapKeys;
+	}
+
+	requireEsnext_map_mapKeys();
+
+	var esnext_map_mapValues = {};
+
+	var hasRequiredEsnext_map_mapValues;
+
+	function requireEsnext_map_mapValues () {
+		if (hasRequiredEsnext_map_mapValues) return esnext_map_mapValues;
+		hasRequiredEsnext_map_mapValues = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var MapHelpers = requireMapHelpers();
+		var iterate = requireMapIterate();
+
+		var Map = MapHelpers.Map;
+		var set = MapHelpers.set;
+
+		// `Map.prototype.mapValues` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  mapValues: function mapValues(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    var newMap = new Map();
+		    iterate(map, function (value, key) {
+		      set(newMap, key, boundFunction(value, key, map));
+		    });
+		    return newMap;
+		  }
+		});
+		return esnext_map_mapValues;
+	}
+
+	requireEsnext_map_mapValues();
+
+	var esnext_map_merge = {};
+
+	var hasRequiredEsnext_map_merge;
+
+	function requireEsnext_map_merge () {
+		if (hasRequiredEsnext_map_merge) return esnext_map_merge;
+		hasRequiredEsnext_map_merge = 1;
+		var $ = require_export();
+		var aMap = requireAMap();
+		var iterate = requireIterate();
+		var set = requireMapHelpers().set;
+
+		// `Map.prototype.merge` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, arity: 1, forced: true }, {
+		  // eslint-disable-next-line no-unused-vars -- required for `.length`
+		  merge: function merge(iterable /* ...iterables */) {
+		    var map = aMap(this);
+		    var argumentsLength = arguments.length;
+		    var i = 0;
+		    while (i < argumentsLength) {
+		      iterate(arguments[i++], function (key, value) {
+		        set(map, key, value);
+		      }, { AS_ENTRIES: true });
+		    }
+		    return map;
+		  }
+		});
+		return esnext_map_merge;
+	}
+
+	requireEsnext_map_merge();
+
+	var esnext_map_reduce = {};
+
+	var hasRequiredEsnext_map_reduce;
+
+	function requireEsnext_map_reduce () {
+		if (hasRequiredEsnext_map_reduce) return esnext_map_reduce;
+		hasRequiredEsnext_map_reduce = 1;
+		var $ = require_export();
+		var aCallable = requireACallable();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		var $TypeError = TypeError;
+
+		// `Map.prototype.reduce` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  reduce: function reduce(callbackfn /* , initialValue */) {
+		    var map = aMap(this);
+		    var noInitial = arguments.length < 2;
+		    var accumulator = noInitial ? undefined : arguments[1];
+		    aCallable(callbackfn);
+		    iterate(map, function (value, key) {
+		      if (noInitial) {
+		        noInitial = false;
+		        accumulator = value;
+		      } else {
+		        accumulator = callbackfn(accumulator, value, key, map);
+		      }
+		    });
+		    if (noInitial) throw new $TypeError('Reduce of empty map with no initial value');
+		    return accumulator;
+		  }
+		});
+		return esnext_map_reduce;
+	}
+
+	requireEsnext_map_reduce();
+
+	var esnext_map_some = {};
+
+	var hasRequiredEsnext_map_some;
+
+	function requireEsnext_map_some () {
+		if (hasRequiredEsnext_map_some) return esnext_map_some;
+		hasRequiredEsnext_map_some = 1;
+		var $ = require_export();
+		var bind = requireFunctionBindContext();
+		var aMap = requireAMap();
+		var iterate = requireMapIterate();
+
+		// `Map.prototype.some` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  some: function some(callbackfn /* , thisArg */) {
+		    var map = aMap(this);
+		    var boundFunction = bind(callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    return iterate(map, function (value, key) {
+		      if (boundFunction(value, key, map)) return true;
+		    }, true) === true;
+		  }
+		});
+		return esnext_map_some;
+	}
+
+	requireEsnext_map_some();
+
+	var esnext_map_update = {};
+
+	var hasRequiredEsnext_map_update;
+
+	function requireEsnext_map_update () {
+		if (hasRequiredEsnext_map_update) return esnext_map_update;
+		hasRequiredEsnext_map_update = 1;
+		var $ = require_export();
+		var aCallable = requireACallable();
+		var aMap = requireAMap();
+		var MapHelpers = requireMapHelpers();
+
+		var $TypeError = TypeError;
+		var get = MapHelpers.get;
+		var has = MapHelpers.has;
+		var set = MapHelpers.set;
+
+		// `Map.prototype.update` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'Map', proto: true, real: true, forced: true }, {
+		  update: function update(key, callback /* , thunk */) {
+		    var map = aMap(this);
+		    var length = arguments.length;
+		    aCallable(callback);
+		    var isPresentInMap = has(map, key);
+		    if (!isPresentInMap && length < 3) {
+		      throw new $TypeError('Updating absent value');
+		    }
+		    var value = isPresentInMap ? get(map, key) : aCallable(length > 2 ? arguments[2] : undefined)(key, map);
+		    set(map, key, callback(value, key, map));
+		    return map;
+		  }
+		});
+		return esnext_map_update;
+	}
+
+	requireEsnext_map_update();
+
 	const _logger$3 = new Logger("new-ui", "timeline");
 
 	/**
@@ -11584,19 +12127,68 @@
 
 	/**
 	 * Replaces t.co links with the urls they point to.
-	 * The new web app puts the full url in the title of the link.
+	 *
+	 * Links in the tweet text carry the full url in their title. Link cards do not,
+	 * so their urls are read from the app's Relay store, which holds the url
+	 * entities of the loaded tweets. No requests are made.
 	 * @option expandTcoShortlinks
 	 */
 	function initializeNewUiTcoExpansion() {
 	  if (!Settings.get("expandTcoShortlinks")) return;
+	  const urls = new Map();
+	  let lastRead = 0;
 	  keepAlive(() => {
-	    document.querySelectorAll("a[href^=\"https://t.co/\"][title^=\"http\"]").forEach(anchor => {
-	      const url = anchor.title;
-	      if (!/^https?:\/\//.test(url)) return;
-	      _logger$3.debug("expanded", anchor.getAttribute("href"), "to", url);
+	    const anchors = document.querySelectorAll("a[href^=\"https://t.co/\"]");
+	    if (!anchors.length) return;
+	    for (const anchor of Array.from(anchors)) {
+	      const tcoUrl = anchor.getAttribute("href").split("?")[0];
+	      let url = /^https?:\/\//.test(anchor.title) ? anchor.title : urls.get(tcoUrl);
+
+	      // read the store again for links of newly loaded tweets, at most once a second
+	      if (!url && Date.now() - lastRead > 1000) {
+	        lastRead = Date.now();
+	        readUrlEntities(anchor, urls);
+	        url = urls.get(tcoUrl);
+	      }
+	      if (!url) continue;
+	      _logger$3.debug("expanded", tcoUrl, "to", url);
 	      anchor.setAttribute("href", url);
-	    });
+	    }
 	  });
+	}
+	let _relayEnvironment = null;
+
+	/**
+	 * Collects the url entities (t.co url → full url) from the app's Relay store.
+	 * @param element any element rendered by the app, used to find the store
+	 * @param urls the map to fill
+	 */
+	function readUrlEntities(element, urls) {
+	  try {
+	    if (!_relayEnvironment) {
+	      const el = pageView(element);
+	      const fiberKey = Object.keys(el).find(k => k.startsWith("__reactFiber$"));
+	      let fiber = fiberKey ? el[fiberKey] : null;
+	      while (fiber && !_relayEnvironment) {
+	        var _fiber$memoizedProps;
+	        const value = (_fiber$memoizedProps = fiber.memoizedProps) === null || _fiber$memoizedProps === void 0 ? void 0 : _fiber$memoizedProps.value;
+	        if (value && typeof value == "object" && typeof value.getEnvironmentForActor == "function") _relayEnvironment = value.environment;
+	        fiber = fiber.return;
+	      }
+	      if (!_relayEnvironment) {
+	        _logger$3.debug("relay environment not found");
+	        return;
+	      }
+	    }
+	    const source = _relayEnvironment.getStore().getSource();
+	    for (const id of Array.from(source.getRecordIDs())) {
+	      if (!id.includes(":url_entities:")) continue;
+	      const record = source.get(id);
+	      if (record !== null && record !== void 0 && record.url && record !== null && record !== void 0 && record.expanded_url) urls.set(String(record.url), String(record.expanded_url));
+	    }
+	  } catch (e) {
+	    _logger$3.error("couldn't read the url entities", e);
+	  }
 	}
 
 	/**
