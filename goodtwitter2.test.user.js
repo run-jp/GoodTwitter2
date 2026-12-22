@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.6-test.14
+// @version       1.0.0-beta.6-run.6-test.15
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -10004,12 +10004,20 @@
 	 * If the there isn't enough screen space available, they get added to the one on the right.
 	 */
 	function addSidebarElements() {
-	  let insertAt = isSet(getSidebarType(), ESidebar.Left) ? ".gt2-left-sidebar" : ".gt2-right-sidebar";
-	  waitForElements(insertAt, sidebar => {
-	    if (sidebar.querySelector(".gt2-dashboard-profile")) return;
+	  // the side depends on the window width at the time the sidebar appears,
+	  // not at startup (the window may have been resized since)
+	  waitForElements(".gt2-left-sidebar, .gt2-right-sidebar", sidebar => {
+	    const side = isSet(getSidebarType(), ESidebar.Left) ? "left" : "right";
+	    if (!sidebar.matches(".gt2-".concat(side, "-sidebar")) || sidebar.querySelector(".gt2-dashboard-profile")) return;
+
+	    // the elements are still in the other sidebar
+	    if (document.querySelector(".gt2-dashboard-profile")) {
+	      moveSidebarElements(side);
+	      return;
+	    }
 	    sidebar.replaceChildren();
 	    sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n            ".concat(getUpdateNoticeHtml$1(), "\n            ").concat(getDashboardProfileHtml(), "\n            ").concat(getLegacyProfileInfoHtml()));
-	    _logger$a.debug("added static elements to", insertAt);
+	    _logger$a.debug("added static elements to the ".concat(side, " sidebar"));
 	    addClickHandlersToDashboardProfile();
 	  }, {
 	    waitOnce: false
