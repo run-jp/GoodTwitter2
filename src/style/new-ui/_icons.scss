@@ -1,0 +1,69 @@
+@use "sass:string";
+
+// Old Twitter icons (Rosetta icon font, @font-face in common/fonts) for the new UI.
+//
+// Engagement buttons: [data-engagement-action=X] button > span.x-engagement-pill > svg + count.
+// When pressed (liked), the svg can be wrapped in a span (span.group/like-icon).
+// X uses the pill's ::before for the hover circle, so the icon is the ::after, moved to the front.
+@mixin rosetta-icon($glyph, $size) {
+    > :is(svg, :has(svg)) {
+        display: none !important;
+    }
+
+    &::after {
+        content: string.unquote("\"\\#{$glyph}\"");
+        order: -1;
+        display: block;
+        flex-shrink: 0;
+        width: 19px;
+        height: 19px;
+        font-family: Rosetta;
+        font-size: $size;
+        line-height: 19px;
+        text-align: center;
+    }
+}
+
+$pill: "button > span.x-engagement-pill";
+
+// @option favoriteLikes
+html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button {
+    > span {
+        @include rosetta-icon("f147", 19px);
+
+        &::before {
+            background-color: rgba(var(--color-raw-yellow), .1) !important;
+        }
+    }
+
+    &:is(:hover, [aria-pressed=true]) > span {
+        &::after {
+            color: var(--color-yellow);
+        }
+
+        > span,
+        > span * {
+            color: var(--color-yellow) !important;
+        }
+    }
+}
+
+// @option rosettaIcons
+html.gt2-new-ui body.gt2-opt-rosetta-icons {
+    &:not(.gt2-opt-favorite-likes) [data-engagement-action=like] #{$pill} {
+        @include rosetta-icon("f148", 19px);
+    }
+
+    [data-engagement-action=reply] #{$pill} {
+        @include rosetta-icon("f151", 16.5px);
+    }
+
+    [data-engagement-action=retweet] #{$pill} {
+        @include rosetta-icon("f152", 16.5px);
+    }
+
+    // "more" (caret) buttons of posts and trends
+    :is(article, aside) button > span.x-button-slot:has(> svg > use[href="#icon-more-dots-hor"]) {
+        @include rosetta-icon("f196", 16.5px);
+    }
+}
