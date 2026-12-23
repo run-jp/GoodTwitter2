@@ -9,6 +9,7 @@ import { initializeNewUiLatestTweets, initializeNewUiTcoExpansion } from "./time
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
 import { initializeNewUiColors } from "./colors"
+import { initializeNewUiFont } from "./fonts"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
 import { addUiIndicatorToFooter } from "../util/ui-indicator"
@@ -59,6 +60,7 @@ export function initializeNewUi(): void {
     })
 
     initializeNewUiColors()
+    initializeNewUiFont()
     initializeNewUiLocation()
     initializeNewUiNavbar()
     initializeNewUiSidebar()

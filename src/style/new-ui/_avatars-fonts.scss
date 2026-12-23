@@ -1,0 +1,27 @@
+// @option squareAvatars (new UI): X's avatars are div.x-avatar (rounded-full), on the
+// timeline, profile pages, hover cards and dialogs alike. Squares (10%) for business
+// accounts are kept as they are.
+html.gt2-new-ui body.gt2-opt-square-avatars {
+    .x-avatar {
+        border-radius: var(--square-avatars-border-radius) !important;
+    }
+
+    // the button around the avatar draws X's focus/hover ring
+    :is(a, button, span, div):has(> .x-avatar) {
+        border-radius: var(--square-avatars-border-radius) !important;
+    }
+
+    // GT2 profile card
+    .gt2-dashboard-profile .gt2-avatar img {
+        border-radius: calc(var(--square-avatars-border-radius) * 1.15) !important;
+    }
+}
+
+// @option fontOverride (new UI): X sets its font stack on <html> and everything inherits it.
+// --font-family-override is set on <html> by new-ui/fonts.ts.
+html.gt2-new-ui body.gt2-opt-font-override {
+    &,
+    .font-chirp {
+        font-family: var(--font-family-override), var(--font-family-default) !important;
+    }
+}
