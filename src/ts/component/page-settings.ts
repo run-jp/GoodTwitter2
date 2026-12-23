@@ -59,6 +59,7 @@ export function addSettingsMenuEntry(): void {
 const NEW_UI_SETTINGS: SettingsKey[] = [
     "forceLatest",
     "hideFollowSuggestions",
+    "hideGrokChatButtons",
     "hideTrends",
     "leftTrends",
     "colorOverride",

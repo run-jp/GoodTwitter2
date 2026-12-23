@@ -189,4 +189,10 @@ html.gt2-new-ui {
     .gt2-left-sidebar .font-medium.text-primary:not(h1, h2) {
         font-weight: 700 !important;
     }
+
+    // @option hideGrokChatButtons
+    // the Grok and chat launchers at the bottom right; a window opened from elsewhere stays visible
+    body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed] {
+        display: none !important;
+    }
 }
