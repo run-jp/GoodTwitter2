@@ -1,0 +1,38 @@
+// @option favoriteLikes (new UI): the like button shows the old star (Rosetta icon font)
+// Button: [data-engagement-action=like] > button[aria-pressed] > span.x-engagement-pill > svg + count.
+// When liked, the svg is wrapped in span.group/like-icon (and X's count gets its own pink color).
+// X uses the pill's ::before for the hover circle, so the star is the ::after, moved to the front.
+html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button {
+    > span {
+        > :is(svg, :has(svg)) {
+            display: none !important;
+        }
+
+        &::after {
+            content: "\f147";
+            order: -1;
+            display: block;
+            width: 19px;
+            height: 19px;
+            font-family: Rosetta;
+            font-size: 19px;
+            line-height: 19px;
+            text-align: center;
+        }
+
+        &::before {
+            background-color: rgba(var(--color-raw-yellow), .1) !important;
+        }
+    }
+
+    &:is(:hover, [aria-pressed=true]) > span {
+        &::after {
+            color: var(--color-yellow);
+        }
+
+        > span,
+        > span * {
+            color: var(--color-yellow) !important;
+        }
+    }
+}

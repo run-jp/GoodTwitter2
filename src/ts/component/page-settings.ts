@@ -60,6 +60,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "forceLatest",
     "hideFollowSuggestions",
     "hideGrokChatButtons",
+    "favoriteLikes",
     "hideTrends",
     "leftTrends",
     "colorOverride",
