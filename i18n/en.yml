@@ -76,8 +76,8 @@ settings:
     hideTweetAnalytics: Hide public analytics for tweets
     hideMoreTweets: Hide “More Tweets” section on tweet page
     hideMoreTweetsDesc: These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space.
-    highlightLinkCards: Highlight link cards
-    highlightLinkCardsDesc: Adds a colored border to link cards (images that open an external site) and shows where they lead below them, so they are easy to tell apart from photos.
+    highlightLinkCards: Highlight external link images
+    highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.
 
   sidebars:
     stickySidebars: Sticky sidebars

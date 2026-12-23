@@ -76,8 +76,8 @@ settings:
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
     hideMoreTweetsDesc: These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space. # TODO translation missing!
-    highlightLinkCards: Highlight link cards # TODO translation missing!
-    highlightLinkCardsDesc: Adds a colored border to link cards (images that open an external site) and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
+    highlightLinkCards: Highlight external link images # TODO translation missing!
+    highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
     stickySidebars: Фіксовані бокові панелі

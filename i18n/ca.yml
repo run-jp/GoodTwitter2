@@ -73,8 +73,8 @@ settings:
     hideTweetAnalytics: Amaga les estadístiques públiques dels tuits
     hideMoreTweets: Amaga la secció “Més tuits” a les pàgines del tuits
     hideMoreTweetsDesc: Aquests tuits adicionals no tenen res a veure amb el tuit actual i solament mostren tuits en tendència per omplir espai buit.
-    highlightLinkCards: Highlight link cards # TODO translation missing!
-    highlightLinkCardsDesc: Adds a colored border to link cards (images that open an external site) and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
+    highlightLinkCards: Highlight external link images # TODO translation missing!
+    highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
     stickySidebars: Barres laterals enganxoses

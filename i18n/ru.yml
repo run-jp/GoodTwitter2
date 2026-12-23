@@ -73,8 +73,8 @@ settings:
     hideTweetAnalytics: Скрыть публичную аналитику твитов
     hideMoreTweets: Скрыть секцию «Больше твитов» на страницах твитов
     hideMoreTweetsDesc: Эти дополнительные твиты не имеют отношения к текущему твиту, а просто показывают популярные в данный момент твиты чтобы заполнить потенциально пустое место.
-    highlightLinkCards: Highlight link cards # TODO translation missing!
-    highlightLinkCardsDesc: Adds a colored border to link cards (images that open an external site) and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
+    highlightLinkCards: Highlight external link images # TODO translation missing!
+    highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
     stickySidebars: Фиксированные боковые панели
