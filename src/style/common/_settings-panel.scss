@@ -153,6 +153,8 @@
             display: block;
             font-size: incr(13px);
             padding-top: 10px;
+            // descriptions may have line breaks
+            white-space: pre-line;
         }
 
         &:last-child {
