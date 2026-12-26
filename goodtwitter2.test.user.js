@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.22.02-test.011
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.001
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -8819,7 +8819,7 @@
 
 	requireEsnext_iterator_find();
 
-	const _logger$p = new Logger("util");
+	const _logger$q = new Logger("util");
 
 	/**
 	 * Checks if the current user is logged in.
@@ -8846,20 +8846,20 @@
 	 */
 	function getLocalizedString(key) {
 	  if (!i18n) {
-	    _logger$p.error("error getting i18n data.");
+	    _logger$q.error("error getting i18n data.");
 	    return key;
 	  }
 	  let lang = getLanguage();
 	  if (!Object.keys(i18n).includes(lang)) {
-	    _logger$p.warn("the language file for ".concat(lang, " does not exist yet. falling back to english."));
+	    _logger$q.warn("the language file for ".concat(lang, " does not exist yet. falling back to english."));
 	    lang = "en";
 	  }
 	  if (!Object.keys(i18n[lang]).includes(key)) {
 	    if (!hasLocalizedString(key)) {
-	      _logger$p.error("the string \"".concat(key, "\" does not exist."));
+	      _logger$q.error("the string \"".concat(key, "\" does not exist."));
 	      return null;
 	    }
-	    _logger$p.warn("the language file for ".concat(lang, " does not contain a translation for the string \"").concat(key, "\". falling back to english."));
+	    _logger$q.warn("the language file for ".concat(lang, " does not contain a translation for the string \"").concat(key, "\". falling back to english."));
 	    lang = "en";
 	  }
 	  return i18n[lang][key];
@@ -8993,7 +8993,7 @@
 	      }
 	    }
 	  } catch (e) {
-	    _logger$p.error(e);
+	    _logger$q.error(e);
 	  }
 	  if (user) {
 	    window.userInfo = {
@@ -9008,9 +9008,9 @@
 	        following: user.friends_count
 	      }
 	    };
-	    _logger$p.info("got user info", window.userInfo);
+	    _logger$q.info("got user info", window.userInfo);
 	  } else {
-	    _logger$p.error("match of __INITIAL_STATE__ unsuccessful, falling back to default values");
+	    _logger$q.error("match of __INITIAL_STATE__ unsuccessful, falling back to default values");
 	    window.userInfo = {
 	      bannerUrl: "",
 	      avatarUrl: DEFAULT_AVATAR_URL,
@@ -9081,7 +9081,7 @@
 	  let notices = GM_getValue(GM_KEYS.DISMISSED_SIDEBAR_NOTICES, []);
 	  notices.push(key);
 	  GM_setValue(GM_KEYS.DISMISSED_SIDEBAR_NOTICES, notices);
-	  _logger$p.debug("dismissed sidebar notice with key: ", key);
+	  _logger$q.debug("dismissed sidebar notice with key: ", key);
 	}
 
 	/**
@@ -9094,20 +9094,20 @@
 	  if (!tcoUrl.includes("//t.co/")) return;
 	  const url = urls.find(e => e.url == tcoUrl);
 	  if (!url) {
-	    _logger$p.error("expandTcoShortlinks: error getting url object", anchor, tcoUrl);
+	    _logger$q.error("expandTcoShortlinks: error getting url object", anchor, tcoUrl);
 	    return;
 	  }
 	  if (!url.expanded_url) {
-	    _logger$p.error("expandTcoShortlinks: url object has no expanded_url", anchor, url);
+	    _logger$q.error("expandTcoShortlinks: url object has no expanded_url", anchor, url);
 	    return;
 	  }
 	  anchor.setAttribute("href", url.expanded_url);
-	  _logger$p.debug("expanded", tcoUrl, "to", url.expanded_url);
+	  _logger$q.debug("expanded", tcoUrl, "to", url.expanded_url);
 	}
 	function getSvgSelector(svg) {
 	  const match = svg.match(/(d="[^"]+")/);
 	  if (!match) {
-	    _logger$p.error("Error extracting svg selector from svg:", svg);
+	    _logger$q.error("Error extracting svg selector from svg:", svg);
 	    return ".gt2-matches-nothing";
 	  }
 	  return "[".concat(match[1], "]");
@@ -9127,7 +9127,7 @@
 	  return /-test\.\d+$/.test(version) ? "".concat(repo, "/releases") : "".concat(repo, "/releases/tag/v").concat(version);
 	}
 
-	const _logger$o = new Logger("component", "link-cards");
+	const _logger$p = new Logger("component", "link-cards");
 
 	/**
 	 * Makes link cards (images that open an external site) easy to tell apart from photos.
@@ -9200,7 +9200,7 @@
 	  const text = getLocalizedString("linkCardDestination").replace("$domain$", host);
 	  if (label.textContent != text) {
 	    label.textContent = text;
-	    _logger$o.debug("link card destination:", host);
+	    _logger$p.debug("link card destination:", host);
 	  }
 	  if (!from.hasAttribute("data-gt2-link-card-destination")) from.setAttribute("data-gt2-link-card-destination", "");
 	  // the new UI colors the text with an !important rule in a cascade layer, which beats our stylesheet
@@ -9907,7 +9907,7 @@
 
 	requireEs_json_stringify();
 
-	const _logger$n = new Logger("react-util");
+	const _logger$o = new Logger("react-util");
 
 	/**
 	 * Gets the page's view of an object.
@@ -9921,10 +9921,19 @@
 	  // @ts-ignore
 	  return (_object$wrappedJSObje = object === null || object === void 0 ? void 0 : object.wrappedJSObject) !== null && _object$wrappedJSObje !== void 0 ? _object$wrappedJSObje : object;
 	}
+
+	/**
+	 * Gets React's internal node of an element (null as long as it is not hydrated).
+	 */
+	function getFiber(element) {
+	  const el = pageView(element);
+	  const key = Object.keys(el).find(k => k.startsWith("__reactFiber$"));
+	  return key ? el[key] : null;
+	}
 	function reactPropExists(element, propName) {
 	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
-	  if (!key) _logger$n.error("Element has no react props: ", element);
+	  if (!key) _logger$o.error("Element has no react props: ", element);
 	  const reactProps = element[key];
 	  return _getReactPropByName(reactProps, propName)[0];
 	}
@@ -9961,12 +9970,12 @@
 	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
 	  if (!key) {
-	    if (!quiet) _logger$n.error("Element has no react props: ", element);
+	    if (!quiet) _logger$o.error("Element has no react props: ", element);
 	    return null;
 	  }
 	  const root = getRootFiber();
 	  if (!root) {
-	    if (!quiet) _logger$n.error("couldn't find the react root");
+	    if (!quiet) _logger$o.error("couldn't find the react root");
 	    return null;
 	  }
 	  let result = [false, null];
@@ -9976,7 +9985,7 @@
 	    result = _getReactPropByName(component.props || [], propName);
 	    if (result[0]) break;
 	  }
-	  if (!result[0] && !quiet) _logger$n.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
+	  if (!result[0] && !quiet) _logger$o.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
 	  return toScriptData(result[1]);
 	}
 
@@ -9993,7 +10002,7 @@
 	  try {
 	    return JSON.parse(JSON.stringify(data));
 	  } catch (e) {
-	    _logger$n.warn("couldn't copy page data", e);
+	    _logger$o.warn("couldn't copy page data", e);
 	    return data;
 	  }
 	}
@@ -10003,13 +10012,13 @@
 	  const root = document.querySelector("#react-root");
 	  const component = (_getRootFiber = getRootFiber()) === null || _getRootFiber === void 0 ? void 0 : _getRootFiber.child;
 	  if (!component) {
-	    if (!quiet) _logger$n.error("Error getting react prop \"".concat(propName, "\": couldn't find the react root"));
+	    if (!quiet) _logger$o.error("Error getting react prop \"".concat(propName, "\": couldn't find the react root"));
 	    return null;
 	  }
 	  let result = [false, null];
 	  result = _getReactPropByName(component.pendingProps, propName);
 	  if (!result[0]) result = _getReactPropByName(component.props || [], propName);
-	  if (!result[0] && !quiet) _logger$n.error("Error getting react prop \"".concat(propName, "\" from element:"), root, component);
+	  if (!result[0] && !quiet) _logger$o.error("Error getting react prop \"".concat(propName, "\" from element:"), root, component);
 	  return result[1];
 	}
 	function _getReactPropByName(reactProps, propName) {
@@ -10028,7 +10037,7 @@
 	  return emptyResult;
 	}
 
-	const _logger$m = new Logger("tweet");
+	const _logger$n = new Logger("tweet");
 
 	/**
 	 * Gets the tweet id of a given tweet article element.
@@ -10039,13 +10048,13 @@
 	  if (document.body.dataset.pageType == "tweet") return location.pathname.replace(/.*\/status\/(\d+)/, "$1");
 
 	  // error
-	  _logger$m.error("Not on a tweet page");
+	  _logger$n.error("Not on a tweet page");
 	  return null;
 	}
 	function getTweetData(element) {
 	  var tweet = getReactPropByName(element, "tweet");
 	  if (tweet) return tweet;
-	  _logger$m.error("Error getting tweet data from react props for element: ", element);
+	  _logger$n.error("Error getting tweet data from react props for element: ", element);
 	  return null;
 	}
 
@@ -10058,7 +10067,7 @@
 	    var _element$parentElemen;
 	    const tweet = getTweetData(element.closest("[data-testid=tweet]"));
 	    if (!(tweet !== null && tweet !== void 0 && tweet.source)) {
-	      _logger$m.warn("tweet with id ".concat(tweetId, " has no source label."));
+	      _logger$n.warn("tweet with id ".concat(tweetId, " has no source label."));
 	      return;
 	    }
 	    (_element$parentElemen = element.parentElement) === null || _element$parentElemen === void 0 || _element$parentElemen.insertAdjacentHTML("afterend", /*html*/"\n            <span class=\"gt2-tweet-source\">".concat(tweet.source, "</span>"));
@@ -10072,7 +10081,7 @@
 	  let moreTweetsLocalized = getLocalizedString("moreTweets").trim();
 	  waitForElements("[data-testid=cellInnerDiv] h2 span", header => {
 	    if (header.innerText.match(moreTweetsLocalized)) {
-	      _logger$m.debug("found more tweets header, adding label");
+	      _logger$n.debug("found more tweets header, adding label");
 	      header.closest("[data-testid=cellInnerDiv]").classList.add("gt2-timeline-elem-more-tweets-header");
 	    }
 	  });
@@ -10084,7 +10093,7 @@
 	function scrollTweetUp(amount) {
 	  waitForElements("[data-testid=tweet][tabindex=\"-1\"] > :nth-child(1)", () => {
 	    window.scroll(0, window.scrollY - amount);
-	    _logger$m.debug("scrolled up ".concat(amount, "px to make up for the added navbar height"));
+	    _logger$n.debug("scrolled up ".concat(amount, "px to make up for the added navbar height"));
 	  });
 	}
 
@@ -10092,7 +10101,7 @@
 
 	var NotificationAddSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M22 5v2h-3v3h-2V7h-3V5h3V2h2v3h3zm-.86 13h-4.241c-.464 2.281-2.482 4-4.899 4s-4.435-1.719-4.899-4H2.87L4 9.05C4.51 5.02 7.93 2 12 2v2C8.94 4 6.36 6.27 5.98 9.3L5.13 16h13.73l-.38-3h2.02l.64 5zm-6.323 0H9.183c.412 1.164 1.51 2 2.817 2s2.405-.836 2.817-2z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$l = new Logger("style");
+	const _logger$m = new Logger("style");
 
 	/**
 	 * Entry function for all style adjustments.
@@ -10104,11 +10113,11 @@
 	    // X now renders the post button near-black/white (e.g. 15, 20, 25): keep the default blue for grayish colors
 	    let [r, g, b, a] = bgColor.replace(/rgba\((.*)\)/, "$1").split(",").map(v => parseFloat(v));
 	    if (Math.max(r, g, b) - Math.min(r, g, b) < 40 || a === 0) {
-	      _logger$l.debug("ignored neutral accent color \"".concat(bgColor, "\""));
+	      _logger$m.debug("ignored neutral accent color \"".concat(bgColor, "\""));
 	      return;
 	    }
 	    document.documentElement.style.setProperty("--color-raw-accent-normal", bgColor);
-	    _logger$l.debug("set --color-raw-accent-normal to \"".concat(bgColor, "\""));
+	    _logger$m.debug("set --color-raw-accent-normal to \"".concat(bgColor, "\""));
 	  }, {
 	    waitOnce: false
 	  });
@@ -10119,7 +10128,7 @@
 	    let fontSizeCurrent = document.documentElement.style.getPropertyValue("--font-size");
 	    if (fontSize != fontSizeCurrent) {
 	      document.documentElement.style.setProperty("--font-size", fontSize);
-	      _logger$l.debug("set --font-size to \"".concat(fontSize, "\""));
+	      _logger$m.debug("set --font-size to \"".concat(fontSize, "\""));
 	    }
 	  });
 
@@ -10144,25 +10153,25 @@
 	  // scrollbar width
 	  let scrollbarWidth = getScrollbarWidth();
 	  document.documentElement.style.setProperty("--scrollbar-width", "".concat(scrollbarWidth, "px"));
-	  _logger$l.debug("set --scrollbar-width to \"".concat(scrollbarWidth, "px\""));
+	  _logger$m.debug("set --scrollbar-width to \"".concat(scrollbarWidth, "px\""));
 
 	  // @option fontOverride
 	  if (Settings.get("fontOverride")) {
 	    let fontOverride = Settings.get("fontOverrideValue");
 	    document.documentElement.style.setProperty("--font-family-override", fontOverride);
-	    _logger$l.debug("set --font-family-override to \"".concat(fontOverride, "\""));
+	    _logger$m.debug("set --font-family-override to \"".concat(fontOverride, "\""));
 	  }
 
 	  // @option colorOverride
 	  if (Settings.get("colorOverride")) {
 	    let colorOverride = Settings.get("colorOverrideValue");
 	    document.documentElement.style.setProperty("--color-raw-accent-override", colorOverride);
-	    _logger$l.debug("set --color-raw-accent-override to \"".concat(colorOverride, "\""));
+	    _logger$m.debug("set --color-raw-accent-override to \"".concat(colorOverride, "\""));
 	  }
 
 	  // add stylesheet
 	  GM_addStyle(GM_getResourceText(RESOURCE.CSS)).classList.add("gt2-style");
-	  _logger$l.debug("added stylesheet");
+	  _logger$m.debug("added stylesheet");
 
 	  // additional rules
 	  setAdditionalStyleRules();
@@ -10259,7 +10268,7 @@
 	          return p + (m.sensitive_media_warning[c] ? Math.pow(2, i) : 0);
 	        }, 0);
 	      }).reduce((p, c) => p | c);
-	      _logger$l.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
+	      _logger$m.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
 	      if ((score & opt) == score) {
 	        tweetArticle.setAttribute("data-gt2-show-media", "1");
 	      }
@@ -10327,7 +10336,7 @@
 	  });
 	}
 
-	const _logger$k = new Logger("request");
+	const _logger$l = new Logger("request");
 
 	/**
 	 * Gets the default request headers.
@@ -10355,7 +10364,7 @@
 	 */
 	function getTweetTranslation(tweetId, callback) {
 	  if (typeof tweetId != "string" || tweetId == "") {
-	    _logger$k.error("getTweetTranslation: given tweetId \"".concat(tweetId, "\" is invalid."));
+	    _logger$l.error("getTweetTranslation: given tweetId \"".concat(tweetId, "\" is invalid."));
 	    return;
 	  }
 	  GM_xmlhttpRequest({
@@ -10375,12 +10384,12 @@
 	      if (res.status == 200) {
 	        callback(JSON.parse(res.response));
 	      } else {
-	        _logger$k.error("Error occurred while translating.", res);
+	        _logger$l.error("Error occurred while translating.", res);
 	        callback(null);
 	      }
 	    },
 	    onerror: function onerror(res) {
-	      _logger$k.error("Error occurred while translating.", res);
+	      _logger$l.error("Error occurred while translating.", res);
 	      callback(null);
 	    }
 	  });
@@ -10393,12 +10402,12 @@
 	 */
 	function getProfileTranslation(userId, callback) {
 	  {
-	    _logger$k.error("getProfileTranslation: given userId \"".concat(userId, "\" is invalid."));
+	    _logger$l.error("getProfileTranslation: given userId \"".concat(userId, "\" is invalid."));
 	    return;
 	  }
 	}
 
-	const _logger$j = new Logger("location.page");
+	const _logger$k = new Logger("location.page");
 
 	/**
 	 * Checks if the current location is in a given path object.
@@ -10454,7 +10463,7 @@
 	    richHistory = getRootReactPropByName("history", true);
 	  } catch (e) {
 	    // the react root can't be read (newer react version, or the userscript sandbox hides it)
-	    _logger$j.debug("couldn't get the react history, falling back to popstate", e);
+	    _logger$k.debug("couldn't get the react history, falling back to popstate", e);
 	  }
 	  if (richHistory) {
 	    try {
@@ -10463,7 +10472,7 @@
 	      });
 	      return;
 	    } catch (e) {
-	      _logger$j.debug("react history push failed, falling back to popstate", e);
+	      _logger$k.debug("react history push failed, falling back to popstate", e);
 	    }
 	  }
 
@@ -10483,12 +10492,12 @@
 	function addLinkClickHandler(element, url) {
 	  if (!url) {
 	    if (element.nodeName != "A") {
-	      _logger$j.error("Cannot add link handler to an element without a provided link", element);
+	      _logger$k.error("Cannot add link handler to an element without a provided link", element);
 	      return;
 	    }
 	    url = element.getAttribute("href");
 	  }
-	  _logger$j.debug("adding click handler to element", element);
+	  _logger$k.debug("adding click handler to element", element);
 	  element.addEventListener("click", event => {
 	    // let the browser handle new tab/window clicks
 	    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
@@ -10497,7 +10506,7 @@
 	  });
 	}
 
-	const _logger$i = new Logger("component", "translation");
+	const _logger$j = new Logger("component", "translation");
 
 	/**
 	 * Entry function for the inline translation component.
@@ -10532,7 +10541,7 @@
 	    let tweetLang = e.getAttribute("lang");
 	    if (tweetLang != getLanguage() && tweetLang != "und") {
 	      e.insertAdjacentHTML("afterend", /*html*/"\n                <div class=\"gt2-translate-tweet\">\n                    ".concat(getLocalizedString("translateTweet"), "\n                </div>"));
-	      _logger$i.debug("added translate button to element: ", e);
+	      _logger$j.debug("added translate button to element: ", e);
 	    }
 	  }, {
 	    waitOnce: false
@@ -10553,7 +10562,7 @@
 	  while ((prev = prev.previousElementSibling) != null) {
 	    if (prev.matches(".gt2-translate-tweet, [role=button]")) prev.classList.remove("gt2-hidden");
 	  }
-	  _logger$i.debug("translation hidden", target);
+	  _logger$j.debug("translation hidden", target);
 	}
 
 	/**
@@ -10570,7 +10579,7 @@
 	  if (target.parentElement.querySelector(".gt2-translated-tweet")) {
 	    target.classList.add("gt2-hidden");
 	    target.parentElement.querySelectorAll(".gt2-translated-tweet, .gt2-translated-tweet-info").forEach(e => e.classList.remove("gt2-hidden"));
-	    _logger$i.debug("translation shown", target);
+	    _logger$j.debug("translation shown", target);
 	    return;
 	  }
 	  let isQuotedTweet = (target === null || target === void 0 || (_target$closest = target.closest("div[aria-labelledby]")) === null || _target$closest === void 0 ? void 0 : _target$closest.closest("article[data-testid=tweet]")) != null;
@@ -10579,13 +10588,13 @@
 
 	  // quoted tweet
 	  if (isQuotedTweet) {
-	    _logger$i.debug("translating quoted tweet...");
+	    _logger$j.debug("translating quoted tweet...");
 	    getTweetTranslation(tweet.quoted_status.id_str, response => onTweetTranslationRequest(target, tweet.quoted_status.lang, response));
 	  }
 
 	  // normal tweet
 	  else {
-	    _logger$i.debug("translating normal tweet...");
+	    _logger$j.debug("translating normal tweet...");
 	    getTweetTranslation(tweet.id_str, response => onTweetTranslationRequest(target, tweet.lang, response));
 	  }
 	}
@@ -10598,7 +10607,7 @@
 	 */
 	function onTweetTranslationRequest(target, sourceLanguage, response) {
 	  var _response$result;
-	  _logger$i.debug("got translation response", response);
+	  _logger$j.debug("got translation response", response);
 	  let html = response !== null && response !== void 0 && (_response$result = response.result) !== null && _response$result !== void 0 && _response$result.text ? getTranslationHtml({
 	    translation: response.result.text,
 	    entities: response.result.entities,
@@ -10631,8 +10640,8 @@
 	  let target = event.target;
 	  if (!target.matches(".gt2-translate-profile")) return;
 	  event.preventDefault();
-	  _logger$i.debug("translating profile...");
-	  _logger$i.error("NOT IMPLEMENTED");
+	  _logger$j.debug("translating profile...");
+	  _logger$j.error("NOT IMPLEMENTED");
 	  let userId;
 	  getProfileTranslation(userId);
 	}
@@ -10645,10 +10654,10 @@
 	function getTranslationHtml(translation) {
 	  let tl = translation.translation;
 	  if (translation.entities) {
-	    _logger$i.debug("adding entities to translation...");
+	    _logger$j.debug("adding entities to translation...");
 	    tl = tl.populateWithEntities(translation.entities);
 	  }
-	  _logger$i.debug("replacing emojis...");
+	  _logger$j.debug("replacing emojis...");
 	  tl = tl.replaceEmojis();
 	  let info = getLocalizedReplaceableString("translatedTweetInfo", {
 	    lang: translation.localizedSourceLanguage,
@@ -10734,13 +10743,13 @@
 
 	var BirdSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.803.162-1.227.162-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$h = new Logger("component", "navbar");
+	const _logger$i = new Logger("component", "navbar");
 
 	/**
 	 * Entry function for adding the navbar component.
 	 */
 	function initializeNavbar() {
-	  _logger$h.debug("initializing navbar");
+	  _logger$i.debug("initializing navbar");
 	  addNavbar();
 	  addSearch();
 	}
@@ -10749,12 +10758,12 @@
 	 * Adds the navbar to the page.
 	 */
 	function addNavbar() {
-	  _logger$h.debug("waiting for header to appear");
+	  _logger$i.debug("waiting for header to appear");
 	  waitForElements("nav > [data-testid]", () => {
 	    if (document.querySelector(".gt2-nav")) return;
 	    let loggedIn = isLoggedIn();
 	    document.querySelector("main").insertAdjacentHTML("beforebegin", /*html*/"\n        <nav class=\"gt2-nav\">\n          <div class=\"gt2-nav-left\"></div>\n          <div class=\"gt2-nav-center\">\n            <a class=\"gt2-nav-bird\" href=\"".concat(loggedIn ? "/home" : "/", "\"></a>\n          </div>\n          <div class=\"gt2-nav-right\">\n            <div class=\"gt2-search\"></div>\n            ").concat(loggedIn ? "\n            <div class=\"gt2-toggle-navbar-dropdown\">\n              <img src=\"".concat(getCurrentUserInfo().avatarUrl, "\" />\n            </div>\n            <div class=\"gt2-compose\">").concat(getLocalizedString("composeNewTweet"), "</div>") : "", "\n          </div>\n        </nav>\n        <div class=\"gt2-search-overflow-hider\"></div>"));
-	    _logger$h.debug("added navbar");
+	    _logger$i.debug("added navbar");
 	    let navbarElementsToAdd = [];
 
 	    // home, notifications, messages (and explore on smaller screens)
@@ -10823,7 +10832,7 @@
 	  let elem = document.querySelector(".gt2-nav a[href^='/".concat(location.pathname.split("/")[1], "']"));
 	  if (elem) {
 	    elem.classList.add("active");
-	    _logger$h.debug("highlighted location on navbar element:", elem);
+	    _logger$i.debug("highlighted location on navbar element:", elem);
 	  }
 	}
 
@@ -10835,7 +10844,7 @@
 	function addOrUpdateNavbarElement(selector, localizedString) {
 	  let origElem = document.querySelector("header ".concat(selector));
 	  if (!origElem) {
-	    _logger$h.error("Error finding navbar element with selector \"".concat(selector, "\""));
+	    _logger$i.error("Error finding navbar element with selector \"".concat(selector, "\""));
 	    return;
 	  }
 	  let mockElem = document.querySelector(".gt2-nav ".concat(selector));
@@ -10843,7 +10852,7 @@
 	  // mock element does not exist
 	  if (!mockElem) {
 	    document.querySelector(".gt2-nav-left").insertAdjacentHTML("beforeend", origElem.outerHTML);
-	    _logger$h.debug("added navbar element with selector \"".concat(selector, "\""));
+	    _logger$i.debug("added navbar element with selector \"".concat(selector, "\""));
 	    mockElem = document.querySelector(".gt2-nav ".concat(selector));
 
 	    // click handler
@@ -10853,7 +10862,7 @@
 	  // mock element already exists
 	  else {
 	    mockElem.innerHTML = origElem.innerHTML;
-	    _logger$h.debug("updated navbar element with selector \"".concat(selector, "\""));
+	    _logger$i.debug("updated navbar element with selector \"".concat(selector, "\""));
 	  }
 	  mockElem.firstElementChild.setAttribute("data-gt2-color-override-ignore", "");
 	  mockElem.firstElementChild.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-nav-header\">".concat(localizedString, "</div>"));
@@ -10863,20 +10872,20 @@
 	 * Adds the search box to the navbar.
 	 */
 	function addSearch() {
-	  _logger$h.debug("waiting for search to appear");
+	  _logger$i.debug("waiting for search to appear");
 	  waitForElements(".gt2-search", mockSearch => {
 	    waitForElements("[data-testid=sidebarColumn] [data-testid=SearchBox_Search_Input]", search => {
 	      var _search$closest;
 	      let searchContainer = (_search$closest = search.closest("form")) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 ? void 0 : _search$closest.parentElement;
 	      if (!searchContainer) {
-	        _logger$h.error("search container not found");
+	        _logger$i.error("search container not found");
 	        return;
 	      }
 
 	      // replace mock search
 	      let hadInput = mockSearch.querySelector("input") != null;
 	      mockSearch.replaceChildren(searchContainer);
-	      _logger$h.debug(hadInput ? "updated search in navbar" : "added search to navbar");
+	      _logger$i.debug(hadInput ? "updated search in navbar" : "added search to navbar");
 	    }, {
 	      waitOnce: false
 	    });
@@ -10892,7 +10901,7 @@
 	  let search = document.querySelector(".gt2-search");
 	  if (search) {
 	    search.replaceChildren();
-	    _logger$h.debug("removed search");
+	    _logger$i.debug("removed search");
 	  }
 	}
 
@@ -10909,7 +10918,7 @@
 	    // does not apply to svg paths, so the bird is inserted directly.
 	    mockBird.insertAdjacentHTML("beforeend", Settings.get("birdIcon") ? BirdSvg : logo.outerHTML);
 	    addLinkClickHandler(mockBird);
-	    _logger$h.debug("added twitter bird to navbar");
+	    _logger$i.debug("added twitter bird to navbar");
 	  });
 	}
 
@@ -10918,7 +10927,7 @@
 	 */
 	function dropdownToggledHandler() {
 	  let info = getCurrentUserInfo();
-	  _logger$h.debug("dropdown menu toggled");
+	  _logger$i.debug("dropdown menu toggled");
 
 	  // open "more menu"
 	  let moreMenuButton = document.querySelector("header [data-testid=AppTabBar_More_Menu]");
@@ -10956,7 +10965,7 @@
 	      let mockElem = moreMenu.querySelector(elem.selector);
 	      mockElem.firstElementChild.insertAdjacentHTML("beforeend", /*html*/"<span>".concat(elem.localizedString, "</span>"));
 	      addClickHandlerToMockElement(mockElem, origElem, () => moreMenuButton.click());
-	      _logger$h.debug("added dropdown element with selector \"".concat(elem.selector, "\""));
+	      _logger$i.debug("added dropdown element with selector \"".concat(elem.selector, "\""));
 	    }
 
 	    // expand sections
@@ -10976,7 +10985,7 @@
 	        target.dispatchEvent(new MouseEvent("click", {
 	          ctrlKey: true
 	        }));
-	        _logger$h.debug("middle clicked dropdown element", target.closest("a"));
+	        _logger$i.debug("middle clicked dropdown element", target.closest("a"));
 	      }
 	    });
 	  });
@@ -11058,7 +11067,7 @@
 
 	var WestSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$g = new Logger("component", "page-settings");
+	const _logger$h = new Logger("component", "page-settings");
 
 	/**
 	 * Inserts the GT2 settings menu item into the list of subsettings.
@@ -11068,7 +11077,7 @@
 	  waitForElements(selector, e => {
 	    if (!document.querySelector(".gt2-toggle-settings")) {
 	      e.insertAdjacentHTML("beforeend", /*html*/"\n                <a class=\"gt2-toggle-settings\" href=\"/settings/gt2\">\n                    <div>\n                        <span>GoodTwitter2</span>\n                        ".concat(ChevronRightSvg, "\n                    </div>\n                </a>"));
-	      _logger$g.debug("added gt2 settings menu entry");
+	      _logger$h.debug("added gt2 settings menu entry");
 	      e.addEventListener("click", event => {
 	        let target = event.target;
 	        let menuElement = target.closest(".gt2-toggle-settings");
@@ -11096,7 +11105,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["forceLatest", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "fontOverride", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards", "mobileRedirect"];
+	const NEW_UI_SETTINGS = ["forceLatest", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "fontOverride", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards", "mobileRedirect"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -11147,7 +11156,7 @@
 	      settingsContainer.insertAdjacentHTML("beforeend", "<section></section>");
 	      renderSettings(settingsContainer.lastElementChild, "afterbegin");
 	    }
-	    _logger$g.debug("added gt2 settings to ", settingsContainer);
+	    _logger$h.debug("added gt2 settings to ", settingsContainer);
 	  });
 	}
 
@@ -11212,9 +11221,9 @@
 	  }).on("change", color => {
 	    let val = color.toRGBA().toString(0).slice(5, -4);
 	    Settings.set("colorOverrideValue", val);
-	    _logger$g.debug("color picked: ".concat(val));
+	    _logger$h.debug("color picked: ".concat(val));
 	  });
-	  _logger$g.debug("color pickr initialized.");
+	  _logger$h.debug("color pickr initialized.");
 	}
 
 	/**
@@ -11226,10 +11235,10 @@
 	    let isDisabled = e.classList.contains("gt2-disabled");
 	    if (Settings.get("hideTrends") && !isDisabled) {
 	      e.classList.add("gt2-disabled");
-	      _logger$g.debug("disabled component ", e);
+	      _logger$h.debug("disabled component ", e);
 	    } else if (!Settings.get("hideTrends") && isDisabled) {
 	      e.classList.remove("gt2-disabled");
-	      _logger$g.debug("enabled component ", e);
+	      _logger$h.debug("enabled component ", e);
 	    }
 	  });
 
@@ -11254,16 +11263,16 @@
 	function hideBasedOnToggle(toggle, selector) {
 	  let target = document.querySelector(selector);
 	  if (!target) {
-	    _logger$g.warn("Element with selector \"".concat(selector, "\" does not exist (yet)"));
+	    _logger$h.warn("Element with selector \"".concat(selector, "\" does not exist (yet)"));
 	    return;
 	  }
 	  let isHidden = target.classList.contains("gt2-hidden");
 	  if (Settings.get(toggle) && isHidden) {
 	    target.classList.remove("gt2-hidden");
-	    _logger$g.debug("revealed component ", target);
+	    _logger$h.debug("revealed component ", target);
 	  } else if (!Settings.get(toggle) && !isHidden) {
 	    target.classList.add("gt2-hidden");
-	    _logger$g.debug("hid component ", target);
+	    _logger$h.debug("hid component ", target);
 	  }
 	}
 
@@ -11286,13 +11295,13 @@
 	  // multi selection
 	  if (settingSel) {
 	    Settings.xor(settingName, parseInt(settingSel));
-	    _logger$g.debug("setting selection changed: ".concat(settingName, " = ").concat(Settings.get(settingName)));
+	    _logger$h.debug("setting selection changed: ".concat(settingName, " = ").concat(Settings.get(settingName)));
 	  }
 
 	  // normal toggle
 	  else {
 	    Settings.toggle(settingName);
-	    _logger$g.debug("setting toggled: ".concat(settingName));
+	    _logger$h.debug("setting toggled: ".concat(settingName));
 	  }
 
 	  // disable toggles if needed
@@ -11307,10 +11316,10 @@
 	  let target = event.target;
 	  let settingName = target.closest("[data-setting-name]").getAttribute("data-setting-name");
 	  Settings.set(settingName, target.value);
-	  _logger$g.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
+	  _logger$h.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
 	}
 
-	const _logger$f = new Logger("timeline");
+	const _logger$g = new Logger("timeline");
 
 	/**
 	 * Enables the "Latest Tweets" timeline mode.
@@ -11357,7 +11366,7 @@
 	    const entry = getReactPropByName(cell, "entry", true);
 	    if (!entry) return;
 	    if ((entry === null || entry === void 0 || (_entry$itemMetadata = entry.itemMetadata) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.clientEventInfo) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.details) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.conversationDetails) === null || _entry$itemMetadata === void 0 ? void 0 : _entry$itemMetadata.conversationSection) == "RelatedTweet") {
-	      _logger$f.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
+	      _logger$g.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
 	      cell.remove();
 	    }
 	  }, {
@@ -11365,7 +11374,7 @@
 	  });
 	}
 
-	const _logger$e = new Logger("chat");
+	const _logger$f = new Logger("chat");
 
 	// the chat (DM) app renders into a shadow root, so the page stylesheet does not reach it.
 	// it sizes itself with the viewport height, which does not leave room for the navbar,
@@ -11385,11 +11394,11 @@
 	  style.className = "gt2-shadow-style";
 	  style.textContent = SHADOW_CSS;
 	  root.append(style);
-	  _logger$e.debug("added style to the chat app");
+	  _logger$f.debug("added style to the chat app");
 	  return true;
 	}
 
-	const _logger$d = new Logger("location");
+	const _logger$e = new Logger("location");
 
 	/**
 	 * Entry function for all location adjustments.
@@ -11407,7 +11416,7 @@
 	function setPageType(type) {
 	  if (document.body.dataset.pageType != type) {
 	    document.body.dataset.pageType = type;
-	    _logger$d.debug("page type set to: ".concat(type));
+	    _logger$e.debug("page type set to: ".concat(type));
 	  }
 	}
 
@@ -11416,7 +11425,7 @@
 	 */
 	function resetPageType() {
 	  delete document.body.dataset.pageType;
-	  _logger$d.debug("reset page type");
+	  _logger$e.debug("reset page type");
 	}
 
 	/**
@@ -11424,7 +11433,7 @@
 	 */
 	function setErrorPage() {
 	  document.body.dataset.pageError = "true";
-	  _logger$d.debug("on error page");
+	  _logger$e.debug("on error page");
 	}
 
 	/**
@@ -11447,7 +11456,7 @@
 	  watchForElementChanges("head [rel=\"shortcut icon\"]:not(.gt2-favicon)", favicon => {
 	    var _document$querySelect;
 	    const href = favicon.getAttribute("href").replace(".3", ".2");
-	    _logger$d.debug("resetting favicon to twitter bird:", href);
+	    _logger$e.debug("resetting favicon to twitter bird:", href);
 	    (_document$querySelect = document.querySelector(".gt2-favicon")) === null || _document$querySelect === void 0 || _document$querySelect.remove();
 	    favicon.insertAdjacentHTML("beforebegin", /*html*/"<link rel=\"shortcut icon\" class=\"gt2-favicon\" href=\"".concat(href, "\">"));
 	  });
@@ -11460,7 +11469,7 @@
 	function changeTitle(newTitle) {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$d.error("title element not found.");
+	    _logger$e.error("title element not found.");
 	    return;
 	  }
 	  let newContent = title.textContent.replace(/(\(.*\) )?.*/, "$1".concat(newTitle, " / Twitter"));
@@ -11468,7 +11477,7 @@
 	    title.setAttribute("content-old", title.textContent);
 	    title.textContent = newContent;
 	    title.setAttribute("content", newContent);
-	    _logger$d.debug("title changed to \"".concat(newContent, "\""));
+	    _logger$e.debug("title changed to \"".concat(newContent, "\""));
 	  }
 	}
 
@@ -11478,7 +11487,7 @@
 	function resetTitle() {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$d.error("title element not found.");
+	    _logger$e.error("title element not found.");
 	    return;
 	  }
 	  let oldContent = title.getAttribute("content-old");
@@ -11486,7 +11495,7 @@
 	    title.setAttribute("content", oldContent);
 	    title.removeAttribute("content-old");
 	    title.textContent = oldContent;
-	    _logger$d.debug("reset title to: ", oldContent);
+	    _logger$e.debug("reset title to: ", oldContent);
 	  }
 	}
 
@@ -11496,7 +11505,7 @@
 	 * @param type type of the change event
 	 */
 	function onLocationChange(type) {
-	  _logger$d.info("location change: [".concat(type, "] ").concat(location.pathname));
+	  _logger$e.info("location change: [".concat(type, "] ").concat(location.pathname));
 	  document.body.dataset.pagePathname = location.pathname.slice(1);
 
 	  // not logged in
@@ -11595,14 +11604,14 @@
 	  else if (onPage(["404"])) {
 	    setErrorPage();
 	  } else if (onModal()) {
-	    _logger$d.debug("on modal");
+	    _logger$e.debug("on modal");
 	  }
 
 	  // unhandled / not important
 	  else if (onPage(["hashtag", "i", "places", "notifications"]) || onPage({
 	    "*": ["communities", "followers", "followers_you_follow", "following", "lists", "moments", "status", "topics"]
 	  })) {
-	    _logger$d.warn("on unhandled page");
+	    _logger$e.warn("on unhandled page");
 	    resetPageType();
 	  }
 
@@ -11615,13 +11624,13 @@
 	    // @option profileMediaRedirect
 	    if (Settings.get("profileMediaRedirect") && !location.pathname.endsWith("/media")) {
 	      waitForElements("[href$=\"/media\"][aria-selected=false]", e => e.click());
-	      _logger$d.debug("redirected to /media page");
+	      _logger$e.debug("redirected to /media page");
 	    }
 	  }
 
 	  // unhandled modals
 	  else {
-	    _logger$d.warn("on unhandled modal");
+	    _logger$e.warn("on unhandled modal");
 	    // resetPageType()
 	  }
 	}
@@ -12019,13 +12028,13 @@
 
 	var MoonSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M 13.277344 24 C 16.976562 24 20.355469 22.316406 22.597656 19.554688 C 22.929688 19.148438 22.566406 18.550781 22.054688 18.648438 C 16.234375 19.757812 10.886719 15.292969 10.886719 9.417969 C 10.886719 6.03125 12.699219 2.917969 15.644531 1.242188 C 16.097656 0.984375 15.984375 0.296875 15.46875 0.199219 C 14.746094 0.0664062 14.011719 0 13.277344 0 C 6.652344 0 1.277344 5.367188 1.277344 12 C 1.277344 18.625 6.644531 24 13.277344 24 Z M 13.277344 24 \"/>\n    </g>\n</svg>\n";
 
-	const _logger$c = new Logger("component/sidebar");
+	const _logger$d = new Logger("component/sidebar");
 
 	/**
 	 * Initializes the sidebars by adding them and watching the elements for changes.
 	 */
 	function initializeSidebar() {
-	  _logger$c.debug("initializing sidebar");
+	  _logger$d.debug("initializing sidebar");
 	  addLeftSidebar();
 	  addRightSidebar();
 	  addSidebarElements();
@@ -12084,7 +12093,7 @@
 	  waitForElements("main > div > div > div", mainView => {
 	    if (document.querySelector(".gt2-left-sidebar")) return;
 	    mainView.insertAdjacentHTML("afterbegin", /*html*/"\n            <div class=\"gt2-left-sidebar-container\">\n                <div class=\"gt2-left-sidebar\"></div>\n            </div>");
-	    _logger$c.debug("added left sidebar");
+	    _logger$d.debug("added left sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -12097,7 +12106,7 @@
 	  waitForElements("div[data-testid=sidebarColumn] > div > div:nth-child(2) > div > div > div", container => {
 	    if (document.querySelector(".gt2-right-sidebar") || container.matches("[role=progressbar]")) return;
 	    container.insertAdjacentHTML("afterbegin", /*html*/"<div class=\"gt2-right-sidebar\"></div>");
-	    _logger$c.debug("added right sidebar");
+	    _logger$d.debug("added right sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -12134,7 +12143,7 @@
 	  }
 	  sidebar.replaceChildren();
 	  sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n        ".concat(getUpdateNoticeHtml$1(), "\n        ").concat(getDashboardProfileHtml(), "\n        ").concat(getLegacyProfileInfoHtml()));
-	  _logger$c.debug("added static elements to the ".concat(side, " sidebar"));
+	  _logger$d.debug("added static elements to the ".concat(side, " sidebar"));
 	  addClickHandlersToDashboardProfile();
 	}
 
@@ -12166,7 +12175,7 @@
 	 * Adds click handlers to the dshboard profile for soft links.
 	 */
 	function addClickHandlersToDashboardProfile() {
-	  _logger$c.debug("adding click handlers to dashboard profile");
+	  _logger$d.debug("adding click handlers to dashboard profile");
 	  document.querySelectorAll(".gt2-dashboard-profile a").forEach(e => addLinkClickHandler(e));
 	}
 
@@ -12194,7 +12203,7 @@
 	      // hide trends
 	      if (Settings.get("hideTrends")) {
 	        trendContainer.remove();
-	        _logger$c.debug("removed trends");
+	        _logger$d.debug("removed trends");
 	        return;
 	      }
 	      trendSection.classList.add("gt2-trends-handled");
@@ -12209,14 +12218,14 @@
 	          // replace existing trends
 	          if (leftSidebarTrends) {
 	            leftSidebarTrends.replaceWith(trendContainer);
-	            _logger$c.debug("replaced existing trends in left sidebar");
+	            _logger$d.debug("replaced existing trends in left sidebar");
 	          }
 
 	          // move trends
 	          else {
 	            var _document$querySelect;
 	            (_document$querySelect = document.querySelector(".gt2-left-sidebar")) === null || _document$querySelect === void 0 || _document$querySelect.append(trendContainer);
-	            _logger$c.debug("moved trends to left sidebar");
+	            _logger$d.debug("moved trends to left sidebar");
 	          }
 	        }
 	      }
@@ -12246,7 +12255,7 @@
 	  if (targetSide == "left" ? !document.querySelector(".gt2-left-sidebar-element:not(.gt2-left-sidebar > *)") : !document.querySelector(".gt2-left-sidebar > *")) return;
 	  let sidebar = document.querySelector(".gt2-".concat(targetSide, "-sidebar"));
 	  if (!sidebar) {
-	    _logger$c.error("".concat(targetSide, " sidebar not found while trying to move elements."));
+	    _logger$d.error("".concat(targetSide, " sidebar not found while trying to move elements."));
 	    return;
 	  }
 	  let elements = Array.from(document.querySelectorAll(".gt2-left-sidebar-element"));
@@ -12260,7 +12269,7 @@
 	    sidebar.parentElement.append(...trends);
 	  }
 	  sidebar.append(...elements);
-	  _logger$c.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
+	  _logger$d.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
 	}
 	function handleListenLiveInSpaces() {
 	  const key = "listen-live-in-spaces";
@@ -12287,7 +12296,7 @@
 	  container.classList.add("gt2-sidebar-element-".concat(key), "gt2-sidebar-notice");
 	  container.dataset.noticeId = key;
 	  if (isSidebarNoticeDismissed(key)) {
-	    _logger$c.debug("removing sidebar notice with key \"".concat(key, "\""));
+	    _logger$d.debug("removing sidebar notice with key \"".concat(key, "\""));
 	    container.remove();
 	    return;
 	  }
@@ -12296,7 +12305,7 @@
 	  container.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-sidebar-notice-close\">\n            <div class=\"gt2-icon-hover-dummy\"></div>\n            ".concat(CloseSvg, "\n        </div>"));
 	}
 
-	const _logger$b = new Logger("responsive");
+	const _logger$c = new Logger("responsive");
 
 	/**
 	 * Adds an event handler for document scroll events.
@@ -12325,7 +12334,7 @@
 	    }
 	  }
 	  let previousY = window.scrollY;
-	  _logger$b.debug("adding scroll event handler");
+	  _logger$c.debug("adding scroll event handler");
 	  document.addEventListener("scroll", scrollHandler);
 	}
 
@@ -12344,7 +12353,7 @@
 	    // recreate the elements if they were removed with the right sidebar
 	    placeSidebarElements();
 	  }
-	  _logger$b.debug("adding resize event handler");
+	  _logger$c.debug("adding resize event handler");
 	  window.addEventListener("resize", resizeHandler);
 	  resizeHandler();
 	}
@@ -12490,9 +12499,9 @@
 
 	requireEs_string_trimStart();
 
-	const _logger$a = new Logger("component", "profile");
+	const _logger$b = new Logger("component", "profile");
 	function initializeProfile() {
-	  _logger$a.debug("initializing profile page");
+	  _logger$b.debug("initializing profile page");
 	  addLegacyProfileHeaderSkeleton();
 	  if (Settings.get("legacyProfile")) rebuildLegacyProfilePage();else if (Settings.get("expandTcoShortlinks")) expandProfileTcoShortlinks();
 	}
@@ -12528,13 +12537,13 @@
 	 */
 	function rebuildLegacyProfilePage() {
 	  var _document$querySelect2;
-	  _logger$a.debug("rebuilding legacy profile page");
+	  _logger$b.debug("rebuilding legacy profile page");
 	  let userInfo;
 	  watchForMultipleElementChanges("[data-testid=UserName]", ".gt2-legacy-profile-info", userNameElement => {
 	    var _userInfo$profile_ban;
 	    userInfo = getReactPropByName(userNameElement, "user", true);
 	    if (!userInfo) return;
-	    _logger$a.debug("found changed userName element", userInfo);
+	    _logger$b.debug("found changed userName element", userInfo);
 
 	    // avatar
 	    const avatarElement = document.querySelector(".gt2-legacy-profile-nav-avatar");
@@ -12609,7 +12618,7 @@
 
 	  // items
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserProfileHeader_Items]", ".gt2-legacy-profile-items", (source, destination) => {
-	    _logger$a.debug("found items element");
+	    _logger$b.debug("found items element");
 	    destination.replaceChildren(source.cloneNode(true));
 
 	    // go over all links
@@ -12636,7 +12645,7 @@
 
 	  // description
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserDescription]", ".gt2-legacy-profile-description", (source, destination) => {
-	    _logger$a.debug("found description element", source, destination);
+	    _logger$b.debug("found description element", source, destination);
 	    destination.replaceChildren(source.cloneNode(true));
 
 	    // go over all links
@@ -12667,7 +12676,7 @@
 	  // followers you follow
 	  (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren("");
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]", ".gt2-legacy-profile-followers-you-follow", (source, destination) => {
-	    _logger$a.debug("found followers you follow element");
+	    _logger$b.debug("found followers you follow element");
 	    destination.replaceChildren(source.cloneNode(true));
 	  }, {
 	    waitOnce: false,
@@ -12997,7 +13006,7 @@
 
 	requireWeb_queueMicrotask();
 
-	const _logger$9 = new Logger("new-ui", "keep-alive");
+	const _logger$a = new Logger("new-ui", "keep-alive");
 	const _tasks = [];
 	let _scheduled = false;
 	let _observer = null;
@@ -13037,11 +13046,14 @@
 	  try {
 	    task();
 	  } catch (e) {
-	    _logger$9.error(e);
+	    _logger$a.error(e);
 	  }
 	}
 
-	const _logger$8 = new Logger("new-ui", "location");
+	const _logger$9 = new Logger("new-ui", "location");
+
+	/** `traversed` is set when the page was reached with the back / forward buttons. */
+
 	const _listeners = [];
 	const OVERLAY_PAGE_TYPES = ["compose", "settings"];
 	let _lastPathname = null;
@@ -13052,7 +13064,7 @@
 	 */
 	function onNewUiLocationChange(listener) {
 	  _listeners.push(listener);
-	  if (_lastPathname != null) listener(_lastPathname);
+	  if (_lastPathname != null) listener(_lastPathname, false);
 	}
 
 	/**
@@ -13063,11 +13075,11 @@
 	 * Browsers without it fall back to checking the url every 500ms.
 	 */
 	function initializeNewUiLocation() {
-	  const check = () => {
+	  const check = event => {
 	    if (location.pathname == _lastPathname) return;
 	    _lastPathname = location.pathname;
-	    _logger$8.info("location change: ".concat(location.pathname, " (").concat(getPageType(location.pathname), ")"));
-	    _listeners.forEach(l => l(location.pathname));
+	    _logger$9.info("location change: ".concat(location.pathname, " (").concat(getPageType(location.pathname), ")"));
+	    _listeners.forEach(l => l(location.pathname, (event === null || event === void 0 ? void 0 : event.navigationType) == "traverse"));
 	  };
 
 	  // the page type lives on <html>, which the app may render again
@@ -13083,9 +13095,9 @@
 	    navigation.addEventListener("currententrychange", check);
 	  } else {
 	    window.addEventListener("popstate", check);
-	    setInterval(check, 500);
+	    setInterval(() => check(), 500);
 	  }
-	  keepAlive(check);
+	  keepAlive(() => check());
 	  check();
 	}
 
@@ -13119,7 +13131,7 @@
 	      return "other";
 	  }
 	  if (parts[1] == "status") return "tweet";
-	  if (parts.length == 1 || ["with_replies", "media", "likes", "highlights", "articles"].includes(parts[1])) return "profile";
+	  if (parts.length == 1 || ["with_replies", "reposts", "media", "likes", "highlights", "articles"].includes(parts[1])) return "profile";
 	  return "other";
 	}
 
@@ -13131,7 +13143,7 @@
 
 	var SearchSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$7 = new Logger("new-ui", "navbar");
+	const _logger$8 = new Logger("new-ui", "navbar");
 
 	/** The left navigation rail of the new web app. */
 	const RAIL$1 = "[data-app-frame-nav]";
@@ -13182,7 +13194,7 @@
 	    // get in the way of the hydration of the app's own markup
 	    if (!nav.isConnected && document.body) {
 	      document.body.append(nav);
-	      _logger$7.debug("added navbar");
+	      _logger$8.debug("added navbar");
 	    }
 	    // keep badges and avatar in sync with the rail
 	    syncWithRail(nav);
@@ -13346,7 +13358,7 @@
 	  menu.querySelector(".gt2-nav-dropdown-logout").textContent = getLocalizedString("navLogout");
 	}
 
-	const _logger$6 = new Logger("new-ui", "sidebar");
+	const _logger$7 = new Logger("new-ui", "sidebar");
 
 	/** The left navigation rail of the new web app. */
 	const RAIL = "[data-app-frame-nav]";
@@ -13359,6 +13371,9 @@
 
 	/** Minimum window width for the three column layout (same as `$three-columns-min-width` in the styles). */
 	const THREE_COLUMNS_MIN_WIDTH = 1350;
+
+	/** The same with the option smallSidebars (`$three-columns-min-width-small` in the styles). */
+	const THREE_COLUMNS_MIN_WIDTH_SMALL = 1230;
 
 	/** Graphql query that still answers with the classic `legacy` user object. */
 	const USER_BY_SCREEN_NAME = "https://x.com/i/api/graphql/jMaTS-_Ea8vh9rpKggJbCQ/UserByScreenName";
@@ -13386,13 +13401,15 @@
 
 	  // narrow windows have no left column: like the classic layout, show the card on top of the right sidebar
 	  const threeColumns = window.matchMedia("(min-width: ".concat(THREE_COLUMNS_MIN_WIDTH, "px)"));
+	  const threeColumnsSmall = window.matchMedia("(min-width: ".concat(THREE_COLUMNS_MIN_WIDTH_SMALL, "px)"));
 	  const placeSidebar = () => {
-	    if (threeColumns.matches) {
+	    // @option smallSidebars
+	    if ((Settings.get("smallSidebars") ? threeColumnsSmall : threeColumns).matches) {
 	      // the grid that holds the rail and the content column
 	      const grid = document.querySelector("[data-app-frame] > div");
 	      if (grid && sidebar.parentElement != grid) {
 	        grid.prepend(sidebar);
-	        _logger$6.debug("added left sidebar");
+	        _logger$7.debug("added left sidebar");
 	      }
 	      if (sidebar.classList.contains("gt2-in-right-sidebar")) sidebar.classList.remove("gt2-in-right-sidebar");
 	    } else {
@@ -13401,12 +13418,13 @@
 	        // after the (hidden) search box, which has to stay the first child
 	        const search = Array.from(sticky.children).find(e => e.matches("div:has(input)"));
 	        if (search) search.after(sidebar);else sticky.prepend(sidebar);
-	        _logger$6.debug("added left sidebar to the right sidebar");
+	        _logger$7.debug("added left sidebar to the right sidebar");
 	      }
 	      if (sticky && !sidebar.classList.contains("gt2-in-right-sidebar")) sidebar.classList.add("gt2-in-right-sidebar");
 	    }
 	  };
 	  threeColumns.addEventListener("change", placeSidebar);
+	  threeColumnsSmall.addEventListener("change", placeSidebar);
 	  keepAlive(() => {
 	    placeSidebar();
 	    if (Settings.get("leftTrends") && !Settings.get("hideTrends")) mirrorTrends(sidebar.querySelector(".gt2-left-trends"));
@@ -13442,7 +13460,7 @@
 	  var _document$cookie$matc;
 	  const csrf = (_document$cookie$matc = document.cookie.match(/ct0=([^;]+)/)) === null || _document$cookie$matc === void 0 ? void 0 : _document$cookie$matc[1];
 	  if (!csrf) {
-	    _logger$6.error("no csrf token found");
+	    _logger$7.error("no csrf token found");
 	    return;
 	  }
 	  const variables = encodeURIComponent(JSON.stringify({
@@ -13461,7 +13479,7 @@
 	    },
 	    onload: res => {
 	      if (res.status != 200) {
-	        _logger$6.error("user request failed with status ".concat(res.status));
+	        _logger$7.error("user request failed with status ".concat(res.status));
 	        return;
 	      }
 	      try {
@@ -13471,7 +13489,7 @@
 	        const user = (_json$data$user$resul = json === null || json === void 0 || (_json$data = json.data) === null || _json$data === void 0 || (_json$data = _json$data.user) === null || _json$data === void 0 ? void 0 : _json$data.result) !== null && _json$data$user$resul !== void 0 ? _json$data$user$resul : json === null || json === void 0 || (_json$data2 = json.data) === null || _json$data2 === void 0 ? void 0 : _json$data2.user;
 	        const legacy = user === null || user === void 0 ? void 0 : user.legacy;
 	        if (!legacy) {
-	          _logger$6.error("unexpected user response", json);
+	          _logger$7.error("unexpected user response", json);
 	          return;
 	        }
 	        callback({
@@ -13484,7 +13502,7 @@
 	          followers: legacy.followers_count
 	        });
 	      } catch (e) {
-	        _logger$6.error(e);
+	        _logger$7.error(e);
 	      }
 	    }
 	  });
@@ -13537,7 +13555,7 @@
 	function openAccountMenu(button) {
 	  const trigger = document.querySelector(ACCOUNT_MENU_TRIGGER);
 	  if (!trigger) {
-	    _logger$6.error("couldn't find the account menu of the rail");
+	    _logger$7.error("couldn't find the account menu of the rail");
 	    return;
 	  }
 	  trigger.click();
@@ -13596,7 +13614,7 @@
 	  copy.querySelectorAll("button").forEach(b => b.remove());
 	  container.replaceChildren(copy);
 	  container.hidden = false;
-	  _logger$6.debug("updated trends in left sidebar");
+	  _logger$7.debug("updated trends in left sidebar");
 	}
 
 	/**
@@ -13636,7 +13654,7 @@
 	  return /*html*/"\n        <div class=\"gt2-update-notice\" data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"").concat(getChangelogUrl(version), "\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
 	}
 
-	const _logger$5 = new Logger("new-ui", "favicon");
+	const _logger$6 = new Logger("new-ui", "favicon");
 
 	/**
 	 * Replaces the X favicon with the Twitter bird.
@@ -13658,7 +13676,7 @@
 	    const icons = head.querySelectorAll("link[rel~=icon]");
 	    if (icons[icons.length - 1] != link) {
 	      head.append(link);
-	      _logger$5.debug("set favicon to the twitter bird");
+	      _logger$6.debug("set favicon to the twitter bird");
 	    }
 	  });
 	}
@@ -14206,7 +14224,99 @@
 
 	requireEsnext_map_update();
 
-	const _logger$4 = new Logger("new-ui", "timeline");
+	var esnext_weakSet_addAll = {};
+
+	var weakSetHelpers;
+	var hasRequiredWeakSetHelpers;
+
+	function requireWeakSetHelpers () {
+		if (hasRequiredWeakSetHelpers) return weakSetHelpers;
+		hasRequiredWeakSetHelpers = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+
+		// eslint-disable-next-line es/no-weak-set -- safe
+		var WeakSetPrototype = WeakSet.prototype;
+
+		weakSetHelpers = {
+		  // eslint-disable-next-line es/no-weak-set -- safe
+		  WeakSet: WeakSet,
+		  add: uncurryThis(WeakSetPrototype.add),
+		  has: uncurryThis(WeakSetPrototype.has),
+		  remove: uncurryThis(WeakSetPrototype['delete'])
+		};
+		return weakSetHelpers;
+	}
+
+	var aWeakSet;
+	var hasRequiredAWeakSet;
+
+	function requireAWeakSet () {
+		if (hasRequiredAWeakSet) return aWeakSet;
+		hasRequiredAWeakSet = 1;
+		var has = requireWeakSetHelpers().has;
+
+		// Perform ? RequireInternalSlot(M, [[WeakSetData]])
+		aWeakSet = function (it) {
+		  has(it);
+		  return it;
+		};
+		return aWeakSet;
+	}
+
+	var hasRequiredEsnext_weakSet_addAll;
+
+	function requireEsnext_weakSet_addAll () {
+		if (hasRequiredEsnext_weakSet_addAll) return esnext_weakSet_addAll;
+		hasRequiredEsnext_weakSet_addAll = 1;
+		var $ = require_export();
+		var aWeakSet = requireAWeakSet();
+		var add = requireWeakSetHelpers().add;
+
+		// `WeakSet.prototype.addAll` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'WeakSet', proto: true, real: true, forced: true }, {
+		  addAll: function addAll(/* ...elements */) {
+		    var set = aWeakSet(this);
+		    for (var k = 0, len = arguments.length; k < len; k++) {
+		      add(set, arguments[k]);
+		    } return set;
+		  }
+		});
+		return esnext_weakSet_addAll;
+	}
+
+	requireEsnext_weakSet_addAll();
+
+	var esnext_weakSet_deleteAll = {};
+
+	var hasRequiredEsnext_weakSet_deleteAll;
+
+	function requireEsnext_weakSet_deleteAll () {
+		if (hasRequiredEsnext_weakSet_deleteAll) return esnext_weakSet_deleteAll;
+		hasRequiredEsnext_weakSet_deleteAll = 1;
+		var $ = require_export();
+		var aWeakSet = requireAWeakSet();
+		var remove = requireWeakSetHelpers().remove;
+
+		// `WeakSet.prototype.deleteAll` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'WeakSet', proto: true, real: true, forced: true }, {
+		  deleteAll: function deleteAll(/* ...elements */) {
+		    var collection = aWeakSet(this);
+		    var allDeleted = true;
+		    var wasDeleted;
+		    for (var k = 0, len = arguments.length; k < len; k++) {
+		      wasDeleted = remove(collection, arguments[k]);
+		      allDeleted = allDeleted && wasDeleted;
+		    } return !!allDeleted;
+		  }
+		});
+		return esnext_weakSet_deleteAll;
+	}
+
+	requireEsnext_weakSet_deleteAll();
+
+	const _logger$5 = new Logger("new-ui", "timeline");
 
 	/**
 	 * Switches the home timeline to "Following" each time the home page is opened.
@@ -14232,7 +14342,7 @@
 	      if (!tab || tab.getAttribute("aria-selected") == "true" || Date.now() - lastClick < 300) return;
 	      lastClick = Date.now();
 	      tab.click();
-	      _logger$4.debug("switched to the following timeline");
+	      _logger$5.debug("switched to the following timeline");
 	    };
 	    const onUserInput = event => {
 	      var _closest, _ref, _stop2;
@@ -14263,6 +14373,120 @@
 	}
 
 	/**
+	 * Marks the "Discover more" section of the tweet page, which is hidden by css.
+	 *
+	 * The section is a single row of the list of replies. Nothing in the DOM tells it apart
+	 * from the other rows, but React's key of the row is the entry id of the timeline.
+	 * @option hideMoreTweets
+	 */
+	function initializeNewUiHideMoreTweets() {
+	  if (!Settings.get("hideMoreTweets")) return;
+	  keepAlive(() => {
+	    if (document.documentElement.dataset.gt2Page != "tweet") return;
+	    for (const row of Array.from(document.querySelectorAll("main li[data-index]"))) {
+	      var _getEntryId$startsWit, _getEntryId;
+	      const isMoreTweets = (_getEntryId$startsWit = (_getEntryId = getEntryId(row)) === null || _getEntryId === void 0 ? void 0 : _getEntryId.startsWith("tweetdetailrelatedtweets")) !== null && _getEntryId$startsWit !== void 0 ? _getEntryId$startsWit : false;
+	      if (row.hasAttribute("data-gt2-more-tweets") == isMoreTweets) continue;
+	      row.toggleAttribute("data-gt2-more-tweets", isMoreTweets);
+	      _logger$5.debug(isMoreTweets ? "hid the \"discover more\" section" : "row is no longer hidden");
+	    }
+	  });
+	}
+
+	/**
+	 * Gets the timeline entry id of a row of a timeline.
+	 * @param row the row (li[data-index])
+	 */
+	function getEntryId(row) {
+	  let fiber = getFiber(row);
+	  // the key is on the component around the row
+	  for (let i = 0; fiber && i < 4; i++, fiber = fiber.return) {
+	    if (typeof fiber.key == "string") return fiber.key;
+	  }
+	  return null;
+	}
+
+	/** The row above a translated text: icon, "Translated from …" and the "Show original" button. */
+	const TRANSLATED_ROW = "main article div.gap-1:has(> span > svg) > span + span + button";
+
+	/**
+	 * Keeps the "Show translation" button of tweets that the user switched back to the original.
+	 *
+	 * The button for translating by hand is hidden by css. After pressing "Show original" on an
+	 * automatically translated tweet, X shows the very same button, which has to stay.
+	 * @option hideTranslateTweetButton
+	 */
+	function initializeNewUiHideTranslateButton() {
+	  if (!Settings.get("hideTranslateTweetButton")) return;
+	  document.addEventListener("click", event => {
+	    var _closest2, _ref2;
+	    (_closest2 = (_ref2 = event.target).closest) === null || _closest2 === void 0 || (_closest2 = _closest2.call(_ref2, TRANSLATED_ROW)) === null || _closest2 === void 0 || _closest2.closest("[data-slot=embedded-tweet-frame], article").setAttribute("data-gt2-show-translate-button", "");
+	  }, true);
+	}
+
+	/** The kinds of content warnings, in the order of the bits of `showMediaWithContentWarningsSel`. */
+	const CONTENT_WARNINGS = ["adult_content", "graphic_violence", "other"];
+
+	/**
+	 * Shows media with content warnings, by pressing the "Show" button of the cover once.
+	 * The cover is not only a style: the media below it is inert until it is revealed.
+	 * Media that needs an age verification has a link instead of the button and stays covered.
+	 * @option showMediaWithContentWarnings
+	 */
+	function initializeNewUiMediaWithContentWarnings() {
+	  if (!Settings.get("showMediaWithContentWarnings")) return;
+
+	  // covers that were handled, so that media hidden again by the user stays hidden
+	  const handled = new WeakSet();
+	  keepAlive(() => {
+	    // wrapper > (div > blurred media) + (cover with the button)
+	    for (const media of Array.from(document.querySelectorAll("main .blur-2xl[inert]"))) {
+	      var _media$parentElement$;
+	      const wrapper = media.parentElement.parentElement;
+	      const button = (_media$parentElement$ = media.parentElement.nextElementSibling) === null || _media$parentElement$ === void 0 ? void 0 : _media$parentElement$.querySelector("button");
+	      // before hydration, clicks have no effect
+	      if (!button || handled.has(wrapper) || !getFiber(button)) continue;
+	      handled.add(wrapper);
+	      const selected = Settings.get("showMediaWithContentWarningsSel");
+	      const score = selected == 7 ? 0 : getContentWarnings(media);
+	      if ((score & selected) != score) continue;
+	      button.click();
+	      _logger$5.debug("showed media with a content warning", score);
+	    }
+	  });
+	}
+
+	/**
+	 * Gets the content warnings of the media of a tweet, as a bit mask (see `CONTENT_WARNINGS`).
+	 * @param media an element in the media of the tweet
+	 */
+	function getContentWarnings(media) {
+	  try {
+	    var _tweet$media_entities, _tweet$media_entities2;
+	    const source = getRelaySource(media);
+	    let fiber = getFiber(media);
+	    while (fiber && !((_fiber$memoizedProps = fiber.memoizedProps) !== null && _fiber$memoizedProps !== void 0 && (_fiber$memoizedProps = _fiber$memoizedProps.tweet) !== null && _fiber$memoizedProps !== void 0 && _fiber$memoizedProps.__id)) {
+	      var _fiber$memoizedProps;
+	      fiber = fiber.return;
+	    }
+	    const tweet = fiber && (source === null || source === void 0 ? void 0 : source.get(fiber.memoizedProps.tweet.__id));
+	    const mediaIds = Array.from((_tweet$media_entities = tweet === null || tweet === void 0 || (_tweet$media_entities2 = tweet.media_entities2) === null || _tweet$media_entities2 === void 0 ? void 0 : _tweet$media_entities2.__refs) !== null && _tweet$media_entities !== void 0 ? _tweet$media_entities : []);
+	    let score = 0;
+	    for (const id of mediaIds) {
+	      var _source$get;
+	      const warning = source.get((_source$get = source.get(id)) === null || _source$get === void 0 || (_source$get = _source$get.sensitive_media_warning) === null || _source$get === void 0 ? void 0 : _source$get.__ref);
+	      CONTENT_WARNINGS.forEach((name, i) => {
+	        if (warning !== null && warning !== void 0 && warning[name]) score |= 1 << i;
+	      });
+	    }
+	    return score;
+	  } catch (e) {
+	    _logger$5.error("couldn't read the content warnings", e);
+	    return 7;
+	  }
+	}
+
+	/**
 	 * Replaces t.co links with the urls they point to.
 	 *
 	 * Links in the tweet text carry the full url in their title. Link cards do not,
@@ -14288,12 +14512,32 @@
 	        url = urls.get(tcoUrl);
 	      }
 	      if (!url) continue;
-	      _logger$4.debug("expanded", tcoUrl, "to", url);
+	      _logger$5.debug("expanded", tcoUrl, "to", url);
 	      anchor.setAttribute("href", url);
 	    }
 	  });
 	}
 	let _relayEnvironment = null;
+
+	/**
+	 * Gets the data the app has loaded (the record source of its Relay store).
+	 * @param element any element rendered by the app, used to find the store
+	 */
+	function getRelaySource(element) {
+	  if (!_relayEnvironment) {
+	    for (let fiber = getFiber(element); fiber && !_relayEnvironment; fiber = fiber.return) {
+	      var _fiber$memoizedProps2, _value$environment;
+	      const value = (_fiber$memoizedProps2 = fiber.memoizedProps) === null || _fiber$memoizedProps2 === void 0 ? void 0 : _fiber$memoizedProps2.value;
+	      // the context of react-relay ({ environment, getEnvironmentForActor })
+	      if (value && typeof value == "object" && "getEnvironmentForActor" in value && typeof ((_value$environment = value.environment) === null || _value$environment === void 0 ? void 0 : _value$environment.getStore) == "function") _relayEnvironment = value.environment;
+	    }
+	    if (!_relayEnvironment) {
+	      _logger$5.debug("relay environment not found");
+	      return null;
+	    }
+	  }
+	  return _relayEnvironment.getStore().getSource();
+	}
 
 	/**
 	 * Collects the url entities (t.co url → full url) from the app's Relay store.
@@ -14302,23 +14546,9 @@
 	 */
 	function readUrlEntities(element, urls) {
 	  try {
-	    if (!_relayEnvironment) {
-	      const el = pageView(element);
-	      const fiberKey = Object.keys(el).find(k => k.startsWith("__reactFiber$"));
-	      let fiber = fiberKey ? el[fiberKey] : null;
-	      while (fiber && !_relayEnvironment) {
-	        var _fiber$memoizedProps, _value$environment;
-	        const value = (_fiber$memoizedProps = fiber.memoizedProps) === null || _fiber$memoizedProps === void 0 ? void 0 : _fiber$memoizedProps.value;
-	        // the context of react-relay ({ environment, getEnvironmentForActor })
-	        if (value && typeof value == "object" && "getEnvironmentForActor" in value && typeof ((_value$environment = value.environment) === null || _value$environment === void 0 ? void 0 : _value$environment.getStore) == "function") _relayEnvironment = value.environment;
-	        fiber = fiber.return;
-	      }
-	      if (!_relayEnvironment) {
-	        _logger$4.debug("relay environment not found");
-	        return;
-	      }
-	    }
-	    const source = _relayEnvironment.getStore().getSource();
+	    const source = getRelaySource(element);
+	    if (!source) return;
+
 	    // url entities of tweets, link cards (entity_set) and profile bios
 	    for (const id of Array.from(source.getRecordIDs())) {
 	      if (!id.includes(":url")) continue;
@@ -14326,8 +14556,78 @@
 	      if (typeof (record === null || record === void 0 ? void 0 : record.url) == "string" && typeof (record === null || record === void 0 ? void 0 : record.expanded_url) == "string") urls.set(record.url, record.expanded_url);
 	    }
 	  } catch (e) {
-	    _logger$4.error("couldn't read the url entities", e);
+	    _logger$5.error("couldn't read the url entities", e);
 	  }
+	}
+
+	const _logger$4 = new Logger("new-ui", "profile");
+
+	/** How long to wait for the tabs of a profile. */
+	const TABS_TIMEOUT = 8000;
+
+	/**
+	 * Opens the media tab when a profile page is visited.
+	 * The other tabs stay reachable: it runs again only after leaving the profile,
+	 * and not when coming back with the back button.
+	 * @option profileMediaRedirect
+	 */
+	function initializeNewUiProfileMediaRedirect() {
+	  if (!Settings.get("profileMediaRedirect")) return;
+	  let lastProfile = null;
+	  let stop = null;
+	  onNewUiLocationChange((pathname, traversed) => {
+	    var _stop;
+	    (_stop = stop) === null || _stop === void 0 || _stop();
+	    stop = null;
+
+	    // dialogs and photos open over the profile
+	    const [name, tab] = pathname.split("/").filter(p => p.length > 0);
+	    if (["compose", "settings"].includes(name) || ["photo", "header_photo"].includes(tab)) return;
+	    const profile = getPageType(pathname) == "profile" ? name.toLowerCase() : null;
+	    const isNewVisit = profile != null && profile != lastProfile && !traversed;
+	    lastProfile = profile;
+	    if (!isNewVisit || tab) return;
+
+	    // the tabs may appear later, and clicks have no effect before hydration
+	    let lastClick = 0;
+	    const trySwitch = () => {
+	      const mediaTab = findMediaTab();
+	      // pressing the selected tab opens its menu (photos, videos, ...)
+	      if (!mediaTab || mediaTab.getAttribute("aria-selected") == "true" || Date.now() - lastClick < 1000) return;
+	      lastClick = Date.now();
+	      mediaTab.click();
+	      _logger$4.debug("redirected to the media tab");
+	    };
+	    const observer = new MutationObserver(trySwitch);
+	    observer.observe(document.documentElement, {
+	      childList: true,
+	      subtree: true
+	    });
+	    const timeout = setTimeout(() => {
+	      var _stop2;
+	      return (_stop2 = stop) === null || _stop2 === void 0 ? void 0 : _stop2();
+	    }, TABS_TIMEOUT);
+	    stop = () => {
+	      observer.disconnect();
+	      clearTimeout(timeout);
+	    };
+	    trySwitch();
+	  });
+	}
+
+	/**
+	 * Finds the media tab of a profile. It is a button without a url, and its text depends on the
+	 * language, so it is recognized by the value of React's tab component.
+	 */
+	function findMediaTab() {
+	  return Array.from(document.querySelectorAll("main [role=tab]")).find(tab => {
+	    for (let fiber = getFiber(tab); fiber; fiber = fiber.return) {
+	      var _fiber$memoizedProps, _fiber$memoizedProps2;
+	      if (((_fiber$memoizedProps = fiber.memoizedProps) === null || _fiber$memoizedProps === void 0 ? void 0 : _fiber$memoizedProps.role) == "tablist") return false;
+	      if (typeof ((_fiber$memoizedProps2 = fiber.memoizedProps) === null || _fiber$memoizedProps2 === void 0 ? void 0 : _fiber$memoizedProps2.value) == "string") return fiber.memoizedProps.value == "media";
+	    }
+	    return false;
+	  });
 	}
 
 	/**
@@ -14587,7 +14887,7 @@
 	  copyright.append(indicator);
 	}
 
-	var css_248z = "/*! Pickr 1.9.1 MIT | https://github.com/Simonwep/pickr */.pickr{overflow:visible;position:relative;transform:translateY(0)}.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pickr .pcr-button{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\" stroke=\"%2342445A\" stroke-width=\"5px\" stroke-linecap=\"round\"><path d=\"M45,45L5,5\"></path><path d=\"M45,5L5,45\"></path></svg>') no-repeat 50%;background-size:0;border-radius:.15em;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;height:2em;padding:.5em;position:relative;transition:all .3s;width:2em}.pickr .pcr-button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;z-index:-1;z-index:auto}.pickr .pcr-button:after,.pickr .pcr-button:before{border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pickr .pcr-button:after{background:var(--pcr-color);transition:background .3s}.pickr .pcr-button.clear{background-size:70%}.pickr .pcr-button.clear:before{opacity:0}.pickr .pcr-button.clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pickr .pcr-button.disabled{cursor:not-allowed}.pcr-app *,.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pcr-app button.pcr-active,.pcr-app button:focus,.pcr-app input.pcr-active,.pcr-app input:focus,.pickr button.pcr-active,.pickr button:focus,.pickr input.pcr-active,.pickr input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pcr-app .pcr-palette,.pcr-app .pcr-slider,.pickr .pcr-palette,.pickr .pcr-slider{transition:box-shadow .3s}.pcr-app .pcr-palette:focus,.pcr-app .pcr-slider:focus,.pickr .pcr-palette:focus,.pickr .pcr-slider:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(0,0,0,.25)}.pcr-app{background:#fff;border-radius:.1em;box-shadow:0 .15em 1.5em 0 rgba(0,0,0,.1),0 0 1em 0 rgba(0,0,0,.03);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;left:0;opacity:0;position:fixed;top:0;transition:opacity .3s,visibility 0s .3s;visibility:hidden;z-index:10000}.pcr-app.visible{opacity:1;transition:opacity .3s;visibility:visible}.pcr-app .pcr-swatches{display:flex;flex-wrap:wrap;margin-top:.75em}.pcr-app .pcr-swatches.pcr-last{margin:0}@supports (display:grid){.pcr-app .pcr-swatches{align-items:center;display:grid;grid-template-columns:repeat(auto-fit,1.75em)}}.pcr-app .pcr-swatches>button{background:transparent;border-radius:.15em;cursor:pointer;flex-shrink:0;font-size:1em;height:calc(1.75em - 5px);justify-self:center;margin:2.5px;overflow:hidden;position:relative;transition:all .15s;width:calc(1.75em - 5px);z-index:1}.pcr-app .pcr-swatches>button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:6px;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app .pcr-swatches>button:after{background:var(--pcr-color);border:1px solid rgba(0,0,0,.05);border-radius:.15em;box-sizing:border-box;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pcr-app .pcr-swatches>button:hover{filter:brightness(1.05)}.pcr-app .pcr-swatches>button:not(.pcr-active){box-shadow:none}.pcr-app .pcr-interaction{align-items:center;display:flex;flex-wrap:wrap;margin:0 -.2em}.pcr-app .pcr-interaction>*{margin:0 .2em}.pcr-app .pcr-interaction input{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:pointer;font-size:.75em;letter-spacing:.07em;margin-top:.75em;padding:.45em .5em;text-align:center;transition:all .15s}.pcr-app .pcr-interaction input:hover{filter:brightness(.975)}.pcr-app .pcr-interaction input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(66,133,244,.75)}.pcr-app .pcr-interaction .pcr-result{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:text;flex:1 1 8em;min-width:8em;text-align:left;transition:all .2s}.pcr-app .pcr-interaction .pcr-result::-moz-selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-result::selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-type.active{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear,.pcr-app .pcr-interaction .pcr-save{color:#fff;width:auto}.pcr-app .pcr-interaction .pcr-cancel:hover,.pcr-app .pcr-interaction .pcr-clear:hover,.pcr-app .pcr-interaction .pcr-save:hover{filter:brightness(.925)}.pcr-app .pcr-interaction .pcr-save{background:#4285f4}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear{background:#f44250}.pcr-app .pcr-interaction .pcr-cancel:focus,.pcr-app .pcr-interaction .pcr-clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(244,66,80,.75)}.pcr-app .pcr-selection .pcr-picker{border:2px solid #fff;border-radius:100%;height:18px;position:absolute;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:18px}.pcr-app .pcr-selection .pcr-color-chooser,.pcr-app .pcr-selection .pcr-color-opacity,.pcr-app .pcr-selection .pcr-color-palette{cursor:grab;cursor:-webkit-grab;display:flex;flex-direction:column;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pcr-app .pcr-selection .pcr-color-chooser:active,.pcr-app .pcr-selection .pcr-color-opacity:active,.pcr-app .pcr-selection .pcr-color-palette:active{cursor:grabbing;cursor:-webkit-grabbing}.pcr-app[data-theme=classic]{max-width:95vw;padding:.8em;width:28.5em}.pcr-app[data-theme=classic] .pcr-selection{display:flex;flex-grow:1;justify-content:space-between}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview{display:flex;flex-direction:column;justify-content:space-between;margin-right:.75em;position:relative;width:2em;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{border-radius:.15em .15em 0 0;cursor:pointer;z-index:2}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color{border-radius:0 0 .15em .15em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{background:var(--pcr-color);height:50%;width:100%}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette{height:8em;width:100%;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette{border-radius:.15em;flex-grow:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity{margin-left:.75em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-picker,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-picker{left:50%;transform:translateX(-50%)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{border-radius:50em;flex-grow:1;width:8px}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider{background:linear-gradient(180deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{background:linear-gradient(180deg,transparent,#000),url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:100%,50%}:root{--color-accent:rgb(var(--color-raw-accent));--color-raw-accent:var(--color-raw-accent-override,var(--color-raw-accent-normal));--color-raw-accent-normal:29,161,242;--font-family-default:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",sans-serif,\"TwitterChirp\";--font-increment:calc(var(--font-size) - 15px);--font-size:14px;--scrollbar-width:17px;--square-avatars-border-radius:10%}[data-theme=light]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#5b7083;--color-raw-gray:91,112,131;--color-gray-dark:#e6ecf0;--color-raw-gray-dark:230,236,240;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#657786;--color-raw-gray-light:101,119,134;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#14171a;--color-raw-text:20,23,26;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#1da1f2;--color-raw-blue:29,161,242;--color-green:#17bf63;--color-raw-green:23,191,99;--color-red:#e0245e;--color-raw-red:224,36,94;--color-red-dark:#ca2055;--color-raw-red-dark:202,32,85;--color-yellow:#ffad1f;--color-raw-yellow:255,173,31}[data-theme=dim]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#1e2732;--color-raw-elem-sel:30,39,50;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#8899a6;--color-raw-gray-light:136,153,166;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=dark]{--color-bg:#000;--color-raw-bg:0,0,0;--color-elem:#000;--color-raw-elem:0,0,0;--color-elem-sel:#15181c;--color-raw-elem-sel:21,24,28;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#6e767d;--color-raw-gray-light:110,118,125;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#d9d9d9;--color-raw-text:217,217,217;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=light-hc]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#3b4c5c;--color-raw-gray:59,76,92;--color-gray-dark:#aab8c2;--color-raw-gray-dark:170,184,194;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#3b4c5c;--color-raw-gray-light:59,76,92;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#141d26;--color-raw-text:20,29,38;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#264a9d;--color-raw-blue:38,74,157;--color-green:#096633;--color-raw-green:9,102,51;--color-red:#9f0c3a;--color-raw-red:159,12,58;--color-red-dark:#a9244e;--color-raw-red-dark:169,36,78;--color-yellow:#79500b;--color-raw-yellow:121,80,11}[data-theme=dim-hc]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#182430;--color-raw-elem-sel:24,36,48;--color-gray:#b8cbd9;--color-raw-gray:184,203,217;--color-gray-dark:#384458;--color-raw-gray-dark:56,68,88;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#b8cbd9;--color-raw-gray-light:184,203,217;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#0f1419;--color-raw-text-2:15,20,25;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-blue:#70c8ff;--color-raw-blue:112,200,255;--color-green:#66d397;--color-raw-green:102,211,151;--color-red:#f098b3;--color-raw-red:240,152,179;--color-red-dark:#d889a1;--color-raw-red-dark:216,137,161;--color-yellow:#ffcb70;--color-raw-yellow:255,203,112}[data-theme=dark-hc]{--color-bg:#050505;--color-raw-bg:5,5,5;--color-elem:#050505;--color-raw-elem:5,5,5;--color-elem-sel:#0e1012;--color-raw-elem-sel:14,16,18;--color-gray:#929ca6;--color-raw-gray:146,156,166;--color-gray-dark:#3d4145;--color-raw-gray-dark:61,65,69;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#929ca6;--color-raw-gray-light:146,156,166;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-text2:#0f1419;--color-raw-text2:15,20,25}html.gt2-new-ui .gt2-nav{align-items:stretch;background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;font-family:var(--font-family-override,var(--font-family-default));height:46px;justify-content:space-between;left:0;padding:0 max(10px,(100% - 960px)/2);position:fixed;right:0;top:0;z-index:30}@media (min-width:1350px){html.gt2-new-ui .gt2-nav{padding:0 max(10px,(100% - 1320px)/2)}}html.gt2-new-ui .gt2-nav svg{fill:currentColor;height:22px;width:22px}html.gt2-new-ui .gt2-nav a{text-decoration:none}html.gt2-new-ui .gt2-nav .gt2-nav-left{display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-item{align-items:center;border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);display:inline-flex;font-size:13px;font-weight:700;gap:6px;padding:3px 12px 0;position:relative;transition:color .15s ease-in-out,border-color .15s ease-in-out}html.gt2-new-ui .gt2-nav .gt2-nav-item.active,html.gt2-new-ui .gt2-nav .gt2-nav-item:hover{border-bottom-color:var(--color-accent);color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-badge{background-color:var(--color-accent);border:2px solid var(--color-navbar);border-radius:9px;color:var(--color-text-2);font-size:11px;left:22px;line-height:14px;min-width:14px;padding:0 3px;position:absolute;text-align:center;top:6px}html.gt2-new-ui .gt2-nav .gt2-nav-badge:empty{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-center{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}html.gt2-new-ui .gt2-nav .gt2-nav-center a{color:var(--color-blue);display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-center svg{height:24px;width:24px}html.gt2-new-ui .gt2-nav .gt2-nav-right{align-items:center;display:flex;gap:10px;position:relative}html.gt2-new-ui .gt2-nav .gt2-search{align-items:center;background-color:var(--color-elem-sel);border:1px solid var(--color-gray-dark);border-radius:21px;color:var(--color-gray-light);display:flex;gap:6px;height:32px;padding:0 12px;transition:border-color .2s ease-in-out;width:220px}html.gt2-new-ui .gt2-nav .gt2-search svg{flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-nav .gt2-search input{background:none;border:0;color:var(--color-text);flex:1;font-size:14px;min-width:0;outline:none}html.gt2-new-ui .gt2-nav .gt2-search:focus-within{border-color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-account{background:none;border:0;cursor:pointer;height:32px;padding:0;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-account img{border-radius:50%;height:32px;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-compose{background-color:var(--color-accent);border-radius:21px;color:var(--color-text-2);font-size:14px;font-weight:700;line-height:32px;padding:0 14px;white-space:nowrap}html.gt2-new-ui .gt2-nav .gt2-nav-compose:hover{filter:brightness(.9)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;box-shadow:0 3px 8px var(--color-shadow);display:flex;flex-direction:column;min-width:200px;padding:6px 0;position:absolute;right:0;top:42px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown[hidden]{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a{color:var(--color-text);font-size:14px;padding:6px 16px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a:hover{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown hr{border:0;border-top:1px solid var(--color-gray-dark);margin:6px 0;width:100%}@media (max-width:1000px){html.gt2-new-ui .gt2-nav .gt2-nav-label{display:none}html.gt2-new-ui .gt2-nav .gt2-search{width:160px}}html.gt2-new-ui,html.gt2-new-ui body{background-color:var(--color-bg)!important}html.gt2-new-ui [data-app-frame]{padding-top:56px}html.gt2-new-ui [data-app-frame-nav]{display:none!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{grid-template-columns:0 auto!important;justify-content:center}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{-moz-column-gap:10px;column-gap:10px;grid-template-columns:350px auto!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]{max-width:none!important}}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{-moz-column-gap:10px;column-gap:10px}@media (min-width:1024px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{grid-template-columns:var(--x-main-column-width) 350px!important}}html.gt2-new-ui:not([data-gt2-page=messages]) main{background-color:var(--color-elem);border:1px solid var(--color-gray-dark)!important;border-radius:4px;overflow:clip}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]>div{-moz-column-gap:0!important;column-gap:0!important;grid-template-columns:0 minmax(0,1fr)!important}html.gt2-new-ui[data-gt2-page=messages] .gt2-left-sidebar{display:none!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]{--x-page-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-svh{height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-svh{min-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-svh{max-height:calc(100dvh - 56px)!important}html.gt2-new-ui [data-page-header]{top:46px!important}html.gt2-new-ui aside .sticky{--sidebar-pad:0px;padding-top:0;top:56px!important}html.gt2-new-ui aside .sticky>div:first-child:has(input){display:none}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/i/premium_sign_up\"]){display:none}html.gt2-new-ui aside section{background-color:var(--color-elem);border-radius:4px}@media (min-width:1350px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}}html.gt2-new-ui body.gt2-opt-hide-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}html.gt2-new-ui [data-page-header] [role=tab]{color:var(--color-gray)!important;font-weight:500!important}html.gt2-new-ui [data-page-header] [role=tab] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui [data-page-header] [role=tab][aria-selected=true]{color:var(--color-text)!important;font-weight:700!important}html.gt2-new-ui [role=tab]>span.relative{position:static!important}html.gt2-new-ui [role=tab] span.bottom-0.origin-left{background-color:var(--color-accent)!important;border-radius:0!important;height:4px!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true]{color:var(--color-accent)!important;font-weight:700!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2),html.gt2-new-ui aside :is(h1,h2){font-weight:800!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2).text-headline2,html.gt2-new-ui aside :is(h1,h2).text-headline2{font-size:20px!important;line-height:24px!important}html.gt2-new-ui .gt2-left-sidebar .font-medium.text-primary:not(h1,h2),html.gt2-new-ui aside .font-medium.text-primary:not(h1,h2){font-weight:700!important}html.gt2-new-ui body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed]{display:none!important}html.gt2-new-ui .gt2-left-sidebar{display:none;grid-column:1;grid-row:1}@media (min-width:1350px){html.gt2-new-ui .gt2-left-sidebar{display:block}}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar{display:block}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-sidebar-inner{position:static}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-trends{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile a{color:inherit;text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-sidebar-inner{display:flex;flex-direction:column;gap:10px;position:sticky;top:56px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default));overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends>section{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-banner{background-color:var(--color-accent);background-position:50%;background-size:cover;display:block;height:95px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body{padding:0 12px 12px;position:relative}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar{left:12px;position:absolute;top:-36px}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar img{background-color:var(--color-elem);border:2px solid var(--color-elem);border-radius:50%;display:block;height:72px;width:72px}html.gt2-new-ui .gt2-left-sidebar .gt2-user{display:flex;flex-direction:column;margin-left:86px;margin-right:30px;min-height:44px;padding-top:6px}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name:hover{text-decoration:underline}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-screenname{color:var(--color-gray);font-size:14px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats{display:flex;gap:18px;margin-top:10px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a{display:flex;flex-direction:column}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-label{color:var(--color-gray);font-size:11px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-value{color:var(--color-accent);font-size:18px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-label,html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-value{color:var(--color-accent)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default))}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-header{align-items:center;border-bottom:1px solid var(--color-gray-dark);display:flex;font-size:18px;font-weight:700;justify-content:space-between;padding:8px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close{background:none;border:0;border-radius:50%;color:var(--color-accent);cursor:pointer;display:flex;padding:4px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close svg{fill:currentColor;height:18px;width:18px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close:hover{background-color:rgba(var(--color-raw-accent),.1)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content{align-items:center;display:flex;font-size:14px;gap:8px;padding:10px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content>svg{background-color:var(--color-green);border-radius:50%;fill:#fff;flex-shrink:0;height:20px;padding:5px;width:20px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a{color:var(--color-accent);text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a:hover{text-decoration:underline}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2{font-size:0!important}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2:before{content:var(--gt2-trends-title);font-size:20px}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/explore\"]) [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown{align-items:center;background:none;border:0;border-radius:50%;color:var(--color-gray);cursor:pointer;display:flex;height:34px;justify-content:center;padding:0;position:absolute;right:8px;top:8px;width:34px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown svg{fill:currentColor;height:18.75px;width:18.75px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown:hover{background-color:rgba(var(--color-raw-accent),.1);color:var(--color-accent)}html.gt2-new-ui [data-gt2-acc-switcher]{bottom:auto!important;left:var(--gt2-acc-switcher-left)!important;right:auto!important;top:var(--gt2-acc-switcher-top)!important;transform:none!important}html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile{display:none}html.gt2-new-ui main article [data-anchor-to-hovered-child] .font-semibold{font-weight:700!important}html.gt2-new-ui main article .text-primary{color:var(--color-text)!important}html.gt2-new-ui main article .text-secondary{color:var(--color-gray)!important}html.gt2-new-ui main [data-href] .text-body.font-medium.text-primary,html.gt2-new-ui main [data-href] .text-body.font-semibold{font-weight:700!important}html.gt2-new-ui main .text-headline1.font-semibold,html.gt2-new-ui main .text-headline1.font-semibold *{font-weight:800!important}html.gt2-new-ui main li>div.isolate{border-bottom-color:var(--color-gray-dark)!important}html.gt2-new-ui main [data-slot=embedded-tweet-frame]{border-color:var(--color-gray-dark-2)!important}html.gt2-new-ui main [data-composer] div:has(>textarea)>*{font-size:20px!important;line-height:24px!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)){font-weight:700!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)):disabled{opacity:.5!important}html.gt2-new-ui .gt2-new-ui-settings-panel{--font-increment:0px;background-color:var(--color-elem);font-family:var(--font-family-override,var(--font-family-default));inset:64px 0 0;overflow-y:auto;overscroll-behavior:contain;position:absolute;z-index:20}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-hidden{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-back{display:none}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{background-color:var(--color-elem);box-sizing:border-box;color:var(--color-text)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header:not(:last-child){border-bottom:1px solid var(--color-gray-dark)!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header{align-items:center;display:flex;height:53px;padding:0 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back{align-items:center;display:flex;display:none;height:1.5em;height:39px;justify-content:center;margin-left:-4px;margin-right:18px;position:absolute;position:relative;width:1.5em;width:39px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back .gt2-icon{color:var(--color-accent);height:1em;width:1em}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover{cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover .gt2-icon-hover-dummy{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back svg{height:20px;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{font-size:calc(19px + var(--font-increment))!important;font-weight:800}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{line-height:1.3135em;padding:10px 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-separator{background-color:var(--color-elem-sel);border-bottom:1px solid var(--color-gray-dark)!important;height:8px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting{padding:15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>div{display:flex;justify-content:space-between}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle{align-items:center;display:flex;justify-content:center;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled){cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled):hover div:first-child{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle .gt2-icon-hover-dummy{background-color:var(--color-gray)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle div:nth-child(2){border:2px solid var(--color-gray);border-radius:4px;box-sizing:border-box;display:flex;height:20px;transition:all .2s ease-in-out;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle svg{height:auto;opacity:0;fill:#fff}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active div:nth-child(2){background-color:var(--color-accent);border-color:var(--color-accent)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active svg{opacity:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled{cursor:not-allowed}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled.gt2-active div:nth-child(2){background-color:var(--color-gray-dark);border-color:var(--color-gray-dark)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input{backface-visibility:hidden;border:1px solid var(--color-gray-dark-2);border-radius:4px;margin-top:10px;padding:4px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input:focus-within{border-color:var(--color-accent);box-shadow:var(--color-accent) 0 0 0 1px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input input{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;border:unset;color:var(--color-text);font-family:inherit;font-size:calc(20px + var(--font-increment));outline-style:none;width:100%}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>span{color:var(--color-gray-light);display:block;font-size:calc(13px + var(--font-increment));padding-top:10px;white-space:pre-line}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:last-child{border-bottom:unset}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection{margin-top:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection .gt2-settings-selection-header{margin:5px 0 10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]{display:flex;flex-direction:column;font-size:calc(13px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]:first-child:last-child{flex-grow:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div{display:flex;margin-left:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div:not(:last-child){margin-bottom:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div>span{margin-right:10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr{margin-top:12.5px;opacity:1;visibility:visible;width:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr input{background-color:transparent;border:1px solid var(--color-gray-dark-2);border-radius:4px;box-shadow:unset;color:var(--color-text);font-family:inherit;font-size:calc(15px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr .pcr-type.active{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-unsupported>div>span{opacity:.5}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-note{color:var(--color-gray,#536471);font-size:13px}html.gt2-new-ui[data-gt2-settings-open] nav a[aria-current=page]:not(.gt2-new-ui-settings-entry){background-color:transparent}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-entry{background-color:var(--color-elem-sel)}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-pane header h2{visibility:hidden}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-2 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/topics/picker\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-4 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-page=profile] body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-profile-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-1 aside section:has([data-who-to-follow]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has([data-who-to-follow]){display:none!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-2 aside section:has(a[href^=\"/i/topics/\"]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has(a[href^=\"/i/topics/\"]){display:none!important}@font-face{font-family:Rosetta;src:url(https://abs.twimg.com/a/1496201771/font/rosetta-icons-Regular.woff)}@font-face{font-family:Edge;src:url(https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff)}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:19px;padding:7px 8.82px 7.75px}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:25px;padding:8.5px 8px 10px}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [data-testid$=like]:hover>div:first-child>div:first-child>div{background-color:rgba(var(--color-raw-yellow),.1)!important}.gt2-opt-favorite-likes [data-testid=like]:hover>div:first-child,.gt2-opt-favorite-likes [data-testid=unlike]>div:first-child{color:var(--color-yellow)!important}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:19px;padding:7px 9.18px 7.75px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:24px;padding:8.5px 8.9px 10px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:16.5px;padding:7px 9.16px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:20px;padding:8.5px 9.3px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:20px;padding:8.5px 6.8px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:16.5px;padding:7px 7.12px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child:before{content:\"\\f196\";font-family:Rosetta;font-size:16.5px;padding:7px 9.7px 7.75px}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>svg{display:none}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:after{content:\"\\f147\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:before{background-color:rgba(var(--color-raw-yellow),.1)!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span:after{color:var(--color-yellow)}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span,html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span *{color:var(--color-yellow)!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill:after{content:\"\\f148\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill:after{content:\"\\f151\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill:after{content:\"\\f152\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"])>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"]):after{content:\"\\f196\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-square-avatars .x-avatar{border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars :is(a,button,span,div):has(>.x-avatar){border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars .gt2-dashboard-profile .gt2-avatar img{border-radius:calc(var(--square-avatars-border-radius)*1.15)!important}html.gt2-new-ui body.gt2-opt-font-override,html.gt2-new-ui body.gt2-opt-font-override .font-chirp{font-family:var(--font-family-override),var(--font-family-default)!important}.gt2-opt-highlight-link-cards [data-gt2-link-card]{outline:2px solid var(--color-accent);outline-offset:-2px}.gt2-opt-highlight-link-cards [data-gt2-link-card],.gt2-opt-highlight-link-cards [data-gt2-link-card] :not(.rounded-xs){border-radius:0!important}.gt2-opt-highlight-link-cards [data-gt2-link-card-destination],.gt2-opt-highlight-link-cards [data-gt2-link-card-destination] *{color:var(--color-accent)!important;font-size:16px!important;font-weight:700!important;line-height:22px!important}";
+	var css_248z = "/*! Pickr 1.9.1 MIT | https://github.com/Simonwep/pickr */.pickr{overflow:visible;position:relative;transform:translateY(0)}.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pickr .pcr-button{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\" stroke=\"%2342445A\" stroke-width=\"5px\" stroke-linecap=\"round\"><path d=\"M45,45L5,5\"></path><path d=\"M45,5L5,45\"></path></svg>') no-repeat 50%;background-size:0;border-radius:.15em;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;height:2em;padding:.5em;position:relative;transition:all .3s;width:2em}.pickr .pcr-button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;z-index:-1;z-index:auto}.pickr .pcr-button:after,.pickr .pcr-button:before{border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pickr .pcr-button:after{background:var(--pcr-color);transition:background .3s}.pickr .pcr-button.clear{background-size:70%}.pickr .pcr-button.clear:before{opacity:0}.pickr .pcr-button.clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pickr .pcr-button.disabled{cursor:not-allowed}.pcr-app *,.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pcr-app button.pcr-active,.pcr-app button:focus,.pcr-app input.pcr-active,.pcr-app input:focus,.pickr button.pcr-active,.pickr button:focus,.pickr input.pcr-active,.pickr input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pcr-app .pcr-palette,.pcr-app .pcr-slider,.pickr .pcr-palette,.pickr .pcr-slider{transition:box-shadow .3s}.pcr-app .pcr-palette:focus,.pcr-app .pcr-slider:focus,.pickr .pcr-palette:focus,.pickr .pcr-slider:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(0,0,0,.25)}.pcr-app{background:#fff;border-radius:.1em;box-shadow:0 .15em 1.5em 0 rgba(0,0,0,.1),0 0 1em 0 rgba(0,0,0,.03);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;left:0;opacity:0;position:fixed;top:0;transition:opacity .3s,visibility 0s .3s;visibility:hidden;z-index:10000}.pcr-app.visible{opacity:1;transition:opacity .3s;visibility:visible}.pcr-app .pcr-swatches{display:flex;flex-wrap:wrap;margin-top:.75em}.pcr-app .pcr-swatches.pcr-last{margin:0}@supports (display:grid){.pcr-app .pcr-swatches{align-items:center;display:grid;grid-template-columns:repeat(auto-fit,1.75em)}}.pcr-app .pcr-swatches>button{background:transparent;border-radius:.15em;cursor:pointer;flex-shrink:0;font-size:1em;height:calc(1.75em - 5px);justify-self:center;margin:2.5px;overflow:hidden;position:relative;transition:all .15s;width:calc(1.75em - 5px);z-index:1}.pcr-app .pcr-swatches>button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:6px;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app .pcr-swatches>button:after{background:var(--pcr-color);border:1px solid rgba(0,0,0,.05);border-radius:.15em;box-sizing:border-box;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pcr-app .pcr-swatches>button:hover{filter:brightness(1.05)}.pcr-app .pcr-swatches>button:not(.pcr-active){box-shadow:none}.pcr-app .pcr-interaction{align-items:center;display:flex;flex-wrap:wrap;margin:0 -.2em}.pcr-app .pcr-interaction>*{margin:0 .2em}.pcr-app .pcr-interaction input{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:pointer;font-size:.75em;letter-spacing:.07em;margin-top:.75em;padding:.45em .5em;text-align:center;transition:all .15s}.pcr-app .pcr-interaction input:hover{filter:brightness(.975)}.pcr-app .pcr-interaction input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(66,133,244,.75)}.pcr-app .pcr-interaction .pcr-result{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:text;flex:1 1 8em;min-width:8em;text-align:left;transition:all .2s}.pcr-app .pcr-interaction .pcr-result::-moz-selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-result::selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-type.active{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear,.pcr-app .pcr-interaction .pcr-save{color:#fff;width:auto}.pcr-app .pcr-interaction .pcr-cancel:hover,.pcr-app .pcr-interaction .pcr-clear:hover,.pcr-app .pcr-interaction .pcr-save:hover{filter:brightness(.925)}.pcr-app .pcr-interaction .pcr-save{background:#4285f4}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear{background:#f44250}.pcr-app .pcr-interaction .pcr-cancel:focus,.pcr-app .pcr-interaction .pcr-clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(244,66,80,.75)}.pcr-app .pcr-selection .pcr-picker{border:2px solid #fff;border-radius:100%;height:18px;position:absolute;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:18px}.pcr-app .pcr-selection .pcr-color-chooser,.pcr-app .pcr-selection .pcr-color-opacity,.pcr-app .pcr-selection .pcr-color-palette{cursor:grab;cursor:-webkit-grab;display:flex;flex-direction:column;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pcr-app .pcr-selection .pcr-color-chooser:active,.pcr-app .pcr-selection .pcr-color-opacity:active,.pcr-app .pcr-selection .pcr-color-palette:active{cursor:grabbing;cursor:-webkit-grabbing}.pcr-app[data-theme=classic]{max-width:95vw;padding:.8em;width:28.5em}.pcr-app[data-theme=classic] .pcr-selection{display:flex;flex-grow:1;justify-content:space-between}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview{display:flex;flex-direction:column;justify-content:space-between;margin-right:.75em;position:relative;width:2em;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{border-radius:.15em .15em 0 0;cursor:pointer;z-index:2}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color{border-radius:0 0 .15em .15em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{background:var(--pcr-color);height:50%;width:100%}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette{height:8em;width:100%;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette{border-radius:.15em;flex-grow:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity{margin-left:.75em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-picker,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-picker{left:50%;transform:translateX(-50%)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{border-radius:50em;flex-grow:1;width:8px}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider{background:linear-gradient(180deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{background:linear-gradient(180deg,transparent,#000),url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:100%,50%}:root{--color-accent:rgb(var(--color-raw-accent));--color-raw-accent:var(--color-raw-accent-override,var(--color-raw-accent-normal));--color-raw-accent-normal:29,161,242;--font-family-default:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",sans-serif,\"TwitterChirp\";--font-increment:calc(var(--font-size) - 15px);--font-size:14px;--scrollbar-width:17px;--square-avatars-border-radius:10%}[data-theme=light]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#5b7083;--color-raw-gray:91,112,131;--color-gray-dark:#e6ecf0;--color-raw-gray-dark:230,236,240;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#657786;--color-raw-gray-light:101,119,134;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#14171a;--color-raw-text:20,23,26;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#1da1f2;--color-raw-blue:29,161,242;--color-green:#17bf63;--color-raw-green:23,191,99;--color-red:#e0245e;--color-raw-red:224,36,94;--color-red-dark:#ca2055;--color-raw-red-dark:202,32,85;--color-yellow:#ffad1f;--color-raw-yellow:255,173,31}[data-theme=dim]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#1e2732;--color-raw-elem-sel:30,39,50;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#8899a6;--color-raw-gray-light:136,153,166;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=dark]{--color-bg:#000;--color-raw-bg:0,0,0;--color-elem:#000;--color-raw-elem:0,0,0;--color-elem-sel:#15181c;--color-raw-elem-sel:21,24,28;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#6e767d;--color-raw-gray-light:110,118,125;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#d9d9d9;--color-raw-text:217,217,217;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=light-hc]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#3b4c5c;--color-raw-gray:59,76,92;--color-gray-dark:#aab8c2;--color-raw-gray-dark:170,184,194;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#3b4c5c;--color-raw-gray-light:59,76,92;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#141d26;--color-raw-text:20,29,38;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#264a9d;--color-raw-blue:38,74,157;--color-green:#096633;--color-raw-green:9,102,51;--color-red:#9f0c3a;--color-raw-red:159,12,58;--color-red-dark:#a9244e;--color-raw-red-dark:169,36,78;--color-yellow:#79500b;--color-raw-yellow:121,80,11}[data-theme=dim-hc]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#182430;--color-raw-elem-sel:24,36,48;--color-gray:#b8cbd9;--color-raw-gray:184,203,217;--color-gray-dark:#384458;--color-raw-gray-dark:56,68,88;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#b8cbd9;--color-raw-gray-light:184,203,217;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#0f1419;--color-raw-text-2:15,20,25;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-blue:#70c8ff;--color-raw-blue:112,200,255;--color-green:#66d397;--color-raw-green:102,211,151;--color-red:#f098b3;--color-raw-red:240,152,179;--color-red-dark:#d889a1;--color-raw-red-dark:216,137,161;--color-yellow:#ffcb70;--color-raw-yellow:255,203,112}[data-theme=dark-hc]{--color-bg:#050505;--color-raw-bg:5,5,5;--color-elem:#050505;--color-raw-elem:5,5,5;--color-elem-sel:#0e1012;--color-raw-elem-sel:14,16,18;--color-gray:#929ca6;--color-raw-gray:146,156,166;--color-gray-dark:#3d4145;--color-raw-gray-dark:61,65,69;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#929ca6;--color-raw-gray-light:146,156,166;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-text2:#0f1419;--color-raw-text2:15,20,25}html.gt2-new-ui .gt2-nav{align-items:stretch;background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;font-family:var(--font-family-override,var(--font-family-default));height:46px;justify-content:space-between;left:0;padding:0 max(10px,(100% - calc(610px + var(--gt2-sidebar-width)))/2);position:fixed;right:0;top:0;z-index:30}@media (min-width:1350px){html.gt2-new-ui .gt2-nav{padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-nav:is(body.gt2-opt-small-sidebars *){padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}html.gt2-new-ui .gt2-nav svg{fill:currentColor;height:22px;width:22px}html.gt2-new-ui .gt2-nav a{text-decoration:none}html.gt2-new-ui .gt2-nav .gt2-nav-left{display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-item{align-items:center;border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);display:inline-flex;font-size:13px;font-weight:700;gap:6px;padding:3px 12px 0;position:relative;transition:color .15s ease-in-out,border-color .15s ease-in-out}html.gt2-new-ui .gt2-nav .gt2-nav-item.active,html.gt2-new-ui .gt2-nav .gt2-nav-item:hover{border-bottom-color:var(--color-accent);color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-badge{background-color:var(--color-accent);border:2px solid var(--color-navbar);border-radius:9px;color:var(--color-text-2);font-size:11px;left:22px;line-height:14px;min-width:14px;padding:0 3px;position:absolute;text-align:center;top:6px}html.gt2-new-ui .gt2-nav .gt2-nav-badge:empty{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-center{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}html.gt2-new-ui .gt2-nav .gt2-nav-center a{color:var(--color-blue);display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-center svg{height:24px;width:24px}html.gt2-new-ui .gt2-nav .gt2-nav-right{align-items:center;display:flex;gap:10px;position:relative}html.gt2-new-ui .gt2-nav .gt2-search{align-items:center;background-color:var(--color-elem-sel);border:1px solid var(--color-gray-dark);border-radius:21px;color:var(--color-gray-light);display:flex;gap:6px;height:32px;padding:0 12px;transition:border-color .2s ease-in-out;width:220px}html.gt2-new-ui .gt2-nav .gt2-search svg{flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-nav .gt2-search input{background:none;border:0;color:var(--color-text);flex:1;font-size:14px;min-width:0;outline:none}html.gt2-new-ui .gt2-nav .gt2-search:focus-within{border-color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-account{background:none;border:0;cursor:pointer;height:32px;padding:0;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-account img{border-radius:50%;height:32px;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-compose{background-color:var(--color-accent);border-radius:21px;color:var(--color-text-2);font-size:14px;font-weight:700;line-height:32px;padding:0 14px;white-space:nowrap}html.gt2-new-ui .gt2-nav .gt2-nav-compose:hover{filter:brightness(.9)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;box-shadow:0 3px 8px var(--color-shadow);display:flex;flex-direction:column;min-width:200px;padding:6px 0;position:absolute;right:0;top:42px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown[hidden]{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a{color:var(--color-text);font-size:14px;padding:6px 16px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a:hover{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown hr{border:0;border-top:1px solid var(--color-gray-dark);margin:6px 0;width:100%}@media (max-width:1000px){html.gt2-new-ui .gt2-nav .gt2-nav-label{display:none}html.gt2-new-ui .gt2-nav .gt2-search{width:160px}}html.gt2-new-ui body{--gt2-sidebar-width:350px}html.gt2-new-ui body.gt2-opt-small-sidebars{--gt2-sidebar-width:290px}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky,.gt2-left-sidebar-inner){position:static!important}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) aside div:has(+.sticky){display:none!important}html.gt2-new-ui,html.gt2-new-ui body{background-color:var(--color-bg)!important}html.gt2-new-ui [data-app-frame]{padding-top:56px}html.gt2-new-ui [data-app-frame-nav]{display:none!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{grid-template-columns:0 auto!important;justify-content:center}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div:is(body.gt2-opt-small-sidebars *){-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]{max-width:none!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]:is(body.gt2-opt-small-sidebars *){max-width:none!important}}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{-moz-column-gap:10px;column-gap:10px}@media (min-width:1024px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{grid-template-columns:var(--x-main-column-width) var(--gt2-sidebar-width)!important}}html.gt2-new-ui:not([data-gt2-page=messages]) main{background-color:var(--color-elem);border:1px solid var(--color-gray-dark)!important;border-radius:4px;overflow:clip}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]>div{-moz-column-gap:0!important;column-gap:0!important;grid-template-columns:0 minmax(0,1fr)!important}html.gt2-new-ui[data-gt2-page=messages] .gt2-left-sidebar{display:none!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]{--x-page-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-svh{height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-svh{min-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-svh{max-height:calc(100dvh - 56px)!important}html.gt2-new-ui [data-page-header]{top:46px!important}html.gt2-new-ui aside .sticky{--sidebar-pad:0px;padding-top:0;top:56px!important}html.gt2-new-ui aside .sticky>div:first-child:has(input){display:none}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/i/premium_sign_up\"]){display:none}html.gt2-new-ui aside section{background-color:var(--color-elem);border-radius:4px}@media (min-width:1350px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]):is(body.gt2-opt-small-sidebars *){display:none}}html.gt2-new-ui body.gt2-opt-hide-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}html.gt2-new-ui [data-page-header] [role=tab]{color:var(--color-gray)!important;font-weight:500!important}html.gt2-new-ui [data-page-header] [role=tab] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui [data-page-header] [role=tab][aria-selected=true]{color:var(--color-text)!important;font-weight:700!important}html.gt2-new-ui [role=tab]>span.relative{position:static!important}html.gt2-new-ui [role=tab] span.bottom-0.origin-left{background-color:var(--color-accent)!important;border-radius:0!important;height:4px!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true]{color:var(--color-accent)!important;font-weight:700!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2),html.gt2-new-ui aside :is(h1,h2){font-weight:800!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2).text-headline2,html.gt2-new-ui aside :is(h1,h2).text-headline2{font-size:20px!important;line-height:24px!important}html.gt2-new-ui .gt2-left-sidebar .font-medium.text-primary:not(h1,h2),html.gt2-new-ui aside .font-medium.text-primary:not(h1,h2){font-weight:700!important}html.gt2-new-ui body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed]{display:none!important}html.gt2-new-ui .gt2-left-sidebar{display:none;grid-column:1;grid-row:1}@media (min-width:1350px){html.gt2-new-ui .gt2-left-sidebar{display:block}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-left-sidebar:is(body.gt2-opt-small-sidebars *){display:block}}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar{display:block}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-sidebar-inner{position:static}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-trends{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile a{color:inherit;text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-sidebar-inner{display:flex;flex-direction:column;gap:10px;position:sticky;top:56px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default));overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends>section{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-banner{background-color:var(--color-accent);background-position:50%;background-size:cover;display:block;height:95px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body{padding:0 12px 12px;position:relative}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar{left:12px;position:absolute;top:-36px}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar img{background-color:var(--color-elem);border:2px solid var(--color-elem);border-radius:50%;display:block;height:72px;width:72px}html.gt2-new-ui .gt2-left-sidebar .gt2-user{display:flex;flex-direction:column;margin-left:86px;margin-right:30px;min-height:44px;padding-top:6px}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name:hover{text-decoration:underline}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-screenname{color:var(--color-gray);font-size:14px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats{display:flex;gap:18px;margin-top:10px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a{display:flex;flex-direction:column}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-label{color:var(--color-gray);font-size:11px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-value{color:var(--color-accent);font-size:18px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-label,html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-value{color:var(--color-accent)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default))}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-header{align-items:center;border-bottom:1px solid var(--color-gray-dark);display:flex;font-size:18px;font-weight:700;justify-content:space-between;padding:8px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close{background:none;border:0;border-radius:50%;color:var(--color-accent);cursor:pointer;display:flex;padding:4px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close svg{fill:currentColor;height:18px;width:18px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close:hover{background-color:rgba(var(--color-raw-accent),.1)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content{align-items:center;display:flex;font-size:14px;gap:8px;padding:10px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content>svg{background-color:var(--color-green);border-radius:50%;fill:#fff;flex-shrink:0;height:20px;padding:5px;width:20px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a{color:var(--color-accent);text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a:hover{text-decoration:underline}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2{font-size:0!important}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2:before{content:var(--gt2-trends-title);font-size:20px}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/explore\"]) [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown{align-items:center;background:none;border:0;border-radius:50%;color:var(--color-gray);cursor:pointer;display:flex;height:34px;justify-content:center;padding:0;position:absolute;right:8px;top:8px;width:34px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown svg{fill:currentColor;height:18.75px;width:18.75px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown:hover{background-color:rgba(var(--color-raw-accent),.1);color:var(--color-accent)}html.gt2-new-ui [data-gt2-acc-switcher]{bottom:auto!important;left:var(--gt2-acc-switcher-left)!important;right:auto!important;top:var(--gt2-acc-switcher-top)!important;transform:none!important}html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile{display:none}html.gt2-new-ui main article [data-anchor-to-hovered-child] .font-semibold{font-weight:700!important}html.gt2-new-ui main article .text-primary{color:var(--color-text)!important}html.gt2-new-ui main article .text-secondary{color:var(--color-gray)!important}html.gt2-new-ui main [data-href] .text-body.font-medium.text-primary,html.gt2-new-ui main [data-href] .text-body.font-semibold{font-weight:700!important}html.gt2-new-ui main .text-headline1.font-semibold,html.gt2-new-ui main .text-headline1.font-semibold *{font-weight:800!important}html.gt2-new-ui main li>div.isolate{border-bottom-color:var(--color-gray-dark)!important}html.gt2-new-ui main [data-slot=embedded-tweet-frame]{border-color:var(--color-gray-dark-2)!important}html.gt2-new-ui main [data-composer] div:has(>textarea)>*{font-size:20px!important;line-height:24px!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)){font-weight:700!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)):disabled{opacity:.5!important}html.gt2-new-ui body.gt2-opt-bigger-previews main article [style*=\"--single-media-max-width\"]:has(a[data-engagement-action=media] img):not([data-slot=embedded-tweet-frame] *){max-width:none!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action]){justify-content:flex-start!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>*{flex:0 0 auto!important;margin-right:20px}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>:last-child{margin-right:0}html.gt2-new-ui body.gt2-opt-hide-more-tweets main li[data-gt2-more-tweets]{height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *),html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *)+button[aria-haspopup=dialog]{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel{--font-increment:0px;background-color:var(--color-elem);font-family:var(--font-family-override,var(--font-family-default));inset:64px 0 0;overflow-y:auto;overscroll-behavior:contain;position:absolute;z-index:20}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-hidden{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-back{display:none}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{background-color:var(--color-elem);box-sizing:border-box;color:var(--color-text)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header:not(:last-child){border-bottom:1px solid var(--color-gray-dark)!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header{align-items:center;display:flex;height:53px;padding:0 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back{align-items:center;display:flex;display:none;height:1.5em;height:39px;justify-content:center;margin-left:-4px;margin-right:18px;position:absolute;position:relative;width:1.5em;width:39px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back .gt2-icon{color:var(--color-accent);height:1em;width:1em}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover{cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover .gt2-icon-hover-dummy{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back svg{height:20px;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{font-size:calc(19px + var(--font-increment))!important;font-weight:800}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{line-height:1.3135em;padding:10px 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-separator{background-color:var(--color-elem-sel);border-bottom:1px solid var(--color-gray-dark)!important;height:8px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting{padding:15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>div{display:flex;justify-content:space-between}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle{align-items:center;display:flex;justify-content:center;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled){cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled):hover div:first-child{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle .gt2-icon-hover-dummy{background-color:var(--color-gray)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle div:nth-child(2){border:2px solid var(--color-gray);border-radius:4px;box-sizing:border-box;display:flex;height:20px;transition:all .2s ease-in-out;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle svg{height:auto;opacity:0;fill:#fff}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active div:nth-child(2){background-color:var(--color-accent);border-color:var(--color-accent)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active svg{opacity:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled{cursor:not-allowed}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled.gt2-active div:nth-child(2){background-color:var(--color-gray-dark);border-color:var(--color-gray-dark)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input{backface-visibility:hidden;border:1px solid var(--color-gray-dark-2);border-radius:4px;margin-top:10px;padding:4px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input:focus-within{border-color:var(--color-accent);box-shadow:var(--color-accent) 0 0 0 1px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input input{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;border:unset;color:var(--color-text);font-family:inherit;font-size:calc(20px + var(--font-increment));outline-style:none;width:100%}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>span{color:var(--color-gray-light);display:block;font-size:calc(13px + var(--font-increment));padding-top:10px;white-space:pre-line}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:last-child{border-bottom:unset}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection{margin-top:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection .gt2-settings-selection-header{margin:5px 0 10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]{display:flex;flex-direction:column;font-size:calc(13px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]:first-child:last-child{flex-grow:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div{display:flex;margin-left:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div:not(:last-child){margin-bottom:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div>span{margin-right:10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr{margin-top:12.5px;opacity:1;visibility:visible;width:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr input{background-color:transparent;border:1px solid var(--color-gray-dark-2);border-radius:4px;box-shadow:unset;color:var(--color-text);font-family:inherit;font-size:calc(15px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr .pcr-type.active{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-unsupported>div>span{opacity:.5}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-note{color:var(--color-gray,#536471);font-size:13px}html.gt2-new-ui[data-gt2-settings-open] nav a[aria-current=page]:not(.gt2-new-ui-settings-entry){background-color:transparent}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-entry{background-color:var(--color-elem-sel)}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-pane header h2{visibility:hidden}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-2 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/topics/picker\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-4 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-page=profile] body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-profile-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-1 aside section:has([data-who-to-follow]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has([data-who-to-follow]){display:none!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-2 aside section:has(a[href^=\"/i/topics/\"]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has(a[href^=\"/i/topics/\"]){display:none!important}@font-face{font-family:Rosetta;src:url(https://abs.twimg.com/a/1496201771/font/rosetta-icons-Regular.woff)}@font-face{font-family:Edge;src:url(https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff)}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:19px;padding:7px 8.82px 7.75px}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:25px;padding:8.5px 8px 10px}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [data-testid$=like]:hover>div:first-child>div:first-child>div{background-color:rgba(var(--color-raw-yellow),.1)!important}.gt2-opt-favorite-likes [data-testid=like]:hover>div:first-child,.gt2-opt-favorite-likes [data-testid=unlike]>div:first-child{color:var(--color-yellow)!important}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:19px;padding:7px 9.18px 7.75px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:24px;padding:8.5px 8.9px 10px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:16.5px;padding:7px 9.16px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:20px;padding:8.5px 9.3px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:20px;padding:8.5px 6.8px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:16.5px;padding:7px 7.12px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child:before{content:\"\\f196\";font-family:Rosetta;font-size:16.5px;padding:7px 9.7px 7.75px}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>svg{display:none}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:after{content:\"\\f147\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:before{background-color:rgba(var(--color-raw-yellow),.1)!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span:after{color:var(--color-yellow)}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span,html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span *{color:var(--color-yellow)!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill:after{content:\"\\f148\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill:after{content:\"\\f151\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill:after{content:\"\\f152\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"])>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"]):after{content:\"\\f196\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-square-avatars .x-avatar{border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars :is(a,button,span,div):has(>.x-avatar){border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars .gt2-dashboard-profile .gt2-avatar img{border-radius:calc(var(--square-avatars-border-radius)*1.15)!important}html.gt2-new-ui body.gt2-opt-font-override,html.gt2-new-ui body.gt2-opt-font-override .font-chirp{font-family:var(--font-family-override),var(--font-family-default)!important}.gt2-opt-highlight-link-cards [data-gt2-link-card]{outline:2px solid var(--color-accent);outline-offset:-2px}.gt2-opt-highlight-link-cards [data-gt2-link-card],.gt2-opt-highlight-link-cards [data-gt2-link-card] :not(.rounded-xs){border-radius:0!important}.gt2-opt-highlight-link-cards [data-gt2-link-card-destination],.gt2-opt-highlight-link-cards [data-gt2-link-card-destination] *{color:var(--color-accent)!important;font-size:16px!important;font-weight:700!important;line-height:22px!important}";
 
 	const _logger = new Logger("new-ui");
 
@@ -14635,8 +14935,12 @@
 	  initializeNewUiSidebar();
 	  initializeNewUiFavicon();
 	  initializeNewUiMessages();
+	  initializeNewUiProfileMediaRedirect();
 	  initializeNewUiSettings();
 	  initializeNewUiLatestTweets();
+	  initializeNewUiHideMoreTweets();
+	  initializeNewUiHideTranslateButton();
+	  initializeNewUiMediaWithContentWarnings();
 	  initializeNewUiTcoExpansion();
 	  initializeLinkCardHighlight();
 	  keepAlive(() => addUiIndicatorToFooter(true));
