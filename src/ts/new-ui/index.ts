@@ -5,7 +5,14 @@ import { initializeNewUiNavbar } from "./navbar"
 import { initializeNewUiSidebar } from "./sidebar"
 import { initializeNewUiFavicon } from "./favicon"
 import { initializeNewUiLocation } from "./location"
-import { initializeNewUiLatestTweets, initializeNewUiTcoExpansion } from "./timeline"
+import {
+    initializeNewUiHideMoreTweets,
+    initializeNewUiHideTranslateButton,
+    initializeNewUiLatestTweets,
+    initializeNewUiMediaWithContentWarnings,
+    initializeNewUiTcoExpansion
+} from "./timeline"
+import { initializeNewUiProfileMediaRedirect } from "./profile"
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
 import { initializeNewUiColors } from "./colors"
@@ -66,8 +73,12 @@ export function initializeNewUi(): void {
     initializeNewUiSidebar()
     initializeNewUiFavicon()
     initializeNewUiMessages()
+    initializeNewUiProfileMediaRedirect()
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
+    initializeNewUiHideMoreTweets()
+    initializeNewUiHideTranslateButton()
+    initializeNewUiMediaWithContentWarnings()
     initializeNewUiTcoExpansion()
     initializeLinkCardHighlight()
     keepAlive(() => addUiIndicatorToFooter(true))

@@ -1,6 +1,6 @@
 import { Logger } from "../util/logger"
 import { Settings } from "../util/settings"
-import { pageView } from "../util/react-util"
+import { getFiber } from "../util/react-util"
 import { keepAlive } from "./keep-alive"
 import { onNewUiLocationChange } from "./location"
 
@@ -59,6 +59,135 @@ export function initializeNewUiLatestTweets(): void {
 
 
 /**
+ * Marks the "Discover more" section of the tweet page, which is hidden by css.
+ *
+ * The section is a single row of the list of replies. Nothing in the DOM tells it apart
+ * from the other rows, but React's key of the row is the entry id of the timeline.
+ * @option hideMoreTweets
+ */
+export function initializeNewUiHideMoreTweets(): void {
+    if (!Settings.get("hideMoreTweets"))
+        return
+
+    keepAlive(() => {
+        if (document.documentElement.dataset.gt2Page != "tweet")
+            return
+
+        for (const row of Array.from(document.querySelectorAll<HTMLElement>("main li[data-index]"))) {
+            const isMoreTweets = getEntryId(row)?.startsWith("tweetdetailrelatedtweets") ?? false
+            if (row.hasAttribute("data-gt2-more-tweets") == isMoreTweets)
+                continue
+            row.toggleAttribute("data-gt2-more-tweets", isMoreTweets)
+            _logger.debug(isMoreTweets ? `hid the "discover more" section` : "row is no longer hidden")
+        }
+    })
+}
+
+
+/**
+ * Gets the timeline entry id of a row of a timeline.
+ * @param row the row (li[data-index])
+ */
+function getEntryId(row: Element): string {
+    let fiber = getFiber(row)
+    // the key is on the component around the row
+    for (let i = 0; fiber && i < 4; i++, fiber = fiber.return) {
+        if (typeof fiber.key == "string")
+            return fiber.key
+    }
+    return null
+}
+
+
+/** The row above a translated text: icon, "Translated from …" and the "Show original" button. */
+const TRANSLATED_ROW = "main article div.gap-1:has(> span > svg) > span + span + button"
+
+/**
+ * Keeps the "Show translation" button of tweets that the user switched back to the original.
+ *
+ * The button for translating by hand is hidden by css. After pressing "Show original" on an
+ * automatically translated tweet, X shows the very same button, which has to stay.
+ * @option hideTranslateTweetButton
+ */
+export function initializeNewUiHideTranslateButton(): void {
+    if (!Settings.get("hideTranslateTweetButton"))
+        return
+
+    document.addEventListener("click", event => {
+        (event.target as Element).closest?.(TRANSLATED_ROW)
+            ?.closest("[data-slot=embedded-tweet-frame], article")
+            .setAttribute("data-gt2-show-translate-button", "")
+    }, true)
+}
+
+
+/** The kinds of content warnings, in the order of the bits of `showMediaWithContentWarningsSel`. */
+const CONTENT_WARNINGS = ["adult_content", "graphic_violence", "other"]
+
+/**
+ * Shows media with content warnings, by pressing the "Show" button of the cover once.
+ * The cover is not only a style: the media below it is inert until it is revealed.
+ * Media that needs an age verification has a link instead of the button and stays covered.
+ * @option showMediaWithContentWarnings
+ */
+export function initializeNewUiMediaWithContentWarnings(): void {
+    if (!Settings.get("showMediaWithContentWarnings"))
+        return
+
+    // covers that were handled, so that media hidden again by the user stays hidden
+    const handled = new WeakSet<Element>()
+
+    keepAlive(() => {
+        // wrapper > (div > blurred media) + (cover with the button)
+        for (const media of Array.from(document.querySelectorAll("main .blur-2xl[inert]"))) {
+            const wrapper = media.parentElement.parentElement
+            const button = media.parentElement.nextElementSibling?.querySelector<HTMLElement>("button")
+            // before hydration, clicks have no effect
+            if (!button || handled.has(wrapper) || !getFiber(button))
+                continue
+            handled.add(wrapper)
+
+            const selected = Settings.get("showMediaWithContentWarningsSel") as number
+            const score = selected == 7 ? 0 : getContentWarnings(media)
+            if ((score & selected) != score)
+                continue
+            button.click()
+            _logger.debug("showed media with a content warning", score)
+        }
+    })
+}
+
+
+/**
+ * Gets the content warnings of the media of a tweet, as a bit mask (see `CONTENT_WARNINGS`).
+ * @param media an element in the media of the tweet
+ */
+function getContentWarnings(media: Element): number {
+    try {
+        const source = getRelaySource(media)
+        let fiber = getFiber(media)
+        while (fiber && !fiber.memoizedProps?.tweet?.__id)
+            fiber = fiber.return
+        const tweet = fiber && source?.get(fiber.memoizedProps.tweet.__id)
+        const mediaIds = Array.from<string>(tweet?.media_entities2?.__refs ?? [])
+
+        let score = 0
+        for (const id of mediaIds) {
+            const warning = source.get(source.get(id)?.sensitive_media_warning?.__ref)
+            CONTENT_WARNINGS.forEach((name, i) => {
+                if (warning?.[name])
+                    score |= 1 << i
+            })
+        }
+        return score
+    } catch (e) {
+        _logger.error("couldn't read the content warnings", e)
+        return 7
+    }
+}
+
+
+/**
  * Replaces t.co links with the urls they point to.
  *
  * Links in the tweet text carry the full url in their title. Link cards do not,
@@ -101,31 +230,38 @@ export function initializeNewUiTcoExpansion(): void {
 let _relayEnvironment: any = null
 
 /**
+ * Gets the data the app has loaded (the record source of its Relay store).
+ * @param element any element rendered by the app, used to find the store
+ */
+function getRelaySource(element: Element): any {
+    if (!_relayEnvironment) {
+        for (let fiber = getFiber(element); fiber && !_relayEnvironment; fiber = fiber.return) {
+            const value = fiber.memoizedProps?.value
+            // the context of react-relay ({ environment, getEnvironmentForActor })
+            if (value && typeof value == "object" && "getEnvironmentForActor" in value
+                && typeof value.environment?.getStore == "function")
+                _relayEnvironment = value.environment
+        }
+        if (!_relayEnvironment) {
+            _logger.debug("relay environment not found")
+            return null
+        }
+    }
+    return _relayEnvironment.getStore().getSource()
+}
+
+
+/**
  * Collects the url entities (t.co url → full url) from the app's Relay store.
  * @param element any element rendered by the app, used to find the store
  * @param urls the map to fill
  */
 function readUrlEntities(element: Element, urls: Map<string, string>): void {
     try {
-        if (!_relayEnvironment) {
-            const el: any = pageView(element)
-            const fiberKey = Object.keys(el).find(k => k.startsWith("__reactFiber$"))
-            let fiber = fiberKey ? el[fiberKey] : null
-            while (fiber && !_relayEnvironment) {
-                const value = fiber.memoizedProps?.value
-                // the context of react-relay ({ environment, getEnvironmentForActor })
-                if (value && typeof value == "object" && "getEnvironmentForActor" in value
-                    && typeof value.environment?.getStore == "function")
-                    _relayEnvironment = value.environment
-                fiber = fiber.return
-            }
-            if (!_relayEnvironment) {
-                _logger.debug("relay environment not found")
-                return
-            }
-        }
+        const source = getRelaySource(element)
+        if (!source)
+            return
 
-        const source = _relayEnvironment.getStore().getSource()
         // url entities of tweets, link cards (entity_set) and profile bios
         for (const id of Array.from<string>(source.getRecordIDs())) {
             if (!id.includes(":url"))

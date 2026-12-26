@@ -1,6 +1,25 @@
 @use "./variables" as *;
 
 html.gt2-new-ui {
+    body {
+        --gt2-sidebar-width: 350px;
+    }
+
+    // @option smallSidebars
+    body.gt2-opt-small-sidebars {
+        --gt2-sidebar-width: 290px;
+    }
+
+    // @option stickySidebars: when off, the sidebars scroll away with the page
+    body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky, .gt2-left-sidebar-inner) {
+        position: static !important;
+    }
+
+    // X moves the right sidebar down with a spacer while scrolling
+    body:not(.gt2-opt-sticky-sidebars) aside div:has(+ .sticky) {
+        display: none !important;
+    }
+
     // <html> has its own (white) background and <body> can be shorter than the
     // page, so both need the color
     &,
@@ -26,7 +45,7 @@ html.gt2-new-ui {
             grid-template-columns: 0 auto !important;
             justify-content: center;
 
-            @media (min-width: $three-columns-min-width) {
+            @include three-columns {
                 column-gap: $gap;
                 grid-template-columns: $sidebar-width auto !important;
             }
@@ -34,7 +53,7 @@ html.gt2-new-ui {
 
         // keep the frame wide enough for three columns
         [data-app-frame] {
-            @media (min-width: $three-columns-min-width) {
+            @include three-columns {
                 max-width: none !important;
             }
         }
@@ -121,8 +140,8 @@ html.gt2-new-ui {
     }
 
     // trends are shown in the left sidebar (see src/ts/new-ui/sidebar.ts)
-    @media (min-width: $three-columns-min-width) {
-        body.gt2-opt-left-trends aside .sticky > section:has(a[href^="/explore"]) {
+    body.gt2-opt-left-trends aside .sticky > section:has(a[href^="/explore"]) {
+        @include three-columns {
             display: none;
         }
     }

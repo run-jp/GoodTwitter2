@@ -4,7 +4,8 @@ import { keepAlive } from "./keep-alive"
 
 const _logger = new Logger("new-ui", "location")
 
-type LocationListener = (pathname: string) => void
+/** `traversed` is set when the page was reached with the back / forward buttons. */
+type LocationListener = (pathname: string, traversed: boolean) => void
 
 const _listeners: LocationListener[] = []
 const OVERLAY_PAGE_TYPES = ["compose", "settings"]
@@ -18,7 +19,7 @@ let _lastPathname: string = null
 export function onNewUiLocationChange(listener: LocationListener): void {
     _listeners.push(listener)
     if (_lastPathname != null)
-        listener(_lastPathname)
+        listener(_lastPathname, false)
 }
 
 
@@ -30,12 +31,12 @@ export function onNewUiLocationChange(listener: LocationListener): void {
  * Browsers without it fall back to checking the url every 500ms.
  */
 export function initializeNewUiLocation(): void {
-    const check = () => {
+    const check = (event?: Event) => {
         if (location.pathname == _lastPathname)
             return
         _lastPathname = location.pathname
         _logger.info(`location change: ${location.pathname} (${getPageType(location.pathname)})`)
-        _listeners.forEach(l => l(location.pathname))
+        _listeners.forEach(l => l(location.pathname, (event as any)?.navigationType == "traverse"))
     }
 
     // the page type lives on <html>, which the app may render again
@@ -54,9 +55,9 @@ export function initializeNewUiLocation(): void {
         navigation.addEventListener("currententrychange", check)
     } else {
         window.addEventListener("popstate", check)
-        setInterval(check, 500)
+        setInterval(() => check(), 500)
     }
-    keepAlive(check)
+    keepAlive(() => check())
     check()
 }
 
@@ -66,7 +67,7 @@ export function initializeNewUiLocation(): void {
  * @param pathname the pathname
  * @returns the page type
  */
-function getPageType(pathname: string): string {
+export function getPageType(pathname: string): string {
     const parts = pathname.split("/").filter(p => p.length > 0)
     if (parts.length == 0)
         return "root"
@@ -88,7 +89,7 @@ function getPageType(pathname: string): string {
 
     if (parts[1] == "status")
         return "tweet"
-    if (parts.length == 1 || ["with_replies", "media", "likes", "highlights", "articles"].includes(parts[1]))
+    if (parts.length == 1 || ["with_replies", "reposts", "media", "likes", "highlights", "articles"].includes(parts[1]))
         return "profile"
     return "other"
 }

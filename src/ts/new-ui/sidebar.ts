@@ -22,6 +22,9 @@ const ACCOUNT_MENU_TRIGGER = `${RAIL} button[data-slot=xds-menu-trigger]:has(img
 /** Minimum window width for the three column layout (same as `$three-columns-min-width` in the styles). */
 const THREE_COLUMNS_MIN_WIDTH = 1350
 
+/** The same with the option smallSidebars (`$three-columns-min-width-small` in the styles). */
+const THREE_COLUMNS_MIN_WIDTH_SMALL = 1230
+
 /** Graphql query that still answers with the classic `legacy` user object. */
 const USER_BY_SCREEN_NAME = "https://x.com/i/api/graphql/jMaTS-_Ea8vh9rpKggJbCQ/UserByScreenName"
 
@@ -68,8 +71,10 @@ export function initializeNewUiSidebar(): void {
 
     // narrow windows have no left column: like the classic layout, show the card on top of the right sidebar
     const threeColumns = window.matchMedia(`(min-width: ${THREE_COLUMNS_MIN_WIDTH}px)`)
+    const threeColumnsSmall = window.matchMedia(`(min-width: ${THREE_COLUMNS_MIN_WIDTH_SMALL}px)`)
     const placeSidebar = () => {
-        if (threeColumns.matches) {
+        // @option smallSidebars
+        if ((Settings.get("smallSidebars") ? threeColumnsSmall : threeColumns).matches) {
             // the grid that holds the rail and the content column
             const grid = document.querySelector("[data-app-frame] > div")
             if (grid && sidebar.parentElement != grid) {
@@ -94,6 +99,7 @@ export function initializeNewUiSidebar(): void {
         }
     }
     threeColumns.addEventListener("change", placeSidebar)
+    threeColumnsSmall.addEventListener("change", placeSidebar)
 
     keepAlive(() => {
         placeSidebar()

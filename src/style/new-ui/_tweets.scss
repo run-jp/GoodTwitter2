@@ -59,3 +59,48 @@ html.gt2-new-ui main {
         }
     }
 }
+
+// @option biggerPreviews
+// X limits the height of single images (by their width, the aspect ratio is kept)
+html.gt2-new-ui body.gt2-opt-bigger-previews main article [style*="--single-media-max-width"] {
+    &:has(a[data-engagement-action=media] img):not([data-slot=embedded-tweet-frame] *) {
+        max-width: none !important;
+    }
+}
+
+// @option tweetIconsPullLeft
+html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(> [data-engagement-action]) {
+    justify-content: flex-start !important;
+
+    > * {
+        flex: 0 0 auto !important;
+        margin-right: 20px;
+    }
+
+    > :last-child {
+        margin-right: 0;
+    }
+}
+
+// @option hideMoreTweets
+// The section is one row of a virtual list, marked in src/ts/new-ui/timeline.ts.
+// A hidden row keeps its space, so it is shrunk to 1px (see _follow-suggestions.scss).
+html.gt2-new-ui body.gt2-opt-hide-more-tweets main li[data-gt2-more-tweets] {
+    height: 1px !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+}
+
+// @option hideTranslateTweetButton
+// The row above the text: Grok icon + "Show translation" button, next to it the auto translation
+// settings. Kept after "Show original" was pressed (attribute set in src/ts/new-ui/timeline.ts).
+html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article {
+    div.gap-1:has(> span:first-child > svg):has(> span:first-child + button:last-child > span.text-brand) {
+        &:not([data-gt2-show-translate-button] *) {
+            &,
+            & + button[aria-haspopup=dialog] {
+                display: none !important;
+            }
+        }
+    }
+}

@@ -17,6 +17,16 @@ export function pageView<T>(object: T): T {
 }
 
 
+/**
+ * Gets React's internal node of an element (null as long as it is not hydrated).
+ */
+export function getFiber(element: Element): any {
+    const el: any = pageView(element)
+    const key = Object.keys(el).find(k => k.startsWith("__reactFiber$"))
+    return key ? el[key] : null
+}
+
+
 export function reactPropExists(element: Element, propName: string): boolean {
     element = pageView(element)
     const key = Object.keys(element).find(e => e.startsWith("__reactProps"))

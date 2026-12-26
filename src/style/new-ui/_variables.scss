@@ -1,14 +1,30 @@
 $navbar-height: 46px;
 $gap: 10px;
-// same width as the sidebars of the classic GT2 layout
-$sidebar-width: 350px;
+// same widths as the sidebars of the classic GT2 layout, set in _layout.scss
+// (350px, or 290px with the option smallSidebars)
+$sidebar-width: var(--gt2-sidebar-width);
 
 // left sidebar + gap + main + gap + right sidebar + some margin
+// (also in src/ts/new-ui/sidebar.ts)
 $three-columns-min-width: 1350px;
+$three-columns-min-width-small: 1230px;
 
 // width of the main column of X
 $main-width: 600px;
 
 // width of the content below the navbar, with two and three columns
-$content-width-2: $main-width + $gap + $sidebar-width;
-$content-width-3: $sidebar-width + $gap + $main-width + $gap + $sidebar-width;
+$content-width-2: calc(#{$main-width + $gap} + #{$sidebar-width});
+$content-width-3: calc(#{$main-width + 2 * $gap} + 2 * #{$sidebar-width});
+
+// styles for windows with room for three columns, which need less with small sidebars
+@mixin three-columns {
+    @media (min-width: $three-columns-min-width) {
+        @content;
+    }
+
+    @media (min-width: $three-columns-min-width-small) and (max-width: #{$three-columns-min-width - .02px}) {
+        &:is(body.gt2-opt-small-sidebars *) {
+            @content;
+        }
+    }
+}

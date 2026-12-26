@@ -58,6 +58,14 @@ export function addSettingsMenuEntry(): void {
 // settings that also work on the new x.com web app
 const NEW_UI_SETTINGS: SettingsKey[] = [
     "forceLatest",
+    "biggerPreviews",
+    "hideTranslateTweetButton",
+    "tweetIconsPullLeft",
+    "showMediaWithContentWarnings",
+    "hideMoreTweets",
+    "stickySidebars",
+    "smallSidebars",
+    "profileMediaRedirect",
     "hideFollowSuggestions",
     "hideGrokChatButtons",
     "favoriteLikes",
