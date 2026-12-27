@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.021
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.022
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -11874,7 +11874,13 @@
 	 */
 	function addSearch() {
 	  _logger$k.debug("waiting for search to appear");
+	  let abortController = null;
 	  waitForElements(".gt2-search", mockSearch => {
+	    var _abortController;
+	    // the navbar is added again after a change of the theme: a search box that is still waiting
+	    // for the previous one would take the element away
+	    (_abortController = abortController) === null || _abortController === void 0 || _abortController.abort();
+	    abortController = new AbortController();
 	    waitForElements("[data-testid=sidebarColumn] [data-testid=SearchBox_Search_Input]", search => {
 	      var _search$closest;
 	      let searchContainer = (_search$closest = search.closest("form")) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 ? void 0 : _search$closest.parentElement;
@@ -11888,7 +11894,8 @@
 	      mockSearch.replaceChildren(searchContainer);
 	      _logger$k.debug(hadInput ? "updated search in navbar" : "added search to navbar");
 	    }, {
-	      waitOnce: false
+	      waitOnce: false,
+	      signal: abortController.signal
 	    });
 	  }, {
 	    waitOnce: false
@@ -12602,6 +12609,7 @@
 
 	/**
 	 * Adds the skeleton HTML of the legacy profile layout to the DOM.
+	 * The app renders everything again when the theme is changed, so it can be needed more than once.
 	 */
 	function addLegacyProfileHeaderSkeleton() {
 	  waitForElements("header", header => {
@@ -12615,6 +12623,8 @@
 	      event.preventDefault();
 	      navigate(href);
 	    });
+	  }, {
+	    waitOnce: false
 	  });
 	}
 
