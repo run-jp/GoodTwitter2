@@ -191,6 +191,7 @@ declare interface LabelEntity {
 
 declare interface RichHistory {
     push: (e: RichHistoryPushArgument) => void
+    replace: (e: RichHistoryPushArgument) => void
 }
 
 declare interface RichHistoryPushArgument {

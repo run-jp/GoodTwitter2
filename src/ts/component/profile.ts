@@ -10,19 +10,90 @@ import {
 } from "../util/util"
 import { REGEX } from "../constants"
 import { Settings } from "../util/settings"
-import { addLinkClickHandler } from "../util/location.page"
+import { navigate, onModal } from "../util/location.page"
 
 const _logger = new Logger("component", "profile")
+
+/** How long to wait for the tabs of a profile. */
+const TABS_TIMEOUT = 8000
+
+/** The user whose data is in the legacy layout. */
+let _legacyProfileUser: string = null
+
+/** The last visited profile (see openMediaTabOfProfile). */
+let _lastProfile: string = null
+let _stopMediaTab: () => void = null
 
 
 export function initializeProfile(): void {
     _logger.debug("initializing profile page")
     addLegacyProfileHeaderSkeleton()
 
-    if (Settings.get("legacyProfile"))
-        rebuildLegacyProfilePage()
-    else if (Settings.get("expandTcoShortlinks"))
-        expandProfileTcoShortlinks()
+    // these check their settings themselves, so that changes work without a reload
+    rebuildLegacyProfilePage()
+    expandProfileTcoShortlinks()
+    updateLegacyProfileLayout()
+    Settings.onChange(key => {
+        if (key == "legacyProfile")
+            updateLegacyProfileLayout()
+    })
+}
+
+
+/**
+ * Turns the legacy layout on only while its data belongs to the opened profile.
+ * Otherwise the page would have an empty banner until (or in case of an error: although) the
+ * profile isn't loaded.
+ * @option legacyProfile
+ */
+export function updateLegacyProfileLayout(): void {
+    // the page of a revisited profile has to load again, too
+    if (document.body.dataset.pageType != "profile")
+        _legacyProfileUser = null
+
+    const active = Settings.get("legacyProfile")
+        && _legacyProfileUser != null
+        && _legacyProfileUser == location.pathname.split("/")[1]?.toLowerCase()
+    if (document.body.classList.contains("gt2-opt-legacy-profile") != active)
+        document.body.classList.toggle("gt2-opt-legacy-profile", active)
+}
+
+
+/**
+ * Opens the media tab when a profile page is visited.
+ * The other tabs stay reachable: it runs again only after leaving the profile,
+ * and not when coming back with the back button.
+ * @param traversed whether the page was opened with the back or forward button
+ * @option profileMediaRedirect
+ */
+export function openMediaTabOfProfile(traversed: boolean): void {
+    _stopMediaTab?.()
+    _stopMediaTab = null
+
+    // dialogs and photos open over the profile
+    const [name, tab] = location.pathname.split("/").filter(p => p.length > 0)
+    if (onModal() || ["photo", "header_photo"].includes(tab))
+        return
+
+    const isProfile = document.body.dataset.pageType == "profile"
+        || ["followers", "verified_followers", "followers_you_follow", "following"].includes(tab)
+    const profile = isProfile ? name?.toLowerCase() ?? null : null
+    const isNewVisit = profile != null && profile != _lastProfile && !traversed
+    _lastProfile = profile
+    if (!isNewVisit || tab || !Settings.get("profileMediaRedirect"))
+        return
+
+    const abortController = new AbortController()
+    const timeout = setTimeout(() => _stopMediaTab?.(), TABS_TIMEOUT)
+    _stopMediaTab = () => {
+        abortController.abort()
+        clearTimeout(timeout)
+    }
+    waitForElements(`main [role=tab][href="/${name}/media" i][aria-selected=false]`, e => {
+        _logger.debug("opening the media tab")
+        // replace the history entry, so that the back button leaves the profile
+        navigate(e.getAttribute("href"), true)
+    }, { signal: abortController.signal })
 }
 
 /**
@@ -32,16 +103,19 @@ function expandProfileTcoShortlinks() {
     let urls = []
 
     watchForElementChanges(`[data-testid=UserName]`, userNameElement => {
+        if (Settings.get("legacyProfile") || !Settings.get("expandTcoShortlinks"))
+            return
         const userInfo = getReactPropByName<User>(userNameElement, "user", true)
         if (!userInfo)
             return
 
         urls = (userInfo.entities.url?.urls ?? []).concat(userInfo.entities.description?.urls ?? [])
-    })
+    }, { waitOnce: false })
 
     waitForElements(`[data-testid=UserName] ~ * a`, anchor => {
-        expandTcoShortlink(anchor, urls)
-    })
+        if (!Settings.get("legacyProfile") && Settings.get("expandTcoShortlinks"))
+            expandTcoShortlink(anchor, urls)
+    }, { waitOnce: false })
 }
 
 /**
@@ -89,6 +163,15 @@ function addLegacyProfileHeaderSkeleton(): void {
                 </div>
                 <div class="gt2-legacy-profile-nav-right"></div>
             </div>`)
+
+        document.querySelector(".gt2-legacy-profile-nav-center").addEventListener("click", (event: MouseEvent) => {
+            const href = (event.target as Element).closest("a")?.getAttribute("href")
+            // let the browser handle new tab/window clicks
+            if (!href || event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0)
+                return
+            event.preventDefault()
+            navigate(href)
+        })
     })
 }
 
@@ -104,6 +187,8 @@ function rebuildLegacyProfilePage(): void {
         `.gt2-legacy-profile-info`,
         userNameElement =>
     {
+        if (!Settings.get("legacyProfile"))
+            return
         userInfo = getReactPropByName<User>(userNameElement, "user", true)
         if (!userInfo)
             return
@@ -163,7 +248,6 @@ function rebuildLegacyProfilePage(): void {
             anchor.setAttribute("title", count.humanize())
             anchor.querySelector(`[data-gt2-stat-content]`)
                 .replaceChildren(count.humanizeShort())
-            addLinkClickHandler(anchor)
         }
 
         // description (empty)
@@ -176,6 +260,9 @@ function rebuildLegacyProfilePage(): void {
         if (buttons) {
             document.querySelector(".gt2-legacy-profile-nav-right").replaceChildren(buttons)
         }
+
+        _legacyProfileUser = userInfo.screen_name.toLowerCase()
+        updateLegacyProfileLayout()
     }, {
         waitOnce: false,
         mutationObserverOptions: {
@@ -189,13 +276,15 @@ function rebuildLegacyProfilePage(): void {
         `.gt2-legacy-profile-items`,
         (source, destination) =>
     {
+        if (!Settings.get("legacyProfile"))
+            return
         _logger.debug("found items element")
         destination.replaceChildren(source.cloneNode(true))
 
         // go over all links
         destination.querySelectorAll(`a`).forEach(a => {
             if (Settings.get("expandTcoShortlinks")) {
-                expandTcoShortlink(a, userInfo.entities.url?.urls ?? [])
+                expandTcoShortlink(a, userInfo?.entities.url?.urls ?? [])
             }
         })
 
@@ -219,6 +308,8 @@ function rebuildLegacyProfilePage(): void {
         `.gt2-legacy-profile-description`,
         (source, destination) =>
     {
+        if (!Settings.get("legacyProfile"))
+            return
         _logger.debug("found description element", source, destination)
         destination.replaceChildren(source.cloneNode(true))
 
@@ -226,7 +317,7 @@ function rebuildLegacyProfilePage(): void {
         destination.querySelectorAll(`a`).forEach(a => {
             // expand t.co links
             if (Settings.get("expandTcoShortlinks")) {
-                expandTcoShortlink(a, userInfo.entities.description?.urls ?? [])
+                expandTcoShortlink(a, userInfo?.entities.description?.urls ?? [])
             }
 
             // clicking @user
@@ -252,6 +343,8 @@ function rebuildLegacyProfilePage(): void {
         `.gt2-legacy-profile-followers-you-follow`,
         (source, destination) =>
     {
+        if (!Settings.get("legacyProfile"))
+            return
         _logger.debug("found followers you follow element")
         destination.replaceChildren(source.cloneNode(true))
     }, {

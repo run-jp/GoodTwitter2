@@ -1,6 +1,6 @@
 import { MODAL_PAGES } from "../constants"
 import { Logger } from "./logger"
-import { getRootReactPropByName } from "./react-util"
+import { getRootReactPropByName, toPageData } from "./react-util"
 
 const _logger = new Logger("location.page")
 
@@ -54,8 +54,9 @@ export function onModal(): boolean {
  *
  * Falls back to normal History.pushState if RichHistory was not found.
  * @param url the url to navigate to
+ * @param replace whether to replace the current history entry instead of adding one
  */
-export function navigate(url: string) {
+export function navigate(url: string, replace = false) {
     let richHistory: RichHistory | null = null
     try {
         richHistory = getRootReactPropByName<RichHistory>("history", true)
@@ -66,16 +67,23 @@ export function navigate(url: string) {
 
     if (richHistory) {
         try {
-            richHistory.push({ pathname: url })
+            const target = toPageData({ pathname: url })
+            if (replace)
+                richHistory.replace(target)
+            else
+                richHistory.push(target)
             return
         } catch (e) {
-            _logger.debug("react history push failed, falling back to popstate", e)
+            _logger.debug("react history navigation failed, falling back to popstate", e)
         }
     }
 
     // pushState alone only changes the address bar. x.com's router follows popstate events,
     // so fire one to make it render the new location.
-    window.history.pushState(null, "", url)
+    if (replace)
+        window.history.replaceState(null, "", url)
+    else
+        window.history.pushState(null, "", url)
     window.dispatchEvent(new PopStateEvent("popstate", { state: null }))
 }
 

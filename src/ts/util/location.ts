@@ -1,5 +1,6 @@
 import { removeSearch } from "../component/navbar"
 import { addSettings, addSettingsMenuEntry, hideSettings } from "../component/page-settings"
+import { openMediaTabOfProfile, updateLegacyProfileLayout } from "../component/profile"
 import { TITLE_ADJUSTMENTS } from "../constants"
 import { onModal, onPage } from "./location.page"
 import { Logger } from "./logger"
@@ -225,12 +226,6 @@ export function onLocationChange(type: string): void {
     // profile page
     else if (!onModal() || onPage({intent: ["user"]})) {
         setPageType("profile")
-
-        // @option profileMediaRedirect
-        if (Settings.get("profileMediaRedirect") && !location.pathname.endsWith("/media")) {
-            waitForElements(`[href$="/media"][aria-selected=false]`, e => e.click())
-            _logger.debug("redirected to /media page")
-        }
     }
 
     // unhandled modals
@@ -238,4 +233,7 @@ export function onLocationChange(type: string): void {
         _logger.warn("on unhandled modal")
         // resetPageType()
     }
+
+    openMediaTabOfProfile(["traverse", "pop"].includes(type))
+    updateLegacyProfileLayout()
 }
