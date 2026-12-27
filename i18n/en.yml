@@ -94,9 +94,9 @@ settings:
     highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.
 
   sidebars:
-    stickySidebars: Sticky sidebars
-    smallSidebars: Small sidebars
-    smallSidebarsDesc: 290px instead of 350px wide sidebars.
+    stickySidebars: Keep both sidebars visible while scrolling
+    smallSidebars: Compact sidebars (350px → 290px wide)
+    smallSidebarsDesc: Both sidebars also stay visible in somewhat narrower windows.
     hideTrends: Hide trends
     leftTrends: Left sidebar trends
     leftTrendsDesc: Show the trends in the left sidebar.
@@ -104,7 +104,7 @@ settings:
   profile:
     legacyProfile: Legacy profile layout
     squareAvatars: Square avatars
-    profileMediaRedirect: Redirect to /media when visiting profile pages
+    profileMediaRedirect: Show the "Media" tab first when opening a profile
 
   global-look:
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists)
