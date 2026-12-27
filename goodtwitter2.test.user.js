@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.002
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.003
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -4294,9 +4294,431 @@
 
 	requireEs_string_match();
 
-	var esnext_iterator_constructor = {};
+	var es_weakMap = {};
 
-	var es_iterator_constructor = {};
+	var es_weakMap_constructor = {};
+
+	var freezing;
+	var hasRequiredFreezing;
+
+	function requireFreezing () {
+		if (hasRequiredFreezing) return freezing;
+		hasRequiredFreezing = 1;
+		var fails = requireFails();
+
+		freezing = !fails(function () {
+		  // eslint-disable-next-line es/no-object-isextensible, es/no-object-preventextensions -- required for testing
+		  return Object.isExtensible(Object.preventExtensions({}));
+		});
+		return freezing;
+	}
+
+	var defineBuiltIns;
+	var hasRequiredDefineBuiltIns;
+
+	function requireDefineBuiltIns () {
+		if (hasRequiredDefineBuiltIns) return defineBuiltIns;
+		hasRequiredDefineBuiltIns = 1;
+		var defineBuiltIn = requireDefineBuiltIn();
+
+		defineBuiltIns = function (target, src, options) {
+		  for (var key in src) defineBuiltIn(target, key, src[key], options);
+		  return target;
+		};
+		return defineBuiltIns;
+	}
+
+	var internalMetadata = {exports: {}};
+
+	var objectGetOwnPropertyNamesExternal = {};
+
+	var arraySlice;
+	var hasRequiredArraySlice;
+
+	function requireArraySlice () {
+		if (hasRequiredArraySlice) return arraySlice;
+		hasRequiredArraySlice = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+
+		arraySlice = uncurryThis([].slice);
+		return arraySlice;
+	}
+
+	var hasRequiredObjectGetOwnPropertyNamesExternal;
+
+	function requireObjectGetOwnPropertyNamesExternal () {
+		if (hasRequiredObjectGetOwnPropertyNamesExternal) return objectGetOwnPropertyNamesExternal;
+		hasRequiredObjectGetOwnPropertyNamesExternal = 1;
+		/* eslint-disable es/no-object-getownpropertynames -- safe */
+		var classof = requireClassofRaw();
+		var toIndexedObject = requireToIndexedObject();
+		var $getOwnPropertyNames = requireObjectGetOwnPropertyNames().f;
+		var arraySlice = requireArraySlice();
+
+		var windowNames = typeof window == 'object' && window && Object.getOwnPropertyNames
+		  ? Object.getOwnPropertyNames(window) : [];
+
+		var getWindowNames = function (it) {
+		  try {
+		    return $getOwnPropertyNames(it);
+		  } catch (error) {
+		    return arraySlice(windowNames);
+		  }
+		};
+
+		// fallback for IE11 buggy Object.getOwnPropertyNames with iframe and window
+		objectGetOwnPropertyNamesExternal.f = function getOwnPropertyNames(it) {
+		  return windowNames && classof(it) === 'Window'
+		    ? getWindowNames(it)
+		    : $getOwnPropertyNames(toIndexedObject(it));
+		};
+		return objectGetOwnPropertyNamesExternal;
+	}
+
+	var arrayBufferNonExtensible;
+	var hasRequiredArrayBufferNonExtensible;
+
+	function requireArrayBufferNonExtensible () {
+		if (hasRequiredArrayBufferNonExtensible) return arrayBufferNonExtensible;
+		hasRequiredArrayBufferNonExtensible = 1;
+		// FF26- bug: ArrayBuffers are non-extensible, but Object.isExtensible does not report it
+		var fails = requireFails();
+
+		arrayBufferNonExtensible = fails(function () {
+		  if (typeof ArrayBuffer == 'function') {
+		    var buffer = new ArrayBuffer(8);
+		    // eslint-disable-next-line es/no-object-isextensible, es/no-object-defineproperty -- safe
+		    if (Object.isExtensible(buffer)) Object.defineProperty(buffer, 'a', { value: 8 });
+		  }
+		});
+		return arrayBufferNonExtensible;
+	}
+
+	var objectIsExtensible;
+	var hasRequiredObjectIsExtensible;
+
+	function requireObjectIsExtensible () {
+		if (hasRequiredObjectIsExtensible) return objectIsExtensible;
+		hasRequiredObjectIsExtensible = 1;
+		var fails = requireFails();
+		var isObject = requireIsObject();
+		var classof = requireClassofRaw();
+		var ARRAY_BUFFER_NON_EXTENSIBLE = requireArrayBufferNonExtensible();
+
+		// eslint-disable-next-line es/no-object-isextensible -- safe
+		var $isExtensible = Object.isExtensible;
+		var FAILS_ON_PRIMITIVES = fails(function () { });
+
+		// `Object.isExtensible` method
+		// https://tc39.es/ecma262/#sec-object.isextensible
+		objectIsExtensible = (FAILS_ON_PRIMITIVES || ARRAY_BUFFER_NON_EXTENSIBLE) ? function isExtensible(it) {
+		  if (!isObject(it)) return false;
+		  if (ARRAY_BUFFER_NON_EXTENSIBLE && classof(it) === 'ArrayBuffer') return false;
+		  return $isExtensible ? $isExtensible(it) : true;
+		} : $isExtensible;
+		return objectIsExtensible;
+	}
+
+	var hasRequiredInternalMetadata;
+
+	function requireInternalMetadata () {
+		if (hasRequiredInternalMetadata) return internalMetadata.exports;
+		hasRequiredInternalMetadata = 1;
+		var $ = require_export();
+		var uncurryThis = requireFunctionUncurryThis();
+		var hiddenKeys = requireHiddenKeys();
+		var isObject = requireIsObject();
+		var hasOwn = requireHasOwnProperty();
+		var defineProperty = requireObjectDefineProperty().f;
+		var getOwnPropertyNamesModule = requireObjectGetOwnPropertyNames();
+		var getOwnPropertyNamesExternalModule = requireObjectGetOwnPropertyNamesExternal();
+		var isExtensible = requireObjectIsExtensible();
+		var uid = requireUid();
+		var FREEZING = requireFreezing();
+
+		var REQUIRED = false;
+		var METADATA = uid('meta');
+		var id = 0;
+
+		var setMetadata = function (it) {
+		  defineProperty(it, METADATA, { value: {
+		    objectID: 'O' + id++, // object ID
+		    weakData: {}          // weak collections IDs
+		  } });
+		};
+
+		var fastKey = function (it, create) {
+		  // return a primitive with prefix
+		  if (!isObject(it)) return typeof it == 'symbol' ? it : (typeof it == 'string' ? 'S' : 'P') + it;
+		  if (!hasOwn(it, METADATA)) {
+		    // can't set metadata to uncaught frozen object
+		    if (!isExtensible(it)) return 'F';
+		    // not necessary to add metadata
+		    if (!create) return 'E';
+		    // add missing metadata
+		    setMetadata(it);
+		  // return object ID
+		  } return it[METADATA].objectID;
+		};
+
+		var getWeakData = function (it, create) {
+		  if (!hasOwn(it, METADATA)) {
+		    // can't set metadata to uncaught frozen object
+		    if (!isExtensible(it)) return true;
+		    // not necessary to add metadata
+		    if (!create) return false;
+		    // add missing metadata
+		    setMetadata(it);
+		  // return the store of weak collections IDs
+		  } return it[METADATA].weakData;
+		};
+
+		// add metadata on freeze-family methods calling
+		var onFreeze = function (it) {
+		  if (FREEZING && REQUIRED && isExtensible(it) && !hasOwn(it, METADATA)) setMetadata(it);
+		  return it;
+		};
+
+		var enable = function () {
+		  meta.enable = function () { /* empty */ };
+		  REQUIRED = true;
+		  var getOwnPropertyNames = getOwnPropertyNamesModule.f;
+		  var splice = uncurryThis([].splice);
+		  var test = {};
+		  test[METADATA] = 1;
+
+		  // prevent exposing of metadata key
+		  if (getOwnPropertyNames(test).length) {
+		    getOwnPropertyNamesModule.f = function (it) {
+		      var result = getOwnPropertyNames(it);
+		      for (var i = 0, length = result.length; i < length; i++) {
+		        if (result[i] === METADATA) {
+		          splice(result, i, 1);
+		          break;
+		        }
+		      } return result;
+		    };
+
+		    $({ target: 'Object', stat: true, forced: true }, {
+		      getOwnPropertyNames: getOwnPropertyNamesExternalModule.f
+		    });
+		  }
+		};
+
+		var meta = internalMetadata.exports = {
+		  enable: enable,
+		  fastKey: fastKey,
+		  getWeakData: getWeakData,
+		  onFreeze: onFreeze
+		};
+
+		hiddenKeys[METADATA] = true;
+		return internalMetadata.exports;
+	}
+
+	var functionBindContext;
+	var hasRequiredFunctionBindContext;
+
+	function requireFunctionBindContext () {
+		if (hasRequiredFunctionBindContext) return functionBindContext;
+		hasRequiredFunctionBindContext = 1;
+		var uncurryThis = requireFunctionUncurryThisClause();
+		var aCallable = requireACallable();
+		var NATIVE_BIND = requireFunctionBindNative();
+
+		var bind = uncurryThis(uncurryThis.bind);
+
+		// optional / simple context binding
+		functionBindContext = function (fn, that) {
+		  aCallable(fn);
+		  return that === undefined ? fn : NATIVE_BIND ? bind(fn, that) : function (/* ...args */) {
+		    return fn.apply(that, arguments);
+		  };
+		};
+		return functionBindContext;
+	}
+
+	var iterators;
+	var hasRequiredIterators;
+
+	function requireIterators () {
+		if (hasRequiredIterators) return iterators;
+		hasRequiredIterators = 1;
+		iterators = {};
+		return iterators;
+	}
+
+	var isArrayIteratorMethod;
+	var hasRequiredIsArrayIteratorMethod;
+
+	function requireIsArrayIteratorMethod () {
+		if (hasRequiredIsArrayIteratorMethod) return isArrayIteratorMethod;
+		hasRequiredIsArrayIteratorMethod = 1;
+		var wellKnownSymbol = requireWellKnownSymbol();
+		var Iterators = requireIterators();
+
+		var ITERATOR = wellKnownSymbol('iterator');
+		var ArrayPrototype = Array.prototype;
+
+		// check on default Array iterator
+		isArrayIteratorMethod = function (it) {
+		  return it !== undefined && (Iterators.Array === it || ArrayPrototype[ITERATOR] === it);
+		};
+		return isArrayIteratorMethod;
+	}
+
+	var getIteratorMethod;
+	var hasRequiredGetIteratorMethod;
+
+	function requireGetIteratorMethod () {
+		if (hasRequiredGetIteratorMethod) return getIteratorMethod;
+		hasRequiredGetIteratorMethod = 1;
+		var classof = requireClassof();
+		var getMethod = requireGetMethod();
+		var isNullOrUndefined = requireIsNullOrUndefined();
+		var Iterators = requireIterators();
+		var wellKnownSymbol = requireWellKnownSymbol();
+
+		var ITERATOR = wellKnownSymbol('iterator');
+
+		getIteratorMethod = function (it) {
+		  if (!isNullOrUndefined(it)) return getMethod(it, ITERATOR)
+		    || getMethod(it, '@@iterator')
+		    || Iterators[classof(it)];
+		};
+		return getIteratorMethod;
+	}
+
+	var getIterator;
+	var hasRequiredGetIterator;
+
+	function requireGetIterator () {
+		if (hasRequiredGetIterator) return getIterator;
+		hasRequiredGetIterator = 1;
+		var call = requireFunctionCall();
+		var aCallable = requireACallable();
+		var anObject = requireAnObject();
+		var tryToString = requireTryToString();
+		var getIteratorMethod = requireGetIteratorMethod();
+
+		var $TypeError = TypeError;
+
+		getIterator = function (argument, usingIterator) {
+		  var iteratorMethod = arguments.length < 2 ? getIteratorMethod(argument) : usingIterator;
+		  if (aCallable(iteratorMethod)) return anObject(call(iteratorMethod, argument));
+		  throw new $TypeError(tryToString(argument) + ' is not iterable');
+		};
+		return getIterator;
+	}
+
+	var iteratorClose;
+	var hasRequiredIteratorClose;
+
+	function requireIteratorClose () {
+		if (hasRequiredIteratorClose) return iteratorClose;
+		hasRequiredIteratorClose = 1;
+		var call = requireFunctionCall();
+		var anObject = requireAnObject();
+		var getMethod = requireGetMethod();
+
+		iteratorClose = function (iterator, kind, value) {
+		  var innerResult, innerError;
+		  anObject(iterator);
+		  try {
+		    innerResult = getMethod(iterator, 'return');
+		    if (!innerResult) {
+		      if (kind === 'throw') throw value;
+		      return value;
+		    }
+		    innerResult = call(innerResult, iterator);
+		  } catch (error) {
+		    innerError = true;
+		    innerResult = error;
+		  }
+		  if (kind === 'throw') throw value;
+		  if (innerError) throw innerResult;
+		  anObject(innerResult);
+		  return value;
+		};
+		return iteratorClose;
+	}
+
+	var iterate;
+	var hasRequiredIterate;
+
+	function requireIterate () {
+		if (hasRequiredIterate) return iterate;
+		hasRequiredIterate = 1;
+		var bind = requireFunctionBindContext();
+		var call = requireFunctionCall();
+		var anObject = requireAnObject();
+		var tryToString = requireTryToString();
+		var isArrayIteratorMethod = requireIsArrayIteratorMethod();
+		var lengthOfArrayLike = requireLengthOfArrayLike();
+		var isPrototypeOf = requireObjectIsPrototypeOf();
+		var getIterator = requireGetIterator();
+		var getIteratorMethod = requireGetIteratorMethod();
+		var iteratorClose = requireIteratorClose();
+
+		var $TypeError = TypeError;
+
+		var Result = function (stopped, result) {
+		  this.stopped = stopped;
+		  this.result = result;
+		};
+
+		var ResultPrototype = Result.prototype;
+
+		iterate = function (iterable, unboundFunction, options) {
+		  var that = options && options.that;
+		  var AS_ENTRIES = !!(options && options.AS_ENTRIES);
+		  var IS_RECORD = !!(options && options.IS_RECORD);
+		  var IS_ITERATOR = !!(options && options.IS_ITERATOR);
+		  var INTERRUPTED = !!(options && options.INTERRUPTED);
+		  var fn = bind(unboundFunction, that);
+		  var iterator, iterFn, index, length, result, next, step;
+
+		  var stop = function (condition) {
+		    if (iterator) iteratorClose(iterator, 'normal');
+		    return new Result(true, condition);
+		  };
+
+		  var callFn = function (value) {
+		    if (AS_ENTRIES) {
+		      anObject(value);
+		      return INTERRUPTED ? fn(value[0], value[1], stop) : fn(value[0], value[1]);
+		    } return INTERRUPTED ? fn(value, stop) : fn(value);
+		  };
+
+		  if (IS_RECORD) {
+		    iterator = iterable.iterator;
+		  } else if (IS_ITERATOR) {
+		    iterator = iterable;
+		  } else {
+		    iterFn = getIteratorMethod(iterable);
+		    if (!iterFn) throw new $TypeError(tryToString(iterable) + ' is not iterable');
+		    // optimisation for array iterators
+		    if (isArrayIteratorMethod(iterFn)) {
+		      for (index = 0, length = lengthOfArrayLike(iterable); length > index; index++) {
+		        result = callFn(iterable[index]);
+		        if (result && isPrototypeOf(ResultPrototype, result)) return result;
+		      } return new Result(false);
+		    }
+		    iterator = getIterator(iterable, iterFn);
+		  }
+
+		  next = IS_RECORD ? iterable.next : iterator.next;
+		  while (!(step = call(next, iterator)).done) {
+		    try {
+		      result = callFn(step.value);
+		    } catch (error) {
+		      iteratorClose(iterator, 'throw', error);
+		    }
+		    if (typeof result == 'object' && result && isPrototypeOf(ResultPrototype, result)) return result;
+		  } return new Result(false);
+		};
+		return iterate;
+	}
 
 	var anInstance;
 	var hasRequiredAnInstance;
@@ -4314,6 +4736,778 @@
 		};
 		return anInstance;
 	}
+
+	var checkCorrectnessOfIteration;
+	var hasRequiredCheckCorrectnessOfIteration;
+
+	function requireCheckCorrectnessOfIteration () {
+		if (hasRequiredCheckCorrectnessOfIteration) return checkCorrectnessOfIteration;
+		hasRequiredCheckCorrectnessOfIteration = 1;
+		var wellKnownSymbol = requireWellKnownSymbol();
+
+		var ITERATOR = wellKnownSymbol('iterator');
+		var SAFE_CLOSING = false;
+
+		try {
+		  var called = 0;
+		  var iteratorWithReturn = {
+		    next: function () {
+		      return { done: !!called++ };
+		    },
+		    'return': function () {
+		      SAFE_CLOSING = true;
+		    }
+		  };
+		  iteratorWithReturn[ITERATOR] = function () {
+		    return this;
+		  };
+		  // eslint-disable-next-line es/no-array-from, no-throw-literal -- required for testing
+		  Array.from(iteratorWithReturn, function () { throw 2; });
+		} catch (error) { /* empty */ }
+
+		checkCorrectnessOfIteration = function (exec, SKIP_CLOSING) {
+		  try {
+		    if (!SKIP_CLOSING && !SAFE_CLOSING) return false;
+		  } catch (error) { return false; } // workaround of old WebKit + `eval` bug
+		  var ITERATION_SUPPORT = false;
+		  try {
+		    var object = {};
+		    object[ITERATOR] = function () {
+		      return {
+		        next: function () {
+		          return { done: ITERATION_SUPPORT = true };
+		        }
+		      };
+		    };
+		    exec(object);
+		  } catch (error) { /* empty */ }
+		  return ITERATION_SUPPORT;
+		};
+		return checkCorrectnessOfIteration;
+	}
+
+	var setToStringTag;
+	var hasRequiredSetToStringTag;
+
+	function requireSetToStringTag () {
+		if (hasRequiredSetToStringTag) return setToStringTag;
+		hasRequiredSetToStringTag = 1;
+		var defineProperty = requireObjectDefineProperty().f;
+		var hasOwn = requireHasOwnProperty();
+		var wellKnownSymbol = requireWellKnownSymbol();
+
+		var TO_STRING_TAG = wellKnownSymbol('toStringTag');
+
+		setToStringTag = function (target, TAG, STATIC) {
+		  if (target && !STATIC) target = target.prototype;
+		  if (target && !hasOwn(target, TO_STRING_TAG)) {
+		    defineProperty(target, TO_STRING_TAG, { configurable: true, value: TAG });
+		  }
+		};
+		return setToStringTag;
+	}
+
+	var functionUncurryThisAccessor;
+	var hasRequiredFunctionUncurryThisAccessor;
+
+	function requireFunctionUncurryThisAccessor () {
+		if (hasRequiredFunctionUncurryThisAccessor) return functionUncurryThisAccessor;
+		hasRequiredFunctionUncurryThisAccessor = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+		var aCallable = requireACallable();
+
+		functionUncurryThisAccessor = function (object, key, method) {
+		  try {
+		    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
+		    return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
+		  } catch (error) { /* empty */ }
+		};
+		return functionUncurryThisAccessor;
+	}
+
+	var isPossiblePrototype;
+	var hasRequiredIsPossiblePrototype;
+
+	function requireIsPossiblePrototype () {
+		if (hasRequiredIsPossiblePrototype) return isPossiblePrototype;
+		hasRequiredIsPossiblePrototype = 1;
+		var isObject = requireIsObject();
+
+		isPossiblePrototype = function (argument) {
+		  return isObject(argument) || argument === null;
+		};
+		return isPossiblePrototype;
+	}
+
+	var aPossiblePrototype;
+	var hasRequiredAPossiblePrototype;
+
+	function requireAPossiblePrototype () {
+		if (hasRequiredAPossiblePrototype) return aPossiblePrototype;
+		hasRequiredAPossiblePrototype = 1;
+		var isPossiblePrototype = requireIsPossiblePrototype();
+
+		var $String = String;
+		var $TypeError = TypeError;
+
+		aPossiblePrototype = function (argument) {
+		  if (isPossiblePrototype(argument)) return argument;
+		  throw new $TypeError("Can't set " + $String(argument) + ' as a prototype');
+		};
+		return aPossiblePrototype;
+	}
+
+	var objectSetPrototypeOf;
+	var hasRequiredObjectSetPrototypeOf;
+
+	function requireObjectSetPrototypeOf () {
+		if (hasRequiredObjectSetPrototypeOf) return objectSetPrototypeOf;
+		hasRequiredObjectSetPrototypeOf = 1;
+		/* eslint-disable no-proto -- safe */
+		var uncurryThisAccessor = requireFunctionUncurryThisAccessor();
+		var isObject = requireIsObject();
+		var requireObjectCoercible = requireRequireObjectCoercible();
+		var aPossiblePrototype = requireAPossiblePrototype();
+
+		// `Object.setPrototypeOf` method
+		// https://tc39.es/ecma262/#sec-object.setprototypeof
+		// Works with __proto__ only. Old v8 can't work with null proto objects.
+		// eslint-disable-next-line es/no-object-setprototypeof -- safe
+		objectSetPrototypeOf = Object.setPrototypeOf || ('__proto__' in {} ? function () {
+		  var CORRECT_SETTER = false;
+		  var test = {};
+		  var setter;
+		  try {
+		    setter = uncurryThisAccessor(Object.prototype, '__proto__', 'set');
+		    setter(test, []);
+		    CORRECT_SETTER = test instanceof Array;
+		  } catch (error) { /* empty */ }
+		  return function setPrototypeOf(O, proto) {
+		    requireObjectCoercible(O);
+		    aPossiblePrototype(proto);
+		    if (!isObject(O)) return O;
+		    if (CORRECT_SETTER) setter(O, proto);
+		    else O.__proto__ = proto;
+		    return O;
+		  };
+		}() : undefined);
+		return objectSetPrototypeOf;
+	}
+
+	var inheritIfRequired;
+	var hasRequiredInheritIfRequired;
+
+	function requireInheritIfRequired () {
+		if (hasRequiredInheritIfRequired) return inheritIfRequired;
+		hasRequiredInheritIfRequired = 1;
+		var isCallable = requireIsCallable();
+		var isObject = requireIsObject();
+		var setPrototypeOf = requireObjectSetPrototypeOf();
+
+		// makes subclassing work correct for wrapped built-ins
+		inheritIfRequired = function ($this, dummy, Wrapper) {
+		  var NewTarget, NewTargetPrototype;
+		  if (
+		    // it can work only with native `setPrototypeOf`
+		    setPrototypeOf &&
+		    // we haven't completely correct pre-ES6 way for getting `new.target`, so use this
+		    isCallable(NewTarget = dummy.constructor) &&
+		    NewTarget !== Wrapper &&
+		    isObject(NewTargetPrototype = NewTarget.prototype) &&
+		    NewTargetPrototype !== Wrapper.prototype
+		  ) setPrototypeOf($this, NewTargetPrototype);
+		  return $this;
+		};
+		return inheritIfRequired;
+	}
+
+	var collection;
+	var hasRequiredCollection;
+
+	function requireCollection () {
+		if (hasRequiredCollection) return collection;
+		hasRequiredCollection = 1;
+		var $ = require_export();
+		var globalThis = requireGlobalThis();
+		var uncurryThis = requireFunctionUncurryThis();
+		var isForced = requireIsForced();
+		var defineBuiltIn = requireDefineBuiltIn();
+		var InternalMetadataModule = requireInternalMetadata();
+		var iterate = requireIterate();
+		var anInstance = requireAnInstance();
+		var isCallable = requireIsCallable();
+		var isNullOrUndefined = requireIsNullOrUndefined();
+		var isObject = requireIsObject();
+		var fails = requireFails();
+		var checkCorrectnessOfIteration = requireCheckCorrectnessOfIteration();
+		var setToStringTag = requireSetToStringTag();
+		var inheritIfRequired = requireInheritIfRequired();
+
+		collection = function (CONSTRUCTOR_NAME, wrapper, common) {
+		  var IS_MAP = CONSTRUCTOR_NAME.indexOf('Map') !== -1;
+		  var IS_WEAK = CONSTRUCTOR_NAME.indexOf('Weak') !== -1;
+		  var ADDER = IS_MAP ? 'set' : 'add';
+		  var NativeConstructor = globalThis[CONSTRUCTOR_NAME];
+		  var NativePrototype = NativeConstructor && NativeConstructor.prototype;
+		  var Constructor = NativeConstructor;
+		  var exported = {};
+
+		  var fixMethod = function (KEY) {
+		    var uncurriedNativeMethod = uncurryThis(NativePrototype[KEY]);
+		    defineBuiltIn(NativePrototype, KEY,
+		      KEY === 'add' ? function add(value) {
+		        uncurriedNativeMethod(this, value === 0 ? 0 : value);
+		        return this;
+		      } : KEY === 'delete' ? function (key) {
+		        return IS_WEAK && !isObject(key) ? false : uncurriedNativeMethod(this, key === 0 ? 0 : key);
+		      } : KEY === 'get' ? function get(key) {
+		        return IS_WEAK && !isObject(key) ? undefined : uncurriedNativeMethod(this, key === 0 ? 0 : key);
+		      } : KEY === 'has' ? function has(key) {
+		        return IS_WEAK && !isObject(key) ? false : uncurriedNativeMethod(this, key === 0 ? 0 : key);
+		      } : function set(key, value) {
+		        uncurriedNativeMethod(this, key === 0 ? 0 : key, value);
+		        return this;
+		      }
+		    );
+		  };
+
+		  var REPLACE = isForced(
+		    CONSTRUCTOR_NAME,
+		    !isCallable(NativeConstructor) || !(IS_WEAK || NativePrototype.forEach && !fails(function () {
+		      new NativeConstructor().entries().next();
+		    }))
+		  );
+
+		  if (REPLACE) {
+		    // create collection constructor
+		    Constructor = common.getConstructor(wrapper, CONSTRUCTOR_NAME, IS_MAP, ADDER);
+		    InternalMetadataModule.enable();
+		  } else if (isForced(CONSTRUCTOR_NAME, true)) {
+		    var instance = new Constructor();
+		    // early implementations not supports chaining
+		    var HASNT_CHAINING = instance[ADDER](IS_WEAK ? {} : -0, 1) !== instance;
+		    // V8 ~ Chromium 40- weak-collections throws on primitives, but should return false
+		    var THROWS_ON_PRIMITIVES = fails(function () { instance.has(1); });
+		    // most early implementations doesn't supports iterables, most modern - not close it correctly
+		    // eslint-disable-next-line no-new -- required for testing
+		    var ACCEPT_ITERABLES = checkCorrectnessOfIteration(function (iterable) { new NativeConstructor(iterable); });
+		    // for early implementations -0 and +0 not the same
+		    var BUGGY_ZERO = !IS_WEAK && fails(function () {
+		      // V8 ~ Chromium 42- fails only with 5+ elements
+		      var $instance = new NativeConstructor();
+		      var index = 5;
+		      while (index--) $instance[ADDER](index, index);
+		      return !$instance.has(-0);
+		    });
+
+		    if (!ACCEPT_ITERABLES) {
+		      Constructor = wrapper(function (dummy, iterable) {
+		        anInstance(dummy, NativePrototype);
+		        var that = inheritIfRequired(new NativeConstructor(), dummy, Constructor);
+		        if (!isNullOrUndefined(iterable)) iterate(iterable, that[ADDER], { that: that, AS_ENTRIES: IS_MAP });
+		        return that;
+		      });
+		      Constructor.prototype = NativePrototype;
+		      NativePrototype.constructor = Constructor;
+		    }
+
+		    if (THROWS_ON_PRIMITIVES || BUGGY_ZERO) {
+		      fixMethod('delete');
+		      fixMethod('has');
+		      IS_MAP && fixMethod('get');
+		    }
+
+		    if (BUGGY_ZERO || HASNT_CHAINING) fixMethod(ADDER);
+
+		    // weak collections should not contains .clear method
+		    if (IS_WEAK && NativePrototype.clear) delete NativePrototype.clear;
+		  }
+
+		  exported[CONSTRUCTOR_NAME] = Constructor;
+		  $({ global: true, constructor: true, forced: Constructor !== NativeConstructor }, exported);
+
+		  setToStringTag(Constructor, CONSTRUCTOR_NAME);
+
+		  if (!IS_WEAK) common.setStrong(Constructor, CONSTRUCTOR_NAME, IS_MAP);
+
+		  return Constructor;
+		};
+		return collection;
+	}
+
+	var isArray;
+	var hasRequiredIsArray;
+
+	function requireIsArray () {
+		if (hasRequiredIsArray) return isArray;
+		hasRequiredIsArray = 1;
+		var classof = requireClassofRaw();
+
+		// `IsArray` abstract operation
+		// https://tc39.es/ecma262/#sec-isarray
+		// eslint-disable-next-line es/no-array-isarray -- safe
+		isArray = Array.isArray || function isArray(argument) {
+		  return classof(argument) === 'Array';
+		};
+		return isArray;
+	}
+
+	var isConstructor;
+	var hasRequiredIsConstructor;
+
+	function requireIsConstructor () {
+		if (hasRequiredIsConstructor) return isConstructor;
+		hasRequiredIsConstructor = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+		var fails = requireFails();
+		var isCallable = requireIsCallable();
+		var classof = requireClassof();
+		var getBuiltIn = requireGetBuiltIn();
+		var inspectSource = requireInspectSource();
+
+		var noop = function () { /* empty */ };
+		var construct = getBuiltIn('Reflect', 'construct');
+		var constructorRegExp = /^\s*(?:class|function)\b/;
+		var exec = uncurryThis(constructorRegExp.exec);
+		var INCORRECT_TO_STRING = !constructorRegExp.test(noop);
+
+		var isConstructorModern = function isConstructor(argument) {
+		  if (!isCallable(argument)) return false;
+		  try {
+		    construct(noop, [], argument);
+		    return true;
+		  } catch (error) {
+		    return false;
+		  }
+		};
+
+		var isConstructorLegacy = function isConstructor(argument) {
+		  if (!isCallable(argument)) return false;
+		  switch (classof(argument)) {
+		    case 'AsyncFunction':
+		    case 'GeneratorFunction':
+		    case 'AsyncGeneratorFunction': return false;
+		  }
+		  try {
+		    // we can't check .prototype since constructors produced by .bind haven't it
+		    // `Function#toString` throws on some built-it function in some legacy engines
+		    // (for example, `DOMQuad` and similar in FF41-)
+		    return INCORRECT_TO_STRING || !!exec(constructorRegExp, inspectSource(argument));
+		  } catch (error) {
+		    return true;
+		  }
+		};
+
+		isConstructorLegacy.sham = true;
+
+		// `IsConstructor` abstract operation
+		// https://tc39.es/ecma262/#sec-isconstructor
+		isConstructor = !construct || fails(function () {
+		  var called;
+		  return isConstructorModern(isConstructorModern.call)
+		    || !isConstructorModern(Object)
+		    || !isConstructorModern(function () { called = true; })
+		    || called;
+		}) ? isConstructorLegacy : isConstructorModern;
+		return isConstructor;
+	}
+
+	var arraySpeciesConstructor;
+	var hasRequiredArraySpeciesConstructor;
+
+	function requireArraySpeciesConstructor () {
+		if (hasRequiredArraySpeciesConstructor) return arraySpeciesConstructor;
+		hasRequiredArraySpeciesConstructor = 1;
+		var isArray = requireIsArray();
+		var isConstructor = requireIsConstructor();
+		var isObject = requireIsObject();
+		var wellKnownSymbol = requireWellKnownSymbol();
+
+		var SPECIES = wellKnownSymbol('species');
+		var $Array = Array;
+
+		// a part of `ArraySpeciesCreate` abstract operation
+		// https://tc39.es/ecma262/#sec-arrayspeciescreate
+		arraySpeciesConstructor = function (originalArray) {
+		  var C;
+		  if (isArray(originalArray)) {
+		    C = originalArray.constructor;
+		    // cross-realm fallback
+		    if (isConstructor(C) && (C === $Array || isArray(C.prototype))) C = undefined;
+		    else if (isObject(C)) {
+		      C = C[SPECIES];
+		      if (C === null) C = undefined;
+		    }
+		  } return C === undefined ? $Array : C;
+		};
+		return arraySpeciesConstructor;
+	}
+
+	var arraySpeciesCreate;
+	var hasRequiredArraySpeciesCreate;
+
+	function requireArraySpeciesCreate () {
+		if (hasRequiredArraySpeciesCreate) return arraySpeciesCreate;
+		hasRequiredArraySpeciesCreate = 1;
+		var arraySpeciesConstructor = requireArraySpeciesConstructor();
+
+		// `ArraySpeciesCreate` abstract operation
+		// https://tc39.es/ecma262/#sec-arrayspeciescreate
+		arraySpeciesCreate = function (originalArray, length) {
+		  return new (arraySpeciesConstructor(originalArray))(length === 0 ? 0 : length);
+		};
+		return arraySpeciesCreate;
+	}
+
+	var arrayIteration;
+	var hasRequiredArrayIteration;
+
+	function requireArrayIteration () {
+		if (hasRequiredArrayIteration) return arrayIteration;
+		hasRequiredArrayIteration = 1;
+		var bind = requireFunctionBindContext();
+		var uncurryThis = requireFunctionUncurryThis();
+		var IndexedObject = requireIndexedObject();
+		var toObject = requireToObject();
+		var lengthOfArrayLike = requireLengthOfArrayLike();
+		var arraySpeciesCreate = requireArraySpeciesCreate();
+
+		var push = uncurryThis([].push);
+
+		// `Array.prototype.{ forEach, map, filter, some, every, find, findIndex, filterReject }` methods implementation
+		var createMethod = function (TYPE) {
+		  var IS_MAP = TYPE === 1;
+		  var IS_FILTER = TYPE === 2;
+		  var IS_SOME = TYPE === 3;
+		  var IS_EVERY = TYPE === 4;
+		  var IS_FIND_INDEX = TYPE === 6;
+		  var IS_FILTER_REJECT = TYPE === 7;
+		  var NO_HOLES = TYPE === 5 || IS_FIND_INDEX;
+		  return function ($this, callbackfn, that, specificCreate) {
+		    var O = toObject($this);
+		    var self = IndexedObject(O);
+		    var length = lengthOfArrayLike(self);
+		    var boundFunction = bind(callbackfn, that);
+		    var index = 0;
+		    var create = specificCreate || arraySpeciesCreate;
+		    var target = IS_MAP ? create($this, length) : IS_FILTER || IS_FILTER_REJECT ? create($this, 0) : undefined;
+		    var value, result;
+		    for (;length > index; index++) if (NO_HOLES || index in self) {
+		      value = self[index];
+		      result = boundFunction(value, index, O);
+		      if (TYPE) {
+		        if (IS_MAP) target[index] = result; // map
+		        else if (result) switch (TYPE) {
+		          case 3: return true;              // some
+		          case 5: return value;             // find
+		          case 6: return index;             // findIndex
+		          case 2: push(target, value);      // filter
+		        } else switch (TYPE) {
+		          case 4: return false;             // every
+		          case 7: push(target, value);      // filterReject
+		        }
+		      }
+		    }
+		    return IS_FIND_INDEX ? -1 : IS_SOME || IS_EVERY ? IS_EVERY : target;
+		  };
+		};
+
+		arrayIteration = {
+		  // `Array.prototype.forEach` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.foreach
+		  forEach: createMethod(0),
+		  // `Array.prototype.map` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.map
+		  map: createMethod(1),
+		  // `Array.prototype.filter` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.filter
+		  filter: createMethod(2),
+		  // `Array.prototype.some` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.some
+		  some: createMethod(3),
+		  // `Array.prototype.every` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.every
+		  every: createMethod(4),
+		  // `Array.prototype.find` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.find
+		  find: createMethod(5),
+		  // `Array.prototype.findIndex` method
+		  // https://tc39.es/ecma262/#sec-array.prototype.findIndex
+		  findIndex: createMethod(6),
+		  // `Array.prototype.filterReject` method
+		  // https://github.com/tc39/proposal-array-filtering
+		  filterReject: createMethod(7)
+		};
+		return arrayIteration;
+	}
+
+	var collectionWeak;
+	var hasRequiredCollectionWeak;
+
+	function requireCollectionWeak () {
+		if (hasRequiredCollectionWeak) return collectionWeak;
+		hasRequiredCollectionWeak = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+		var defineBuiltIns = requireDefineBuiltIns();
+		var getWeakData = requireInternalMetadata().getWeakData;
+		var anInstance = requireAnInstance();
+		var anObject = requireAnObject();
+		var isNullOrUndefined = requireIsNullOrUndefined();
+		var isObject = requireIsObject();
+		var iterate = requireIterate();
+		var ArrayIterationModule = requireArrayIteration();
+		var hasOwn = requireHasOwnProperty();
+		var InternalStateModule = requireInternalState();
+
+		var setInternalState = InternalStateModule.set;
+		var internalStateGetterFor = InternalStateModule.getterFor;
+		var find = ArrayIterationModule.find;
+		var findIndex = ArrayIterationModule.findIndex;
+		var splice = uncurryThis([].splice);
+		var id = 0;
+
+		// fallback for uncaught frozen keys
+		var uncaughtFrozenStore = function (state) {
+		  return state.frozen || (state.frozen = new UncaughtFrozenStore());
+		};
+
+		var UncaughtFrozenStore = function () {
+		  this.entries = [];
+		};
+
+		var findUncaughtFrozen = function (store, key) {
+		  return find(store.entries, function (it) {
+		    return it[0] === key;
+		  });
+		};
+
+		UncaughtFrozenStore.prototype = {
+		  get: function (key) {
+		    var entry = findUncaughtFrozen(this, key);
+		    if (entry) return entry[1];
+		  },
+		  has: function (key) {
+		    return !!findUncaughtFrozen(this, key);
+		  },
+		  set: function (key, value) {
+		    var entry = findUncaughtFrozen(this, key);
+		    if (entry) entry[1] = value;
+		    else this.entries.push([key, value]);
+		  },
+		  'delete': function (key) {
+		    var index = findIndex(this.entries, function (it) {
+		      return it[0] === key;
+		    });
+		    if (~index) splice(this.entries, index, 1);
+		    return !!~index;
+		  }
+		};
+
+		collectionWeak = {
+		  getConstructor: function (wrapper, CONSTRUCTOR_NAME, IS_MAP, ADDER) {
+		    var Constructor = wrapper(function (that, iterable) {
+		      anInstance(that, Prototype);
+		      setInternalState(that, {
+		        type: CONSTRUCTOR_NAME,
+		        id: id++,
+		        frozen: null
+		      });
+		      if (!isNullOrUndefined(iterable)) iterate(iterable, that[ADDER], { that: that, AS_ENTRIES: IS_MAP });
+		    });
+
+		    var Prototype = Constructor.prototype;
+
+		    var getInternalState = internalStateGetterFor(CONSTRUCTOR_NAME);
+
+		    var define = function (that, key, value) {
+		      var state = getInternalState(that);
+		      var data = getWeakData(anObject(key), true);
+		      if (data === true) uncaughtFrozenStore(state).set(key, value);
+		      else data[state.id] = value;
+		      return that;
+		    };
+
+		    defineBuiltIns(Prototype, {
+		      // `{ WeakMap, WeakSet }.prototype.delete(key)` methods
+		      // https://tc39.es/ecma262/#sec-weakmap.prototype.delete
+		      // https://tc39.es/ecma262/#sec-weakset.prototype.delete
+		      'delete': function (key) {
+		        var state = getInternalState(this);
+		        if (!isObject(key)) return false;
+		        var data = getWeakData(key);
+		        if (data === true) return uncaughtFrozenStore(state)['delete'](key);
+		        return data && hasOwn(data, state.id) && delete data[state.id];
+		      },
+		      // `{ WeakMap, WeakSet }.prototype.has(key)` methods
+		      // https://tc39.es/ecma262/#sec-weakmap.prototype.has
+		      // https://tc39.es/ecma262/#sec-weakset.prototype.has
+		      has: function has(key) {
+		        var state = getInternalState(this);
+		        if (!isObject(key)) return false;
+		        var data = getWeakData(key);
+		        if (data === true) return uncaughtFrozenStore(state).has(key);
+		        return data && hasOwn(data, state.id);
+		      }
+		    });
+
+		    defineBuiltIns(Prototype, IS_MAP ? {
+		      // `WeakMap.prototype.get(key)` method
+		      // https://tc39.es/ecma262/#sec-weakmap.prototype.get
+		      get: function get(key) {
+		        var state = getInternalState(this);
+		        if (isObject(key)) {
+		          var data = getWeakData(key);
+		          if (data === true) return uncaughtFrozenStore(state).get(key);
+		          if (data) return data[state.id];
+		        }
+		      },
+		      // `WeakMap.prototype.set(key, value)` method
+		      // https://tc39.es/ecma262/#sec-weakmap.prototype.set
+		      set: function set(key, value) {
+		        return define(this, key, value);
+		      }
+		    } : {
+		      // `WeakSet.prototype.add(value)` method
+		      // https://tc39.es/ecma262/#sec-weakset.prototype.add
+		      add: function add(value) {
+		        return define(this, value, true);
+		      }
+		    });
+
+		    return Constructor;
+		  }
+		};
+		return collectionWeak;
+	}
+
+	var hasRequiredEs_weakMap_constructor;
+
+	function requireEs_weakMap_constructor () {
+		if (hasRequiredEs_weakMap_constructor) return es_weakMap_constructor;
+		hasRequiredEs_weakMap_constructor = 1;
+		var FREEZING = requireFreezing();
+		var globalThis = requireGlobalThis();
+		var uncurryThis = requireFunctionUncurryThis();
+		var defineBuiltIns = requireDefineBuiltIns();
+		var InternalMetadataModule = requireInternalMetadata();
+		var collection = requireCollection();
+		var collectionWeak = requireCollectionWeak();
+		var isObject = requireIsObject();
+		var enforceInternalState = requireInternalState().enforce;
+		var fails = requireFails();
+		var NATIVE_WEAK_MAP = requireWeakMapBasicDetection();
+
+		var $Object = Object;
+		// eslint-disable-next-line es/no-array-isarray -- safe
+		var isArray = Array.isArray;
+		// eslint-disable-next-line es/no-object-isextensible -- safe
+		var isExtensible = $Object.isExtensible;
+		// eslint-disable-next-line es/no-object-isfrozen -- safe
+		var isFrozen = $Object.isFrozen;
+		// eslint-disable-next-line es/no-object-issealed -- safe
+		var isSealed = $Object.isSealed;
+		// eslint-disable-next-line es/no-object-freeze -- safe
+		var freeze = $Object.freeze;
+		// eslint-disable-next-line es/no-object-seal -- safe
+		var seal = $Object.seal;
+
+		var IS_IE11 = !globalThis.ActiveXObject && 'ActiveXObject' in globalThis;
+		var InternalWeakMap;
+
+		var wrapper = function (init) {
+		  return function WeakMap() {
+		    return init(this, arguments.length ? arguments[0] : undefined);
+		  };
+		};
+
+		// `WeakMap` constructor
+		// https://tc39.es/ecma262/#sec-weakmap-constructor
+		var $WeakMap = collection('WeakMap', wrapper, collectionWeak);
+		var WeakMapPrototype = $WeakMap.prototype;
+		var nativeSet = uncurryThis(WeakMapPrototype.set);
+
+		// Chakra Edge bug: adding frozen arrays to WeakMap unfreeze them
+		var hasMSEdgeFreezingBug = function () {
+		  return FREEZING && fails(function () {
+		    var frozenArray = freeze([]);
+		    nativeSet(new $WeakMap(), frozenArray, 1);
+		    return !isFrozen(frozenArray);
+		  });
+		};
+
+		// IE11 WeakMap frozen keys fix
+		// We can't use feature detection because it crash some old IE builds
+		// https://github.com/zloirock/core-js/issues/485
+		if (NATIVE_WEAK_MAP) if (IS_IE11) {
+		  InternalWeakMap = collectionWeak.getConstructor(wrapper, 'WeakMap', true);
+		  InternalMetadataModule.enable();
+		  var nativeDelete = uncurryThis(WeakMapPrototype['delete']);
+		  var nativeHas = uncurryThis(WeakMapPrototype.has);
+		  var nativeGet = uncurryThis(WeakMapPrototype.get);
+		  defineBuiltIns(WeakMapPrototype, {
+		    'delete': function (key) {
+		      if (isObject(key) && !isExtensible(key)) {
+		        var state = enforceInternalState(this);
+		        if (!state.frozen) state.frozen = new InternalWeakMap();
+		        return nativeDelete(this, key) || state.frozen['delete'](key);
+		      } return nativeDelete(this, key);
+		    },
+		    has: function has(key) {
+		      if (isObject(key) && !isExtensible(key)) {
+		        var state = enforceInternalState(this);
+		        if (!state.frozen) state.frozen = new InternalWeakMap();
+		        return nativeHas(this, key) || state.frozen.has(key);
+		      } return nativeHas(this, key);
+		    },
+		    get: function get(key) {
+		      if (isObject(key) && !isExtensible(key)) {
+		        var state = enforceInternalState(this);
+		        if (!state.frozen) state.frozen = new InternalWeakMap();
+		        return nativeHas(this, key) ? nativeGet(this, key) : state.frozen.get(key);
+		      } return nativeGet(this, key);
+		    },
+		    set: function set(key, value) {
+		      if (isObject(key) && !isExtensible(key)) {
+		        var state = enforceInternalState(this);
+		        if (!state.frozen) state.frozen = new InternalWeakMap();
+		        nativeHas(this, key) ? nativeSet(this, key, value) : state.frozen.set(key, value);
+		      } else nativeSet(this, key, value);
+		      return this;
+		    }
+		  });
+		// Chakra Edge frozen keys fix
+		} else if (hasMSEdgeFreezingBug()) {
+		  defineBuiltIns(WeakMapPrototype, {
+		    set: function set(key, value) {
+		      var arrayIntegrityLevel;
+		      if (isArray(key)) {
+		        if (isFrozen(key)) arrayIntegrityLevel = freeze;
+		        else if (isSealed(key)) arrayIntegrityLevel = seal;
+		      }
+		      nativeSet(this, key, value);
+		      if (arrayIntegrityLevel) arrayIntegrityLevel(key);
+		      return this;
+		    }
+		  });
+		}
+		return es_weakMap_constructor;
+	}
+
+	var hasRequiredEs_weakMap;
+
+	function requireEs_weakMap () {
+		if (hasRequiredEs_weakMap) return es_weakMap;
+		hasRequiredEs_weakMap = 1;
+		// TODO: Remove this module from `core-js@4` since it's replaced to module below
+		requireEs_weakMap_constructor();
+		return es_weakMap;
+	}
+
+	requireEs_weakMap();
+
+	var esnext_iterator_constructor = {};
+
+	var es_iterator_constructor = {};
 
 	var correctPrototypeGetter;
 	var hasRequiredCorrectPrototypeGetter;
@@ -4541,210 +5735,6 @@
 
 	var es_iterator_forEach = {};
 
-	var functionBindContext;
-	var hasRequiredFunctionBindContext;
-
-	function requireFunctionBindContext () {
-		if (hasRequiredFunctionBindContext) return functionBindContext;
-		hasRequiredFunctionBindContext = 1;
-		var uncurryThis = requireFunctionUncurryThisClause();
-		var aCallable = requireACallable();
-		var NATIVE_BIND = requireFunctionBindNative();
-
-		var bind = uncurryThis(uncurryThis.bind);
-
-		// optional / simple context binding
-		functionBindContext = function (fn, that) {
-		  aCallable(fn);
-		  return that === undefined ? fn : NATIVE_BIND ? bind(fn, that) : function (/* ...args */) {
-		    return fn.apply(that, arguments);
-		  };
-		};
-		return functionBindContext;
-	}
-
-	var iterators;
-	var hasRequiredIterators;
-
-	function requireIterators () {
-		if (hasRequiredIterators) return iterators;
-		hasRequiredIterators = 1;
-		iterators = {};
-		return iterators;
-	}
-
-	var isArrayIteratorMethod;
-	var hasRequiredIsArrayIteratorMethod;
-
-	function requireIsArrayIteratorMethod () {
-		if (hasRequiredIsArrayIteratorMethod) return isArrayIteratorMethod;
-		hasRequiredIsArrayIteratorMethod = 1;
-		var wellKnownSymbol = requireWellKnownSymbol();
-		var Iterators = requireIterators();
-
-		var ITERATOR = wellKnownSymbol('iterator');
-		var ArrayPrototype = Array.prototype;
-
-		// check on default Array iterator
-		isArrayIteratorMethod = function (it) {
-		  return it !== undefined && (Iterators.Array === it || ArrayPrototype[ITERATOR] === it);
-		};
-		return isArrayIteratorMethod;
-	}
-
-	var getIteratorMethod;
-	var hasRequiredGetIteratorMethod;
-
-	function requireGetIteratorMethod () {
-		if (hasRequiredGetIteratorMethod) return getIteratorMethod;
-		hasRequiredGetIteratorMethod = 1;
-		var classof = requireClassof();
-		var getMethod = requireGetMethod();
-		var isNullOrUndefined = requireIsNullOrUndefined();
-		var Iterators = requireIterators();
-		var wellKnownSymbol = requireWellKnownSymbol();
-
-		var ITERATOR = wellKnownSymbol('iterator');
-
-		getIteratorMethod = function (it) {
-		  if (!isNullOrUndefined(it)) return getMethod(it, ITERATOR)
-		    || getMethod(it, '@@iterator')
-		    || Iterators[classof(it)];
-		};
-		return getIteratorMethod;
-	}
-
-	var getIterator;
-	var hasRequiredGetIterator;
-
-	function requireGetIterator () {
-		if (hasRequiredGetIterator) return getIterator;
-		hasRequiredGetIterator = 1;
-		var call = requireFunctionCall();
-		var aCallable = requireACallable();
-		var anObject = requireAnObject();
-		var tryToString = requireTryToString();
-		var getIteratorMethod = requireGetIteratorMethod();
-
-		var $TypeError = TypeError;
-
-		getIterator = function (argument, usingIterator) {
-		  var iteratorMethod = arguments.length < 2 ? getIteratorMethod(argument) : usingIterator;
-		  if (aCallable(iteratorMethod)) return anObject(call(iteratorMethod, argument));
-		  throw new $TypeError(tryToString(argument) + ' is not iterable');
-		};
-		return getIterator;
-	}
-
-	var iteratorClose;
-	var hasRequiredIteratorClose;
-
-	function requireIteratorClose () {
-		if (hasRequiredIteratorClose) return iteratorClose;
-		hasRequiredIteratorClose = 1;
-		var call = requireFunctionCall();
-		var anObject = requireAnObject();
-		var getMethod = requireGetMethod();
-
-		iteratorClose = function (iterator, kind, value) {
-		  var innerResult, innerError;
-		  anObject(iterator);
-		  try {
-		    innerResult = getMethod(iterator, 'return');
-		    if (!innerResult) {
-		      if (kind === 'throw') throw value;
-		      return value;
-		    }
-		    innerResult = call(innerResult, iterator);
-		  } catch (error) {
-		    innerError = true;
-		    innerResult = error;
-		  }
-		  if (kind === 'throw') throw value;
-		  if (innerError) throw innerResult;
-		  anObject(innerResult);
-		  return value;
-		};
-		return iteratorClose;
-	}
-
-	var iterate;
-	var hasRequiredIterate;
-
-	function requireIterate () {
-		if (hasRequiredIterate) return iterate;
-		hasRequiredIterate = 1;
-		var bind = requireFunctionBindContext();
-		var call = requireFunctionCall();
-		var anObject = requireAnObject();
-		var tryToString = requireTryToString();
-		var isArrayIteratorMethod = requireIsArrayIteratorMethod();
-		var lengthOfArrayLike = requireLengthOfArrayLike();
-		var isPrototypeOf = requireObjectIsPrototypeOf();
-		var getIterator = requireGetIterator();
-		var getIteratorMethod = requireGetIteratorMethod();
-		var iteratorClose = requireIteratorClose();
-
-		var $TypeError = TypeError;
-
-		var Result = function (stopped, result) {
-		  this.stopped = stopped;
-		  this.result = result;
-		};
-
-		var ResultPrototype = Result.prototype;
-
-		iterate = function (iterable, unboundFunction, options) {
-		  var that = options && options.that;
-		  var AS_ENTRIES = !!(options && options.AS_ENTRIES);
-		  var IS_RECORD = !!(options && options.IS_RECORD);
-		  var IS_ITERATOR = !!(options && options.IS_ITERATOR);
-		  var INTERRUPTED = !!(options && options.INTERRUPTED);
-		  var fn = bind(unboundFunction, that);
-		  var iterator, iterFn, index, length, result, next, step;
-
-		  var stop = function (condition) {
-		    if (iterator) iteratorClose(iterator, 'normal');
-		    return new Result(true, condition);
-		  };
-
-		  var callFn = function (value) {
-		    if (AS_ENTRIES) {
-		      anObject(value);
-		      return INTERRUPTED ? fn(value[0], value[1], stop) : fn(value[0], value[1]);
-		    } return INTERRUPTED ? fn(value, stop) : fn(value);
-		  };
-
-		  if (IS_RECORD) {
-		    iterator = iterable.iterator;
-		  } else if (IS_ITERATOR) {
-		    iterator = iterable;
-		  } else {
-		    iterFn = getIteratorMethod(iterable);
-		    if (!iterFn) throw new $TypeError(tryToString(iterable) + ' is not iterable');
-		    // optimisation for array iterators
-		    if (isArrayIteratorMethod(iterFn)) {
-		      for (index = 0, length = lengthOfArrayLike(iterable); length > index; index++) {
-		        result = callFn(iterable[index]);
-		        if (result && isPrototypeOf(ResultPrototype, result)) return result;
-		      } return new Result(false);
-		    }
-		    iterator = getIterator(iterable, iterFn);
-		  }
-
-		  next = IS_RECORD ? iterable.next : iterator.next;
-		  while (!(step = call(next, iterator)).done) {
-		    try {
-		      result = callFn(step.value);
-		    } catch (error) {
-		      iteratorClose(iterator, 'throw', error);
-		    }
-		    if (typeof result == 'object' && result && isPrototypeOf(ResultPrototype, result)) return result;
-		  } return new Result(false);
-		};
-		return iterate;
-	}
-
 	var getIteratorDirect;
 	var hasRequiredGetIteratorDirect;
 
@@ -4845,6 +5835,111 @@
 
 	requireEsnext_iterator_forEach();
 
+	var esnext_weakMap_deleteAll = {};
+
+	var weakMapHelpers;
+	var hasRequiredWeakMapHelpers;
+
+	function requireWeakMapHelpers () {
+		if (hasRequiredWeakMapHelpers) return weakMapHelpers;
+		hasRequiredWeakMapHelpers = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+
+		// eslint-disable-next-line es/no-weak-map -- safe
+		var WeakMapPrototype = WeakMap.prototype;
+
+		weakMapHelpers = {
+		  // eslint-disable-next-line es/no-weak-map -- safe
+		  WeakMap: WeakMap,
+		  set: uncurryThis(WeakMapPrototype.set),
+		  get: uncurryThis(WeakMapPrototype.get),
+		  has: uncurryThis(WeakMapPrototype.has),
+		  remove: uncurryThis(WeakMapPrototype['delete'])
+		};
+		return weakMapHelpers;
+	}
+
+	var aWeakMap;
+	var hasRequiredAWeakMap;
+
+	function requireAWeakMap () {
+		if (hasRequiredAWeakMap) return aWeakMap;
+		hasRequiredAWeakMap = 1;
+		var has = requireWeakMapHelpers().has;
+
+		// Perform ? RequireInternalSlot(M, [[WeakMapData]])
+		aWeakMap = function (it) {
+		  has(it);
+		  return it;
+		};
+		return aWeakMap;
+	}
+
+	var hasRequiredEsnext_weakMap_deleteAll;
+
+	function requireEsnext_weakMap_deleteAll () {
+		if (hasRequiredEsnext_weakMap_deleteAll) return esnext_weakMap_deleteAll;
+		hasRequiredEsnext_weakMap_deleteAll = 1;
+		var $ = require_export();
+		var aWeakMap = requireAWeakMap();
+		var remove = requireWeakMapHelpers().remove;
+
+		// `WeakMap.prototype.deleteAll` method
+		// https://github.com/tc39/proposal-collection-methods
+		$({ target: 'WeakMap', proto: true, real: true, forced: true }, {
+		  deleteAll: function deleteAll(/* ...elements */) {
+		    var collection = aWeakMap(this);
+		    var allDeleted = true;
+		    var wasDeleted;
+		    for (var k = 0, len = arguments.length; k < len; k++) {
+		      wasDeleted = remove(collection, arguments[k]);
+		      allDeleted = allDeleted && wasDeleted;
+		    } return !!allDeleted;
+		  }
+		});
+		return esnext_weakMap_deleteAll;
+	}
+
+	requireEsnext_weakMap_deleteAll();
+
+	var esnext_weakMap_emplace = {};
+
+	var hasRequiredEsnext_weakMap_emplace;
+
+	function requireEsnext_weakMap_emplace () {
+		if (hasRequiredEsnext_weakMap_emplace) return esnext_weakMap_emplace;
+		hasRequiredEsnext_weakMap_emplace = 1;
+		var $ = require_export();
+		var aWeakMap = requireAWeakMap();
+		var WeakMapHelpers = requireWeakMapHelpers();
+
+		var get = WeakMapHelpers.get;
+		var has = WeakMapHelpers.has;
+		var set = WeakMapHelpers.set;
+
+		// `WeakMap.prototype.emplace` method
+		// https://github.com/tc39/proposal-upsert
+		$({ target: 'WeakMap', proto: true, real: true, forced: true }, {
+		  emplace: function emplace(key, handler) {
+		    var map = aWeakMap(this);
+		    var value, inserted;
+		    if (has(map, key)) {
+		      value = get(map, key);
+		      if ('update' in handler) {
+		        value = handler.update(value, key, map);
+		        set(map, key, value);
+		      } return value;
+		    }
+		    inserted = handler.insert(key, map);
+		    set(map, key, inserted);
+		    return inserted;
+		  }
+		});
+		return esnext_weakMap_emplace;
+	}
+
+	requireEsnext_weakMap_emplace();
+
 	var web_domCollections_iterator = {};
 
 	var domIterables;
@@ -4936,27 +6031,6 @@
 		return addToUnscopables;
 	}
 
-	var setToStringTag;
-	var hasRequiredSetToStringTag;
-
-	function requireSetToStringTag () {
-		if (hasRequiredSetToStringTag) return setToStringTag;
-		hasRequiredSetToStringTag = 1;
-		var defineProperty = requireObjectDefineProperty().f;
-		var hasOwn = requireHasOwnProperty();
-		var wellKnownSymbol = requireWellKnownSymbol();
-
-		var TO_STRING_TAG = wellKnownSymbol('toStringTag');
-
-		setToStringTag = function (target, TAG, STATIC) {
-		  if (target && !STATIC) target = target.prototype;
-		  if (target && !hasOwn(target, TO_STRING_TAG)) {
-		    defineProperty(target, TO_STRING_TAG, { configurable: true, value: TAG });
-		  }
-		};
-		return setToStringTag;
-	}
-
 	var iteratorCreateConstructor;
 	var hasRequiredIteratorCreateConstructor;
 
@@ -4979,93 +6053,6 @@
 		  return IteratorConstructor;
 		};
 		return iteratorCreateConstructor;
-	}
-
-	var functionUncurryThisAccessor;
-	var hasRequiredFunctionUncurryThisAccessor;
-
-	function requireFunctionUncurryThisAccessor () {
-		if (hasRequiredFunctionUncurryThisAccessor) return functionUncurryThisAccessor;
-		hasRequiredFunctionUncurryThisAccessor = 1;
-		var uncurryThis = requireFunctionUncurryThis();
-		var aCallable = requireACallable();
-
-		functionUncurryThisAccessor = function (object, key, method) {
-		  try {
-		    // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-		    return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
-		  } catch (error) { /* empty */ }
-		};
-		return functionUncurryThisAccessor;
-	}
-
-	var isPossiblePrototype;
-	var hasRequiredIsPossiblePrototype;
-
-	function requireIsPossiblePrototype () {
-		if (hasRequiredIsPossiblePrototype) return isPossiblePrototype;
-		hasRequiredIsPossiblePrototype = 1;
-		var isObject = requireIsObject();
-
-		isPossiblePrototype = function (argument) {
-		  return isObject(argument) || argument === null;
-		};
-		return isPossiblePrototype;
-	}
-
-	var aPossiblePrototype;
-	var hasRequiredAPossiblePrototype;
-
-	function requireAPossiblePrototype () {
-		if (hasRequiredAPossiblePrototype) return aPossiblePrototype;
-		hasRequiredAPossiblePrototype = 1;
-		var isPossiblePrototype = requireIsPossiblePrototype();
-
-		var $String = String;
-		var $TypeError = TypeError;
-
-		aPossiblePrototype = function (argument) {
-		  if (isPossiblePrototype(argument)) return argument;
-		  throw new $TypeError("Can't set " + $String(argument) + ' as a prototype');
-		};
-		return aPossiblePrototype;
-	}
-
-	var objectSetPrototypeOf;
-	var hasRequiredObjectSetPrototypeOf;
-
-	function requireObjectSetPrototypeOf () {
-		if (hasRequiredObjectSetPrototypeOf) return objectSetPrototypeOf;
-		hasRequiredObjectSetPrototypeOf = 1;
-		/* eslint-disable no-proto -- safe */
-		var uncurryThisAccessor = requireFunctionUncurryThisAccessor();
-		var isObject = requireIsObject();
-		var requireObjectCoercible = requireRequireObjectCoercible();
-		var aPossiblePrototype = requireAPossiblePrototype();
-
-		// `Object.setPrototypeOf` method
-		// https://tc39.es/ecma262/#sec-object.setprototypeof
-		// Works with __proto__ only. Old v8 can't work with null proto objects.
-		// eslint-disable-next-line es/no-object-setprototypeof -- safe
-		objectSetPrototypeOf = Object.setPrototypeOf || ('__proto__' in {} ? function () {
-		  var CORRECT_SETTER = false;
-		  var test = {};
-		  var setter;
-		  try {
-		    setter = uncurryThisAccessor(Object.prototype, '__proto__', 'set');
-		    setter(test, []);
-		    CORRECT_SETTER = test instanceof Array;
-		  } catch (error) { /* empty */ }
-		  return function setPrototypeOf(O, proto) {
-		    requireObjectCoercible(O);
-		    aPossiblePrototype(proto);
-		    if (!isObject(O)) return O;
-		    if (CORRECT_SETTER) setter(O, proto);
-		    else O.__proto__ = proto;
-		    return O;
-		  };
-		}() : undefined);
-		return objectSetPrototypeOf;
 	}
 
 	var iteratorDefine;
@@ -5488,66 +6475,6 @@
 		return callWithSafeIterationClosing;
 	}
 
-	var isConstructor;
-	var hasRequiredIsConstructor;
-
-	function requireIsConstructor () {
-		if (hasRequiredIsConstructor) return isConstructor;
-		hasRequiredIsConstructor = 1;
-		var uncurryThis = requireFunctionUncurryThis();
-		var fails = requireFails();
-		var isCallable = requireIsCallable();
-		var classof = requireClassof();
-		var getBuiltIn = requireGetBuiltIn();
-		var inspectSource = requireInspectSource();
-
-		var noop = function () { /* empty */ };
-		var construct = getBuiltIn('Reflect', 'construct');
-		var constructorRegExp = /^\s*(?:class|function)\b/;
-		var exec = uncurryThis(constructorRegExp.exec);
-		var INCORRECT_TO_STRING = !constructorRegExp.test(noop);
-
-		var isConstructorModern = function isConstructor(argument) {
-		  if (!isCallable(argument)) return false;
-		  try {
-		    construct(noop, [], argument);
-		    return true;
-		  } catch (error) {
-		    return false;
-		  }
-		};
-
-		var isConstructorLegacy = function isConstructor(argument) {
-		  if (!isCallable(argument)) return false;
-		  switch (classof(argument)) {
-		    case 'AsyncFunction':
-		    case 'GeneratorFunction':
-		    case 'AsyncGeneratorFunction': return false;
-		  }
-		  try {
-		    // we can't check .prototype since constructors produced by .bind haven't it
-		    // `Function#toString` throws on some built-it function in some legacy engines
-		    // (for example, `DOMQuad` and similar in FF41-)
-		    return INCORRECT_TO_STRING || !!exec(constructorRegExp, inspectSource(argument));
-		  } catch (error) {
-		    return true;
-		  }
-		};
-
-		isConstructorLegacy.sham = true;
-
-		// `IsConstructor` abstract operation
-		// https://tc39.es/ecma262/#sec-isconstructor
-		isConstructor = !construct || fails(function () {
-		  var called;
-		  return isConstructorModern(isConstructorModern.call)
-		    || !isConstructorModern(Object)
-		    || !isConstructorModern(function () { called = true; })
-		    || called;
-		}) ? isConstructorLegacy : isConstructorModern;
-		return isConstructor;
-	}
-
 	var arrayFrom;
 	var hasRequiredArrayFrom;
 
@@ -5600,18 +6527,6 @@
 		  return result;
 		};
 		return arrayFrom;
-	}
-
-	var arraySlice;
-	var hasRequiredArraySlice;
-
-	function requireArraySlice () {
-		if (hasRequiredArraySlice) return arraySlice;
-		hasRequiredArraySlice = 1;
-		var uncurryThis = requireFunctionUncurryThis();
-
-		arraySlice = uncurryThis([].slice);
-		return arraySlice;
 	}
 
 	var stringPunycodeToAscii;
@@ -5878,21 +6793,6 @@
 		  return descriptor && descriptor.value;
 		};
 		return safeGetBuiltIn;
-	}
-
-	var defineBuiltIns;
-	var hasRequiredDefineBuiltIns;
-
-	function requireDefineBuiltIns () {
-		if (hasRequiredDefineBuiltIns) return defineBuiltIns;
-		hasRequiredDefineBuiltIns = 1;
-		var defineBuiltIn = requireDefineBuiltIn();
-
-		defineBuiltIns = function (target, src, options) {
-		  for (var key in src) defineBuiltIn(target, key, src[key], options);
-		  return target;
-		};
-		return defineBuiltIns;
 	}
 
 	var arraySort;
@@ -7679,6 +8579,110 @@
 	  return "symbol" == typeof i ? i : i + "";
 	}
 
+	var es_array_push = {};
+
+	var arraySetLength;
+	var hasRequiredArraySetLength;
+
+	function requireArraySetLength () {
+		if (hasRequiredArraySetLength) return arraySetLength;
+		hasRequiredArraySetLength = 1;
+		var DESCRIPTORS = requireDescriptors();
+		var isArray = requireIsArray();
+
+		var $TypeError = TypeError;
+		// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
+		var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+
+		// Safari < 13 does not throw an error in this case
+		var SILENT_ON_NON_WRITABLE_LENGTH_SET = DESCRIPTORS && !function () {
+		  // makes no sense without proper strict mode support
+		  if (this !== undefined) return true;
+		  try {
+		    // eslint-disable-next-line es/no-object-defineproperty -- safe
+		    Object.defineProperty([], 'length', { writable: false }).length = 1;
+		  } catch (error) {
+		    return error instanceof TypeError;
+		  }
+		}();
+
+		arraySetLength = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
+		  if (isArray(O) && !getOwnPropertyDescriptor(O, 'length').writable) {
+		    throw new $TypeError('Cannot set read only .length');
+		  } return O.length = length;
+		} : function (O, length) {
+		  return O.length = length;
+		};
+		return arraySetLength;
+	}
+
+	var doesNotExceedSafeInteger;
+	var hasRequiredDoesNotExceedSafeInteger;
+
+	function requireDoesNotExceedSafeInteger () {
+		if (hasRequiredDoesNotExceedSafeInteger) return doesNotExceedSafeInteger;
+		hasRequiredDoesNotExceedSafeInteger = 1;
+		var $TypeError = TypeError;
+		var MAX_SAFE_INTEGER = 0x1FFFFFFFFFFFFF; // 2 ** 53 - 1 == 9007199254740991
+
+		doesNotExceedSafeInteger = function (it) {
+		  if (it > MAX_SAFE_INTEGER) throw $TypeError('Maximum allowed index exceeded');
+		  return it;
+		};
+		return doesNotExceedSafeInteger;
+	}
+
+	var hasRequiredEs_array_push;
+
+	function requireEs_array_push () {
+		if (hasRequiredEs_array_push) return es_array_push;
+		hasRequiredEs_array_push = 1;
+		var $ = require_export();
+		var toObject = requireToObject();
+		var lengthOfArrayLike = requireLengthOfArrayLike();
+		var setArrayLength = requireArraySetLength();
+		var doesNotExceedSafeInteger = requireDoesNotExceedSafeInteger();
+		var fails = requireFails();
+
+		var INCORRECT_TO_LENGTH = fails(function () {
+		  return [].push.call({ length: 0x100000000 }, 1) !== 4294967297;
+		});
+
+		// V8 <= 121 and Safari <= 15.4; FF < 23 throws InternalError
+		// https://bugs.chromium.org/p/v8/issues/detail?id=12681
+		var properErrorOnNonWritableLength = function () {
+		  try {
+		    // eslint-disable-next-line es/no-object-defineproperty -- safe
+		    Object.defineProperty([], 'length', { writable: false }).push();
+		  } catch (error) {
+		    return error instanceof TypeError;
+		  }
+		};
+
+		var FORCED = INCORRECT_TO_LENGTH || !properErrorOnNonWritableLength();
+
+		// `Array.prototype.push` method
+		// https://tc39.es/ecma262/#sec-array.prototype.push
+		$({ target: 'Array', proto: true, arity: 1, forced: FORCED }, {
+		  // eslint-disable-next-line no-unused-vars -- required for `.length`
+		  push: function push(item) {
+		    var O = toObject(this);
+		    var len = lengthOfArrayLike(O);
+		    var argCount = arguments.length;
+		    doesNotExceedSafeInteger(len + argCount);
+		    for (var i = 0; i < argCount; i++) {
+		      O[len] = arguments[i];
+		      len++;
+		    }
+		    setArrayLength(O, len);
+		    return len;
+		  }
+		});
+		return es_array_push;
+	}
+
+	requireEs_array_push();
+
 	var es_object_assign = {};
 
 	var hasRequiredEs_object_assign;
@@ -7913,33 +8917,6 @@
 	requireEsnext_iterator_filter();
 
 	var es_regexp_constructor = {};
-
-	var inheritIfRequired;
-	var hasRequiredInheritIfRequired;
-
-	function requireInheritIfRequired () {
-		if (hasRequiredInheritIfRequired) return inheritIfRequired;
-		hasRequiredInheritIfRequired = 1;
-		var isCallable = requireIsCallable();
-		var isObject = requireIsObject();
-		var setPrototypeOf = requireObjectSetPrototypeOf();
-
-		// makes subclassing work correct for wrapped built-ins
-		inheritIfRequired = function ($this, dummy, Wrapper) {
-		  var NewTarget, NewTargetPrototype;
-		  if (
-		    // it can work only with native `setPrototypeOf`
-		    setPrototypeOf &&
-		    // we haven't completely correct pre-ES6 way for getting `new.target`, so use this
-		    isCallable(NewTarget = dummy.constructor) &&
-		    NewTarget !== Wrapper &&
-		    isObject(NewTargetPrototype = NewTarget.prototype) &&
-		    NewTargetPrototype !== Wrapper.prototype
-		  ) setPrototypeOf($this, NewTargetPrototype);
-		  return $this;
-		};
-		return inheritIfRequired;
-	}
 
 	var proxyAccessor;
 	var hasRequiredProxyAccessor;
@@ -8417,6 +9394,13 @@
 	 * Settings helper class.
 	 */
 	class Settings {
+	  /**
+	   * Registers a callback that runs after a setting was changed on this page.
+	   * @param listener the callback
+	   */
+	  static onChange(listener) {
+	    Settings.listeners.push(listener);
+	  }
 	  static get data() {
 	    let value = _objectSpread2({}, INITIAL_SETTINGS);
 	    // Unknown keys are kept, so that a tab still running an older or newer version
@@ -8471,6 +9455,7 @@
 	        document.documentElement.style.removeProperty("--font-family-override");
 	      }
 	    }
+	    Settings.listeners.forEach(l => l(key));
 	  }
 
 	  /**
@@ -8531,6 +9516,7 @@
 	    return "gt2-opt-".concat(key.camelCaseToKebabCase()).concat(typeof value === "number" ? "-".concat(value) : "");
 	  }
 	}
+	_defineProperty(Settings, "listeners", []);
 
 	var es_array_includes = {};
 
@@ -8564,127 +9550,6 @@
 	}
 
 	requireEs_array_includes();
-
-	var es_array_push = {};
-
-	var isArray;
-	var hasRequiredIsArray;
-
-	function requireIsArray () {
-		if (hasRequiredIsArray) return isArray;
-		hasRequiredIsArray = 1;
-		var classof = requireClassofRaw();
-
-		// `IsArray` abstract operation
-		// https://tc39.es/ecma262/#sec-isarray
-		// eslint-disable-next-line es/no-array-isarray -- safe
-		isArray = Array.isArray || function isArray(argument) {
-		  return classof(argument) === 'Array';
-		};
-		return isArray;
-	}
-
-	var arraySetLength;
-	var hasRequiredArraySetLength;
-
-	function requireArraySetLength () {
-		if (hasRequiredArraySetLength) return arraySetLength;
-		hasRequiredArraySetLength = 1;
-		var DESCRIPTORS = requireDescriptors();
-		var isArray = requireIsArray();
-
-		var $TypeError = TypeError;
-		// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-		var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-		// Safari < 13 does not throw an error in this case
-		var SILENT_ON_NON_WRITABLE_LENGTH_SET = DESCRIPTORS && !function () {
-		  // makes no sense without proper strict mode support
-		  if (this !== undefined) return true;
-		  try {
-		    // eslint-disable-next-line es/no-object-defineproperty -- safe
-		    Object.defineProperty([], 'length', { writable: false }).length = 1;
-		  } catch (error) {
-		    return error instanceof TypeError;
-		  }
-		}();
-
-		arraySetLength = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
-		  if (isArray(O) && !getOwnPropertyDescriptor(O, 'length').writable) {
-		    throw new $TypeError('Cannot set read only .length');
-		  } return O.length = length;
-		} : function (O, length) {
-		  return O.length = length;
-		};
-		return arraySetLength;
-	}
-
-	var doesNotExceedSafeInteger;
-	var hasRequiredDoesNotExceedSafeInteger;
-
-	function requireDoesNotExceedSafeInteger () {
-		if (hasRequiredDoesNotExceedSafeInteger) return doesNotExceedSafeInteger;
-		hasRequiredDoesNotExceedSafeInteger = 1;
-		var $TypeError = TypeError;
-		var MAX_SAFE_INTEGER = 0x1FFFFFFFFFFFFF; // 2 ** 53 - 1 == 9007199254740991
-
-		doesNotExceedSafeInteger = function (it) {
-		  if (it > MAX_SAFE_INTEGER) throw $TypeError('Maximum allowed index exceeded');
-		  return it;
-		};
-		return doesNotExceedSafeInteger;
-	}
-
-	var hasRequiredEs_array_push;
-
-	function requireEs_array_push () {
-		if (hasRequiredEs_array_push) return es_array_push;
-		hasRequiredEs_array_push = 1;
-		var $ = require_export();
-		var toObject = requireToObject();
-		var lengthOfArrayLike = requireLengthOfArrayLike();
-		var setArrayLength = requireArraySetLength();
-		var doesNotExceedSafeInteger = requireDoesNotExceedSafeInteger();
-		var fails = requireFails();
-
-		var INCORRECT_TO_LENGTH = fails(function () {
-		  return [].push.call({ length: 0x100000000 }, 1) !== 4294967297;
-		});
-
-		// V8 <= 121 and Safari <= 15.4; FF < 23 throws InternalError
-		// https://bugs.chromium.org/p/v8/issues/detail?id=12681
-		var properErrorOnNonWritableLength = function () {
-		  try {
-		    // eslint-disable-next-line es/no-object-defineproperty -- safe
-		    Object.defineProperty([], 'length', { writable: false }).push();
-		  } catch (error) {
-		    return error instanceof TypeError;
-		  }
-		};
-
-		var FORCED = INCORRECT_TO_LENGTH || !properErrorOnNonWritableLength();
-
-		// `Array.prototype.push` method
-		// https://tc39.es/ecma262/#sec-array.prototype.push
-		$({ target: 'Array', proto: true, arity: 1, forced: FORCED }, {
-		  // eslint-disable-next-line no-unused-vars -- required for `.length`
-		  push: function push(item) {
-		    var O = toObject(this);
-		    var len = lengthOfArrayLike(O);
-		    var argCount = arguments.length;
-		    doesNotExceedSafeInteger(len + argCount);
-		    for (var i = 0; i < argCount; i++) {
-		      O[len] = arguments[i];
-		      len++;
-		    }
-		    setArrayLength(O, len);
-		    return len;
-		  }
-		});
-		return es_array_push;
-	}
-
-	requireEs_array_push();
 
 	var es_regexp_test = {};
 
@@ -9133,14 +9998,14 @@
 	 * Makes link cards (images that open an external site) easy to tell apart from photos.
 	 * The border comes from CSS. Here the "From example.com" line below the card is
 	 * replaced with where the card leads to ("↗ example.com").
-	 * Works on both the classic and the new UI.
+	 * Works on both the classic and the new UI. Turning the option off restores the line.
 	 * @option highlightLinkCards
 	 */
 	function initializeLinkCardHighlight() {
-	  if (!Settings.get("highlightLinkCards")) return;
 	  let scheduled = false;
 	  const update = () => {
 	    scheduled = false;
+	    if (!Settings.get("highlightLinkCards")) return;
 	    // classic UI: the card is [data-testid="card.wrapper"], followed by a box holding the "From …" link
 	    document.querySelectorAll("[data-testid=\"card.wrapper\"]").forEach(wrapper => {
 	      var _wrapper$nextElementS;
@@ -9164,7 +10029,32 @@
 	    attributes: true,
 	    attributeFilter: ["href"]
 	  });
+	  Settings.onChange(key => {
+	    if (key != "highlightLinkCards") return;
+	    if (Settings.get(key)) update();else restoreLabels();
+	  });
 	  update();
+	}
+
+	/** The replaced "From …" lines: the element holding the text, our text and X's text. */
+	const _labels = new WeakMap();
+
+	/** The inline colors that X gave the elements of these lines. */
+	const _colors = new WeakMap();
+
+	/**
+	 * Puts the "From …" lines of X back. The marks of the cards can stay, their style depends on the option.
+	 */
+	function restoreLabels() {
+	  document.querySelectorAll("[data-gt2-link-card-destination]").forEach(from => {
+	    const replaced = _labels.get(from);
+	    if (replaced && replaced.label.textContent == replaced.text) replaced.label.textContent = replaced.original;
+	    for (const el of [from, replaced === null || replaced === void 0 ? void 0 : replaced.label]) {
+	      const color = _colors.get(el);
+	      if (color !== null && color !== void 0 && color.value) el.style.setProperty("color", color.value, color.priority);else el === null || el === void 0 || el.style.removeProperty("color");
+	    }
+	    from.removeAttribute("data-gt2-link-card-destination");
+	  });
 	}
 
 	/**
@@ -9199,13 +10089,27 @@
 	  }
 	  const text = getLocalizedString("linkCardDestination").replace("$domain$", host);
 	  if (label.textContent != text) {
+	    // our own text is replaced when the destination gets known later
+	    const previous = _labels.get(from);
+	    const original = (previous === null || previous === void 0 ? void 0 : previous.text) == label.textContent ? previous.original : label.textContent;
+	    _labels.set(from, {
+	      label,
+	      text,
+	      original
+	    });
 	    label.textContent = text;
 	    _logger$p.debug("link card destination:", host);
 	  }
 	  if (!from.hasAttribute("data-gt2-link-card-destination")) from.setAttribute("data-gt2-link-card-destination", "");
 	  // the new UI colors the text with an !important rule in a cascade layer, which beats our stylesheet
 	  for (const el of [from, label]) {
-	    if (el.style.getPropertyValue("color") != "var(--color-accent)") el.style.setProperty("color", "var(--color-accent)", "important");
+	    if (el.style.getPropertyValue("color") != "var(--color-accent)") {
+	      _colors.set(el, {
+	        value: el.style.getPropertyValue("color"),
+	        priority: el.style.getPropertyPriority("color")
+	      });
+	      el.style.setProperty("color", "var(--color-accent)", "important");
+	    }
 	  }
 	}
 	function isTwitterHost(host) {
@@ -9689,53 +10593,6 @@
 
 		flattenIntoArray_1 = flattenIntoArray;
 		return flattenIntoArray_1;
-	}
-
-	var arraySpeciesConstructor;
-	var hasRequiredArraySpeciesConstructor;
-
-	function requireArraySpeciesConstructor () {
-		if (hasRequiredArraySpeciesConstructor) return arraySpeciesConstructor;
-		hasRequiredArraySpeciesConstructor = 1;
-		var isArray = requireIsArray();
-		var isConstructor = requireIsConstructor();
-		var isObject = requireIsObject();
-		var wellKnownSymbol = requireWellKnownSymbol();
-
-		var SPECIES = wellKnownSymbol('species');
-		var $Array = Array;
-
-		// a part of `ArraySpeciesCreate` abstract operation
-		// https://tc39.es/ecma262/#sec-arrayspeciescreate
-		arraySpeciesConstructor = function (originalArray) {
-		  var C;
-		  if (isArray(originalArray)) {
-		    C = originalArray.constructor;
-		    // cross-realm fallback
-		    if (isConstructor(C) && (C === $Array || isArray(C.prototype))) C = undefined;
-		    else if (isObject(C)) {
-		      C = C[SPECIES];
-		      if (C === null) C = undefined;
-		    }
-		  } return C === undefined ? $Array : C;
-		};
-		return arraySpeciesConstructor;
-	}
-
-	var arraySpeciesCreate;
-	var hasRequiredArraySpeciesCreate;
-
-	function requireArraySpeciesCreate () {
-		if (hasRequiredArraySpeciesCreate) return arraySpeciesCreate;
-		hasRequiredArraySpeciesCreate = 1;
-		var arraySpeciesConstructor = requireArraySpeciesConstructor();
-
-		// `ArraySpeciesCreate` abstract operation
-		// https://tc39.es/ecma262/#sec-arrayspeciescreate
-		arraySpeciesCreate = function (originalArray, length) {
-		  return new (arraySpeciesConstructor(originalArray))(length === 0 ? 0 : length);
-		};
-		return arraySpeciesCreate;
 	}
 
 	var hasRequiredEs_array_flat;
@@ -13472,7 +14329,12 @@
 	  threeColumnsSmall.addEventListener("change", placeSidebar);
 	  keepAlive(() => {
 	    placeSidebar();
-	    if (Settings.get("leftTrends") && !Settings.get("hideTrends")) mirrorTrends(sidebar.querySelector(".gt2-left-trends"));
+	    const trends = sidebar.querySelector(".gt2-left-trends");
+	    if (Settings.get("leftTrends") && !Settings.get("hideTrends")) mirrorTrends(trends);else if (!trends.hidden) trends.hidden = true;
+
+	    // @option updateNotifications
+	    const notice = sidebar.querySelector(".gt2-update-notice");
+	    if (notice && notice.hidden == Settings.get("updateNotifications")) notice.hidden = !notice.hidden;
 	    if (!requested) {
 	      const screenName = getOwnScreenName();
 	      if (screenName) {
@@ -13653,7 +14515,10 @@
 	    return;
 	  }
 	  const text = original.textContent;
-	  if (text == _lastTrendsText && container.childElementCount > 0) return;
+	  if (text == _lastTrendsText && container.childElementCount > 0) {
+	    if (container.hidden) container.hidden = false;
+	    return;
+	  }
 	  _lastTrendsText = text;
 	  const copy = original.cloneNode(true);
 	  copy.querySelectorAll("button").forEach(b => b.remove());
@@ -13688,15 +14553,14 @@
 
 	/**
 	 * Gets the HTML of the update notice of the current version (shown until dismissed).
-	 * @option updateNotifications
 	 */
 	function getUpdateNoticeHtml() {
 	  const version = GM_info.script.version;
 	  const key = "gt2-update-".concat(version);
-	  if (!Settings.get("updateNotifications") || isSidebarNoticeDismissed(key)) return "";
+	  if (isSidebarNoticeDismissed(key)) return "";
 
 	  // the version comes from our own script header
-	  return /*html*/"\n        <div class=\"gt2-update-notice\" data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"").concat(getChangelogUrl(version), "\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
+	  return /*html*/"\n        <div class=\"gt2-update-notice\" hidden data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"").concat(getChangelogUrl(version), "\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
 	}
 
 	const _logger$6 = new Logger("new-ui", "favicon");
@@ -13706,7 +14570,6 @@
 	 * @option birdIcon
 	 */
 	function initializeNewUiFavicon() {
-	  if (!Settings.get("birdIcon")) return;
 	  const svg = BirdSvg.replace(/\s+class="[^"]*"/, "").replace("<svg", "<svg fill=\"#1da1f2\"");
 	  const link = document.createElement("link");
 	  link.rel = "icon";
@@ -13718,6 +14581,13 @@
 	  keepAlive(() => {
 	    const head = document.head;
 	    if (!head) return;
+	    if (!Settings.get("birdIcon")) {
+	      if (link.isConnected) {
+	        link.remove();
+	        _logger$6.debug("restored the favicon");
+	      }
+	      return;
+	    }
 	    const icons = head.querySelectorAll("link[rel~=icon]");
 	    if (icons[icons.length - 1] != link) {
 	      head.append(link);
@@ -14369,13 +15239,12 @@
 	 * @option forceLatest
 	 */
 	function initializeNewUiLatestTweets() {
-	  if (!Settings.get("forceLatest")) return;
 	  let stop = null;
 	  onNewUiLocationChange(pathname => {
 	    var _stop;
 	    (_stop = stop) === null || _stop === void 0 || _stop();
 	    stop = null;
-	    if (pathname != "/home") return;
+	    if (pathname != "/home" || !Settings.get("forceLatest")) return;
 
 	    // The tabs may be rendered on the server and become interactive only after
 	    // hydration, which also resets them. So keep switching for a few seconds,
@@ -14422,10 +15291,10 @@
 	 *
 	 * The section is a single row of the list of replies. Nothing in the DOM tells it apart
 	 * from the other rows, but React's key of the row is the entry id of the timeline.
+	 * The rows are marked even when the option is off, so that toggling it has an effect right away.
 	 * @option hideMoreTweets
 	 */
 	function initializeNewUiHideMoreTweets() {
-	  if (!Settings.get("hideMoreTweets")) return;
 	  keepAlive(() => {
 	    if (document.documentElement.dataset.gt2Page != "tweet") return;
 	    for (const row of Array.from(document.querySelectorAll("main li[data-index]"))) {
@@ -14433,7 +15302,7 @@
 	      const isMoreTweets = (_getEntryId$startsWit = (_getEntryId = getEntryId(row)) === null || _getEntryId === void 0 ? void 0 : _getEntryId.startsWith("tweetdetailrelatedtweets")) !== null && _getEntryId$startsWit !== void 0 ? _getEntryId$startsWit : false;
 	      if (row.hasAttribute("data-gt2-more-tweets") == isMoreTweets) continue;
 	      row.toggleAttribute("data-gt2-more-tweets", isMoreTweets);
-	      _logger$5.debug(isMoreTweets ? "hid the \"discover more\" section" : "row is no longer hidden");
+	      _logger$5.debug(isMoreTweets ? "marked the \"discover more\" section" : "row is no longer marked");
 	    }
 	  });
 	}
@@ -14459,10 +15328,10 @@
 	 *
 	 * The button for translating by hand is hidden by css. After pressing "Show original" on an
 	 * automatically translated tweet, X shows the very same button, which has to stay.
+	 * This is remembered even when the option is off, in case it is turned on later.
 	 * @option hideTranslateTweetButton
 	 */
 	function initializeNewUiHideTranslateButton() {
-	  if (!Settings.get("hideTranslateTweetButton")) return;
 	  document.addEventListener("click", event => {
 	    var _closest2, _ref2;
 	    (_closest2 = (_ref2 = event.target).closest) === null || _closest2 === void 0 || (_closest2 = _closest2.call(_ref2, TRANSLATED_ROW)) === null || _closest2 === void 0 || _closest2.closest("[data-slot=embedded-tweet-frame], article").setAttribute("data-gt2-show-translate-button", "");
@@ -14476,14 +15345,36 @@
 	 * Shows media with content warnings, by pressing the "Show" button of the cover once.
 	 * The cover is not only a style: the media below it is inert until it is revealed.
 	 * Media that needs an age verification has a link instead of the button and stays covered.
+	 * When the option (or a kind of warning) is turned off, the media shown by it is covered again.
 	 * @option showMediaWithContentWarnings
 	 */
 	function initializeNewUiMediaWithContentWarnings() {
-	  if (!Settings.get("showMediaWithContentWarnings")) return;
-
 	  // covers that were handled, so that media hidden again by the user stays hidden
-	  const handled = new WeakSet();
+	  let handled = new WeakSet();
+	  // the kinds of warnings to show, null when the option is off
+	  let selected = null;
+	  const isSelected = media => {
+	    const score = selected == 7 ? 0 : getContentWarnings(media);
+	    return (score & selected) == score;
+	  };
 	  keepAlive(() => {
+	    const current = Settings.get("showMediaWithContentWarnings") ? Settings.get("showMediaWithContentWarningsSel") : null;
+	    if (current !== selected) {
+	      selected = current;
+	      handled = new WeakSet();
+	      for (const wrapper of Array.from(document.querySelectorAll("[data-gt2-shown-media]"))) {
+	        var _wrapper$lastElementC;
+	        if (selected != null && isSelected(wrapper)) {
+	          handled.add(wrapper);
+	          continue;
+	        }
+	        wrapper.removeAttribute("data-gt2-shown-media");
+	        // shown media has the "Hide" button in the last child instead of the cover
+	        if (!wrapper.querySelector(".blur-2xl[inert]") && wrapper.childElementCount > 1) (_wrapper$lastElementC = wrapper.lastElementChild.querySelector("button")) === null || _wrapper$lastElementC === void 0 || _wrapper$lastElementC.click();
+	      }
+	    }
+	    if (selected == null) return;
+
 	    // wrapper > (div > blurred media) + (cover with the button)
 	    for (const media of Array.from(document.querySelectorAll("main .blur-2xl[inert]"))) {
 	      var _media$parentElement$;
@@ -14492,11 +15383,10 @@
 	      // before hydration, clicks have no effect
 	      if (!button || handled.has(wrapper) || !getFiber(button)) continue;
 	      handled.add(wrapper);
-	      const selected = Settings.get("showMediaWithContentWarningsSel");
-	      const score = selected == 7 ? 0 : getContentWarnings(media);
-	      if ((score & selected) != score) continue;
+	      if (!isSelected(media)) continue;
+	      wrapper.setAttribute("data-gt2-shown-media", "");
 	      button.click();
-	      _logger$5.debug("showed media with a content warning", score);
+	      _logger$5.debug("showed media with a content warning");
 	    }
 	  });
 	}
@@ -14537,13 +15427,23 @@
 	 * Links in the tweet text carry the full url in their title. Link cards do not,
 	 * nor do some tweet texts and profile bios, so their urls are read from the app's
 	 * Relay store, which holds the url entities of the loaded data. No requests are made.
+	 * When the option is turned off, the t.co links are put back.
 	 * @option expandTcoShortlinks
 	 */
 	function initializeNewUiTcoExpansion() {
-	  if (!Settings.get("expandTcoShortlinks")) return;
 	  const urls = new Map();
+	  const expanded = new WeakMap();
 	  let lastRead = 0;
 	  keepAlive(() => {
+	    if (!Settings.get("expandTcoShortlinks")) {
+	      for (const anchor of Array.from(document.querySelectorAll("a[data-gt2-expanded]"))) {
+	        const link = expanded.get(anchor);
+	        // the app may have reused the element for another link
+	        if (link && anchor.getAttribute("href") == link.to) anchor.setAttribute("href", link.from);
+	        anchor.removeAttribute("data-gt2-expanded");
+	      }
+	      return;
+	    }
 	    const anchors = document.querySelectorAll("a[href^=\"https://t.co/\"]");
 	    if (!anchors.length) return;
 	    for (const anchor of Array.from(anchors)) {
@@ -14558,6 +15458,11 @@
 	      }
 	      if (!url) continue;
 	      _logger$5.debug("expanded", tcoUrl, "to", url);
+	      expanded.set(anchor, {
+	        from: anchor.getAttribute("href"),
+	        to: url
+	      });
+	      anchor.setAttribute("data-gt2-expanded", "");
 	      anchor.setAttribute("href", url);
 	    }
 	  });
@@ -14617,7 +15522,6 @@
 	 * @option profileMediaRedirect
 	 */
 	function initializeNewUiProfileMediaRedirect() {
-	  if (!Settings.get("profileMediaRedirect")) return;
 	  let lastProfile = null;
 	  let stop = null;
 	  onNewUiLocationChange((pathname, traversed) => {
@@ -14631,7 +15535,7 @@
 	    const profile = getPageType(pathname) == "profile" ? name.toLowerCase() : null;
 	    const isNewVisit = profile != null && profile != lastProfile && !traversed;
 	    lastProfile = profile;
-	    if (!isNewVisit || tab) return;
+	    if (!isNewVisit || tab || !Settings.get("profileMediaRedirect")) return;
 
 	    // the tabs may appear later, and clicks have no effect before hydration
 	    let lastClick = 0;
@@ -14932,7 +15836,7 @@
 	  copyright.append(indicator);
 	}
 
-	var css_248z = "/*! Pickr 1.9.1 MIT | https://github.com/Simonwep/pickr */.pickr{overflow:visible;position:relative;transform:translateY(0)}.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pickr .pcr-button{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\" stroke=\"%2342445A\" stroke-width=\"5px\" stroke-linecap=\"round\"><path d=\"M45,45L5,5\"></path><path d=\"M45,5L5,45\"></path></svg>') no-repeat 50%;background-size:0;border-radius:.15em;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;height:2em;padding:.5em;position:relative;transition:all .3s;width:2em}.pickr .pcr-button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;z-index:-1;z-index:auto}.pickr .pcr-button:after,.pickr .pcr-button:before{border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pickr .pcr-button:after{background:var(--pcr-color);transition:background .3s}.pickr .pcr-button.clear{background-size:70%}.pickr .pcr-button.clear:before{opacity:0}.pickr .pcr-button.clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pickr .pcr-button.disabled{cursor:not-allowed}.pcr-app *,.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pcr-app button.pcr-active,.pcr-app button:focus,.pcr-app input.pcr-active,.pcr-app input:focus,.pickr button.pcr-active,.pickr button:focus,.pickr input.pcr-active,.pickr input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pcr-app .pcr-palette,.pcr-app .pcr-slider,.pickr .pcr-palette,.pickr .pcr-slider{transition:box-shadow .3s}.pcr-app .pcr-palette:focus,.pcr-app .pcr-slider:focus,.pickr .pcr-palette:focus,.pickr .pcr-slider:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(0,0,0,.25)}.pcr-app{background:#fff;border-radius:.1em;box-shadow:0 .15em 1.5em 0 rgba(0,0,0,.1),0 0 1em 0 rgba(0,0,0,.03);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;left:0;opacity:0;position:fixed;top:0;transition:opacity .3s,visibility 0s .3s;visibility:hidden;z-index:10000}.pcr-app.visible{opacity:1;transition:opacity .3s;visibility:visible}.pcr-app .pcr-swatches{display:flex;flex-wrap:wrap;margin-top:.75em}.pcr-app .pcr-swatches.pcr-last{margin:0}@supports (display:grid){.pcr-app .pcr-swatches{align-items:center;display:grid;grid-template-columns:repeat(auto-fit,1.75em)}}.pcr-app .pcr-swatches>button{background:transparent;border-radius:.15em;cursor:pointer;flex-shrink:0;font-size:1em;height:calc(1.75em - 5px);justify-self:center;margin:2.5px;overflow:hidden;position:relative;transition:all .15s;width:calc(1.75em - 5px);z-index:1}.pcr-app .pcr-swatches>button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:6px;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app .pcr-swatches>button:after{background:var(--pcr-color);border:1px solid rgba(0,0,0,.05);border-radius:.15em;box-sizing:border-box;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pcr-app .pcr-swatches>button:hover{filter:brightness(1.05)}.pcr-app .pcr-swatches>button:not(.pcr-active){box-shadow:none}.pcr-app .pcr-interaction{align-items:center;display:flex;flex-wrap:wrap;margin:0 -.2em}.pcr-app .pcr-interaction>*{margin:0 .2em}.pcr-app .pcr-interaction input{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:pointer;font-size:.75em;letter-spacing:.07em;margin-top:.75em;padding:.45em .5em;text-align:center;transition:all .15s}.pcr-app .pcr-interaction input:hover{filter:brightness(.975)}.pcr-app .pcr-interaction input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(66,133,244,.75)}.pcr-app .pcr-interaction .pcr-result{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:text;flex:1 1 8em;min-width:8em;text-align:left;transition:all .2s}.pcr-app .pcr-interaction .pcr-result::-moz-selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-result::selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-type.active{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear,.pcr-app .pcr-interaction .pcr-save{color:#fff;width:auto}.pcr-app .pcr-interaction .pcr-cancel:hover,.pcr-app .pcr-interaction .pcr-clear:hover,.pcr-app .pcr-interaction .pcr-save:hover{filter:brightness(.925)}.pcr-app .pcr-interaction .pcr-save{background:#4285f4}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear{background:#f44250}.pcr-app .pcr-interaction .pcr-cancel:focus,.pcr-app .pcr-interaction .pcr-clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(244,66,80,.75)}.pcr-app .pcr-selection .pcr-picker{border:2px solid #fff;border-radius:100%;height:18px;position:absolute;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:18px}.pcr-app .pcr-selection .pcr-color-chooser,.pcr-app .pcr-selection .pcr-color-opacity,.pcr-app .pcr-selection .pcr-color-palette{cursor:grab;cursor:-webkit-grab;display:flex;flex-direction:column;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pcr-app .pcr-selection .pcr-color-chooser:active,.pcr-app .pcr-selection .pcr-color-opacity:active,.pcr-app .pcr-selection .pcr-color-palette:active{cursor:grabbing;cursor:-webkit-grabbing}.pcr-app[data-theme=classic]{max-width:95vw;padding:.8em;width:28.5em}.pcr-app[data-theme=classic] .pcr-selection{display:flex;flex-grow:1;justify-content:space-between}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview{display:flex;flex-direction:column;justify-content:space-between;margin-right:.75em;position:relative;width:2em;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{border-radius:.15em .15em 0 0;cursor:pointer;z-index:2}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color{border-radius:0 0 .15em .15em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{background:var(--pcr-color);height:50%;width:100%}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette{height:8em;width:100%;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette{border-radius:.15em;flex-grow:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity{margin-left:.75em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-picker,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-picker{left:50%;transform:translateX(-50%)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{border-radius:50em;flex-grow:1;width:8px}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider{background:linear-gradient(180deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{background:linear-gradient(180deg,transparent,#000),url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:100%,50%}:root{--color-accent:rgb(var(--color-raw-accent));--color-raw-accent:var(--color-raw-accent-override,var(--color-raw-accent-normal));--color-raw-accent-normal:29,161,242;--font-family-default:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",sans-serif,\"TwitterChirp\";--font-increment:calc(var(--font-size) - 15px);--font-size:14px;--scrollbar-width:17px;--square-avatars-border-radius:10%}[data-theme=light]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#5b7083;--color-raw-gray:91,112,131;--color-gray-dark:#e6ecf0;--color-raw-gray-dark:230,236,240;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#657786;--color-raw-gray-light:101,119,134;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#14171a;--color-raw-text:20,23,26;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#1da1f2;--color-raw-blue:29,161,242;--color-green:#17bf63;--color-raw-green:23,191,99;--color-red:#e0245e;--color-raw-red:224,36,94;--color-red-dark:#ca2055;--color-raw-red-dark:202,32,85;--color-yellow:#ffad1f;--color-raw-yellow:255,173,31}[data-theme=dim]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#1e2732;--color-raw-elem-sel:30,39,50;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#8899a6;--color-raw-gray-light:136,153,166;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=dark]{--color-bg:#000;--color-raw-bg:0,0,0;--color-elem:#000;--color-raw-elem:0,0,0;--color-elem-sel:#15181c;--color-raw-elem-sel:21,24,28;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#6e767d;--color-raw-gray-light:110,118,125;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#d9d9d9;--color-raw-text:217,217,217;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=light-hc]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#3b4c5c;--color-raw-gray:59,76,92;--color-gray-dark:#aab8c2;--color-raw-gray-dark:170,184,194;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#3b4c5c;--color-raw-gray-light:59,76,92;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#141d26;--color-raw-text:20,29,38;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#264a9d;--color-raw-blue:38,74,157;--color-green:#096633;--color-raw-green:9,102,51;--color-red:#9f0c3a;--color-raw-red:159,12,58;--color-red-dark:#a9244e;--color-raw-red-dark:169,36,78;--color-yellow:#79500b;--color-raw-yellow:121,80,11}[data-theme=dim-hc]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#182430;--color-raw-elem-sel:24,36,48;--color-gray:#b8cbd9;--color-raw-gray:184,203,217;--color-gray-dark:#384458;--color-raw-gray-dark:56,68,88;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#b8cbd9;--color-raw-gray-light:184,203,217;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#0f1419;--color-raw-text-2:15,20,25;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-blue:#70c8ff;--color-raw-blue:112,200,255;--color-green:#66d397;--color-raw-green:102,211,151;--color-red:#f098b3;--color-raw-red:240,152,179;--color-red-dark:#d889a1;--color-raw-red-dark:216,137,161;--color-yellow:#ffcb70;--color-raw-yellow:255,203,112}[data-theme=dark-hc]{--color-bg:#050505;--color-raw-bg:5,5,5;--color-elem:#050505;--color-raw-elem:5,5,5;--color-elem-sel:#0e1012;--color-raw-elem-sel:14,16,18;--color-gray:#929ca6;--color-raw-gray:146,156,166;--color-gray-dark:#3d4145;--color-raw-gray-dark:61,65,69;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#929ca6;--color-raw-gray-light:146,156,166;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-text2:#0f1419;--color-raw-text2:15,20,25}html.gt2-new-ui .gt2-nav{align-items:stretch;background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;font-family:var(--font-family-override,var(--font-family-default));height:46px;justify-content:space-between;left:0;padding:0 max(10px,(100% - calc(610px + var(--gt2-sidebar-width)))/2);position:fixed;right:0;top:0;z-index:30}@media (min-width:1350px){html.gt2-new-ui .gt2-nav{padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-nav:is(body.gt2-opt-small-sidebars *){padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}html.gt2-new-ui .gt2-nav svg{fill:currentColor;height:22px;width:22px}html.gt2-new-ui .gt2-nav a{text-decoration:none}html.gt2-new-ui .gt2-nav .gt2-nav-left{display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-item{align-items:center;border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);display:inline-flex;font-size:13px;font-weight:700;gap:6px;padding:3px 12px 0;position:relative;transition:color .15s ease-in-out,border-color .15s ease-in-out}html.gt2-new-ui .gt2-nav .gt2-nav-item.active,html.gt2-new-ui .gt2-nav .gt2-nav-item:hover{border-bottom-color:var(--color-accent);color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-badge{background-color:var(--color-accent);border:2px solid var(--color-navbar);border-radius:9px;color:var(--color-text-2);font-size:11px;left:22px;line-height:14px;min-width:14px;padding:0 3px;position:absolute;text-align:center;top:6px}html.gt2-new-ui .gt2-nav .gt2-nav-badge:empty{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-center{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}html.gt2-new-ui .gt2-nav .gt2-nav-center a{color:var(--color-blue);display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-center svg{height:24px;width:24px}html.gt2-new-ui .gt2-nav .gt2-nav-right{align-items:center;display:flex;gap:10px;position:relative}html.gt2-new-ui .gt2-nav .gt2-search{align-items:center;background-color:var(--color-elem-sel);border:1px solid var(--color-gray-dark);border-radius:21px;color:var(--color-gray-light);display:flex;gap:6px;height:32px;padding:0 12px;transition:border-color .2s ease-in-out;width:220px}html.gt2-new-ui .gt2-nav .gt2-search svg{flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-nav .gt2-search input{background:none;border:0;color:var(--color-text);flex:1;font-size:14px;min-width:0;outline:none}html.gt2-new-ui .gt2-nav .gt2-search:focus-within{border-color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-account{background:none;border:0;cursor:pointer;height:32px;padding:0;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-account img{border-radius:50%;height:32px;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-compose{background-color:var(--color-accent);border-radius:21px;color:var(--color-text-2);font-size:14px;font-weight:700;line-height:32px;padding:0 14px;white-space:nowrap}html.gt2-new-ui .gt2-nav .gt2-nav-compose:hover{filter:brightness(.9)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;box-shadow:0 3px 8px var(--color-shadow);display:flex;flex-direction:column;min-width:200px;padding:6px 0;position:absolute;right:0;top:42px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown[hidden]{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a{color:var(--color-text);font-size:14px;padding:6px 16px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a:hover{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown hr{border:0;border-top:1px solid var(--color-gray-dark);margin:6px 0;width:100%}@media (max-width:1000px){html.gt2-new-ui .gt2-nav .gt2-nav-label{display:none}html.gt2-new-ui .gt2-nav .gt2-search{width:160px}}html.gt2-new-ui[data-gt2-opening-settings] [role=menu]:has(a[href=\"/settings\"]){visibility:hidden!important}html.gt2-new-ui body{--gt2-sidebar-width:350px}html.gt2-new-ui body.gt2-opt-small-sidebars{--gt2-sidebar-width:290px}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky,.gt2-left-sidebar-inner){position:static!important}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) aside div:has(+.sticky){display:none!important}html.gt2-new-ui,html.gt2-new-ui body{background-color:var(--color-bg)!important}html.gt2-new-ui [data-app-frame]{padding-top:56px}html.gt2-new-ui [data-app-frame-nav]{display:none!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{grid-template-columns:0 auto!important;justify-content:center}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div:is(body.gt2-opt-small-sidebars *){-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]{max-width:none!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]:is(body.gt2-opt-small-sidebars *){max-width:none!important}}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{-moz-column-gap:10px;column-gap:10px}@media (min-width:1024px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{grid-template-columns:var(--x-main-column-width) var(--gt2-sidebar-width)!important}}html.gt2-new-ui:not([data-gt2-page=messages]) main{background-color:var(--color-elem);border:1px solid var(--color-gray-dark)!important;border-radius:4px;overflow:clip}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]>div{-moz-column-gap:0!important;column-gap:0!important;grid-template-columns:0 minmax(0,1fr)!important}html.gt2-new-ui[data-gt2-page=messages] .gt2-left-sidebar{display:none!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]{--x-page-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-svh{height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-svh{min-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-svh{max-height:calc(100dvh - 56px)!important}html.gt2-new-ui [data-page-header]{top:46px!important}html.gt2-new-ui aside .sticky{--sidebar-pad:0px;padding-top:0;top:56px!important}html.gt2-new-ui aside .sticky>div:first-child:has(input){display:none}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/i/premium_sign_up\"]){display:none}html.gt2-new-ui aside section{background-color:var(--color-elem);border-radius:4px}@media (min-width:1350px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]):is(body.gt2-opt-small-sidebars *){display:none}}html.gt2-new-ui body.gt2-opt-hide-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}html.gt2-new-ui [data-page-header] [role=tab]{color:var(--color-gray)!important;font-weight:500!important}html.gt2-new-ui [data-page-header] [role=tab] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui [data-page-header] [role=tab][aria-selected=true]{color:var(--color-text)!important;font-weight:700!important}html.gt2-new-ui [role=tab]>span.relative{position:static!important}html.gt2-new-ui [role=tab] span.bottom-0.origin-left{background-color:var(--color-accent)!important;border-radius:0!important;height:4px!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true]{color:var(--color-accent)!important;font-weight:700!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2),html.gt2-new-ui aside :is(h1,h2){font-weight:800!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2).text-headline2,html.gt2-new-ui aside :is(h1,h2).text-headline2{font-size:20px!important;line-height:24px!important}html.gt2-new-ui .gt2-left-sidebar .font-medium.text-primary:not(h1,h2),html.gt2-new-ui aside .font-medium.text-primary:not(h1,h2){font-weight:700!important}html.gt2-new-ui body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed]{display:none!important}html.gt2-new-ui .gt2-left-sidebar{display:none;grid-column:1;grid-row:1}@media (min-width:1350px){html.gt2-new-ui .gt2-left-sidebar{display:block}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-left-sidebar:is(body.gt2-opt-small-sidebars *){display:block}}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar{display:block}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-sidebar-inner{position:static}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-trends{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile a{color:inherit;text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-sidebar-inner{display:flex;flex-direction:column;gap:10px;position:sticky;top:56px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default));overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends>section{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-banner{background-color:var(--color-accent);background-position:50%;background-size:cover;display:block;height:95px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body{padding:0 12px 12px;position:relative}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar{left:12px;position:absolute;top:-36px}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar img{background-color:var(--color-elem);border:2px solid var(--color-elem);border-radius:50%;display:block;height:72px;width:72px}html.gt2-new-ui .gt2-left-sidebar .gt2-user{display:flex;flex-direction:column;margin-left:86px;margin-right:30px;min-height:44px;padding-top:6px}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name:hover{text-decoration:underline}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-screenname{color:var(--color-gray);font-size:14px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats{display:flex;gap:18px;margin-top:10px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a{display:flex;flex-direction:column}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-label{color:var(--color-gray);font-size:11px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-value{color:var(--color-accent);font-size:18px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-label,html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-value{color:var(--color-accent)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default))}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-header{align-items:center;border-bottom:1px solid var(--color-gray-dark);display:flex;font-size:18px;font-weight:700;justify-content:space-between;padding:8px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close{background:none;border:0;border-radius:50%;color:var(--color-accent);cursor:pointer;display:flex;padding:4px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close svg{fill:currentColor;height:18px;width:18px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close:hover{background-color:rgba(var(--color-raw-accent),.1)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content{align-items:center;display:flex;font-size:14px;gap:8px;padding:10px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content>svg{background-color:var(--color-green);border-radius:50%;fill:#fff;flex-shrink:0;height:20px;padding:5px;width:20px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a{color:var(--color-accent);text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a:hover{text-decoration:underline}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2{font-size:0!important}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2:before{content:var(--gt2-trends-title);font-size:20px}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/explore\"]) [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown{align-items:center;background:none;border:0;border-radius:50%;color:var(--color-gray);cursor:pointer;display:flex;height:34px;justify-content:center;padding:0;position:absolute;right:8px;top:8px;width:34px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown svg{fill:currentColor;height:18.75px;width:18.75px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown:hover{background-color:rgba(var(--color-raw-accent),.1);color:var(--color-accent)}html.gt2-new-ui [data-gt2-acc-switcher]{bottom:auto!important;left:var(--gt2-acc-switcher-left)!important;right:auto!important;top:var(--gt2-acc-switcher-top)!important;transform:none!important}html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile{display:none}html.gt2-new-ui main article [data-anchor-to-hovered-child] .font-semibold{font-weight:700!important}html.gt2-new-ui main article .text-primary{color:var(--color-text)!important}html.gt2-new-ui main article .text-secondary{color:var(--color-gray)!important}html.gt2-new-ui main [data-href] .text-body.font-medium.text-primary,html.gt2-new-ui main [data-href] .text-body.font-semibold{font-weight:700!important}html.gt2-new-ui main .text-headline1.font-semibold,html.gt2-new-ui main .text-headline1.font-semibold *{font-weight:800!important}html.gt2-new-ui main li>div.isolate{border-bottom-color:var(--color-gray-dark)!important}html.gt2-new-ui main [data-slot=embedded-tweet-frame]{border-color:var(--color-gray-dark-2)!important}html.gt2-new-ui main [data-composer] div:has(>textarea)>*{font-size:20px!important;line-height:24px!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)){font-weight:700!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)):disabled{opacity:.5!important}html.gt2-new-ui body.gt2-opt-bigger-previews main article [style*=\"--single-media-max-width\"]:has(a[data-engagement-action=media] img):not([data-slot=embedded-tweet-frame] *){max-width:none!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action]){justify-content:flex-start!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>*{flex:0 0 auto!important;margin-right:20px}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>:last-child{margin-right:0}html.gt2-new-ui body.gt2-opt-hide-more-tweets main li[data-gt2-more-tweets]{height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *),html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *)+button[aria-haspopup=dialog]{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel{--font-increment:0px;background-color:var(--color-elem);font-family:var(--font-family-override,var(--font-family-default));inset:64px 0 0;overflow-y:auto;overscroll-behavior:contain;position:absolute;z-index:20}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-hidden{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-back{display:none}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{background-color:var(--color-elem);box-sizing:border-box;color:var(--color-text)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header:not(:last-child){border-bottom:1px solid var(--color-gray-dark)!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header{align-items:center;display:flex;height:53px;padding:0 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back{align-items:center;display:flex;display:none;height:1.5em;height:39px;justify-content:center;margin-left:-4px;margin-right:18px;position:absolute;position:relative;width:1.5em;width:39px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back .gt2-icon{color:var(--color-accent);height:1em;width:1em}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover{cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover .gt2-icon-hover-dummy{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back svg{height:20px;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{font-size:calc(19px + var(--font-increment))!important;font-weight:800}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{line-height:1.3135em;padding:10px 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-separator{background-color:var(--color-elem-sel);border-bottom:1px solid var(--color-gray-dark)!important;height:8px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting{padding:15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>div{display:flex;justify-content:space-between}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle{align-items:center;display:flex;justify-content:center;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled){cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled):hover div:first-child{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle .gt2-icon-hover-dummy{background-color:var(--color-gray)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle div:nth-child(2){border:2px solid var(--color-gray);border-radius:4px;box-sizing:border-box;display:flex;height:20px;transition:all .2s ease-in-out;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle svg{height:auto;opacity:0;fill:#fff}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active div:nth-child(2){background-color:var(--color-accent);border-color:var(--color-accent)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active svg{opacity:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled{cursor:not-allowed}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled.gt2-active div:nth-child(2){background-color:var(--color-gray-dark);border-color:var(--color-gray-dark)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input{backface-visibility:hidden;border:1px solid var(--color-gray-dark-2);border-radius:4px;margin-top:10px;padding:4px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input:focus-within{border-color:var(--color-accent);box-shadow:var(--color-accent) 0 0 0 1px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input input{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;border:unset;color:var(--color-text);font-family:inherit;font-size:calc(20px + var(--font-increment));outline-style:none;width:100%}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>span{color:var(--color-gray-light);display:block;font-size:calc(13px + var(--font-increment));padding-top:10px;white-space:pre-line}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:last-child{border-bottom:unset}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection{margin-top:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection .gt2-settings-selection-header{margin:5px 0 10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]{display:flex;flex-direction:column;font-size:calc(13px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]:first-child:last-child{flex-grow:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div{display:flex;margin-left:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div:not(:last-child){margin-bottom:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div>span{margin-right:10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr{margin-top:12.5px;opacity:1;visibility:visible;width:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr input{background-color:transparent;border:1px solid var(--color-gray-dark-2);border-radius:4px;box-shadow:unset;color:var(--color-text);font-family:inherit;font-size:calc(15px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr .pcr-type.active{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-unsupported>div>span{opacity:.5}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-note{color:var(--color-gray,#536471);font-size:13px}html.gt2-new-ui[data-gt2-settings-open] nav a[aria-current=page]:not(.gt2-new-ui-settings-entry){background-color:transparent}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-entry{background-color:var(--color-elem-sel)}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-pane header h2{visibility:hidden}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-2 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/topics/picker\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-4 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-page=profile] body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-profile-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-1 aside section:has([data-who-to-follow]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has([data-who-to-follow]){display:none!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-2 aside section:has(a[href^=\"/i/topics/\"]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has(a[href^=\"/i/topics/\"]){display:none!important}@font-face{font-family:Rosetta;src:url(https://abs.twimg.com/a/1496201771/font/rosetta-icons-Regular.woff)}@font-face{font-family:Edge;src:url(https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff)}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:19px;padding:7px 8.82px 7.75px}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:25px;padding:8.5px 8px 10px}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [data-testid$=like]:hover>div:first-child>div:first-child>div{background-color:rgba(var(--color-raw-yellow),.1)!important}.gt2-opt-favorite-likes [data-testid=like]:hover>div:first-child,.gt2-opt-favorite-likes [data-testid=unlike]>div:first-child{color:var(--color-yellow)!important}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:19px;padding:7px 9.18px 7.75px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:24px;padding:8.5px 8.9px 10px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:16.5px;padding:7px 9.16px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:20px;padding:8.5px 9.3px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:20px;padding:8.5px 6.8px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:16.5px;padding:7px 7.12px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child:before{content:\"\\f196\";font-family:Rosetta;font-size:16.5px;padding:7px 9.7px 7.75px}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>svg{display:none}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:after{content:\"\\f147\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:before{background-color:rgba(var(--color-raw-yellow),.1)!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span:after{color:var(--color-yellow)}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span,html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span *{color:var(--color-yellow)!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill:after{content:\"\\f148\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill:after{content:\"\\f151\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill:after{content:\"\\f152\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"])>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"]):after{content:\"\\f196\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-square-avatars .x-avatar{border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars :is(a,button,span,div):has(>.x-avatar){border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars .gt2-dashboard-profile .gt2-avatar img{border-radius:calc(var(--square-avatars-border-radius)*1.15)!important}html.gt2-new-ui body.gt2-opt-font-override,html.gt2-new-ui body.gt2-opt-font-override .font-chirp{font-family:var(--font-family-override),var(--font-family-default)!important}.gt2-opt-highlight-link-cards [data-gt2-link-card]{outline:2px solid var(--color-accent);outline-offset:-2px}.gt2-opt-highlight-link-cards [data-gt2-link-card],.gt2-opt-highlight-link-cards [data-gt2-link-card] :not(.rounded-xs){border-radius:0!important}.gt2-opt-highlight-link-cards [data-gt2-link-card-destination],.gt2-opt-highlight-link-cards [data-gt2-link-card-destination] *{color:var(--color-accent)!important;font-size:16px!important;font-weight:700!important;line-height:22px!important}";
+	var css_248z = "/*! Pickr 1.9.1 MIT | https://github.com/Simonwep/pickr */.pickr{overflow:visible;position:relative;transform:translateY(0)}.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pickr .pcr-button{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\" stroke=\"%2342445A\" stroke-width=\"5px\" stroke-linecap=\"round\"><path d=\"M45,45L5,5\"></path><path d=\"M45,5L5,45\"></path></svg>') no-repeat 50%;background-size:0;border-radius:.15em;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;height:2em;padding:.5em;position:relative;transition:all .3s;width:2em}.pickr .pcr-button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;z-index:-1;z-index:auto}.pickr .pcr-button:after,.pickr .pcr-button:before{border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pickr .pcr-button:after{background:var(--pcr-color);transition:background .3s}.pickr .pcr-button.clear{background-size:70%}.pickr .pcr-button.clear:before{opacity:0}.pickr .pcr-button.clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pickr .pcr-button.disabled{cursor:not-allowed}.pcr-app *,.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pcr-app button.pcr-active,.pcr-app button:focus,.pcr-app input.pcr-active,.pcr-app input:focus,.pickr button.pcr-active,.pickr button:focus,.pickr input.pcr-active,.pickr input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pcr-app .pcr-palette,.pcr-app .pcr-slider,.pickr .pcr-palette,.pickr .pcr-slider{transition:box-shadow .3s}.pcr-app .pcr-palette:focus,.pcr-app .pcr-slider:focus,.pickr .pcr-palette:focus,.pickr .pcr-slider:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(0,0,0,.25)}.pcr-app{background:#fff;border-radius:.1em;box-shadow:0 .15em 1.5em 0 rgba(0,0,0,.1),0 0 1em 0 rgba(0,0,0,.03);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;left:0;opacity:0;position:fixed;top:0;transition:opacity .3s,visibility 0s .3s;visibility:hidden;z-index:10000}.pcr-app.visible{opacity:1;transition:opacity .3s;visibility:visible}.pcr-app .pcr-swatches{display:flex;flex-wrap:wrap;margin-top:.75em}.pcr-app .pcr-swatches.pcr-last{margin:0}@supports (display:grid){.pcr-app .pcr-swatches{align-items:center;display:grid;grid-template-columns:repeat(auto-fit,1.75em)}}.pcr-app .pcr-swatches>button{background:transparent;border-radius:.15em;cursor:pointer;flex-shrink:0;font-size:1em;height:calc(1.75em - 5px);justify-self:center;margin:2.5px;overflow:hidden;position:relative;transition:all .15s;width:calc(1.75em - 5px);z-index:1}.pcr-app .pcr-swatches>button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:6px;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app .pcr-swatches>button:after{background:var(--pcr-color);border:1px solid rgba(0,0,0,.05);border-radius:.15em;box-sizing:border-box;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pcr-app .pcr-swatches>button:hover{filter:brightness(1.05)}.pcr-app .pcr-swatches>button:not(.pcr-active){box-shadow:none}.pcr-app .pcr-interaction{align-items:center;display:flex;flex-wrap:wrap;margin:0 -.2em}.pcr-app .pcr-interaction>*{margin:0 .2em}.pcr-app .pcr-interaction input{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:pointer;font-size:.75em;letter-spacing:.07em;margin-top:.75em;padding:.45em .5em;text-align:center;transition:all .15s}.pcr-app .pcr-interaction input:hover{filter:brightness(.975)}.pcr-app .pcr-interaction input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(66,133,244,.75)}.pcr-app .pcr-interaction .pcr-result{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:text;flex:1 1 8em;min-width:8em;text-align:left;transition:all .2s}.pcr-app .pcr-interaction .pcr-result::-moz-selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-result::selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-type.active{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear,.pcr-app .pcr-interaction .pcr-save{color:#fff;width:auto}.pcr-app .pcr-interaction .pcr-cancel:hover,.pcr-app .pcr-interaction .pcr-clear:hover,.pcr-app .pcr-interaction .pcr-save:hover{filter:brightness(.925)}.pcr-app .pcr-interaction .pcr-save{background:#4285f4}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear{background:#f44250}.pcr-app .pcr-interaction .pcr-cancel:focus,.pcr-app .pcr-interaction .pcr-clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(244,66,80,.75)}.pcr-app .pcr-selection .pcr-picker{border:2px solid #fff;border-radius:100%;height:18px;position:absolute;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:18px}.pcr-app .pcr-selection .pcr-color-chooser,.pcr-app .pcr-selection .pcr-color-opacity,.pcr-app .pcr-selection .pcr-color-palette{cursor:grab;cursor:-webkit-grab;display:flex;flex-direction:column;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pcr-app .pcr-selection .pcr-color-chooser:active,.pcr-app .pcr-selection .pcr-color-opacity:active,.pcr-app .pcr-selection .pcr-color-palette:active{cursor:grabbing;cursor:-webkit-grabbing}.pcr-app[data-theme=classic]{max-width:95vw;padding:.8em;width:28.5em}.pcr-app[data-theme=classic] .pcr-selection{display:flex;flex-grow:1;justify-content:space-between}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview{display:flex;flex-direction:column;justify-content:space-between;margin-right:.75em;position:relative;width:2em;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{border-radius:.15em .15em 0 0;cursor:pointer;z-index:2}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color{border-radius:0 0 .15em .15em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{background:var(--pcr-color);height:50%;width:100%}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette{height:8em;width:100%;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette{border-radius:.15em;flex-grow:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity{margin-left:.75em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-picker,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-picker{left:50%;transform:translateX(-50%)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{border-radius:50em;flex-grow:1;width:8px}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider{background:linear-gradient(180deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{background:linear-gradient(180deg,transparent,#000),url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:100%,50%}:root{--color-accent:rgb(var(--color-raw-accent));--color-raw-accent:var(--color-raw-accent-override,var(--color-raw-accent-normal));--color-raw-accent-normal:29,161,242;--font-family-default:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",sans-serif,\"TwitterChirp\";--font-increment:calc(var(--font-size) - 15px);--font-size:14px;--scrollbar-width:17px;--square-avatars-border-radius:10%}[data-theme=light]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#5b7083;--color-raw-gray:91,112,131;--color-gray-dark:#e6ecf0;--color-raw-gray-dark:230,236,240;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#657786;--color-raw-gray-light:101,119,134;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#14171a;--color-raw-text:20,23,26;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#1da1f2;--color-raw-blue:29,161,242;--color-green:#17bf63;--color-raw-green:23,191,99;--color-red:#e0245e;--color-raw-red:224,36,94;--color-red-dark:#ca2055;--color-raw-red-dark:202,32,85;--color-yellow:#ffad1f;--color-raw-yellow:255,173,31}[data-theme=dim]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#1e2732;--color-raw-elem-sel:30,39,50;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#8899a6;--color-raw-gray-light:136,153,166;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=dark]{--color-bg:#000;--color-raw-bg:0,0,0;--color-elem:#000;--color-raw-elem:0,0,0;--color-elem-sel:#15181c;--color-raw-elem-sel:21,24,28;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#6e767d;--color-raw-gray-light:110,118,125;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#d9d9d9;--color-raw-text:217,217,217;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=light-hc]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#3b4c5c;--color-raw-gray:59,76,92;--color-gray-dark:#aab8c2;--color-raw-gray-dark:170,184,194;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#3b4c5c;--color-raw-gray-light:59,76,92;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#141d26;--color-raw-text:20,29,38;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#264a9d;--color-raw-blue:38,74,157;--color-green:#096633;--color-raw-green:9,102,51;--color-red:#9f0c3a;--color-raw-red:159,12,58;--color-red-dark:#a9244e;--color-raw-red-dark:169,36,78;--color-yellow:#79500b;--color-raw-yellow:121,80,11}[data-theme=dim-hc]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#182430;--color-raw-elem-sel:24,36,48;--color-gray:#b8cbd9;--color-raw-gray:184,203,217;--color-gray-dark:#384458;--color-raw-gray-dark:56,68,88;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#b8cbd9;--color-raw-gray-light:184,203,217;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#0f1419;--color-raw-text-2:15,20,25;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-blue:#70c8ff;--color-raw-blue:112,200,255;--color-green:#66d397;--color-raw-green:102,211,151;--color-red:#f098b3;--color-raw-red:240,152,179;--color-red-dark:#d889a1;--color-raw-red-dark:216,137,161;--color-yellow:#ffcb70;--color-raw-yellow:255,203,112}[data-theme=dark-hc]{--color-bg:#050505;--color-raw-bg:5,5,5;--color-elem:#050505;--color-raw-elem:5,5,5;--color-elem-sel:#0e1012;--color-raw-elem-sel:14,16,18;--color-gray:#929ca6;--color-raw-gray:146,156,166;--color-gray-dark:#3d4145;--color-raw-gray-dark:61,65,69;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#929ca6;--color-raw-gray-light:146,156,166;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-text2:#0f1419;--color-raw-text2:15,20,25}html.gt2-new-ui .gt2-nav{align-items:stretch;background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;font-family:var(--font-family-override,var(--font-family-default));height:46px;justify-content:space-between;left:0;padding:0 max(10px,(100% - calc(610px + var(--gt2-sidebar-width)))/2);position:fixed;right:0;top:0;z-index:30}@media (min-width:1350px){html.gt2-new-ui .gt2-nav{padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-nav:is(body.gt2-opt-small-sidebars *){padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}html.gt2-new-ui .gt2-nav svg{fill:currentColor;height:22px;width:22px}html.gt2-new-ui .gt2-nav a{text-decoration:none}html.gt2-new-ui .gt2-nav .gt2-nav-left{display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-item{align-items:center;border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);display:inline-flex;font-size:13px;font-weight:700;gap:6px;padding:3px 12px 0;position:relative;transition:color .15s ease-in-out,border-color .15s ease-in-out}html.gt2-new-ui .gt2-nav .gt2-nav-item.active,html.gt2-new-ui .gt2-nav .gt2-nav-item:hover{border-bottom-color:var(--color-accent);color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-badge{background-color:var(--color-accent);border:2px solid var(--color-navbar);border-radius:9px;color:var(--color-text-2);font-size:11px;left:22px;line-height:14px;min-width:14px;padding:0 3px;position:absolute;text-align:center;top:6px}html.gt2-new-ui .gt2-nav .gt2-nav-badge:empty{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-center{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}html.gt2-new-ui .gt2-nav .gt2-nav-center a{color:var(--color-blue);display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-center svg{height:24px;width:24px}html.gt2-new-ui .gt2-nav .gt2-nav-right{align-items:center;display:flex;gap:10px;position:relative}html.gt2-new-ui .gt2-nav .gt2-search{align-items:center;background-color:var(--color-elem-sel);border:1px solid var(--color-gray-dark);border-radius:21px;color:var(--color-gray-light);display:flex;gap:6px;height:32px;padding:0 12px;transition:border-color .2s ease-in-out;width:220px}html.gt2-new-ui .gt2-nav .gt2-search svg{flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-nav .gt2-search input{background:none;border:0;color:var(--color-text);flex:1;font-size:14px;min-width:0;outline:none}html.gt2-new-ui .gt2-nav .gt2-search:focus-within{border-color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-account{background:none;border:0;cursor:pointer;height:32px;padding:0;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-account img{border-radius:50%;height:32px;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-compose{background-color:var(--color-accent);border-radius:21px;color:var(--color-text-2);font-size:14px;font-weight:700;line-height:32px;padding:0 14px;white-space:nowrap}html.gt2-new-ui .gt2-nav .gt2-nav-compose:hover{filter:brightness(.9)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;box-shadow:0 3px 8px var(--color-shadow);display:flex;flex-direction:column;min-width:200px;padding:6px 0;position:absolute;right:0;top:42px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown[hidden]{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a{color:var(--color-text);font-size:14px;padding:6px 16px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a:hover{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown hr{border:0;border-top:1px solid var(--color-gray-dark);margin:6px 0;width:100%}@media (max-width:1000px){html.gt2-new-ui .gt2-nav .gt2-nav-label{display:none}html.gt2-new-ui .gt2-nav .gt2-search{width:160px}}html.gt2-new-ui[data-gt2-opening-settings] [role=menu]:has(a[href=\"/settings\"]){visibility:hidden!important}html.gt2-new-ui body{--gt2-sidebar-width:350px}html.gt2-new-ui body.gt2-opt-small-sidebars{--gt2-sidebar-width:290px}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky,.gt2-left-sidebar-inner){position:static!important}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) aside div:has(+.sticky){display:none!important}html.gt2-new-ui,html.gt2-new-ui body{background-color:var(--color-bg)!important}html.gt2-new-ui [data-app-frame]{padding-top:56px}html.gt2-new-ui [data-app-frame-nav]{display:none!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{grid-template-columns:0 auto!important;justify-content:center}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div:is(body.gt2-opt-small-sidebars *){-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]{max-width:none!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]:is(body.gt2-opt-small-sidebars *){max-width:none!important}}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{-moz-column-gap:10px;column-gap:10px}@media (min-width:1024px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{grid-template-columns:var(--x-main-column-width) var(--gt2-sidebar-width)!important}}html.gt2-new-ui:not([data-gt2-page=messages]) main{background-color:var(--color-elem);border:1px solid var(--color-gray-dark)!important;border-radius:4px;overflow:clip}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]>div{-moz-column-gap:0!important;column-gap:0!important;grid-template-columns:0 minmax(0,1fr)!important}html.gt2-new-ui[data-gt2-page=messages] .gt2-left-sidebar{display:none!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]{--x-page-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-svh{height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-svh{min-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-svh{max-height:calc(100dvh - 56px)!important}html.gt2-new-ui [data-page-header]{top:46px!important}html.gt2-new-ui aside .sticky{--sidebar-pad:0px;padding-top:0;top:56px!important}html.gt2-new-ui aside .sticky>div:first-child:has(input){display:none}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/i/premium_sign_up\"]){display:none}html.gt2-new-ui aside section{background-color:var(--color-elem);border-radius:4px}@media (min-width:1350px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]):is(body.gt2-opt-small-sidebars *){display:none}}html.gt2-new-ui body.gt2-opt-hide-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}html.gt2-new-ui [data-page-header] [role=tab]{color:var(--color-gray)!important;font-weight:500!important}html.gt2-new-ui [data-page-header] [role=tab] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui [data-page-header] [role=tab][aria-selected=true]{color:var(--color-text)!important;font-weight:700!important}html.gt2-new-ui [role=tab]>span.relative{position:static!important}html.gt2-new-ui [role=tab] span.bottom-0.origin-left{background-color:var(--color-accent)!important;border-radius:0!important;height:4px!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true]{color:var(--color-accent)!important;font-weight:700!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2),html.gt2-new-ui aside :is(h1,h2){font-weight:800!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2).text-headline2,html.gt2-new-ui aside :is(h1,h2).text-headline2{font-size:20px!important;line-height:24px!important}html.gt2-new-ui .gt2-left-sidebar .font-medium.text-primary:not(h1,h2),html.gt2-new-ui aside .font-medium.text-primary:not(h1,h2){font-weight:700!important}html.gt2-new-ui body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed]{display:none!important}html.gt2-new-ui .gt2-left-sidebar{display:none;grid-column:1;grid-row:1}@media (min-width:1350px){html.gt2-new-ui .gt2-left-sidebar{display:block}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-left-sidebar:is(body.gt2-opt-small-sidebars *){display:block}}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar{display:block}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-sidebar-inner{position:static}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-trends{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile a{color:inherit;text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-sidebar-inner{display:flex;flex-direction:column;gap:10px;position:sticky;top:56px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default));overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends>section{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-banner{background-color:var(--color-accent);background-position:50%;background-size:cover;display:block;height:95px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body{padding:0 12px 12px;position:relative}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar{left:12px;position:absolute;top:-36px}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar img{background-color:var(--color-elem);border:2px solid var(--color-elem);border-radius:50%;display:block;height:72px;width:72px}html.gt2-new-ui .gt2-left-sidebar .gt2-user{display:flex;flex-direction:column;margin-left:86px;margin-right:30px;min-height:44px;padding-top:6px}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name:hover{text-decoration:underline}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-screenname{color:var(--color-gray);font-size:14px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats{display:flex;gap:18px;margin-top:10px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a{display:flex;flex-direction:column}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-label{color:var(--color-gray);font-size:11px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-value{color:var(--color-accent);font-size:18px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-label,html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-value{color:var(--color-accent)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default))}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-header{align-items:center;border-bottom:1px solid var(--color-gray-dark);display:flex;font-size:18px;font-weight:700;justify-content:space-between;padding:8px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close{background:none;border:0;border-radius:50%;color:var(--color-accent);cursor:pointer;display:flex;padding:4px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close svg{fill:currentColor;height:18px;width:18px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close:hover{background-color:rgba(var(--color-raw-accent),.1)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content{align-items:center;display:flex;font-size:14px;gap:8px;padding:10px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content>svg{background-color:var(--color-green);border-radius:50%;fill:#fff;flex-shrink:0;height:20px;padding:5px;width:20px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a{color:var(--color-accent);text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a:hover{text-decoration:underline}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2{font-size:0!important}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2:before{content:var(--gt2-trends-title);font-size:20px}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/explore\"]) [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown{align-items:center;background:none;border:0;border-radius:50%;color:var(--color-gray);cursor:pointer;display:flex;height:34px;justify-content:center;padding:0;position:absolute;right:8px;top:8px;width:34px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown svg{fill:currentColor;height:18.75px;width:18.75px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown:hover{background-color:rgba(var(--color-raw-accent),.1);color:var(--color-accent)}html.gt2-new-ui [data-gt2-acc-switcher]{bottom:auto!important;left:var(--gt2-acc-switcher-left)!important;right:auto!important;top:var(--gt2-acc-switcher-top)!important;transform:none!important}html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile{display:none}html.gt2-new-ui main article [data-anchor-to-hovered-child] .font-semibold{font-weight:700!important}html.gt2-new-ui main article .text-primary{color:var(--color-text)!important}html.gt2-new-ui main article .text-secondary{color:var(--color-gray)!important}html.gt2-new-ui main [data-href] .text-body.font-medium.text-primary,html.gt2-new-ui main [data-href] .text-body.font-semibold{font-weight:700!important}html.gt2-new-ui main .text-headline1.font-semibold,html.gt2-new-ui main .text-headline1.font-semibold *{font-weight:800!important}html.gt2-new-ui main li>div.isolate{border-bottom-color:var(--color-gray-dark)!important}html.gt2-new-ui main [data-slot=embedded-tweet-frame]{border-color:var(--color-gray-dark-2)!important}html.gt2-new-ui main [data-composer] div:has(>textarea)>*{font-size:20px!important;line-height:24px!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)){font-weight:700!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)):disabled{opacity:.5!important}html.gt2-new-ui body.gt2-opt-bigger-previews main article [style*=\"--single-media-max-width\"]:has(a[data-engagement-action=media] img):not([data-slot=embedded-tweet-frame] *){max-width:none!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action]){justify-content:flex-start!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>*{flex:0 0 auto!important;margin-right:20px}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>:last-child{margin-right:0}html.gt2-new-ui body.gt2-opt-hide-more-tweets main li[data-gt2-more-tweets]{height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *),html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *)+button[aria-haspopup=dialog]{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel{--font-increment:0px;background-color:var(--color-elem);font-family:var(--font-family-override,var(--font-family-default));inset:64px 0 0;overflow-y:auto;overscroll-behavior:contain;position:absolute;z-index:20}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-hidden{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-back{display:none}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{background-color:var(--color-elem);box-sizing:border-box;color:var(--color-text)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header:not(:last-child){border-bottom:1px solid var(--color-gray-dark)!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header{align-items:center;display:flex;height:53px;padding:0 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back{align-items:center;display:flex;display:none;height:1.5em;height:39px;justify-content:center;margin-left:-4px;margin-right:18px;position:absolute;position:relative;width:1.5em;width:39px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back .gt2-icon{color:var(--color-accent);height:1em;width:1em}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover{cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover .gt2-icon-hover-dummy{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back svg{height:20px;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{font-size:calc(19px + var(--font-increment))!important;font-weight:800}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{line-height:1.3135em;padding:10px 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-separator{background-color:var(--color-elem-sel);border-bottom:1px solid var(--color-gray-dark)!important;height:8px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting{padding:15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>div{display:flex;justify-content:space-between}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle{align-items:center;display:flex;justify-content:center;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled){cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled):hover div:first-child{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle .gt2-icon-hover-dummy{background-color:var(--color-gray)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle div:nth-child(2){border:2px solid var(--color-gray);border-radius:4px;box-sizing:border-box;display:flex;height:20px;transition:all .2s ease-in-out;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle svg{height:auto;opacity:0;fill:#fff}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active div:nth-child(2){background-color:var(--color-accent);border-color:var(--color-accent)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active svg{opacity:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled{cursor:not-allowed}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled.gt2-active div:nth-child(2){background-color:var(--color-gray-dark);border-color:var(--color-gray-dark)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input{backface-visibility:hidden;border:1px solid var(--color-gray-dark-2);border-radius:4px;margin-top:10px;padding:4px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input:focus-within{border-color:var(--color-accent);box-shadow:var(--color-accent) 0 0 0 1px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input input{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;border:unset;color:var(--color-text);font-family:inherit;font-size:calc(20px + var(--font-increment));outline-style:none;width:100%}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>span{color:var(--color-gray-light);display:block;font-size:calc(13px + var(--font-increment));padding-top:10px;white-space:pre-line}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:last-child{border-bottom:unset}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection{margin-top:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection .gt2-settings-selection-header{margin:5px 0 10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]{display:flex;flex-direction:column;font-size:calc(13px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]:first-child:last-child{flex-grow:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div{display:flex;margin-left:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div:not(:last-child){margin-bottom:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div>span{margin-right:10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr{margin-top:12.5px;opacity:1;visibility:visible;width:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr input{background-color:transparent;border:1px solid var(--color-gray-dark-2);border-radius:4px;box-shadow:unset;color:var(--color-text);font-family:inherit;font-size:calc(15px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr .pcr-type.active{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-unsupported>div>span{opacity:.5}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-note{color:var(--color-gray,#536471);font-size:13px}html.gt2-new-ui[data-gt2-settings-open] nav a[aria-current=page]:not(.gt2-new-ui-settings-entry){background-color:transparent}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-entry{background-color:var(--color-elem-sel)}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-pane header h2{visibility:hidden}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-2 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/topics/picker\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-4 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-page=profile] body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-profile-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-1 aside section:has([data-who-to-follow]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has([data-who-to-follow]){display:none!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-2 aside section:has(a[href^=\"/i/topics/\"]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has(a[href^=\"/i/topics/\"]){display:none!important}@font-face{font-family:Rosetta;src:url(https://abs.twimg.com/a/1496201771/font/rosetta-icons-Regular.woff)}@font-face{font-family:Edge;src:url(https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff)}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:19px;padding:7px 8.82px 7.75px}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:25px;padding:8.5px 8px 10px}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [data-testid$=like]:hover>div:first-child>div:first-child>div{background-color:rgba(var(--color-raw-yellow),.1)!important}.gt2-opt-favorite-likes [data-testid=like]:hover>div:first-child,.gt2-opt-favorite-likes [data-testid=unlike]>div:first-child{color:var(--color-yellow)!important}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:19px;padding:7px 9.18px 7.75px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:24px;padding:8.5px 8.9px 10px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:16.5px;padding:7px 9.16px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:20px;padding:8.5px 9.3px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:20px;padding:8.5px 6.8px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:16.5px;padding:7px 7.12px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child:before{content:\"\\f196\";font-family:Rosetta;font-size:16.5px;padding:7px 9.7px 7.75px}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>svg{display:none}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:after{content:\"\\f147\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:before{background-color:rgba(var(--color-raw-yellow),.1)!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span:after{color:var(--color-yellow)}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span,html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span *{color:var(--color-yellow)!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill:after{content:\"\\f148\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill:after{content:\"\\f151\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill:after{content:\"\\f152\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"])>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"]):after{content:\"\\f196\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-square-avatars .x-avatar{border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars :is(a,button,span,div):has(>.x-avatar){border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars .gt2-dashboard-profile .gt2-avatar img{border-radius:calc(var(--square-avatars-border-radius)*1.15)!important}html.gt2-new-ui body.gt2-opt-font-override,html.gt2-new-ui body.gt2-opt-font-override .font-chirp{font-family:var(--font-family-override),var(--font-family-default)!important}.gt2-opt-highlight-link-cards [data-gt2-link-card]{outline:2px solid var(--color-accent);outline-offset:-2px}.gt2-opt-highlight-link-cards [data-gt2-link-card],.gt2-opt-highlight-link-cards [data-gt2-link-card] :not(.rounded-xs){border-radius:0!important}.gt2-opt-highlight-link-cards [data-gt2-link-card-destination],.gt2-opt-highlight-link-cards [data-gt2-link-card-destination] *{color:var(--color-accent)!important;font-size:16px!important;font-weight:700!important;line-height:22px!important}";
 
 	const _logger = new Logger("new-ui");
 
