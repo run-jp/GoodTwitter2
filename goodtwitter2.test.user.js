@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.014
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.015
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -10872,16 +10872,6 @@
 	    return data;
 	  }
 	}
-
-	/**
-	 * Copies plain data into the page's world, the opposite of toScriptData.
-	 * Firefox doesn't let the page read objects of an isolated script.
-	 */
-	function toPageData(data) {
-	  // @ts-ignore
-	  const page = window.wrappedJSObject;
-	  return page ? page.JSON.parse(JSON.stringify(data)) : data;
-	}
 	function getRootReactPropByName(propName) {
 	  var _getRootFiber;
 	  let quiet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
@@ -11430,10 +11420,8 @@
 	  }
 	  if (richHistory) {
 	    try {
-	      const target = toPageData({
-	        pathname: url
-	      });
-	      if (replace) richHistory.replace(target);else richHistory.push(target);
+	      // pass plain strings: Firefox doesn't let the page read objects of an isolated script
+	      if (replace) richHistory.replace(url);else richHistory.push(url);
 	      return;
 	    } catch (e) {
 	      _logger$m.debug("react history navigation failed, falling back to popstate", e);
@@ -11443,7 +11431,8 @@
 	  // pushState alone only changes the address bar. x.com's router follows popstate events,
 	  // so fire one to make it render the new location.
 	  if (replace) window.history.replaceState(null, "", url);else window.history.pushState(null, "", url);
-	  window.dispatchEvent(new PopStateEvent("popstate", {
+	  // Tampermonkey's own `window` object has no dispatchEvent in an isolated world
+	  document.defaultView.dispatchEvent(new PopStateEvent("popstate", {
 	    state: null
 	  }));
 	}
