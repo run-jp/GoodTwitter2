@@ -83,12 +83,13 @@ settings:
     showMediaWithContentWarnings: 항상 콘텐츠 경고가 있는 미디어 표시
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
-    hideMoreTweetsDesc: These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space. # TODO translation missing!
+    hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section. # TODO translation missing!
     highlightLinkCards: Highlight external link images # TODO translation missing!
     highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
     stickySidebars: 사이드바 고정
+    stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: 작은 사이드바
     smallSidebarsDesc: 사이드바 크기를 350px에서 290px로 조정.
     hideTrends: 트렌드 숨기기

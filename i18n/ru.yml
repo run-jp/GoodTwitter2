@@ -89,6 +89,7 @@ settings:
 
   sidebars:
     stickySidebars: Фиксированные боковые панели
+    stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: Уменьшенные боковые панели
     smallSidebarsDesc: Боковые панели шириной 290px вместо 350px.
     hideTrends: Скрыть «Что нового?» (тренды)

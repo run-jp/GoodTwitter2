@@ -83,12 +83,13 @@ settings:
     showMediaWithContentWarnings: İçerik uyarısına sahip medyayı her zaman göster
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
-    hideMoreTweetsDesc: These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space. # TODO translation missing!
+    hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section. # TODO translation missing!
     highlightLinkCards: Highlight external link images # TODO translation missing!
     highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
     stickySidebars: Yapışkan kenar çubukları
+    stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: Küçük kenar çubukları
     smallSidebarsDesc: 350px yerine 290px kenar çubukları.
     hideTrends: Trendleri gizle

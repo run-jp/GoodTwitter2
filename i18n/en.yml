@@ -86,12 +86,13 @@ settings:
     showMediaWithContentWarnings: Always show media with content warnings
     hideTweetAnalytics: Hide public analytics for tweets
     hideMoreTweets: Hide “More Tweets” section on tweet page
-    hideMoreTweetsDesc: These additional tweets have nothing to do with the current tweet and just show currently popular tweets to fill some potentially empty space.
+    hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.
     highlightLinkCards: Highlight external link images
     highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.
 
   sidebars:
     stickySidebars: Keep both sidebars visible while scrolling
+    stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline.
     smallSidebars: Compact sidebars (350px → 290px wide)
     smallSidebarsDesc: Both sidebars also stay visible in somewhat narrower windows.
     hideTrends: Hide trends

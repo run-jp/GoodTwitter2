@@ -89,6 +89,7 @@ settings:
 
   sidebars:
     stickySidebars: Barres laterals enganxoses
+    stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: Barres laterals petites
     smallSidebarsDesc: Barres laterals de 290px en comptes de barres laterals amples de 350px.
     hideTrends: Amaga les tendències

@@ -89,6 +89,7 @@ settings:
 
   sidebars:
     stickySidebars: Feste Seitenleisten
+    stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: Schmalere Seitenleisten
     smallSidebarsDesc: 290px anstelle von 350px breiten Seitenleisten.
     hideTrends: Trends verstecken
