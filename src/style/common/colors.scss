@@ -91,16 +91,16 @@ body:not(.gt2-opt-rosetta-icons):not(.gt2-opt-edge-icons) {
 // 2021-05-12 reverted again
 // 2021-08-11 readded with ChirpUpdate
 //
-// follow/other buttons
-div[data-testid=userActions],
-div[data-testid=sendDMFromProfile],
-div[data-testid=userActions] ~ div:not([class]) > div:not([data-gt2-bell-full-color]),
-div[data-testid$=-cancel],
-div[data-testid$=-follow],
+// follow/other buttons (x.com renders them as <button> or, in older versions, <div>)
+:is(div, button)[data-testid=userActions],
+:is(div, button)[data-testid=sendDMFromProfile],
+:is(div, button)[data-testid=userActions] ~ div:not([class]) > :is(div, button):not([data-gt2-bell-full-color]),
+:is(div, button)[data-testid$=-cancel],
+:is(div, button)[data-testid$=-follow],
 a[href="/settings/profile"],
-div[id^=topic-follow-button]:not(.r-1ucxkr8),
-div[data-testid=listCell] div[role=button],
-body[data-page-pathname*="/lists/"] [data-testid=primaryColumn] section > h1 + div > div > div:nth-child(1) a ~ div div[role=button]:not(.r-14lw9ot):not(.r-1ucxkr8) {
+:is(div, button)[id^=topic-follow-button]:not(.r-1ucxkr8),
+div[data-testid=listCell] :is(div, button)[role=button],
+body[data-page-pathname*="/lists/"] [data-testid=primaryColumn] section > h1 + div > div > div:nth-child(1) a ~ div :is(div, button)[role=button]:not(.r-14lw9ot):not(.r-1ucxkr8) {
     background-color: transparent !important;
     border-color: var(--color-accent) !important;
 
@@ -120,8 +120,8 @@ body[data-page-pathname*="/lists/"] [data-testid=primaryColumn] section > h1 + d
 }
 
 // unfollow button
-div[data-testid$=-unfollow],
-body[data-page-pathname*="/lists/"] [data-testid=primaryColumn] section > h1 + div > div > div:nth-child(1) a ~ div div[role=button].r-14lw9ot {
+:is(div, button)[data-testid$=-unfollow],
+body[data-page-pathname*="/lists/"] [data-testid=primaryColumn] section > h1 + div > div > div:nth-child(1) a ~ div :is(div, button)[role=button].r-14lw9ot {
     transition-property: border-color, background-color, box-shadow;
 
     span {
