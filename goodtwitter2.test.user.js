@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.019
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.020
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -124,7 +124,8 @@
         "favoriteLikesDesc": "ツイートの下のハートのアイコンが星に変わり、押すと黄色になります。変わるのはアイコンだけで、「いいね」という言葉はそのままです。",
         "birdIcon": "X のロゴの代わりに Twitter の鳥アイコンを表示する",
         "birdIconDesc": "ブラウザのタブに出るx.comのアイコン(favicon)も、鳥に変わります。",
-        "updateNotifications": "GoodTwitter2の更新通知",
+        "updateNotifications": "GoodTwitter2の更新後に「更新完了」のお知らせを表示する",
+        "updateNotificationsDesc": "GoodTwitter2が新しいバージョンに更新されると、サイドバーに更新履歴へのリンク付きのお知らせを表示します。「×」を押すと、次の更新まで表示されません。",
         "expandTcoShortlinks": "t.co のリンクを、実際のリンク先のURLに置き換える",
         "expandTcoShortlinksDesc": "ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際のリンク先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。"
     },
@@ -578,7 +579,7 @@
         "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
         "birdIconDesc": "The icon of x.com in the browser tab (favicon) becomes the bird, too.",
         "updateNotifications": "GoodTwitter 2 更新通知",
-        "expandTcoShortlinksDesc": "Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co."
+        "expandTcoShortlinks": "Expand t.co shortlinks"
     },
     "de": {
         "composeNewTweet": "Twittern",
@@ -1342,7 +1343,8 @@
         "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
         "birdIcon": "Replace X icon with bird",
         "birdIconDesc": "The icon of x.com in the browser tab (favicon) becomes the bird, too.",
-        "updateNotifications": "GoodTwitter 2 update notifications",
+        "updateNotifications": "Show an “Updated” notice after GoodTwitter 2 was updated",
+        "updateNotificationsDesc": "When GoodTwitter 2 has been updated to a new version, a notice with a link to the changelog appears in the sidebar. Pressing “×” hides it until the next update.",
         "expandTcoShortlinks": "Replace t.co links with the URLs they lead to",
         "expandTcoShortlinksDesc": "Links in tweets etc. are short URLs (t.co) that don't tell where they lead. With this setting, hovering over a link shows the actual URL. Clicking also opens it directly, without t.co."
     },
@@ -1403,7 +1405,8 @@
         "rosettaIcons": "Rosetta icons",
         "favoriteLikes": "Replace likes with favorites (only icons for now)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
-        "expandTcoShortlinks": "Expand t.co shortlinks"
+        "updateNotificationsDesc": "When GoodTwitter 2 has been updated to a new version, a notice with a link to the changelog appears in the sidebar. Pressing “×” hides it until the next update.",
+        "expandTcoShortlinksDesc": "Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co."
     },
     "uk": {
         "composeNewTweet": "Твітнути",
