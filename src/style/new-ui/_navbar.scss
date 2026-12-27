@@ -211,3 +211,8 @@ html.gt2-new-ui .gt2-nav {
         }
     }
 }
+
+// the "more" menu of the hidden rail, opened only to press its settings link (src/ts/new-ui/navbar.ts)
+html.gt2-new-ui[data-gt2-opening-settings] [role=menu]:has(a[href="/settings"]) {
+    visibility: hidden !important;
+}

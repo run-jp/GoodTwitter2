@@ -240,11 +240,58 @@ function addAccountMenu(button: HTMLButtonElement): void {
             return
         close()
         const original = item.dataset.gt2Href && findRailLink(item.dataset.gt2Href)
-        if (original && !(event.ctrlKey || event.metaKey || event.shiftKey)) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey)
+            return
+        if (original) {
             event.preventDefault()
             original.click()
+        } else if (item.matches(".gt2-nav-dropdown-settings")) {
+            event.preventDefault()
+            openSettings()
         }
     })
+}
+
+
+/**
+ * Opens the settings dialog over the current page.
+ *
+ * Following a plain link to /settings loads the whole site again and shows the dialog over
+ * the home page. The app's own link is in the "more" menu of the (hidden) rail and exists only
+ * while that menu is open, so the menu is opened unseen to press the link.
+ */
+function openSettings(): void {
+    const trigger = document.querySelector<HTMLElement>(`${RAIL} button[data-slot=xds-menu-trigger]:not(:has(img))`)
+    if (!trigger) {
+        location.assign("/settings")
+        return
+    }
+
+    const root = document.documentElement
+    const pressLink = () => {
+        const link = document.querySelector<HTMLElement>(`[role=menu] a[href="/settings"]:not(.gt2-nav-dropdown-settings)`)
+        if (!link)
+            return
+        stop()
+        link.click()
+    }
+    const observer = new MutationObserver(pressLink)
+    const timeout = setTimeout(() => {
+        stop()
+        _logger.error("couldn't find the settings link of the rail")
+        location.assign("/settings")
+    }, 2000)
+    const stop = () => {
+        observer.disconnect()
+        clearTimeout(timeout)
+        // the menu fades out after the click
+        setTimeout(() => delete root.dataset.gt2OpeningSettings, 500)
+    }
+
+    root.dataset.gt2OpeningSettings = ""
+    observer.observe(document.body, { childList: true, subtree: true })
+    trigger.click()
+    pressLink()
 }
 
 
