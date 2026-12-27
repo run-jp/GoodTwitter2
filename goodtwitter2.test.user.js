@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.017
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.018
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -10134,6 +10134,80 @@
 	  return host == "t.co" || host == "x.com" || host == "twitter.com";
 	}
 
+	var es_array_flatMap = {};
+
+	var flattenIntoArray_1;
+	var hasRequiredFlattenIntoArray;
+
+	function requireFlattenIntoArray () {
+		if (hasRequiredFlattenIntoArray) return flattenIntoArray_1;
+		hasRequiredFlattenIntoArray = 1;
+		var isArray = requireIsArray();
+		var lengthOfArrayLike = requireLengthOfArrayLike();
+		var doesNotExceedSafeInteger = requireDoesNotExceedSafeInteger();
+		var bind = requireFunctionBindContext();
+
+		// `FlattenIntoArray` abstract operation
+		// https://tc39.github.io/proposal-flatMap/#sec-FlattenIntoArray
+		var flattenIntoArray = function (target, original, source, sourceLen, start, depth, mapper, thisArg) {
+		  var targetIndex = start;
+		  var sourceIndex = 0;
+		  var mapFn = mapper ? bind(mapper, thisArg) : false;
+		  var element, elementLen;
+
+		  while (sourceIndex < sourceLen) {
+		    if (sourceIndex in source) {
+		      element = mapFn ? mapFn(source[sourceIndex], sourceIndex, original) : source[sourceIndex];
+
+		      if (depth > 0 && isArray(element)) {
+		        elementLen = lengthOfArrayLike(element);
+		        targetIndex = flattenIntoArray(target, original, element, elementLen, targetIndex, depth - 1) - 1;
+		      } else {
+		        doesNotExceedSafeInteger(targetIndex + 1);
+		        target[targetIndex] = element;
+		      }
+
+		      targetIndex++;
+		    }
+		    sourceIndex++;
+		  }
+		  return targetIndex;
+		};
+
+		flattenIntoArray_1 = flattenIntoArray;
+		return flattenIntoArray_1;
+	}
+
+	var hasRequiredEs_array_flatMap;
+
+	function requireEs_array_flatMap () {
+		if (hasRequiredEs_array_flatMap) return es_array_flatMap;
+		hasRequiredEs_array_flatMap = 1;
+		var $ = require_export();
+		var flattenIntoArray = requireFlattenIntoArray();
+		var aCallable = requireACallable();
+		var toObject = requireToObject();
+		var lengthOfArrayLike = requireLengthOfArrayLike();
+		var arraySpeciesCreate = requireArraySpeciesCreate();
+
+		// `Array.prototype.flatMap` method
+		// https://tc39.es/ecma262/#sec-array.prototype.flatmap
+		$({ target: 'Array', proto: true }, {
+		  flatMap: function flatMap(callbackfn /* , thisArg */) {
+		    var O = toObject(this);
+		    var sourceLen = lengthOfArrayLike(O);
+		    var A;
+		    aCallable(callbackfn);
+		    A = arraySpeciesCreate(O, 0);
+		    A.length = flattenIntoArray(A, O, O, sourceLen, 0, 1, callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    return A;
+		  }
+		});
+		return es_array_flatMap;
+	}
+
+	requireEs_array_flatMap();
+
 	var es_array_reduce = {};
 
 	var arrayReduce;
@@ -10277,6 +10351,24 @@
 	}
 
 	requireEs_array_reduce();
+
+	var es_array_unscopables_flatMap = {};
+
+	var hasRequiredEs_array_unscopables_flatMap;
+
+	function requireEs_array_unscopables_flatMap () {
+		if (hasRequiredEs_array_unscopables_flatMap) return es_array_unscopables_flatMap;
+		hasRequiredEs_array_unscopables_flatMap = 1;
+		// this method was added to unscopables after implementation
+		// in popular engines, so it's moved to a separate module
+		var addToUnscopables = requireAddToUnscopables();
+
+		// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
+		addToUnscopables('flatMap');
+		return es_array_unscopables_flatMap;
+	}
+
+	requireEs_array_unscopables_flatMap();
 
 	var es_parseFloat = {};
 
@@ -10570,48 +10662,6 @@
 	requireEs_string_trim();
 
 	var es_array_flat = {};
-
-	var flattenIntoArray_1;
-	var hasRequiredFlattenIntoArray;
-
-	function requireFlattenIntoArray () {
-		if (hasRequiredFlattenIntoArray) return flattenIntoArray_1;
-		hasRequiredFlattenIntoArray = 1;
-		var isArray = requireIsArray();
-		var lengthOfArrayLike = requireLengthOfArrayLike();
-		var doesNotExceedSafeInteger = requireDoesNotExceedSafeInteger();
-		var bind = requireFunctionBindContext();
-
-		// `FlattenIntoArray` abstract operation
-		// https://tc39.github.io/proposal-flatMap/#sec-FlattenIntoArray
-		var flattenIntoArray = function (target, original, source, sourceLen, start, depth, mapper, thisArg) {
-		  var targetIndex = start;
-		  var sourceIndex = 0;
-		  var mapFn = mapper ? bind(mapper, thisArg) : false;
-		  var element, elementLen;
-
-		  while (sourceIndex < sourceLen) {
-		    if (sourceIndex in source) {
-		      element = mapFn ? mapFn(source[sourceIndex], sourceIndex, original) : source[sourceIndex];
-
-		      if (depth > 0 && isArray(element)) {
-		        elementLen = lengthOfArrayLike(element);
-		        targetIndex = flattenIntoArray(target, original, element, elementLen, targetIndex, depth - 1) - 1;
-		      } else {
-		        doesNotExceedSafeInteger(targetIndex + 1);
-		        target[targetIndex] = element;
-		      }
-
-		      targetIndex++;
-		    }
-		    sourceIndex++;
-		  }
-		  return targetIndex;
-		};
-
-		flattenIntoArray_1 = flattenIntoArray;
-		return flattenIntoArray_1;
-	}
 
 	var hasRequiredEs_array_flat;
 
@@ -11143,11 +11193,18 @@
 	    if (tweetArticle.querySelector("[d^=\"M3.693 21.707l-1.414-1.414 2.429-2.429c-2.479-2.421-3.606-5.376-3.658-5.513l-.131-.\"]")) {
 	      const tweet = getTweetData(tweetArticle);
 	      if (!tweet) return;
-	      let score = tweet.extended_entities.media.filter(e => e.hasOwnProperty("sensitive_media_warning")).map(m => {
+
+	      // the hidden media may also belong to the quoted tweet
+	      const media = [tweet, tweet.quoted_status].flatMap(t => {
+	        var _t$extended_entities$, _t$extended_entities;
+	        return (_t$extended_entities$ = t === null || t === void 0 || (_t$extended_entities = t.extended_entities) === null || _t$extended_entities === void 0 ? void 0 : _t$extended_entities.media) !== null && _t$extended_entities$ !== void 0 ? _t$extended_entities$ : [];
+	      });
+	      let score = media.filter(e => e.hasOwnProperty("sensitive_media_warning")).map(m => {
 	        return ["adult_content", "graphic_violence", "other"].reduce((p, c, i) => {
 	          return p + (m.sensitive_media_warning[c] ? Math.pow(2, i) : 0);
 	        }, 0);
-	      }).reduce((p, c) => p | c);
+	      }).reduce((p, c) => p | c, 0);
+	      if (score == 0) return;
 	      _logger$o.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
 	      if ((score & opt) == score) {
 	        tweetArticle.setAttribute("data-gt2-show-media", "1");
@@ -12756,12 +12813,14 @@
 	 * @param anchor the t.co shortlink DOM element
 	 */
 	function expandTweetTcoShortlink(anchor) {
-	  var _tweet$note_tweet;
+	  var _tweet$entities$urls, _tweet$note_tweet;
 	  if (!Settings.get("expandTcoShortlinks")) return;
 	  const tweetArticle = anchor.closest("article[data-testid=tweet]");
 	  const tweet = getTweetData(tweetArticle);
 	  if (!tweet) return;
-	  const urls = tweet.entities.urls.concat(((_tweet$note_tweet = tweet.note_tweet) === null || _tweet$note_tweet === void 0 || (_tweet$note_tweet = _tweet$note_tweet.entity_set) === null || _tweet$note_tweet === void 0 ? void 0 : _tweet$note_tweet.urls) || []);
+
+	  // long tweets may have their links in note_tweet only
+	  const urls = ((_tweet$entities$urls = tweet.entities.urls) !== null && _tweet$entities$urls !== void 0 ? _tweet$entities$urls : []).concat(((_tweet$note_tweet = tweet.note_tweet) === null || _tweet$note_tweet === void 0 || (_tweet$note_tweet = _tweet$note_tweet.entity_set) === null || _tweet$note_tweet === void 0 ? void 0 : _tweet$note_tweet.urls) || []);
 	  expandTcoShortlink(anchor, urls);
 	}
 
@@ -16569,56 +16628,6 @@
 	  link.href = url;
 	  return link;
 	}
-
-	var es_array_flatMap = {};
-
-	var hasRequiredEs_array_flatMap;
-
-	function requireEs_array_flatMap () {
-		if (hasRequiredEs_array_flatMap) return es_array_flatMap;
-		hasRequiredEs_array_flatMap = 1;
-		var $ = require_export();
-		var flattenIntoArray = requireFlattenIntoArray();
-		var aCallable = requireACallable();
-		var toObject = requireToObject();
-		var lengthOfArrayLike = requireLengthOfArrayLike();
-		var arraySpeciesCreate = requireArraySpeciesCreate();
-
-		// `Array.prototype.flatMap` method
-		// https://tc39.es/ecma262/#sec-array.prototype.flatmap
-		$({ target: 'Array', proto: true }, {
-		  flatMap: function flatMap(callbackfn /* , thisArg */) {
-		    var O = toObject(this);
-		    var sourceLen = lengthOfArrayLike(O);
-		    var A;
-		    aCallable(callbackfn);
-		    A = arraySpeciesCreate(O, 0);
-		    A.length = flattenIntoArray(A, O, O, sourceLen, 0, 1, callbackfn, arguments.length > 1 ? arguments[1] : undefined);
-		    return A;
-		  }
-		});
-		return es_array_flatMap;
-	}
-
-	requireEs_array_flatMap();
-
-	var es_array_unscopables_flatMap = {};
-
-	var hasRequiredEs_array_unscopables_flatMap;
-
-	function requireEs_array_unscopables_flatMap () {
-		if (hasRequiredEs_array_unscopables_flatMap) return es_array_unscopables_flatMap;
-		hasRequiredEs_array_unscopables_flatMap = 1;
-		// this method was added to unscopables after implementation
-		// in popular engines, so it's moved to a separate module
-		var addToUnscopables = requireAddToUnscopables();
-
-		// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
-		addToUnscopables('flatMap');
-		return es_array_unscopables_flatMap;
-	}
-
-	requireEs_array_unscopables_flatMap();
 
 	var esnext_iterator_flatMap = {};
 
