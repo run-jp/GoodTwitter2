@@ -9,7 +9,9 @@ body[data-page-type=profile] {
         }
     }
 
-    .gt2-dashboard-profile {
+    // the address changes before the profile is loaded, so wait for the profile (or an error)
+    // to be on the page. otherwise the card would leave a gap until then
+    &:has(main :is([data-testid=UserName], [data-testid=emptyState])) .gt2-dashboard-profile {
         display: none;
     }
 
