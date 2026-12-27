@@ -176,6 +176,17 @@ body:not(.gt2-opt-font-override) {
 
 // bigger image previews
 .gt2-opt-bigger-previews {
+    // a single tall image: X limits its height by the width of a box around it
+    [data-testid=tweet] div[style*=max-width]:has(a[href*="/photo/"] [data-testid=tweetPhoto]) {
+        align-self: stretch !important;
+        max-width: none !important;
+    }
+
+    // no gap below the image
+    [data-testid=tweet] a[href^="/"][href*="/photo/"] [data-testid=tweetPhoto] > img {
+        display: block;
+    }
+
     [data-testid=tweet] div:not([role=link]) > div > div > div > div {
         align-self: unset !important;
 
