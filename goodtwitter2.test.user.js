@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.009
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.010
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -105,8 +105,10 @@
         "leftTrends": "トレンドを左に表示する",
         "leftTrendsDesc": "トレンドを左サイドバーに表示します。",
         "legacyProfile": "プロフィールページを旧UIのレイアウトに変更する",
-        "squareAvatars": "四角いアイコン表示",
+        "squareAvatars": "プロフィール画像を四角く表示する",
+        "squareAvatarsDesc": "丸いプロフィール画像を、角が少し丸い四角にします。プロフィールページだけでなく、タイムラインなどでも変わります。",
         "profileMediaRedirect": "プロフィールを開いたとき、最初に「メディア」タブを表示する",
+        "profileMediaRedirectDesc": "プロフィールページには「ポスト」「返信」「メディア」などのタブがあり、通常は「ポスト」が最初に開きます。この設定をオンにすると、画像や動画が並ぶ「メディア」が最初に開きます。",
         "hideFollowSuggestions": "おすすめユーザーを非表示にする",
         "hideFollowSuggestionsBox": "項目 $type$ 場所 $location$",
         "fontOverride": "カスタムフォントを使用する",
@@ -115,13 +117,15 @@
         "colorOverrideDesc": "デフォルトのカラーを設定したカスタムカラーで上書きします。",
         "hideGrokChatButtons": "Grok とチャットのボタンを非表示にする",
         "hideGrokChatButtonsDesc": "画面の右下に出る Grok とチャットのボタンを非表示にします。",
-        "rosettaIcons": "ロゼッタアイコンの変更",
-        "rosettaIconsDesc": "2017年以前のロゼッタアイコン（ツイート下部のアイコン群）を使用します。",
-        "favoriteLikes": "いいね！をお気に入りに置き換える",
+        "rosettaIcons": "ツイートのアイコンを昔のデザインにする",
+        "rosettaIconsDesc": "返信、リツイート、いいねなどのアイコンが、2017年以前の Twitter のデザインになります。",
+        "favoriteLikes": "「いいね」のハートを、昔の「お気に入り」の星にする",
+        "favoriteLikesDesc": "ツイートの下のハートのアイコンが星に変わり、押すと黄色になります。変わるのはアイコンだけで、「いいね」という言葉はそのままです。",
         "birdIcon": "X のロゴの代わりに Twitter の鳥アイコンを表示する",
         "birdIconDesc": "ファビコンも変わります。",
         "updateNotifications": "GoodTwitter2の更新通知",
-        "expandTcoShortlinks": "t.co リンクを自動的に展開",
+        "expandTcoShortlinks": "外部サイトへのリンクを直接開く",
+        "expandTcoShortlinksDesc": "ツイートなどにあるリンクは、通常、短縮URL(t.co)を通ってから目的のページに移動します。この設定をオンにすると、t.co を通らずに目的のページを直接開きます。",
         "mobileRedirect": "モバイル版からデスクトップ版へ自動でリダイレクトする"
     },
     "es": {
@@ -569,15 +573,16 @@
         "leftTrendsDesc": "在左侧的侧边栏显示趋势。",
         "legacyProfile": "以传统方式显示个人资料",
         "squareAvatars": "正方形头像",
+        "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestions": "隐藏推荐关注",
         "fontOverride": "Use custom font",
         "colorOverride": "Use custom color",
         "hideGrokChatButtons": "Hide the Grok and chat buttons",
         "rosettaIcons": "Rosetta icons",
         "favoriteLikes": "Replace likes with favorites (only icons for now)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 更新通知",
-        "mobileRedirect": "Redirect mobile URLs"
+        "expandTcoShortlinksDesc": "Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co."
     },
     "de": {
         "composeNewTweet": "Twittern",
@@ -732,7 +737,7 @@
         "rosettaIcons": "Икони Rosetta",
         "rosettaIconsDesc": "Използване на Rosetta шрифт с икони от преди 2017 година.",
         "favoriteLikes": "Замяна на \"харесвания\" с \"добавяне в любими\" (засега само икони)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 известия за обновяване",
         "expandTcoShortlinks": "Разкриване на връзките t.co до пълен адрес",
         "mobileRedirect": "Пренасочване на мобилните адреси"
@@ -809,7 +814,7 @@
         "rosettaIcons": "Pictograme Rosetta",
         "rosettaIconsDesc": "Folosește pictogramele Rosetta din pre-2017.",
         "favoriteLikes": "Înlocuiți Aprecierile cu Favorite",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Notificări de Actualizare GoodTwitter 2",
         "expandTcoShortlinks": "Extinde link-uri scurte t.co",
         "mobileRedirect": "Redirecționează adresele din mobil"
@@ -886,7 +891,7 @@
         "rosettaIcons": "Icônes Rosetta",
         "rosettaIconsDesc": "Utiliser les icônes Rosetta (icônes pré-2017)",
         "favoriteLikes": "Remplacer les \"j'aime\" par les anciens \"favoris\" (effectue uniquement un changement d'icône pour le moment)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Notification de mise à jour de GoodTwitter 2",
         "expandTcoShortlinks": "Étendre les liens raccourcis t.co",
         "mobileRedirect": "Rediriger les URLs pour mobile"
@@ -946,15 +951,17 @@
         "leftTrendsDesc": "Pokazuj trendy na pasku po lewej.",
         "legacyProfile": "Stary układ profilu",
         "squareAvatars": "Kwadratowe awatary",
+        "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestions": "Ukryj Może Ci się spodobać",
         "fontOverride": "Use custom font",
         "colorOverride": "Use custom color",
         "hideGrokChatButtons": "Hide the Grok and chat buttons",
         "rosettaIcons": "Rosetta icons",
         "favoriteLikes": "Replace likes with favorites (only icons for now)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Powiadomienia o aktualizacjach GoodTwitter 2",
-        "expandTcoShortlinks": "Rozwijaj skrócone linki t.co"
+        "expandTcoShortlinks": "Rozwijaj skrócone linki t.co",
+        "mobileRedirect": "Redirect mobile URLs"
     },
     "nl": {
         "composeNewTweet": "Tweeten",
@@ -1015,6 +1022,7 @@
         "leftTrendsDesc": "Toon de trends in de linker zijbalk.",
         "legacyProfile": "Verouderde profiellay-out",
         "squareAvatars": "Vierkante Avatars",
+        "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestions": "Verberg Wie te volgen",
         "hideFollowSuggestionsBox": "Verberg $type$ van $location$",
         "fontOverride": "Aangepast lettertype gebruiken",
@@ -1025,9 +1033,10 @@
         "rosettaIcons": "Rosetta-pictogrammen",
         "rosettaIconsDesc": "Gebruik het Rosetta-pictogramlettertype van vóór 2017",
         "favoriteLikes": "Vervang vind-ik-leuks door favorieten (voor nu alleen pictogrammen)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 Update Notificaties",
-        "expandTcoShortlinks": "Vouw t.co shortlinks uit"
+        "expandTcoShortlinks": "Vouw t.co shortlinks uit",
+        "mobileRedirect": "Redirect mobile URLs"
     },
     "pt": {
         "composeNewTweet": "Tweetar",
@@ -1085,6 +1094,7 @@
         "leftTrendsDesc": "Mostre os trends na barra lateral esquerda.",
         "legacyProfile": "Layout de Perfil Legado",
         "squareAvatars": "Avatares Quadrados",
+        "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestions": "Esconder Quem Seguir",
         "fontOverride": "Usar Fonte Personalizada",
         "fontOverrideDesc": "Definir uma fonte personalizada para substituir a padrão. Apenas funciona se você tiver a fonte instalada.",
@@ -1092,9 +1102,11 @@
         "colorOverrideDesc": "Definir uma cor personalizada para substituir a padrão.",
         "hideGrokChatButtonsDesc": "Hides the Grok and chat buttons in the bottom right corner.",
         "rosettaIconsDesc": "Use the pre 2017 Rosetta icon font",
-        "birdIcon": "Show normal twitter icon instead of memes from 2010",
+        "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
+        "birdIconDesc": "This also changes the favicon for now.",
         "updateNotifications": "Notificações de atualização do GoodTwitter 2",
-        "expandTcoShortlinks": "Expandir Links Curtos t.co"
+        "expandTcoShortlinks": "Expandir Links Curtos t.co",
+        "mobileRedirect": "Redirect mobile URLs"
     },
     "tr": {
         "composeNewTweet": "Tweetle",
@@ -1156,6 +1168,7 @@
         "leftTrendsDesc": "Trendleri sol kenar çubuğunda göster.",
         "legacyProfile": "Eski profil düzeni",
         "squareAvatars": "Kare avatarlar",
+        "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestions": "Takip önerilerini gizle (Gündemler, Kullanıcılar ve Listeler)",
         "hideFollowSuggestionsBox": "Hide $type$ from $location$",
         "fontOverride": "Kişisel yazı tipi kullan",
@@ -1166,7 +1179,7 @@
         "rosettaIcons": "Rosetta simgeleri",
         "rosettaIconsDesc": "2017 öncesi Rosetta simgesi yazı tipini kullan",
         "favoriteLikes": "Kalbi yıldız ile değiştir (şimdilik sadece simge olarak)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 güncelleme bildirimleri",
         "expandTcoShortlinks": "t.co kısa linklerini uzun olarak göster",
         "mobileRedirect": "Mobil bağlantıları yönlendir"
@@ -1317,7 +1330,9 @@
         "leftTrendsDesc": "Show the trends in the left sidebar.",
         "legacyProfile": "Legacy profile layout",
         "squareAvatars": "Square avatars",
+        "squareAvatarsDesc": "Shows avatars as squares with slightly rounded corners, not only on profile pages but also in timelines etc.",
         "profileMediaRedirect": "Show the \"Media\" tab first when opening a profile",
+        "profileMediaRedirectDesc": "Profile pages have tabs like “Posts”, “Replies” and “Media”, and normally open with “Posts”. With this setting, they open with “Media”, which shows images and videos.",
         "hideFollowSuggestions": "Hide follow suggestions (Topics, Users & Lists)",
         "hideFollowSuggestionsBox": "Hide $type$ from $location$",
         "fontOverride": "Use custom font",
@@ -1326,13 +1341,15 @@
         "colorOverrideDesc": "Set a custom color to override the default one.",
         "hideGrokChatButtons": "Hide the Grok and chat buttons",
         "hideGrokChatButtonsDesc": "Hides the Grok and chat buttons in the bottom right corner.",
-        "rosettaIcons": "Rosetta icons",
-        "rosettaIconsDesc": "Use the pre 2017 Rosetta icon font",
-        "favoriteLikes": "Replace likes with favorites (only icons for now)",
+        "rosettaIcons": "Old tweet icons (Rosetta)",
+        "rosettaIconsDesc": "The icons for reply, retweet, like etc. look like they did on Twitter before 2017.",
+        "favoriteLikes": "Show the like heart as the old “favorite” star",
+        "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
         "birdIcon": "Replace X icon with bird",
         "birdIconDesc": "This also changes the favicon for now.",
         "updateNotifications": "GoodTwitter 2 update notifications",
-        "expandTcoShortlinks": "Expand t.co shortlinks",
+        "expandTcoShortlinks": "Open external links directly",
+        "expandTcoShortlinksDesc": "Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co.",
         "mobileRedirect": "Redirect mobile URLs"
     },
     "sv": {
@@ -1382,13 +1399,16 @@
         "leftTrends": "Trender i Vänster Sidofält",
         "leftTrendsDesc": "Visar trender i vänster sidofält.",
         "squareAvatars": "Fyrkantiga Visningsbilder",
+        "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestionsBox": "Hide $type$ from $location$",
         "fontOverrideDesc": "Set a custom font to override the default one. This works only if you have the font installed.",
         "colorOverrideDesc": "Set a custom color to override the default one.",
         "hideGrokChatButtonsDesc": "Hides the Grok and chat buttons in the bottom right corner.",
         "rosettaIconsDesc": "Use the pre 2017 Rosetta icon font",
-        "birdIcon": "Show normal twitter icon instead of memes from 2010",
-        "expandTcoShortlinks": "Expand t.co shortlinks"
+        "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
+        "birdIconDesc": "This also changes the favicon for now.",
+        "expandTcoShortlinks": "Expand t.co shortlinks",
+        "mobileRedirect": "Redirect mobile URLs"
     },
     "uk": {
         "composeNewTweet": "Твітнути",
@@ -1465,7 +1485,7 @@
         "rosettaIcons": "Іконки Rosetta",
         "rosettaIconsDesc": "Використовувати іконки з шрифту Rosetta, Який використовувався до 2017 року",
         "favoriteLikes": "Замінити Лайки на Вибране",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Сповіщення о обновленнях GoodTwitter 2",
         "expandTcoShortlinks": "Розшифрувати короткі посилання t.co",
         "mobileRedirect": "Виправляти мобільні адреса"
@@ -1545,7 +1565,7 @@
         "rosettaIcons": "Икони Rosetta",
         "rosettaIconsDesc": "Користите иконе из фонта Rosetta коришћеног пре 2017",
         "favoriteLikes": "Замените лајкове са омиљеним (за сада само иконе)",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Обавештења о ажурирању ГоодТвиттер 2",
         "expandTcoShortlinks": "Дешифрујте кратке везе t.co",
         "mobileRedirect": "Преусмери УРЛ-ове за мобилне уређаје"
@@ -1621,7 +1641,7 @@
         "rosettaIcons": "로제타 아이콘",
         "rosettaIconsDesc": "2017년 이전 로제타 아이콘 폰트 사용하기",
         "favoriteLikes": "좋아요를 관심글로 바꾸기",
-        "birdIconDesc": "This also changes the favicon for now.",
+        "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 업데이트 알림",
         "expandTcoShortlinks": "t.co 주소 확장하기",
         "mobileRedirect": "모바일 URL 넘겨주기"
@@ -9688,7 +9708,7 @@
 
 	requireEsnext_iterator_find();
 
-	const _logger$r = new Logger("util");
+	const _logger$s = new Logger("util");
 
 	/**
 	 * Checks if the current user is logged in.
@@ -9715,20 +9735,20 @@
 	 */
 	function getLocalizedString(key) {
 	  if (!i18n) {
-	    _logger$r.error("error getting i18n data.");
+	    _logger$s.error("error getting i18n data.");
 	    return key;
 	  }
 	  let lang = getLanguage();
 	  if (!Object.keys(i18n).includes(lang)) {
-	    _logger$r.warn("the language file for ".concat(lang, " does not exist yet. falling back to english."));
+	    _logger$s.warn("the language file for ".concat(lang, " does not exist yet. falling back to english."));
 	    lang = "en";
 	  }
 	  if (!Object.keys(i18n[lang]).includes(key)) {
 	    if (!hasLocalizedString(key)) {
-	      _logger$r.error("the string \"".concat(key, "\" does not exist."));
+	      _logger$s.error("the string \"".concat(key, "\" does not exist."));
 	      return null;
 	    }
-	    _logger$r.warn("the language file for ".concat(lang, " does not contain a translation for the string \"").concat(key, "\". falling back to english."));
+	    _logger$s.warn("the language file for ".concat(lang, " does not contain a translation for the string \"").concat(key, "\". falling back to english."));
 	    lang = "en";
 	  }
 	  return i18n[lang][key];
@@ -9862,7 +9882,7 @@
 	      }
 	    }
 	  } catch (e) {
-	    _logger$r.error(e);
+	    _logger$s.error(e);
 	  }
 	  if (user) {
 	    window.userInfo = {
@@ -9877,9 +9897,9 @@
 	        following: user.friends_count
 	      }
 	    };
-	    _logger$r.info("got user info", window.userInfo);
+	    _logger$s.info("got user info", window.userInfo);
 	  } else {
-	    _logger$r.error("match of __INITIAL_STATE__ unsuccessful, falling back to default values");
+	    _logger$s.error("match of __INITIAL_STATE__ unsuccessful, falling back to default values");
 	    window.userInfo = {
 	      bannerUrl: "",
 	      avatarUrl: DEFAULT_AVATAR_URL,
@@ -9950,7 +9970,7 @@
 	  let notices = GM_getValue(GM_KEYS.DISMISSED_SIDEBAR_NOTICES, []);
 	  notices.push(key);
 	  GM_setValue(GM_KEYS.DISMISSED_SIDEBAR_NOTICES, notices);
-	  _logger$r.debug("dismissed sidebar notice with key: ", key);
+	  _logger$s.debug("dismissed sidebar notice with key: ", key);
 	}
 
 	/**
@@ -9963,20 +9983,20 @@
 	  if (!tcoUrl.includes("//t.co/")) return;
 	  const url = urls.find(e => e.url == tcoUrl);
 	  if (!url) {
-	    _logger$r.error("expandTcoShortlinks: error getting url object", anchor, tcoUrl);
+	    _logger$s.error("expandTcoShortlinks: error getting url object", anchor, tcoUrl);
 	    return;
 	  }
 	  if (!url.expanded_url) {
-	    _logger$r.error("expandTcoShortlinks: url object has no expanded_url", anchor, url);
+	    _logger$s.error("expandTcoShortlinks: url object has no expanded_url", anchor, url);
 	    return;
 	  }
 	  anchor.setAttribute("href", url.expanded_url);
-	  _logger$r.debug("expanded", tcoUrl, "to", url.expanded_url);
+	  _logger$s.debug("expanded", tcoUrl, "to", url.expanded_url);
 	}
 	function getSvgSelector(svg) {
 	  const match = svg.match(/(d="[^"]+")/);
 	  if (!match) {
-	    _logger$r.error("Error extracting svg selector from svg:", svg);
+	    _logger$s.error("Error extracting svg selector from svg:", svg);
 	    return ".gt2-matches-nothing";
 	  }
 	  return "[".concat(match[1], "]");
@@ -9996,7 +10016,7 @@
 	  return /-test\.\d+$/.test(version) ? "".concat(repo, "/releases") : "".concat(repo, "/releases/tag/v").concat(version);
 	}
 
-	const _logger$q = new Logger("component", "link-cards");
+	const _logger$r = new Logger("component", "link-cards");
 
 	/**
 	 * Makes link cards (images that open an external site) easy to tell apart from photos.
@@ -10102,7 +10122,7 @@
 	      original
 	    });
 	    label.textContent = text;
-	    _logger$q.debug("link card destination:", host);
+	    _logger$r.debug("link card destination:", host);
 	  }
 	  if (!from.hasAttribute("data-gt2-link-card-destination")) from.setAttribute("data-gt2-link-card-destination", "");
 	  // the new UI colors the text with an !important rule in a cascade layer, which beats our stylesheet
@@ -10768,7 +10788,7 @@
 
 	requireEs_json_stringify();
 
-	const _logger$p = new Logger("react-util");
+	const _logger$q = new Logger("react-util");
 
 	/**
 	 * Gets the page's view of an object.
@@ -10794,7 +10814,7 @@
 	function reactPropExists(element, propName) {
 	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
-	  if (!key) _logger$p.error("Element has no react props: ", element);
+	  if (!key) _logger$q.error("Element has no react props: ", element);
 	  const reactProps = element[key];
 	  return _getReactPropByName(reactProps, propName)[0];
 	}
@@ -10831,12 +10851,12 @@
 	  element = pageView(element);
 	  const key = Object.keys(element).find(e => e.startsWith("__reactProps"));
 	  if (!key) {
-	    if (!quiet) _logger$p.error("Element has no react props: ", element);
+	    if (!quiet) _logger$q.error("Element has no react props: ", element);
 	    return null;
 	  }
 	  const root = getRootFiber();
 	  if (!root) {
-	    if (!quiet) _logger$p.error("couldn't find the react root");
+	    if (!quiet) _logger$q.error("couldn't find the react root");
 	    return null;
 	  }
 	  let result = [false, null];
@@ -10846,7 +10866,7 @@
 	    result = _getReactPropByName(component.props || [], propName);
 	    if (result[0]) break;
 	  }
-	  if (!result[0] && !quiet) _logger$p.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
+	  if (!result[0] && !quiet) _logger$q.error("Error getting react prop \"".concat(propName, "\" from element: "), element);
 	  return toScriptData(result[1]);
 	}
 
@@ -10863,7 +10883,7 @@
 	  try {
 	    return JSON.parse(JSON.stringify(data));
 	  } catch (e) {
-	    _logger$p.warn("couldn't copy page data", e);
+	    _logger$q.warn("couldn't copy page data", e);
 	    return data;
 	  }
 	}
@@ -10873,13 +10893,13 @@
 	  const root = document.querySelector("#react-root");
 	  const component = (_getRootFiber = getRootFiber()) === null || _getRootFiber === void 0 ? void 0 : _getRootFiber.child;
 	  if (!component) {
-	    if (!quiet) _logger$p.error("Error getting react prop \"".concat(propName, "\": couldn't find the react root"));
+	    if (!quiet) _logger$q.error("Error getting react prop \"".concat(propName, "\": couldn't find the react root"));
 	    return null;
 	  }
 	  let result = [false, null];
 	  result = _getReactPropByName(component.pendingProps, propName);
 	  if (!result[0]) result = _getReactPropByName(component.props || [], propName);
-	  if (!result[0] && !quiet) _logger$p.error("Error getting react prop \"".concat(propName, "\" from element:"), root, component);
+	  if (!result[0] && !quiet) _logger$q.error("Error getting react prop \"".concat(propName, "\" from element:"), root, component);
 	  return result[1];
 	}
 	function _getReactPropByName(reactProps, propName) {
@@ -10898,7 +10918,7 @@
 	  return emptyResult;
 	}
 
-	const _logger$o = new Logger("tweet");
+	const _logger$p = new Logger("tweet");
 
 	/**
 	 * Gets the tweet id of a given tweet article element.
@@ -10909,13 +10929,13 @@
 	  if (document.body.dataset.pageType == "tweet") return location.pathname.replace(/.*\/status\/(\d+)/, "$1");
 
 	  // error
-	  _logger$o.error("Not on a tweet page");
+	  _logger$p.error("Not on a tweet page");
 	  return null;
 	}
 	function getTweetData(element) {
 	  var tweet = getReactPropByName(element, "tweet");
 	  if (tweet) return tweet;
-	  _logger$o.error("Error getting tweet data from react props for element: ", element);
+	  _logger$p.error("Error getting tweet data from react props for element: ", element);
 	  return null;
 	}
 
@@ -10928,7 +10948,7 @@
 	    var _element$parentElemen;
 	    const tweet = getTweetData(element.closest("[data-testid=tweet]"));
 	    if (!(tweet !== null && tweet !== void 0 && tweet.source)) {
-	      _logger$o.warn("tweet with id ".concat(tweetId, " has no source label."));
+	      _logger$p.warn("tweet with id ".concat(tweetId, " has no source label."));
 	      return;
 	    }
 	    (_element$parentElemen = element.parentElement) === null || _element$parentElemen === void 0 || _element$parentElemen.insertAdjacentHTML("afterend", /*html*/"\n            <span class=\"gt2-tweet-source\">".concat(tweet.source, "</span>"));
@@ -10942,7 +10962,7 @@
 	  let moreTweetsLocalized = getLocalizedString("moreTweets").trim();
 	  waitForElements("[data-testid=cellInnerDiv] h2 span", header => {
 	    if (header.innerText.match(moreTweetsLocalized)) {
-	      _logger$o.debug("found more tweets header, adding label");
+	      _logger$p.debug("found more tweets header, adding label");
 	      header.closest("[data-testid=cellInnerDiv]").classList.add("gt2-timeline-elem-more-tweets-header");
 	    }
 	  });
@@ -10954,7 +10974,7 @@
 	function scrollTweetUp(amount) {
 	  waitForElements("[data-testid=tweet][tabindex=\"-1\"] > :nth-child(1)", () => {
 	    window.scroll(0, window.scrollY - amount);
-	    _logger$o.debug("scrolled up ".concat(amount, "px to make up for the added navbar height"));
+	    _logger$p.debug("scrolled up ".concat(amount, "px to make up for the added navbar height"));
 	  });
 	}
 
@@ -10962,7 +10982,7 @@
 
 	var NotificationAddSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M22 5v2h-3v3h-2V7h-3V5h3V2h2v3h3zm-.86 13h-4.241c-.464 2.281-2.482 4-4.899 4s-4.435-1.719-4.899-4H2.87L4 9.05C4.51 5.02 7.93 2 12 2v2C8.94 4 6.36 6.27 5.98 9.3L5.13 16h13.73l-.38-3h2.02l.64 5zm-6.323 0H9.183c.412 1.164 1.51 2 2.817 2s2.405-.836 2.817-2z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$n = new Logger("style");
+	const _logger$o = new Logger("style");
 
 	/**
 	 * Entry function for all style adjustments.
@@ -10974,11 +10994,11 @@
 	    // X now renders the post button near-black/white (e.g. 15, 20, 25): keep the default blue for grayish colors
 	    let [r, g, b, a] = bgColor.replace(/rgba\((.*)\)/, "$1").split(",").map(v => parseFloat(v));
 	    if (Math.max(r, g, b) - Math.min(r, g, b) < 40 || a === 0) {
-	      _logger$n.debug("ignored neutral accent color \"".concat(bgColor, "\""));
+	      _logger$o.debug("ignored neutral accent color \"".concat(bgColor, "\""));
 	      return;
 	    }
 	    document.documentElement.style.setProperty("--color-raw-accent-normal", bgColor);
-	    _logger$n.debug("set --color-raw-accent-normal to \"".concat(bgColor, "\""));
+	    _logger$o.debug("set --color-raw-accent-normal to \"".concat(bgColor, "\""));
 	  }, {
 	    waitOnce: false
 	  });
@@ -10989,7 +11009,7 @@
 	    let fontSizeCurrent = document.documentElement.style.getPropertyValue("--font-size");
 	    if (fontSize != fontSizeCurrent) {
 	      document.documentElement.style.setProperty("--font-size", fontSize);
-	      _logger$n.debug("set --font-size to \"".concat(fontSize, "\""));
+	      _logger$o.debug("set --font-size to \"".concat(fontSize, "\""));
 	    }
 	  });
 
@@ -11014,25 +11034,25 @@
 	  // scrollbar width
 	  let scrollbarWidth = getScrollbarWidth();
 	  document.documentElement.style.setProperty("--scrollbar-width", "".concat(scrollbarWidth, "px"));
-	  _logger$n.debug("set --scrollbar-width to \"".concat(scrollbarWidth, "px\""));
+	  _logger$o.debug("set --scrollbar-width to \"".concat(scrollbarWidth, "px\""));
 
 	  // @option fontOverride
 	  if (Settings.get("fontOverride")) {
 	    let fontOverride = Settings.get("fontOverrideValue");
 	    document.documentElement.style.setProperty("--font-family-override", fontOverride);
-	    _logger$n.debug("set --font-family-override to \"".concat(fontOverride, "\""));
+	    _logger$o.debug("set --font-family-override to \"".concat(fontOverride, "\""));
 	  }
 
 	  // @option colorOverride
 	  if (Settings.get("colorOverride")) {
 	    let colorOverride = Settings.get("colorOverrideValue");
 	    document.documentElement.style.setProperty("--color-raw-accent-override", colorOverride);
-	    _logger$n.debug("set --color-raw-accent-override to \"".concat(colorOverride, "\""));
+	    _logger$o.debug("set --color-raw-accent-override to \"".concat(colorOverride, "\""));
 	  }
 
 	  // add stylesheet
 	  GM_addStyle(GM_getResourceText(RESOURCE.CSS)).classList.add("gt2-style");
-	  _logger$n.debug("added stylesheet");
+	  _logger$o.debug("added stylesheet");
 
 	  // additional rules
 	  setAdditionalStyleRules();
@@ -11129,7 +11149,7 @@
 	          return p + (m.sensitive_media_warning[c] ? Math.pow(2, i) : 0);
 	        }, 0);
 	      }).reduce((p, c) => p | c);
-	      _logger$n.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
+	      _logger$o.debug("got content warning. tweet id: ".concat(tweet.id_str, ", opt: ").concat(opt, " score: ").concat(score));
 	      if ((score & opt) == score) {
 	        tweetArticle.setAttribute("data-gt2-show-media", "1");
 	      }
@@ -11252,7 +11272,7 @@
 
 	requireEsnext_iterator_some();
 
-	const _logger$m = new Logger("request");
+	const _logger$n = new Logger("request");
 
 	/**
 	 * Gets the default request headers.
@@ -11280,7 +11300,7 @@
 	 */
 	function getTweetTranslation(tweetId, callback) {
 	  if (typeof tweetId != "string" || tweetId == "") {
-	    _logger$m.error("getTweetTranslation: given tweetId \"".concat(tweetId, "\" is invalid."));
+	    _logger$n.error("getTweetTranslation: given tweetId \"".concat(tweetId, "\" is invalid."));
 	    return;
 	  }
 	  GM_xmlhttpRequest({
@@ -11300,11 +11320,11 @@
 	    ontimeout: () => callback(null),
 	    onload: function onload(res) {
 	      const translation = res.status == 200 ? parseTranslation(res.responseText) : null;
-	      if (!translation) _logger$m.error("Error occurred while translating.", res);
+	      if (!translation) _logger$n.error("Error occurred while translating.", res);
 	      callback(translation);
 	    },
 	    onerror: function onerror(res) {
-	      _logger$m.error("Error occurred while translating.", res);
+	      _logger$n.error("Error occurred while translating.", res);
 	      callback(null);
 	    }
 	  });
@@ -11334,7 +11354,7 @@
 	      }
 	    };
 	  } catch (e) {
-	    _logger$m.error("couldn't parse the translation", e);
+	    _logger$n.error("couldn't parse the translation", e);
 	    return null;
 	  }
 	}
@@ -11346,14 +11366,14 @@
 	 */
 	function getProfileTranslation(userId, callback) {
 	  {
-	    _logger$m.error("getProfileTranslation: given userId \"".concat(userId, "\" is invalid."));
+	    _logger$n.error("getProfileTranslation: given userId \"".concat(userId, "\" is invalid."));
 	    return;
 	  }
 	}
 
 	var GrokSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"m9.27 15.28 7.98-5.92c.39-.29.95-.18 1.13.27a6.6 6.6 0 0 1-1.4 7.2 6.5 6.5 0 0 1-7.15 1.42L7.1 19.5a9 9 0 0 0 13.95-9.41h.01c-.98-4.25.24-5.95 2.75-9.42L24 .43l-3.3 3.32v-.01zm-1.65 1.44c-2.79-2.68-2.3-6.83.07-9.22a6.6 6.6 0 0 1 7.17-1.43l2.7-1.26a8.95 8.95 0 0 0-11.58.97 9.1 9.1 0 0 0-1.96 9.8c1.02 2.5-.65 4.27-2.34 6.06-.6.63-1.2 1.26-1.68 1.93z\"></path>\n    </g>\n</svg>\n";
 
-	const _logger$l = new Logger("location.page");
+	const _logger$m = new Logger("location.page");
 
 	/**
 	 * Checks if the current location is in a given path object.
@@ -11409,7 +11429,7 @@
 	    richHistory = getRootReactPropByName("history", true);
 	  } catch (e) {
 	    // the react root can't be read (newer react version, or the userscript sandbox hides it)
-	    _logger$l.debug("couldn't get the react history, falling back to popstate", e);
+	    _logger$m.debug("couldn't get the react history, falling back to popstate", e);
 	  }
 	  if (richHistory) {
 	    try {
@@ -11418,7 +11438,7 @@
 	      });
 	      return;
 	    } catch (e) {
-	      _logger$l.debug("react history push failed, falling back to popstate", e);
+	      _logger$m.debug("react history push failed, falling back to popstate", e);
 	    }
 	  }
 
@@ -11438,12 +11458,12 @@
 	function addLinkClickHandler(element, url) {
 	  if (!url) {
 	    if (element.nodeName != "A") {
-	      _logger$l.error("Cannot add link handler to an element without a provided link", element);
+	      _logger$m.error("Cannot add link handler to an element without a provided link", element);
 	      return;
 	    }
 	    url = element.getAttribute("href");
 	  }
-	  _logger$l.debug("adding click handler to element", element);
+	  _logger$m.debug("adding click handler to element", element);
 	  element.addEventListener("click", event => {
 	    // let the browser handle new tab/window clicks
 	    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
@@ -11452,7 +11472,7 @@
 	  });
 	}
 
-	const _logger$k = new Logger("component", "translation");
+	const _logger$l = new Logger("component", "translation");
 
 	/**
 	 * Sets the label of the "Translate Tweet" button as `--gt2-translate-tweet-label` on <html>.
@@ -11498,7 +11518,7 @@
 	    let tweetLang = e.getAttribute("lang");
 	    if (tweetLang != getLanguage() && tweetLang != "und") {
 	      e.insertAdjacentHTML("afterend", /*html*/"\n                <div class=\"gt2-translate-tweet\">\n                    ".concat(getLocalizedString("translateTweet"), "\n                </div>"));
-	      _logger$k.debug("added translate button to element: ", e);
+	      _logger$l.debug("added translate button to element: ", e);
 	    }
 	  }, {
 	    waitOnce: false
@@ -11522,7 +11542,7 @@
 	  while ((prev = prev.previousElementSibling) != null) {
 	    if (prev.matches(".gt2-translate-tweet, [role=button]")) prev.classList.remove("gt2-hidden");
 	  }
-	  _logger$k.debug("translation hidden", target);
+	  _logger$l.debug("translation hidden", target);
 	}
 
 	/**
@@ -11539,7 +11559,7 @@
 	  if (target.parentElement.querySelector(".gt2-translated-tweet")) {
 	    target.classList.add("gt2-hidden");
 	    target.parentElement.querySelectorAll(".gt2-translated-tweet, .gt2-translated-tweet-info").forEach(e => e.classList.remove("gt2-hidden"));
-	    _logger$k.debug("translation shown", target);
+	    _logger$l.debug("translation shown", target);
 	    return;
 	  }
 	  let isQuotedTweet = (target === null || target === void 0 || (_target$closest = target.closest("div[aria-labelledby]")) === null || _target$closest === void 0 ? void 0 : _target$closest.closest("article[data-testid=tweet]")) != null;
@@ -11548,13 +11568,13 @@
 
 	  // quoted tweet
 	  if (isQuotedTweet) {
-	    _logger$k.debug("translating quoted tweet...");
+	    _logger$l.debug("translating quoted tweet...");
 	    getTweetTranslation(tweet.quoted_status.id_str, response => onTweetTranslationRequest(target, tweet.quoted_status.lang, response));
 	  }
 
 	  // normal tweet
 	  else {
-	    _logger$k.debug("translating normal tweet...");
+	    _logger$l.debug("translating normal tweet...");
 	    getTweetTranslation(tweet.id_str, response => onTweetTranslationRequest(target, tweet.lang, response));
 	  }
 	}
@@ -11567,7 +11587,7 @@
 	 */
 	function onTweetTranslationRequest(target, sourceLanguage, response) {
 	  var _response$result;
-	  _logger$k.debug("got translation response", response);
+	  _logger$l.debug("got translation response", response);
 	  let html = response !== null && response !== void 0 && (_response$result = response.result) !== null && _response$result !== void 0 && _response$result.text ? getTranslationHtml({
 	    translation: response.result.text,
 	    entities: response.result.entities,
@@ -11602,8 +11622,8 @@
 	  let target = event.target;
 	  if (!target.matches(".gt2-translate-profile")) return;
 	  event.preventDefault();
-	  _logger$k.debug("translating profile...");
-	  _logger$k.error("NOT IMPLEMENTED");
+	  _logger$l.debug("translating profile...");
+	  _logger$l.error("NOT IMPLEMENTED");
 	  let userId;
 	  getProfileTranslation(userId);
 	}
@@ -11625,10 +11645,10 @@
 	function getTranslationHtml(translation) {
 	  let tl = translation.translation;
 	  if (translation.entities) {
-	    _logger$k.debug("adding entities to translation...");
+	    _logger$l.debug("adding entities to translation...");
 	    tl = tl.populateWithEntities(translation.entities);
 	  }
-	  _logger$k.debug("replacing emojis...");
+	  _logger$l.debug("replacing emojis...");
 	  tl = tl.replaceEmojis();
 	  let info = getLocalizedReplaceableString("translatedTweetInfo", {
 	    lang: translation.localizedSourceLanguage,
@@ -11714,13 +11734,13 @@
 
 	var BirdSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.803.162-1.227.162-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$j = new Logger("component", "navbar");
+	const _logger$k = new Logger("component", "navbar");
 
 	/**
 	 * Entry function for adding the navbar component.
 	 */
 	function initializeNavbar() {
-	  _logger$j.debug("initializing navbar");
+	  _logger$k.debug("initializing navbar");
 	  addNavbar();
 	  addSearch();
 	}
@@ -11729,12 +11749,12 @@
 	 * Adds the navbar to the page.
 	 */
 	function addNavbar() {
-	  _logger$j.debug("waiting for header to appear");
+	  _logger$k.debug("waiting for header to appear");
 	  waitForElements("nav > [data-testid]", () => {
 	    if (document.querySelector(".gt2-nav")) return;
 	    let loggedIn = isLoggedIn();
 	    document.querySelector("main").insertAdjacentHTML("beforebegin", /*html*/"\n        <nav class=\"gt2-nav\">\n          <div class=\"gt2-nav-left\"></div>\n          <div class=\"gt2-nav-center\">\n            <a class=\"gt2-nav-bird\" href=\"".concat(loggedIn ? "/home" : "/", "\"></a>\n          </div>\n          <div class=\"gt2-nav-right\">\n            <div class=\"gt2-search\"></div>\n            ").concat(loggedIn ? "\n            <div class=\"gt2-toggle-navbar-dropdown\">\n              <img src=\"".concat(getCurrentUserInfo().avatarUrl, "\" />\n            </div>\n            <div class=\"gt2-compose\">").concat(getLocalizedString("composeNewTweet"), "</div>") : "", "\n          </div>\n        </nav>\n        <div class=\"gt2-search-overflow-hider\"></div>"));
-	    _logger$j.debug("added navbar");
+	    _logger$k.debug("added navbar");
 	    let navbarElementsToAdd = [];
 
 	    // home, notifications, messages (and explore on smaller screens)
@@ -11803,7 +11823,7 @@
 	  let elem = document.querySelector(".gt2-nav a[href^='/".concat(location.pathname.split("/")[1], "']"));
 	  if (elem) {
 	    elem.classList.add("active");
-	    _logger$j.debug("highlighted location on navbar element:", elem);
+	    _logger$k.debug("highlighted location on navbar element:", elem);
 	  }
 	}
 
@@ -11815,7 +11835,7 @@
 	function addOrUpdateNavbarElement(selector, localizedString) {
 	  let origElem = document.querySelector("header ".concat(selector));
 	  if (!origElem) {
-	    _logger$j.error("Error finding navbar element with selector \"".concat(selector, "\""));
+	    _logger$k.error("Error finding navbar element with selector \"".concat(selector, "\""));
 	    return;
 	  }
 	  let mockElem = document.querySelector(".gt2-nav ".concat(selector));
@@ -11823,7 +11843,7 @@
 	  // mock element does not exist
 	  if (!mockElem) {
 	    document.querySelector(".gt2-nav-left").insertAdjacentHTML("beforeend", origElem.outerHTML);
-	    _logger$j.debug("added navbar element with selector \"".concat(selector, "\""));
+	    _logger$k.debug("added navbar element with selector \"".concat(selector, "\""));
 	    mockElem = document.querySelector(".gt2-nav ".concat(selector));
 
 	    // click handler
@@ -11833,7 +11853,7 @@
 	  // mock element already exists
 	  else {
 	    mockElem.innerHTML = origElem.innerHTML;
-	    _logger$j.debug("updated navbar element with selector \"".concat(selector, "\""));
+	    _logger$k.debug("updated navbar element with selector \"".concat(selector, "\""));
 	  }
 	  mockElem.firstElementChild.setAttribute("data-gt2-color-override-ignore", "");
 	  mockElem.firstElementChild.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-nav-header\">".concat(localizedString, "</div>"));
@@ -11843,20 +11863,20 @@
 	 * Adds the search box to the navbar.
 	 */
 	function addSearch() {
-	  _logger$j.debug("waiting for search to appear");
+	  _logger$k.debug("waiting for search to appear");
 	  waitForElements(".gt2-search", mockSearch => {
 	    waitForElements("[data-testid=sidebarColumn] [data-testid=SearchBox_Search_Input]", search => {
 	      var _search$closest;
 	      let searchContainer = (_search$closest = search.closest("form")) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 || (_search$closest = _search$closest.parentElement) === null || _search$closest === void 0 ? void 0 : _search$closest.parentElement;
 	      if (!searchContainer) {
-	        _logger$j.error("search container not found");
+	        _logger$k.error("search container not found");
 	        return;
 	      }
 
 	      // replace mock search
 	      let hadInput = mockSearch.querySelector("input") != null;
 	      mockSearch.replaceChildren(searchContainer);
-	      _logger$j.debug(hadInput ? "updated search in navbar" : "added search to navbar");
+	      _logger$k.debug(hadInput ? "updated search in navbar" : "added search to navbar");
 	    }, {
 	      waitOnce: false
 	    });
@@ -11872,7 +11892,7 @@
 	  let search = document.querySelector(".gt2-search");
 	  if (search) {
 	    search.replaceChildren();
-	    _logger$j.debug("removed search");
+	    _logger$k.debug("removed search");
 	  }
 	}
 
@@ -11889,7 +11909,7 @@
 	    // does not apply to svg paths, so the bird is inserted directly.
 	    mockBird.insertAdjacentHTML("beforeend", Settings.get("birdIcon") ? BirdSvg : logo.outerHTML);
 	    addLinkClickHandler(mockBird);
-	    _logger$j.debug("added twitter bird to navbar");
+	    _logger$k.debug("added twitter bird to navbar");
 	  });
 	}
 
@@ -11898,7 +11918,7 @@
 	 */
 	function dropdownToggledHandler() {
 	  let info = getCurrentUserInfo();
-	  _logger$j.debug("dropdown menu toggled");
+	  _logger$k.debug("dropdown menu toggled");
 
 	  // open "more menu"
 	  let moreMenuButton = document.querySelector("header [data-testid=AppTabBar_More_Menu]");
@@ -11936,7 +11956,7 @@
 	      let mockElem = moreMenu.querySelector(elem.selector);
 	      mockElem.firstElementChild.insertAdjacentHTML("beforeend", /*html*/"<span>".concat(elem.localizedString, "</span>"));
 	      addClickHandlerToMockElement(mockElem, origElem, () => moreMenuButton.click());
-	      _logger$j.debug("added dropdown element with selector \"".concat(elem.selector, "\""));
+	      _logger$k.debug("added dropdown element with selector \"".concat(elem.selector, "\""));
 	    }
 
 	    // expand sections
@@ -11956,7 +11976,7 @@
 	        target.dispatchEvent(new MouseEvent("click", {
 	          ctrlKey: true
 	        }));
-	        _logger$j.debug("middle clicked dropdown element", target.closest("a"));
+	        _logger$k.debug("middle clicked dropdown element", target.closest("a"));
 	      }
 	    });
 	  });
@@ -12038,7 +12058,7 @@
 
 	var WestSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$i = new Logger("component", "page-settings");
+	const _logger$j = new Logger("component", "page-settings");
 
 	/**
 	 * Inserts the GT2 settings menu item into the list of subsettings.
@@ -12048,7 +12068,7 @@
 	  waitForElements(selector, e => {
 	    if (!document.querySelector(".gt2-toggle-settings")) {
 	      e.insertAdjacentHTML("beforeend", /*html*/"\n                <a class=\"gt2-toggle-settings\" href=\"/settings/gt2\">\n                    <div>\n                        <span>GoodTwitter2</span>\n                        ".concat(ChevronRightSvg, "\n                    </div>\n                </a>"));
-	      _logger$i.debug("added gt2 settings menu entry");
+	      _logger$j.debug("added gt2 settings menu entry");
 	      e.addEventListener("click", event => {
 	        let target = event.target;
 	        let menuElement = target.closest(".gt2-toggle-settings");
@@ -12076,7 +12096,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["forceLatest", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "fontOverride", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards", "mobileRedirect"];
+	const NEW_UI_SETTINGS = ["forceLatest", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "fontOverride", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards", "mobileRedirect"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -12105,7 +12125,7 @@
 	 * @returns the HTML of the settings page
 	 */
 	function getSettingsHtml() {
-	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderSidebars"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("navProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            ").concat(getSettingToggleHtml("fontOverride", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontOverrideValue\">\n                    <input type=\"text\" value=\"".concat(Settings.get("fontOverrideValue"), "\">\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("mobileRedirect"), "\n        </div>");
+	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderSidebars"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("navProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getSettingToggleHtml("fontOverride", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontOverrideValue\">\n                    <input type=\"text\" value=\"".concat(Settings.get("fontOverrideValue"), "\">\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n            ").concat(getSettingToggleHtml("mobileRedirect"), "\n        </div>");
 	}
 
 	/**
@@ -12127,7 +12147,7 @@
 	      settingsContainer.insertAdjacentHTML("beforeend", "<section></section>");
 	      renderSettings(settingsContainer.lastElementChild, "afterbegin");
 	    }
-	    _logger$i.debug("added gt2 settings to ", settingsContainer);
+	    _logger$j.debug("added gt2 settings to ", settingsContainer);
 	  });
 	}
 
@@ -12192,9 +12212,9 @@
 	  }).on("change", color => {
 	    let val = color.toRGBA().toString(0).slice(5, -4);
 	    Settings.set("colorOverrideValue", val);
-	    _logger$i.debug("color picked: ".concat(val));
+	    _logger$j.debug("color picked: ".concat(val));
 	  });
-	  _logger$i.debug("color pickr initialized.");
+	  _logger$j.debug("color pickr initialized.");
 	}
 
 	/**
@@ -12206,10 +12226,10 @@
 	    let isDisabled = e.classList.contains("gt2-disabled");
 	    if (Settings.get("hideTrends") && !isDisabled) {
 	      e.classList.add("gt2-disabled");
-	      _logger$i.debug("disabled component ", e);
+	      _logger$j.debug("disabled component ", e);
 	    } else if (!Settings.get("hideTrends") && isDisabled) {
 	      e.classList.remove("gt2-disabled");
-	      _logger$i.debug("enabled component ", e);
+	      _logger$j.debug("enabled component ", e);
 	    }
 	  });
 
@@ -12234,16 +12254,16 @@
 	function hideBasedOnToggle(toggle, selector) {
 	  let target = document.querySelector(selector);
 	  if (!target) {
-	    _logger$i.warn("Element with selector \"".concat(selector, "\" does not exist (yet)"));
+	    _logger$j.warn("Element with selector \"".concat(selector, "\" does not exist (yet)"));
 	    return;
 	  }
 	  let isHidden = target.classList.contains("gt2-hidden");
 	  if (Settings.get(toggle) && isHidden) {
 	    target.classList.remove("gt2-hidden");
-	    _logger$i.debug("revealed component ", target);
+	    _logger$j.debug("revealed component ", target);
 	  } else if (!Settings.get(toggle) && !isHidden) {
 	    target.classList.add("gt2-hidden");
-	    _logger$i.debug("hid component ", target);
+	    _logger$j.debug("hid component ", target);
 	  }
 	}
 
@@ -12266,13 +12286,13 @@
 	  // multi selection
 	  if (settingSel) {
 	    Settings.xor(settingName, parseInt(settingSel));
-	    _logger$i.debug("setting selection changed: ".concat(settingName, " = ").concat(Settings.get(settingName)));
+	    _logger$j.debug("setting selection changed: ".concat(settingName, " = ").concat(Settings.get(settingName)));
 	  }
 
 	  // normal toggle
 	  else {
 	    Settings.toggle(settingName);
-	    _logger$i.debug("setting toggled: ".concat(settingName));
+	    _logger$j.debug("setting toggled: ".concat(settingName));
 	  }
 
 	  // disable toggles if needed
@@ -12287,10 +12307,10 @@
 	  let target = event.target;
 	  let settingName = target.closest("[data-setting-name]").getAttribute("data-setting-name");
 	  Settings.set(settingName, target.value);
-	  _logger$i.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
+	  _logger$j.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
 	}
 
-	const _logger$h = new Logger("timeline");
+	const _logger$i = new Logger("timeline");
 
 	/**
 	 * Enables the "Latest Tweets" timeline mode.
@@ -12337,7 +12357,7 @@
 	    const entry = getReactPropByName(cell, "entry", true);
 	    if (!entry) return;
 	    if ((entry === null || entry === void 0 || (_entry$itemMetadata = entry.itemMetadata) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.clientEventInfo) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.details) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.conversationDetails) === null || _entry$itemMetadata === void 0 ? void 0 : _entry$itemMetadata.conversationSection) == "RelatedTweet") {
-	      _logger$h.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
+	      _logger$i.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
 	      cell.remove();
 	    }
 	  }, {
@@ -12345,7 +12365,7 @@
 	  });
 	}
 
-	const _logger$g = new Logger("chat");
+	const _logger$h = new Logger("chat");
 
 	// the chat (DM) app renders into a shadow root, so the page stylesheet does not reach it.
 	// it sizes itself with the viewport height, which does not leave room for the navbar,
@@ -12365,11 +12385,11 @@
 	  style.className = "gt2-shadow-style";
 	  style.textContent = SHADOW_CSS;
 	  root.append(style);
-	  _logger$g.debug("added style to the chat app");
+	  _logger$h.debug("added style to the chat app");
 	  return true;
 	}
 
-	const _logger$f = new Logger("location");
+	const _logger$g = new Logger("location");
 
 	/**
 	 * Entry function for all location adjustments.
@@ -12387,7 +12407,7 @@
 	function setPageType(type) {
 	  if (document.body.dataset.pageType != type) {
 	    document.body.dataset.pageType = type;
-	    _logger$f.debug("page type set to: ".concat(type));
+	    _logger$g.debug("page type set to: ".concat(type));
 	  }
 	}
 
@@ -12396,7 +12416,7 @@
 	 */
 	function resetPageType() {
 	  delete document.body.dataset.pageType;
-	  _logger$f.debug("reset page type");
+	  _logger$g.debug("reset page type");
 	}
 
 	/**
@@ -12404,7 +12424,7 @@
 	 */
 	function setErrorPage() {
 	  document.body.dataset.pageError = "true";
-	  _logger$f.debug("on error page");
+	  _logger$g.debug("on error page");
 	}
 
 	/**
@@ -12427,7 +12447,7 @@
 	  watchForElementChanges("head [rel=\"shortcut icon\"]:not(.gt2-favicon)", favicon => {
 	    var _document$querySelect;
 	    const href = favicon.getAttribute("href").replace(".3", ".2");
-	    _logger$f.debug("resetting favicon to twitter bird:", href);
+	    _logger$g.debug("resetting favicon to twitter bird:", href);
 	    (_document$querySelect = document.querySelector(".gt2-favicon")) === null || _document$querySelect === void 0 || _document$querySelect.remove();
 	    favicon.insertAdjacentHTML("beforebegin", /*html*/"<link rel=\"shortcut icon\" class=\"gt2-favicon\" href=\"".concat(href, "\">"));
 	  });
@@ -12440,7 +12460,7 @@
 	function changeTitle(newTitle) {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$f.error("title element not found.");
+	    _logger$g.error("title element not found.");
 	    return;
 	  }
 	  let newContent = title.textContent.replace(/(\(.*\) )?.*/, "$1".concat(newTitle, " / Twitter"));
@@ -12448,7 +12468,7 @@
 	    title.setAttribute("content-old", title.textContent);
 	    title.textContent = newContent;
 	    title.setAttribute("content", newContent);
-	    _logger$f.debug("title changed to \"".concat(newContent, "\""));
+	    _logger$g.debug("title changed to \"".concat(newContent, "\""));
 	  }
 	}
 
@@ -12458,7 +12478,7 @@
 	function resetTitle() {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$f.error("title element not found.");
+	    _logger$g.error("title element not found.");
 	    return;
 	  }
 	  let oldContent = title.getAttribute("content-old");
@@ -12466,7 +12486,7 @@
 	    title.setAttribute("content", oldContent);
 	    title.removeAttribute("content-old");
 	    title.textContent = oldContent;
-	    _logger$f.debug("reset title to: ", oldContent);
+	    _logger$g.debug("reset title to: ", oldContent);
 	  }
 	}
 
@@ -12476,7 +12496,7 @@
 	 * @param type type of the change event
 	 */
 	function onLocationChange(type) {
-	  _logger$f.info("location change: [".concat(type, "] ").concat(location.pathname));
+	  _logger$g.info("location change: [".concat(type, "] ").concat(location.pathname));
 	  document.body.dataset.pagePathname = location.pathname.slice(1);
 
 	  // not logged in
@@ -12575,14 +12595,14 @@
 	  else if (onPage(["404"])) {
 	    setErrorPage();
 	  } else if (onModal()) {
-	    _logger$f.debug("on modal");
+	    _logger$g.debug("on modal");
 	  }
 
 	  // unhandled / not important
 	  else if (onPage(["hashtag", "i", "places", "notifications"]) || onPage({
 	    "*": ["communities", "followers", "followers_you_follow", "following", "lists", "moments", "status", "topics"]
 	  })) {
-	    _logger$f.warn("on unhandled page");
+	    _logger$g.warn("on unhandled page");
 	    resetPageType();
 	  }
 
@@ -12595,13 +12615,13 @@
 	    // @option profileMediaRedirect
 	    if (Settings.get("profileMediaRedirect") && !location.pathname.endsWith("/media")) {
 	      waitForElements("[href$=\"/media\"][aria-selected=false]", e => e.click());
-	      _logger$f.debug("redirected to /media page");
+	      _logger$g.debug("redirected to /media page");
 	    }
 	  }
 
 	  // unhandled modals
 	  else {
-	    _logger$f.warn("on unhandled modal");
+	    _logger$g.warn("on unhandled modal");
 	    // resetPageType()
 	  }
 	}
@@ -12989,13 +13009,13 @@
 
 	var MoonSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M 13.277344 24 C 16.976562 24 20.355469 22.316406 22.597656 19.554688 C 22.929688 19.148438 22.566406 18.550781 22.054688 18.648438 C 16.234375 19.757812 10.886719 15.292969 10.886719 9.417969 C 10.886719 6.03125 12.699219 2.917969 15.644531 1.242188 C 16.097656 0.984375 15.984375 0.296875 15.46875 0.199219 C 14.746094 0.0664062 14.011719 0 13.277344 0 C 6.652344 0 1.277344 5.367188 1.277344 12 C 1.277344 18.625 6.644531 24 13.277344 24 Z M 13.277344 24 \"/>\n    </g>\n</svg>\n";
 
-	const _logger$e = new Logger("component/sidebar");
+	const _logger$f = new Logger("component/sidebar");
 
 	/**
 	 * Initializes the sidebars by adding them and watching the elements for changes.
 	 */
 	function initializeSidebar() {
-	  _logger$e.debug("initializing sidebar");
+	  _logger$f.debug("initializing sidebar");
 	  addLeftSidebar();
 	  addRightSidebar();
 	  addSidebarElements();
@@ -13054,7 +13074,7 @@
 	  waitForElements("main > div > div > div", mainView => {
 	    if (document.querySelector(".gt2-left-sidebar")) return;
 	    mainView.insertAdjacentHTML("afterbegin", /*html*/"\n            <div class=\"gt2-left-sidebar-container\">\n                <div class=\"gt2-left-sidebar\"></div>\n            </div>");
-	    _logger$e.debug("added left sidebar");
+	    _logger$f.debug("added left sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -13067,7 +13087,7 @@
 	  waitForElements("div[data-testid=sidebarColumn] > div > div:nth-child(2) > div > div > div", container => {
 	    if (document.querySelector(".gt2-right-sidebar") || container.matches("[role=progressbar]")) return;
 	    container.insertAdjacentHTML("afterbegin", /*html*/"<div class=\"gt2-right-sidebar\"></div>");
-	    _logger$e.debug("added right sidebar");
+	    _logger$f.debug("added right sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -13104,7 +13124,7 @@
 	  }
 	  sidebar.replaceChildren();
 	  sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n        ".concat(getUpdateNoticeHtml$1(), "\n        ").concat(getDashboardProfileHtml(), "\n        ").concat(getLegacyProfileInfoHtml()));
-	  _logger$e.debug("added static elements to the ".concat(side, " sidebar"));
+	  _logger$f.debug("added static elements to the ".concat(side, " sidebar"));
 	  addClickHandlersToDashboardProfile();
 	}
 
@@ -13136,7 +13156,7 @@
 	 * Adds click handlers to the dshboard profile for soft links.
 	 */
 	function addClickHandlersToDashboardProfile() {
-	  _logger$e.debug("adding click handlers to dashboard profile");
+	  _logger$f.debug("adding click handlers to dashboard profile");
 	  document.querySelectorAll(".gt2-dashboard-profile a").forEach(e => addLinkClickHandler(e));
 	}
 
@@ -13164,7 +13184,7 @@
 	      // hide trends
 	      if (Settings.get("hideTrends")) {
 	        trendContainer.remove();
-	        _logger$e.debug("removed trends");
+	        _logger$f.debug("removed trends");
 	        return;
 	      }
 	      trendSection.classList.add("gt2-trends-handled");
@@ -13179,14 +13199,14 @@
 	          // replace existing trends
 	          if (leftSidebarTrends) {
 	            leftSidebarTrends.replaceWith(trendContainer);
-	            _logger$e.debug("replaced existing trends in left sidebar");
+	            _logger$f.debug("replaced existing trends in left sidebar");
 	          }
 
 	          // move trends
 	          else {
 	            var _document$querySelect;
 	            (_document$querySelect = document.querySelector(".gt2-left-sidebar")) === null || _document$querySelect === void 0 || _document$querySelect.append(trendContainer);
-	            _logger$e.debug("moved trends to left sidebar");
+	            _logger$f.debug("moved trends to left sidebar");
 	          }
 	        }
 	      }
@@ -13216,7 +13236,7 @@
 	  if (targetSide == "left" ? !document.querySelector(".gt2-left-sidebar-element:not(.gt2-left-sidebar > *)") : !document.querySelector(".gt2-left-sidebar > *")) return;
 	  let sidebar = document.querySelector(".gt2-".concat(targetSide, "-sidebar"));
 	  if (!sidebar) {
-	    _logger$e.error("".concat(targetSide, " sidebar not found while trying to move elements."));
+	    _logger$f.error("".concat(targetSide, " sidebar not found while trying to move elements."));
 	    return;
 	  }
 	  let elements = Array.from(document.querySelectorAll(".gt2-left-sidebar-element"));
@@ -13230,7 +13250,7 @@
 	    sidebar.parentElement.append(...trends);
 	  }
 	  sidebar.append(...elements);
-	  _logger$e.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
+	  _logger$f.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
 	}
 	function handleListenLiveInSpaces() {
 	  const key = "listen-live-in-spaces";
@@ -13257,7 +13277,7 @@
 	  container.classList.add("gt2-sidebar-element-".concat(key), "gt2-sidebar-notice");
 	  container.dataset.noticeId = key;
 	  if (isSidebarNoticeDismissed(key)) {
-	    _logger$e.debug("removing sidebar notice with key \"".concat(key, "\""));
+	    _logger$f.debug("removing sidebar notice with key \"".concat(key, "\""));
 	    container.remove();
 	    return;
 	  }
@@ -13266,7 +13286,7 @@
 	  container.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-sidebar-notice-close\">\n            <div class=\"gt2-icon-hover-dummy\"></div>\n            ".concat(CloseSvg, "\n        </div>"));
 	}
 
-	const _logger$d = new Logger("responsive");
+	const _logger$e = new Logger("responsive");
 
 	/**
 	 * Adds an event handler for document scroll events.
@@ -13295,7 +13315,7 @@
 	    }
 	  }
 	  let previousY = window.scrollY;
-	  _logger$d.debug("adding scroll event handler");
+	  _logger$e.debug("adding scroll event handler");
 	  document.addEventListener("scroll", scrollHandler);
 	}
 
@@ -13314,7 +13334,7 @@
 	    // recreate the elements if they were removed with the right sidebar
 	    placeSidebarElements();
 	  }
-	  _logger$d.debug("adding resize event handler");
+	  _logger$e.debug("adding resize event handler");
 	  window.addEventListener("resize", resizeHandler);
 	  resizeHandler();
 	}
@@ -13460,9 +13480,9 @@
 
 	requireEs_string_trimStart();
 
-	const _logger$c = new Logger("component", "profile");
+	const _logger$d = new Logger("component", "profile");
 	function initializeProfile() {
-	  _logger$c.debug("initializing profile page");
+	  _logger$d.debug("initializing profile page");
 	  addLegacyProfileHeaderSkeleton();
 	  if (Settings.get("legacyProfile")) rebuildLegacyProfilePage();else if (Settings.get("expandTcoShortlinks")) expandProfileTcoShortlinks();
 	}
@@ -13498,13 +13518,13 @@
 	 */
 	function rebuildLegacyProfilePage() {
 	  var _document$querySelect2;
-	  _logger$c.debug("rebuilding legacy profile page");
+	  _logger$d.debug("rebuilding legacy profile page");
 	  let userInfo;
 	  watchForMultipleElementChanges("[data-testid=UserName]", ".gt2-legacy-profile-info", userNameElement => {
 	    var _userInfo$profile_ban;
 	    userInfo = getReactPropByName(userNameElement, "user", true);
 	    if (!userInfo) return;
-	    _logger$c.debug("found changed userName element", userInfo);
+	    _logger$d.debug("found changed userName element", userInfo);
 
 	    // avatar
 	    const avatarElement = document.querySelector(".gt2-legacy-profile-nav-avatar");
@@ -13579,7 +13599,7 @@
 
 	  // items
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserProfileHeader_Items]", ".gt2-legacy-profile-items", (source, destination) => {
-	    _logger$c.debug("found items element");
+	    _logger$d.debug("found items element");
 	    destination.replaceChildren(source.cloneNode(true));
 
 	    // go over all links
@@ -13606,7 +13626,7 @@
 
 	  // description
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserDescription]", ".gt2-legacy-profile-description", (source, destination) => {
-	    _logger$c.debug("found description element", source, destination);
+	    _logger$d.debug("found description element", source, destination);
 	    destination.replaceChildren(source.cloneNode(true));
 
 	    // go over all links
@@ -13637,7 +13657,7 @@
 	  // followers you follow
 	  (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren("");
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]", ".gt2-legacy-profile-followers-you-follow", (source, destination) => {
-	    _logger$c.debug("found followers you follow element");
+	    _logger$d.debug("found followers you follow element");
 	    destination.replaceChildren(source.cloneNode(true));
 	  }, {
 	    waitOnce: false,
@@ -13967,7 +13987,7 @@
 
 	requireWeb_queueMicrotask();
 
-	const _logger$b = new Logger("new-ui", "keep-alive");
+	const _logger$c = new Logger("new-ui", "keep-alive");
 	const _tasks = [];
 	let _scheduled = false;
 	let _observer = null;
@@ -14007,11 +14027,11 @@
 	  try {
 	    task();
 	  } catch (e) {
-	    _logger$b.error(e);
+	    _logger$c.error(e);
 	  }
 	}
 
-	const _logger$a = new Logger("new-ui", "location");
+	const _logger$b = new Logger("new-ui", "location");
 
 	/** `traversed` is set when the page was reached with the back / forward buttons. */
 
@@ -14039,7 +14059,7 @@
 	  const check = event => {
 	    if (location.pathname == _lastPathname) return;
 	    _lastPathname = location.pathname;
-	    _logger$a.info("location change: ".concat(location.pathname, " (").concat(getPageType(location.pathname), ")"));
+	    _logger$b.info("location change: ".concat(location.pathname, " (").concat(getPageType(location.pathname), ")"));
 	    _listeners.forEach(l => l(location.pathname, (event === null || event === void 0 ? void 0 : event.navigationType) == "traverse"));
 	  };
 
@@ -14104,7 +14124,7 @@
 
 	var SearchSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z\"/>\n    </g>\n</svg>\n";
 
-	const _logger$9 = new Logger("new-ui", "navbar");
+	const _logger$a = new Logger("new-ui", "navbar");
 
 	/** The left navigation rail of the new web app. */
 	const RAIL$1 = "[data-app-frame-nav]";
@@ -14155,7 +14175,7 @@
 	    // get in the way of the hydration of the app's own markup
 	    if (!nav.isConnected && document.body) {
 	      document.body.append(nav);
-	      _logger$9.debug("added navbar");
+	      _logger$a.debug("added navbar");
 	    }
 	    // keep badges and avatar in sync with the rail
 	    syncWithRail(nav);
@@ -14327,7 +14347,7 @@
 	  const observer = new MutationObserver(pressLink);
 	  const timeout = setTimeout(() => {
 	    stop();
-	    _logger$9.error("couldn't find the settings link of the rail");
+	    _logger$a.error("couldn't find the settings link of the rail");
 	    location.assign("/settings");
 	  }, 2000);
 	  const stop = () => {
@@ -14364,7 +14384,7 @@
 	  menu.querySelector(".gt2-nav-dropdown-logout").textContent = getLocalizedString("navLogout");
 	}
 
-	const _logger$8 = new Logger("new-ui", "sidebar");
+	const _logger$9 = new Logger("new-ui", "sidebar");
 
 	/** The left navigation rail of the new web app. */
 	const RAIL = "[data-app-frame-nav]";
@@ -14415,7 +14435,7 @@
 	      const grid = document.querySelector("[data-app-frame] > div");
 	      if (grid && sidebar.parentElement != grid) {
 	        grid.prepend(sidebar);
-	        _logger$8.debug("added left sidebar");
+	        _logger$9.debug("added left sidebar");
 	      }
 	      if (sidebar.classList.contains("gt2-in-right-sidebar")) sidebar.classList.remove("gt2-in-right-sidebar");
 	    } else {
@@ -14424,7 +14444,7 @@
 	        // after the (hidden) search box, which has to stay the first child
 	        const search = Array.from(sticky.children).find(e => e.matches("div:has(input)"));
 	        if (search) search.after(sidebar);else sticky.prepend(sidebar);
-	        _logger$8.debug("added left sidebar to the right sidebar");
+	        _logger$9.debug("added left sidebar to the right sidebar");
 	      }
 	      if (sticky && !sidebar.classList.contains("gt2-in-right-sidebar")) sidebar.classList.add("gt2-in-right-sidebar");
 	    }
@@ -14471,7 +14491,7 @@
 	  var _document$cookie$matc;
 	  const csrf = (_document$cookie$matc = document.cookie.match(/ct0=([^;]+)/)) === null || _document$cookie$matc === void 0 ? void 0 : _document$cookie$matc[1];
 	  if (!csrf) {
-	    _logger$8.error("no csrf token found");
+	    _logger$9.error("no csrf token found");
 	    return;
 	  }
 	  const variables = encodeURIComponent(JSON.stringify({
@@ -14490,7 +14510,7 @@
 	    },
 	    onload: res => {
 	      if (res.status != 200) {
-	        _logger$8.error("user request failed with status ".concat(res.status));
+	        _logger$9.error("user request failed with status ".concat(res.status));
 	        return;
 	      }
 	      try {
@@ -14500,7 +14520,7 @@
 	        const user = (_json$data$user$resul = json === null || json === void 0 || (_json$data = json.data) === null || _json$data === void 0 || (_json$data = _json$data.user) === null || _json$data === void 0 ? void 0 : _json$data.result) !== null && _json$data$user$resul !== void 0 ? _json$data$user$resul : json === null || json === void 0 || (_json$data2 = json.data) === null || _json$data2 === void 0 ? void 0 : _json$data2.user;
 	        const legacy = user === null || user === void 0 ? void 0 : user.legacy;
 	        if (!legacy) {
-	          _logger$8.error("unexpected user response", json);
+	          _logger$9.error("unexpected user response", json);
 	          return;
 	        }
 	        callback({
@@ -14513,7 +14533,7 @@
 	          followers: legacy.followers_count
 	        });
 	      } catch (e) {
-	        _logger$8.error(e);
+	        _logger$9.error(e);
 	      }
 	    }
 	  });
@@ -14566,7 +14586,7 @@
 	function openAccountMenu(button) {
 	  const trigger = document.querySelector(ACCOUNT_MENU_TRIGGER);
 	  if (!trigger) {
-	    _logger$8.error("couldn't find the account menu of the rail");
+	    _logger$9.error("couldn't find the account menu of the rail");
 	    return;
 	  }
 	  trigger.click();
@@ -14628,7 +14648,7 @@
 	  copy.querySelectorAll("button").forEach(b => b.remove());
 	  container.replaceChildren(copy);
 	  container.hidden = false;
-	  _logger$8.debug("updated trends in left sidebar");
+	  _logger$9.debug("updated trends in left sidebar");
 	}
 
 	/**
@@ -14667,7 +14687,7 @@
 	  return /*html*/"\n        <div class=\"gt2-update-notice\" hidden data-notice-id=\"".concat(key, "\">\n            <div class=\"gt2-sidebar-notice-header\">\n                <span>GoodTwitter2</span>\n                <button type=\"button\" class=\"gt2-sidebar-notice-close\">").concat(CloseSvg, "</button>\n            </div>\n            <div class=\"gt2-sidebar-notice-content\">\n                ").concat(CheckSvg, "\n                <span>").concat(getLocalizedString("updatedInfo").replace("$version$", "v".concat(version)), "<br />\n                <a href=\"").concat(getChangelogUrl(version), "\" target=\"_blank\" rel=\"noopener\">").concat(getLocalizedString("updatedInfoChangelog"), "</a></span>\n            </div>\n        </div>");
 	}
 
-	const _logger$7 = new Logger("new-ui", "favicon");
+	const _logger$8 = new Logger("new-ui", "favicon");
 
 	/**
 	 * Replaces the X favicon with the Twitter bird.
@@ -14688,14 +14708,14 @@
 	    if (!Settings.get("birdIcon")) {
 	      if (link.isConnected) {
 	        link.remove();
-	        _logger$7.debug("restored the favicon");
+	        _logger$8.debug("restored the favicon");
 	      }
 	      return;
 	    }
 	    const icons = head.querySelectorAll("link[rel~=icon]");
 	    if (icons[icons.length - 1] != link) {
 	      head.append(link);
-	      _logger$7.debug("set favicon to the twitter bird");
+	      _logger$8.debug("set favicon to the twitter bird");
 	    }
 	  });
 	}
@@ -15335,7 +15355,7 @@
 
 	requireEsnext_weakSet_deleteAll();
 
-	const _logger$6 = new Logger("new-ui", "timeline");
+	const _logger$7 = new Logger("new-ui", "timeline");
 
 	/**
 	 * Switches the home timeline to "Following" each time the home page is opened.
@@ -15360,7 +15380,7 @@
 	      if (!tab || tab.getAttribute("aria-selected") == "true" || Date.now() - lastClick < 300) return;
 	      lastClick = Date.now();
 	      tab.click();
-	      _logger$6.debug("switched to the following timeline");
+	      _logger$7.debug("switched to the following timeline");
 	    };
 	    const onUserInput = event => {
 	      var _closest, _ref, _stop2;
@@ -15406,7 +15426,7 @@
 	      const isMoreTweets = (_getEntryId$startsWit = (_getEntryId = getEntryId(row)) === null || _getEntryId === void 0 ? void 0 : _getEntryId.startsWith("tweetdetailrelatedtweets")) !== null && _getEntryId$startsWit !== void 0 ? _getEntryId$startsWit : false;
 	      if (row.hasAttribute("data-gt2-more-tweets") == isMoreTweets) continue;
 	      row.toggleAttribute("data-gt2-more-tweets", isMoreTweets);
-	      _logger$6.debug(isMoreTweets ? "marked the \"discover more\" section" : "row is no longer marked");
+	      _logger$7.debug(isMoreTweets ? "marked the \"discover more\" section" : "row is no longer marked");
 	    }
 	  });
 	}
@@ -15490,7 +15510,7 @@
 	      if (!isSelected(media)) continue;
 	      wrapper.setAttribute("data-gt2-shown-media", "");
 	      button.click();
-	      _logger$6.debug("showed media with a content warning");
+	      _logger$7.debug("showed media with a content warning");
 	    }
 	  });
 	}
@@ -15520,7 +15540,7 @@
 	    }
 	    return score;
 	  } catch (e) {
-	    _logger$6.error("couldn't read the content warnings", e);
+	    _logger$7.error("couldn't read the content warnings", e);
 	    return 7;
 	  }
 	}
@@ -15561,7 +15581,7 @@
 	        url = urls.get(tcoUrl);
 	      }
 	      if (!url) continue;
-	      _logger$6.debug("expanded", tcoUrl, "to", url);
+	      _logger$7.debug("expanded", tcoUrl, "to", url);
 	      expanded.set(anchor, {
 	        from: anchor.getAttribute("href"),
 	        to: url
@@ -15586,7 +15606,7 @@
 	      if (value && typeof value == "object" && "getEnvironmentForActor" in value && typeof ((_value$environment = value.environment) === null || _value$environment === void 0 ? void 0 : _value$environment.getStore) == "function") _relayEnvironment = value.environment;
 	    }
 	    if (!_relayEnvironment) {
-	      _logger$6.debug("relay environment not found");
+	      _logger$7.debug("relay environment not found");
 	      return null;
 	    }
 	  }
@@ -15610,11 +15630,11 @@
 	      if (typeof (record === null || record === void 0 ? void 0 : record.url) == "string" && typeof (record === null || record === void 0 ? void 0 : record.expanded_url) == "string") urls.set(record.url, record.expanded_url);
 	    }
 	  } catch (e) {
-	    _logger$6.error("couldn't read the url entities", e);
+	    _logger$7.error("couldn't read the url entities", e);
 	  }
 	}
 
-	const _logger$5 = new Logger("new-ui", "profile");
+	const _logger$6 = new Logger("new-ui", "profile");
 
 	/** How long to wait for the tabs of a profile. */
 	const TABS_TIMEOUT = 8000;
@@ -15649,7 +15669,7 @@
 	      if (!mediaTab || mediaTab.getAttribute("aria-selected") == "true" || Date.now() - lastClick < 1000) return;
 	      lastClick = Date.now();
 	      mediaTab.click();
-	      _logger$5.debug("redirected to the media tab");
+	      _logger$6.debug("redirected to the media tab");
 	    };
 	    const observer = new MutationObserver(trySwitch);
 	    observer.observe(document.documentElement, {
@@ -16235,7 +16255,7 @@
 
 	requireWeb_domException_toStringTag();
 
-	const _logger$4 = new Logger("new-ui", "translation");
+	const _logger$5 = new Logger("new-ui", "translation");
 
 	/** The text of a tweet. A text translated by X has no `lang` attribute. */
 	const TWEET_TEXT = "main article div[lang]";
@@ -16350,7 +16370,7 @@
 	      if (translation) show(true);else if (!requested) {
 	        requested = true;
 	        button.classList.add("gt2-loading");
-	        _logger$4.debug("translating tweet", tweetId);
+	        _logger$5.debug("translating tweet", tweetId);
 	        getTweetTranslation(tweetId, response => {
 	          requested = false;
 	          button.classList.remove("gt2-loading");
@@ -16428,6 +16448,391 @@
 	  link.textContent = text;
 	  link.href = url;
 	  return link;
+	}
+
+	var es_array_flatMap = {};
+
+	var hasRequiredEs_array_flatMap;
+
+	function requireEs_array_flatMap () {
+		if (hasRequiredEs_array_flatMap) return es_array_flatMap;
+		hasRequiredEs_array_flatMap = 1;
+		var $ = require_export();
+		var flattenIntoArray = requireFlattenIntoArray();
+		var aCallable = requireACallable();
+		var toObject = requireToObject();
+		var lengthOfArrayLike = requireLengthOfArrayLike();
+		var arraySpeciesCreate = requireArraySpeciesCreate();
+
+		// `Array.prototype.flatMap` method
+		// https://tc39.es/ecma262/#sec-array.prototype.flatmap
+		$({ target: 'Array', proto: true }, {
+		  flatMap: function flatMap(callbackfn /* , thisArg */) {
+		    var O = toObject(this);
+		    var sourceLen = lengthOfArrayLike(O);
+		    var A;
+		    aCallable(callbackfn);
+		    A = arraySpeciesCreate(O, 0);
+		    A.length = flattenIntoArray(A, O, O, sourceLen, 0, 1, callbackfn, arguments.length > 1 ? arguments[1] : undefined);
+		    return A;
+		  }
+		});
+		return es_array_flatMap;
+	}
+
+	requireEs_array_flatMap();
+
+	var es_array_unscopables_flatMap = {};
+
+	var hasRequiredEs_array_unscopables_flatMap;
+
+	function requireEs_array_unscopables_flatMap () {
+		if (hasRequiredEs_array_unscopables_flatMap) return es_array_unscopables_flatMap;
+		hasRequiredEs_array_unscopables_flatMap = 1;
+		// this method was added to unscopables after implementation
+		// in popular engines, so it's moved to a separate module
+		var addToUnscopables = requireAddToUnscopables();
+
+		// https://tc39.es/ecma262/#sec-array.prototype-@@unscopables
+		addToUnscopables('flatMap');
+		return es_array_unscopables_flatMap;
+	}
+
+	requireEs_array_unscopables_flatMap();
+
+	var esnext_iterator_flatMap = {};
+
+	var es_iterator_flatMap = {};
+
+	var getIteratorFlattenable;
+	var hasRequiredGetIteratorFlattenable;
+
+	function requireGetIteratorFlattenable () {
+		if (hasRequiredGetIteratorFlattenable) return getIteratorFlattenable;
+		hasRequiredGetIteratorFlattenable = 1;
+		var call = requireFunctionCall();
+		var anObject = requireAnObject();
+		var getIteratorDirect = requireGetIteratorDirect();
+		var getIteratorMethod = requireGetIteratorMethod();
+
+		getIteratorFlattenable = function (obj, stringHandling) {
+		  if (!stringHandling || typeof obj !== 'string') anObject(obj);
+		  var method = getIteratorMethod(obj);
+		  return getIteratorDirect(anObject(method !== undefined ? call(method, obj) : obj));
+		};
+		return getIteratorFlattenable;
+	}
+
+	var hasRequiredEs_iterator_flatMap;
+
+	function requireEs_iterator_flatMap () {
+		if (hasRequiredEs_iterator_flatMap) return es_iterator_flatMap;
+		hasRequiredEs_iterator_flatMap = 1;
+		var $ = require_export();
+		var call = requireFunctionCall();
+		var aCallable = requireACallable();
+		var anObject = requireAnObject();
+		var getIteratorDirect = requireGetIteratorDirect();
+		var getIteratorFlattenable = requireGetIteratorFlattenable();
+		var createIteratorProxy = requireIteratorCreateProxy();
+		var iteratorClose = requireIteratorClose();
+		var IS_PURE = requireIsPure();
+		var iteratorHelperThrowsOnInvalidIterator = requireIteratorHelperThrowsOnInvalidIterator();
+		var iteratorHelperWithoutClosingOnEarlyError = requireIteratorHelperWithoutClosingOnEarlyError();
+
+		var FLAT_MAP_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE
+		  && !iteratorHelperThrowsOnInvalidIterator('flatMap', function () { /* empty */ });
+		var flatMapWithoutClosingOnEarlyError = !IS_PURE && !FLAT_MAP_WITHOUT_THROWING_ON_INVALID_ITERATOR
+		  && iteratorHelperWithoutClosingOnEarlyError('flatMap', TypeError);
+
+		var FORCED = IS_PURE || FLAT_MAP_WITHOUT_THROWING_ON_INVALID_ITERATOR || flatMapWithoutClosingOnEarlyError;
+
+		var IteratorProxy = createIteratorProxy(function () {
+		  var iterator = this.iterator;
+		  var mapper = this.mapper;
+		  var result, inner;
+
+		  while (true) {
+		    if (inner = this.inner) try {
+		      result = anObject(call(inner.next, inner.iterator));
+		      if (!result.done) return result.value;
+		      this.inner = null;
+		    } catch (error) { iteratorClose(iterator, 'throw', error); }
+
+		    result = anObject(call(this.next, iterator));
+
+		    if (this.done = !!result.done) return;
+
+		    try {
+		      this.inner = getIteratorFlattenable(mapper(result.value, this.counter++), false);
+		    } catch (error) { iteratorClose(iterator, 'throw', error); }
+		  }
+		});
+
+		// `Iterator.prototype.flatMap` method
+		// https://tc39.es/ecma262/#sec-iterator.prototype.flatmap
+		$({ target: 'Iterator', proto: true, real: true, forced: FORCED }, {
+		  flatMap: function flatMap(mapper) {
+		    anObject(this);
+		    try {
+		      aCallable(mapper);
+		    } catch (error) {
+		      iteratorClose(this, 'throw', error);
+		    }
+
+		    if (flatMapWithoutClosingOnEarlyError) return call(flatMapWithoutClosingOnEarlyError, this, mapper);
+
+		    return new IteratorProxy(getIteratorDirect(this), {
+		      mapper: mapper,
+		      inner: null
+		    });
+		  }
+		});
+		return es_iterator_flatMap;
+	}
+
+	var hasRequiredEsnext_iterator_flatMap;
+
+	function requireEsnext_iterator_flatMap () {
+		if (hasRequiredEsnext_iterator_flatMap) return esnext_iterator_flatMap;
+		hasRequiredEsnext_iterator_flatMap = 1;
+		// TODO: Remove from `core-js@4`
+		requireEs_iterator_flatMap();
+		return esnext_iterator_flatMap;
+	}
+
+	requireEsnext_iterator_flatMap();
+
+	const _logger$4 = new Logger("new-ui", "legacy-profile");
+
+	/** Elements of the copies that forward clicks to the original element. */
+	const CLICKABLE = "a, button";
+
+	/** The parts of X's profile header. */
+
+	let _pathname = location.pathname;
+
+	/** original element of each clickable element in the copies */
+	const _originals = new WeakMap();
+
+	/**
+	 * Shows profile pages in the old layout: banner over the whole width, a bar with the numbers and
+	 * buttons below it, and name, bio, etc. in the left sidebar.
+	 *
+	 * X's own header stays in place (hidden by css), because the app would break if its elements were
+	 * moved. Copies are shown instead, and clicks on them are forwarded to the original elements.
+	 * @option legacyProfile
+	 */
+	function initializeNewUiLegacyProfile() {
+	  onNewUiLocationChange(pathname => {
+	    // dialogs and photos open over the profile
+	    const [name, tab] = pathname.split("/").filter(p => p.length > 0);
+	    if (!["compose", "settings"].includes(name) && !["photo", "header_photo"].includes(tab)) _pathname = pathname;
+	  });
+
+	  // not <div>: the only one in the frame is the grid of the columns
+	  const banner = document.createElement("section");
+	  banner.className = "gt2-legacy-profile-banner";
+	  const nav = document.createElement("nav");
+	  nav.className = "gt2-legacy-profile-nav";
+	  nav.innerHTML = /*html*/"\n        <div class=\"gt2-legacy-profile-nav-left\">\n            <a class=\"gt2-legacy-profile-avatar\"><img alt=\"\"></a>\n            <div class=\"gt2-legacy-profile-nav-name\"></div>\n        </div>\n        <div class=\"gt2-legacy-profile-nav-center\"></div>\n        <div class=\"gt2-legacy-profile-nav-right\"></div>";
+	  const info = document.createElement("div");
+	  info.className = "gt2-legacy-profile-info";
+	  for (const container of [banner, nav, info]) container.addEventListener("click", forwardClick);
+	  const root = document.documentElement;
+	  const updateScrolled = () => {
+	    const scrolled = nav.isConnected && banner.getBoundingClientRect().bottom <= nav.getBoundingClientRect().top - 1;
+	    if (root.hasAttribute("data-gt2-legacy-profile-scrolled") != scrolled) root.toggleAttribute("data-gt2-legacy-profile-scrolled", scrolled);
+	  };
+	  window.addEventListener("scroll", updateScrolled, {
+	    passive: true
+	  });
+	  const render = (original, user) => {
+	    var _ref, _user$avatarUrl$repla, _user$avatarUrl, _original$avatar$quer, _findTabs;
+	    // banner
+	    if (user.bannerUrl) {
+	      const link = document.createElement("a");
+	      const image = document.createElement("img");
+	      image.src = "".concat(user.bannerUrl, "/1500x500");
+	      image.alt = "";
+	      link.append(image);
+	      setOriginal(link, original.banner);
+	      banner.replaceChildren(link);
+	    } else banner.replaceChildren();
+
+	    // avatar
+	    const avatar = nav.querySelector(".gt2-legacy-profile-avatar");
+	    const image = avatar.querySelector("img");
+	    const avatarUrl = (_ref = (_user$avatarUrl$repla = (_user$avatarUrl = user.avatarUrl) === null || _user$avatarUrl === void 0 ? void 0 : _user$avatarUrl.replace(REGEX.AVATAR_SUFFIX, "_400x400")) !== null && _user$avatarUrl$repla !== void 0 ? _user$avatarUrl$repla : (_original$avatar$quer = original.avatar.querySelector("img")) === null || _original$avatar$quer === void 0 ? void 0 : _original$avatar$quer.src) !== null && _ref !== void 0 ? _ref : "";
+	    if (image.getAttribute("src") != avatarUrl) image.src = avatarUrl;
+	    avatar.classList.toggle("gt2-square", user.squareAvatar);
+	    setOriginal(avatar, original.avatar);
+	    nav.querySelector(".gt2-legacy-profile-nav-name").replaceChildren(copy(original.name));
+
+	    // numbers
+	    const stats = [[getLocalizedString("statsTweets"), user.tweets, (_findTabs = findTabs()) === null || _findTabs === void 0 ? void 0 : _findTabs.querySelector("[role=tab]")], [getLocalizedString("statsFollowing"), user.following, original.following], [getLocalizedString("statsFollowers"), user.followers, original.followers]];
+	    nav.querySelector(".gt2-legacy-profile-nav-center").replaceChildren(...stats.filter(_ref2 => {
+	      let [, count] = _ref2;
+	      return typeof count == "number";
+	    }).map((_ref3, i) => {
+	      let [label, count, target] = _ref3;
+	      const stat = document.createElement("a");
+	      stat.title = count.humanize();
+	      stat.classList.toggle("gt2-active", i == 0);
+	      for (const text of [label, count.humanizeShort()]) {
+	        const line = document.createElement("div");
+	        line.textContent = text;
+	        stat.append(line);
+	      }
+	      setOriginal(stat, target);
+	      return stat;
+	    }));
+	    nav.querySelector(".gt2-legacy-profile-nav-right").replaceChildren(...original.buttons.map(copy));
+	    info.replaceChildren(...[...original.info, original.affiliates].filter(e => e).map(copy));
+	  };
+	  let lastContent = null;
+	  keepAlive(() => {
+	    const original = Settings.get("legacyProfile") && getPageType(_pathname) == "profile" ? findHeader() : null;
+	    const frame = document.querySelector("[data-app-frame]");
+	    const sidebar = document.querySelector(".gt2-left-sidebar-inner");
+	    if (!original || !frame || !sidebar) {
+	      if (root.hasAttribute("data-gt2-legacy-profile")) root.removeAttribute("data-gt2-legacy-profile");
+	      for (const e of [banner, nav, info]) if (e.isConnected) e.remove();
+	      document.querySelectorAll("[data-gt2-legacy-profile-original]").forEach(e => e.removeAttribute("data-gt2-legacy-profile-original"));
+	      return;
+	    }
+	    if (!root.hasAttribute("data-gt2-legacy-profile")) root.setAttribute("data-gt2-legacy-profile", "");
+	    for (const block of original.blocks) if (!block.hasAttribute("data-gt2-legacy-profile-original")) block.setAttribute("data-gt2-legacy-profile-original", "");
+	    const grid = frame.querySelector(":scope > div");
+	    if (nav.nextElementSibling != grid || banner.nextElementSibling != nav) grid.before(banner, nav);
+	    if (info.parentElement != sidebar) sidebar.prepend(info);
+	    const user = getUserData(original.name);
+	    const content = JSON.stringify([user, ...[original.banner, ...original.info, ...original.buttons, original.affiliates].map(e => {
+	      var _e$outerHTML;
+	      return (_e$outerHTML = e === null || e === void 0 ? void 0 : e.outerHTML) !== null && _e$outerHTML !== void 0 ? _e$outerHTML : "";
+	    })]);
+	    if (content == lastContent) return;
+	    lastContent = content;
+	    render(original, user);
+	    updateScrolled();
+	    _logger$4.debug("updated legacy profile header");
+	  });
+	}
+	function findTabs() {
+	  return document.querySelector("main [role=tablist]");
+	}
+
+	/**
+	 * Finds the parts of X's profile header, null if the page has none (yet).
+	 */
+	function findHeader() {
+	  var _document$querySelect, _name$parentElement, _lines$querySelector, _blocks$map$find;
+	  const name = (_document$querySelect = document.querySelector("main h1")) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.closest("div.items-start");
+	  const tabs = findTabs();
+	  // name and avatar are the first of the lines (bio, items, ...)
+	  const lines = name === null || name === void 0 || (_name$parentElement = name.parentElement) === null || _name$parentElement === void 0 ? void 0 : _name$parentElement.parentElement;
+	  const avatar = lines === null || lines === void 0 || (_lines$querySelector = lines.querySelector(".x-avatar")) === null || _lines$querySelector === void 0 ? void 0 : _lines$querySelector.closest("a, button");
+	  if (!tabs || !avatar) return null;
+
+	  // the smallest element with both the header and the tabs
+	  let root = lines.parentElement;
+	  while (root && !root.contains(tabs)) root = root.parentElement;
+	  if (!root) return null;
+	  const children = Array.from(root.children);
+	  const blocks = children.slice(0, children.findIndex(e => e.contains(tabs)));
+	  const following = lines.querySelector("a[href$=\"/following\"]");
+	  const info = Array.from(lines.children).slice(1).filter(e => !following || !e.contains(following));
+	  return {
+	    banner: (_blocks$map$find = blocks.map(e => e.matches("a[href$=\"/header_photo\"]") ? e : e.querySelector("a[href$=\"/header_photo\"]")).find(e => e)) !== null && _blocks$map$find !== void 0 ? _blocks$map$find : null,
+	    avatar,
+	    name,
+	    info: [name, ...info],
+	    buttons: blocks.flatMap(e => Array.from(e.querySelectorAll(".x-button"))).filter(e => !info.some(line => line.contains(e))),
+	    following,
+	    followers: lines.querySelector("a:is([href$=\"/verified_followers\"], [href$=\"/followers\"])"),
+	    affiliates: lines.querySelector("a[href$=\"/affiliates\"]"),
+	    blocks
+	  };
+	}
+	/**
+	 * Reads the user of the profile from the data the app has loaded.
+	 * @param name the element of the name
+	 */
+	function getUserData(name) {
+	  try {
+	    const source = getRelaySource(name);
+	    for (let fiber = getFiber(name); source && fiber; fiber = fiber.return) {
+	      var _fiber$memoizedProps, _linked, _linked2, _linked3, _linked4, _linked5;
+	      const id = (_fiber$memoizedProps = fiber.memoizedProps) === null || _fiber$memoizedProps === void 0 || (_fiber$memoizedProps = _fiber$memoizedProps.user) === null || _fiber$memoizedProps === void 0 ? void 0 : _fiber$memoizedProps.__id;
+	      if (typeof id != "string") continue;
+	      const user = source.get(id);
+	      const linked = key => {
+	        var _user$key;
+	        return user !== null && user !== void 0 && (_user$key = user[key]) !== null && _user$key !== void 0 && _user$key.__ref ? source.get(user[key].__ref) : null;
+	      };
+	      return {
+	        tweets: (_linked = linked("tweet_counts")) === null || _linked === void 0 ? void 0 : _linked.tweets,
+	        following: (_linked2 = linked("relationship_counts")) === null || _linked2 === void 0 ? void 0 : _linked2.following,
+	        followers: (_linked3 = linked("relationship_counts")) === null || _linked3 === void 0 ? void 0 : _linked3.followers,
+	        avatarUrl: (_linked4 = linked("avatar")) === null || _linked4 === void 0 ? void 0 : _linked4.image_url,
+	        bannerUrl: (_linked5 = linked("banner")) === null || _linked5 === void 0 ? void 0 : _linked5.image_url,
+	        squareAvatar: (user === null || user === void 0 ? void 0 : user.profile_image_shape) == "Square"
+	      };
+	    }
+	  } catch (e) {
+	    _logger$4.error("couldn't read the user of the profile", e);
+	  }
+	  return {};
+	}
+	function setOriginal(element, original) {
+	  const href = original === null || original === void 0 ? void 0 : original.getAttribute("href");
+	  if (href) element.href = href;
+	  if (original) _originals.set(element, original);
+	}
+
+	/**
+	 * Copies an element and remembers the originals of everything clickable in it.
+	 */
+	function copy(original) {
+	  const element = original.cloneNode(true);
+	  const originals = [original, ...Array.from(original.querySelectorAll("*"))];
+	  const copies = [element, ...Array.from(element.querySelectorAll("*"))];
+	  copies.forEach((e, i) => {
+	    e.removeAttribute("id");
+	    if (e.matches(CLICKABLE)) _originals.set(e, originals[i]);
+	    // the position is only for the original (see forwardClick)
+	    if (e.hasAttribute("data-gt2-legacy-profile-moved")) {
+	      e.removeAttribute("data-gt2-legacy-profile-moved");
+	      for (const property of ["position", "left", "top", "width", "height"]) e.style.removeProperty(property);
+	    }
+	  });
+	  return element;
+	}
+
+	/**
+	 * Forwards a click on a copy to the original element.
+	 */
+	function forwardClick(event) {
+	  const target = event.target.closest(CLICKABLE);
+	  const original = target && _originals.get(target);
+	  // links to other sites and new tabs work without the app
+	  if (!original || original.getAttribute("target") == "_blank" || target.hasAttribute("href") && (event.ctrlKey || event.metaKey || event.shiftKey)) return;
+	  event.preventDefault();
+	  event.stopPropagation();
+
+	  // menus open next to the original button
+	  if (target.matches("button")) {
+	    const rect = target.getBoundingClientRect();
+	    original.setAttribute("data-gt2-legacy-profile-moved", "");
+	    Object.assign(original.style, {
+	      position: "fixed",
+	      left: "".concat(rect.left, "px"),
+	      top: "".concat(rect.top, "px"),
+	      width: "".concat(rect.width, "px"),
+	      height: "".concat(rect.height, "px")
+	    });
+	  }
+	  original.click();
 	}
 
 	/**
@@ -16687,7 +17092,7 @@
 	  copyright.append(indicator);
 	}
 
-	var css_248z = "/*! Pickr 1.9.1 MIT | https://github.com/Simonwep/pickr */.pickr{overflow:visible;position:relative;transform:translateY(0)}.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pickr .pcr-button{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\" stroke=\"%2342445A\" stroke-width=\"5px\" stroke-linecap=\"round\"><path d=\"M45,45L5,5\"></path><path d=\"M45,5L5,45\"></path></svg>') no-repeat 50%;background-size:0;border-radius:.15em;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;height:2em;padding:.5em;position:relative;transition:all .3s;width:2em}.pickr .pcr-button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;z-index:-1;z-index:auto}.pickr .pcr-button:after,.pickr .pcr-button:before{border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pickr .pcr-button:after{background:var(--pcr-color);transition:background .3s}.pickr .pcr-button.clear{background-size:70%}.pickr .pcr-button.clear:before{opacity:0}.pickr .pcr-button.clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pickr .pcr-button.disabled{cursor:not-allowed}.pcr-app *,.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pcr-app button.pcr-active,.pcr-app button:focus,.pcr-app input.pcr-active,.pcr-app input:focus,.pickr button.pcr-active,.pickr button:focus,.pickr input.pcr-active,.pickr input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pcr-app .pcr-palette,.pcr-app .pcr-slider,.pickr .pcr-palette,.pickr .pcr-slider{transition:box-shadow .3s}.pcr-app .pcr-palette:focus,.pcr-app .pcr-slider:focus,.pickr .pcr-palette:focus,.pickr .pcr-slider:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(0,0,0,.25)}.pcr-app{background:#fff;border-radius:.1em;box-shadow:0 .15em 1.5em 0 rgba(0,0,0,.1),0 0 1em 0 rgba(0,0,0,.03);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;left:0;opacity:0;position:fixed;top:0;transition:opacity .3s,visibility 0s .3s;visibility:hidden;z-index:10000}.pcr-app.visible{opacity:1;transition:opacity .3s;visibility:visible}.pcr-app .pcr-swatches{display:flex;flex-wrap:wrap;margin-top:.75em}.pcr-app .pcr-swatches.pcr-last{margin:0}@supports (display:grid){.pcr-app .pcr-swatches{align-items:center;display:grid;grid-template-columns:repeat(auto-fit,1.75em)}}.pcr-app .pcr-swatches>button{background:transparent;border-radius:.15em;cursor:pointer;flex-shrink:0;font-size:1em;height:calc(1.75em - 5px);justify-self:center;margin:2.5px;overflow:hidden;position:relative;transition:all .15s;width:calc(1.75em - 5px);z-index:1}.pcr-app .pcr-swatches>button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:6px;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app .pcr-swatches>button:after{background:var(--pcr-color);border:1px solid rgba(0,0,0,.05);border-radius:.15em;box-sizing:border-box;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pcr-app .pcr-swatches>button:hover{filter:brightness(1.05)}.pcr-app .pcr-swatches>button:not(.pcr-active){box-shadow:none}.pcr-app .pcr-interaction{align-items:center;display:flex;flex-wrap:wrap;margin:0 -.2em}.pcr-app .pcr-interaction>*{margin:0 .2em}.pcr-app .pcr-interaction input{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:pointer;font-size:.75em;letter-spacing:.07em;margin-top:.75em;padding:.45em .5em;text-align:center;transition:all .15s}.pcr-app .pcr-interaction input:hover{filter:brightness(.975)}.pcr-app .pcr-interaction input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(66,133,244,.75)}.pcr-app .pcr-interaction .pcr-result{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:text;flex:1 1 8em;min-width:8em;text-align:left;transition:all .2s}.pcr-app .pcr-interaction .pcr-result::-moz-selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-result::selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-type.active{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear,.pcr-app .pcr-interaction .pcr-save{color:#fff;width:auto}.pcr-app .pcr-interaction .pcr-cancel:hover,.pcr-app .pcr-interaction .pcr-clear:hover,.pcr-app .pcr-interaction .pcr-save:hover{filter:brightness(.925)}.pcr-app .pcr-interaction .pcr-save{background:#4285f4}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear{background:#f44250}.pcr-app .pcr-interaction .pcr-cancel:focus,.pcr-app .pcr-interaction .pcr-clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(244,66,80,.75)}.pcr-app .pcr-selection .pcr-picker{border:2px solid #fff;border-radius:100%;height:18px;position:absolute;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:18px}.pcr-app .pcr-selection .pcr-color-chooser,.pcr-app .pcr-selection .pcr-color-opacity,.pcr-app .pcr-selection .pcr-color-palette{cursor:grab;cursor:-webkit-grab;display:flex;flex-direction:column;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pcr-app .pcr-selection .pcr-color-chooser:active,.pcr-app .pcr-selection .pcr-color-opacity:active,.pcr-app .pcr-selection .pcr-color-palette:active{cursor:grabbing;cursor:-webkit-grabbing}.pcr-app[data-theme=classic]{max-width:95vw;padding:.8em;width:28.5em}.pcr-app[data-theme=classic] .pcr-selection{display:flex;flex-grow:1;justify-content:space-between}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview{display:flex;flex-direction:column;justify-content:space-between;margin-right:.75em;position:relative;width:2em;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{border-radius:.15em .15em 0 0;cursor:pointer;z-index:2}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color{border-radius:0 0 .15em .15em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{background:var(--pcr-color);height:50%;width:100%}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette{height:8em;width:100%;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette{border-radius:.15em;flex-grow:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity{margin-left:.75em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-picker,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-picker{left:50%;transform:translateX(-50%)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{border-radius:50em;flex-grow:1;width:8px}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider{background:linear-gradient(180deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{background:linear-gradient(180deg,transparent,#000),url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:100%,50%}:root{--color-accent:rgb(var(--color-raw-accent));--color-raw-accent:var(--color-raw-accent-override,var(--color-raw-accent-normal));--color-raw-accent-normal:29,161,242;--font-family-default:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",sans-serif,\"TwitterChirp\";--font-increment:calc(var(--font-size) - 15px);--font-size:14px;--scrollbar-width:17px;--square-avatars-border-radius:10%}[data-theme=light]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#5b7083;--color-raw-gray:91,112,131;--color-gray-dark:#e6ecf0;--color-raw-gray-dark:230,236,240;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#657786;--color-raw-gray-light:101,119,134;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#14171a;--color-raw-text:20,23,26;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#1da1f2;--color-raw-blue:29,161,242;--color-green:#17bf63;--color-raw-green:23,191,99;--color-red:#e0245e;--color-raw-red:224,36,94;--color-red-dark:#ca2055;--color-raw-red-dark:202,32,85;--color-yellow:#ffad1f;--color-raw-yellow:255,173,31}[data-theme=dim]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#1e2732;--color-raw-elem-sel:30,39,50;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#8899a6;--color-raw-gray-light:136,153,166;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=dark]{--color-bg:#000;--color-raw-bg:0,0,0;--color-elem:#000;--color-raw-elem:0,0,0;--color-elem-sel:#15181c;--color-raw-elem-sel:21,24,28;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#6e767d;--color-raw-gray-light:110,118,125;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#d9d9d9;--color-raw-text:217,217,217;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=light-hc]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#3b4c5c;--color-raw-gray:59,76,92;--color-gray-dark:#aab8c2;--color-raw-gray-dark:170,184,194;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#3b4c5c;--color-raw-gray-light:59,76,92;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#141d26;--color-raw-text:20,29,38;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#264a9d;--color-raw-blue:38,74,157;--color-green:#096633;--color-raw-green:9,102,51;--color-red:#9f0c3a;--color-raw-red:159,12,58;--color-red-dark:#a9244e;--color-raw-red-dark:169,36,78;--color-yellow:#79500b;--color-raw-yellow:121,80,11}[data-theme=dim-hc]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#182430;--color-raw-elem-sel:24,36,48;--color-gray:#b8cbd9;--color-raw-gray:184,203,217;--color-gray-dark:#384458;--color-raw-gray-dark:56,68,88;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#b8cbd9;--color-raw-gray-light:184,203,217;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#0f1419;--color-raw-text-2:15,20,25;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-blue:#70c8ff;--color-raw-blue:112,200,255;--color-green:#66d397;--color-raw-green:102,211,151;--color-red:#f098b3;--color-raw-red:240,152,179;--color-red-dark:#d889a1;--color-raw-red-dark:216,137,161;--color-yellow:#ffcb70;--color-raw-yellow:255,203,112}[data-theme=dark-hc]{--color-bg:#050505;--color-raw-bg:5,5,5;--color-elem:#050505;--color-raw-elem:5,5,5;--color-elem-sel:#0e1012;--color-raw-elem-sel:14,16,18;--color-gray:#929ca6;--color-raw-gray:146,156,166;--color-gray-dark:#3d4145;--color-raw-gray-dark:61,65,69;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#929ca6;--color-raw-gray-light:146,156,166;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-text2:#0f1419;--color-raw-text2:15,20,25}html.gt2-new-ui .gt2-nav{align-items:stretch;background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;font-family:var(--font-family-override,var(--font-family-default));height:46px;justify-content:space-between;left:0;padding:0 max(10px,(100% - calc(610px + var(--gt2-sidebar-width)))/2);position:fixed;right:0;top:0;z-index:30}@media (min-width:1350px){html.gt2-new-ui .gt2-nav{padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-nav:is(body.gt2-opt-small-sidebars *){padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}html.gt2-new-ui .gt2-nav svg{fill:currentColor;height:22px;width:22px}html.gt2-new-ui .gt2-nav a{text-decoration:none}html.gt2-new-ui .gt2-nav .gt2-nav-left{display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-item{align-items:center;border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);display:inline-flex;font-size:13px;font-weight:700;gap:6px;padding:3px 12px 0;position:relative;transition:color .15s ease-in-out,border-color .15s ease-in-out}html.gt2-new-ui .gt2-nav .gt2-nav-item.active,html.gt2-new-ui .gt2-nav .gt2-nav-item:hover{border-bottom-color:var(--color-accent);color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-badge{background-color:var(--color-accent);border:2px solid var(--color-navbar);border-radius:9px;color:var(--color-text-2);font-size:11px;left:22px;line-height:14px;min-width:14px;padding:0 3px;position:absolute;text-align:center;top:6px}html.gt2-new-ui .gt2-nav .gt2-nav-badge:empty{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-center{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}html.gt2-new-ui .gt2-nav .gt2-nav-center a{color:var(--color-blue);display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-center svg{height:24px;width:24px}html.gt2-new-ui .gt2-nav .gt2-nav-right{align-items:center;display:flex;gap:10px;position:relative}html.gt2-new-ui .gt2-nav .gt2-search{align-items:center;background-color:var(--color-elem-sel);border:1px solid var(--color-gray-dark);border-radius:21px;color:var(--color-gray-light);display:flex;gap:6px;height:32px;padding:0 12px;transition:border-color .2s ease-in-out;width:220px}html.gt2-new-ui .gt2-nav .gt2-search svg{flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-nav .gt2-search input{background:none;border:0;color:var(--color-text);flex:1;font-size:14px;min-width:0;outline:none}html.gt2-new-ui .gt2-nav .gt2-search:focus-within{border-color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-account{background:none;border:0;cursor:pointer;height:32px;padding:0;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-account img{border-radius:50%;height:32px;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-compose{background-color:var(--color-accent);border-radius:21px;color:var(--color-text-2);font-size:14px;font-weight:700;line-height:32px;padding:0 14px;white-space:nowrap}html.gt2-new-ui .gt2-nav .gt2-nav-compose:hover{filter:brightness(.9)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;box-shadow:0 3px 8px var(--color-shadow);display:flex;flex-direction:column;min-width:200px;padding:6px 0;position:absolute;right:0;top:42px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown[hidden]{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a{color:var(--color-text);font-size:14px;padding:6px 16px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a:hover{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown hr{border:0;border-top:1px solid var(--color-gray-dark);margin:6px 0;width:100%}@media (max-width:1000px){html.gt2-new-ui .gt2-nav .gt2-nav-label{display:none}html.gt2-new-ui .gt2-nav .gt2-search{width:160px}}html.gt2-new-ui[data-gt2-opening-settings] [role=menu]:has(a[href=\"/settings\"]){visibility:hidden!important}html.gt2-new-ui body{--gt2-sidebar-width:350px}html.gt2-new-ui body.gt2-opt-small-sidebars{--gt2-sidebar-width:290px}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky,.gt2-left-sidebar-inner){position:static!important}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) aside div:has(+.sticky){display:none!important}html.gt2-new-ui,html.gt2-new-ui body{background-color:var(--color-bg)!important}html.gt2-new-ui [data-app-frame]{padding-top:56px}html.gt2-new-ui [data-app-frame-nav]{display:none!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{grid-template-columns:0 auto!important;justify-content:center}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div:is(body.gt2-opt-small-sidebars *){-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]{max-width:none!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]:is(body.gt2-opt-small-sidebars *){max-width:none!important}}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{-moz-column-gap:10px;column-gap:10px}@media (min-width:1024px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{grid-template-columns:var(--x-main-column-width) var(--gt2-sidebar-width)!important}}html.gt2-new-ui:not([data-gt2-page=messages]) main{background-color:var(--color-elem);border:1px solid var(--color-gray-dark)!important;border-radius:4px;overflow:clip}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]>div{-moz-column-gap:0!important;column-gap:0!important;grid-template-columns:0 minmax(0,1fr)!important}html.gt2-new-ui[data-gt2-page=messages] .gt2-left-sidebar{display:none!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]{--x-page-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-svh{height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-svh{min-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-svh{max-height:calc(100dvh - 56px)!important}html.gt2-new-ui [data-page-header]{top:46px!important}html.gt2-new-ui aside .sticky{--sidebar-pad:0px;padding-top:0;top:56px!important}html.gt2-new-ui aside .sticky>div:first-child:has(input){display:none}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/i/premium_sign_up\"]){display:none}html.gt2-new-ui aside section{background-color:var(--color-elem);border-radius:4px}@media (min-width:1350px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]):is(body.gt2-opt-small-sidebars *){display:none}}html.gt2-new-ui body.gt2-opt-hide-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}html.gt2-new-ui [data-page-header] [role=tab]{color:var(--color-gray)!important;font-weight:500!important}html.gt2-new-ui [data-page-header] [role=tab] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui [data-page-header] [role=tab][aria-selected=true]{color:var(--color-text)!important;font-weight:700!important}html.gt2-new-ui [role=tab]>span.relative{position:static!important}html.gt2-new-ui [role=tab] span.bottom-0.origin-left{background-color:var(--color-accent)!important;border-radius:0!important;height:4px!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true]{color:var(--color-accent)!important;font-weight:700!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2),html.gt2-new-ui aside :is(h1,h2){font-weight:800!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2).text-headline2,html.gt2-new-ui aside :is(h1,h2).text-headline2{font-size:20px!important;line-height:24px!important}html.gt2-new-ui .gt2-left-sidebar .font-medium.text-primary:not(h1,h2),html.gt2-new-ui aside .font-medium.text-primary:not(h1,h2){font-weight:700!important}html.gt2-new-ui body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed]{display:none!important}html.gt2-new-ui .gt2-left-sidebar{display:none;grid-column:1;grid-row:1}@media (min-width:1350px){html.gt2-new-ui .gt2-left-sidebar{display:block}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-left-sidebar:is(body.gt2-opt-small-sidebars *){display:block}}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar{display:block}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-sidebar-inner{position:static}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-trends{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile a{color:inherit;text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-sidebar-inner{display:flex;flex-direction:column;gap:10px;position:sticky;top:56px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default));overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends>section{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-banner{background-color:var(--color-accent);background-position:50%;background-size:cover;display:block;height:95px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body{padding:0 12px 12px;position:relative}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar{left:12px;position:absolute;top:-36px}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar img{background-color:var(--color-elem);border:2px solid var(--color-elem);border-radius:50%;display:block;height:72px;width:72px}html.gt2-new-ui .gt2-left-sidebar .gt2-user{display:flex;flex-direction:column;margin-left:86px;margin-right:30px;min-height:44px;padding-top:6px}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name:hover{text-decoration:underline}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-screenname{color:var(--color-gray);font-size:14px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats{display:flex;gap:18px;margin-top:10px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a{display:flex;flex-direction:column}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-label{color:var(--color-gray);font-size:11px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-value{color:var(--color-accent);font-size:18px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-label,html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-value{color:var(--color-accent)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default))}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-header{align-items:center;border-bottom:1px solid var(--color-gray-dark);display:flex;font-size:18px;font-weight:700;justify-content:space-between;padding:8px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close{background:none;border:0;border-radius:50%;color:var(--color-accent);cursor:pointer;display:flex;padding:4px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close svg{fill:currentColor;height:18px;width:18px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close:hover{background-color:rgba(var(--color-raw-accent),.1)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content{align-items:center;display:flex;font-size:14px;gap:8px;padding:10px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content>svg{background-color:var(--color-green);border-radius:50%;fill:#fff;flex-shrink:0;height:20px;padding:5px;width:20px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a{color:var(--color-accent);text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a:hover{text-decoration:underline}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2{font-size:0!important}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2:before{content:var(--gt2-trends-title);font-size:20px}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/explore\"]) [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown{align-items:center;background:none;border:0;border-radius:50%;color:var(--color-gray);cursor:pointer;display:flex;height:34px;justify-content:center;padding:0;position:absolute;right:8px;top:8px;width:34px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown svg{fill:currentColor;height:18.75px;width:18.75px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown:hover{background-color:rgba(var(--color-raw-accent),.1);color:var(--color-accent)}html.gt2-new-ui [data-gt2-acc-switcher]{bottom:auto!important;left:var(--gt2-acc-switcher-left)!important;right:auto!important;top:var(--gt2-acc-switcher-top)!important;transform:none!important}html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile{display:none}html.gt2-new-ui main article [data-anchor-to-hovered-child] .font-semibold{font-weight:700!important}html.gt2-new-ui main article .text-primary{color:var(--color-text)!important}html.gt2-new-ui main article .text-secondary{color:var(--color-gray)!important}html.gt2-new-ui main [data-href] .text-body.font-medium.text-primary,html.gt2-new-ui main [data-href] .text-body.font-semibold{font-weight:700!important}html.gt2-new-ui main .text-headline1.font-semibold,html.gt2-new-ui main .text-headline1.font-semibold *{font-weight:800!important}html.gt2-new-ui main li>div.isolate{border-bottom-color:var(--color-gray-dark)!important}html.gt2-new-ui main [data-slot=embedded-tweet-frame]{border-color:var(--color-gray-dark-2)!important}html.gt2-new-ui main [data-composer] div:has(>textarea)>*{font-size:20px!important;line-height:24px!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)){font-weight:700!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)):disabled{opacity:.5!important}html.gt2-new-ui body.gt2-opt-bigger-previews main article [style*=\"--single-media-max-width\"]:has(a[data-engagement-action=media] img):not([data-slot=embedded-tweet-frame] *){max-width:none!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action]){justify-content:flex-start!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>*{flex:0 0 auto!important;margin-right:20px}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>:last-child{margin-right:0}html.gt2-new-ui body.gt2-opt-hide-more-tweets main li[data-gt2-more-tweets]{height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *),html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *)+button[aria-haspopup=dialog]{display:none!important}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand){margin-top:-8px;order:1}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)+*~*{order:2}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)>div.gap-1>span:first-child{display:none}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)>div.gap-1>button>span{font-size:0!important}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)>div.gap-1>button>span:after{color:var(--color-accent);content:var(--gt2-translate-tweet-label);font-size:13px}html.gt2-new-ui body:not(.gt2-opt-hide-translate-tweet-button) [lang]:has(+.gt2-translation[data-gt2-translated]){display:none!important}html.gt2-new-ui .gt2-translation{font-size:15px}html.gt2-new-ui .gt2-translation:is(body.gt2-opt-hide-translate-tweet-button *){display:none}html.gt2-new-ui .gt2-translation .gt2-translate-tweet{background:none;border:0;color:var(--color-accent);cursor:pointer;display:block;font-size:13px;margin-top:5px;padding:0;text-align:start}html.gt2-new-ui .gt2-translation .gt2-translate-tweet[hidden]{display:none}html.gt2-new-ui .gt2-translation .gt2-translate-tweet:hover{text-decoration-line:underline}html.gt2-new-ui .gt2-translation .gt2-translate-tweet.gt2-loading{cursor:progress;opacity:.5}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info{align-items:center;color:var(--color-gray);display:flex;font-size:13px;gap:4px;line-height:16px;min-height:20px}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info[hidden]{display:none}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info svg{fill:currentColor;flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info .gt2-show-original{background:none;border:0;color:var(--color-accent);cursor:pointer;font:inherit;padding:0}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info .gt2-show-original:hover{text-decoration-line:underline}html.gt2-new-ui .gt2-translation .gt2-translated-tweet{color:var(--color-text);overflow-wrap:anywhere;white-space:pre-line}html.gt2-new-ui .gt2-translation .gt2-translated-tweet a{color:var(--color-accent)}html.gt2-new-ui .gt2-translation .gt2-translated-tweet a:hover{text-decoration-line:underline}html.gt2-new-ui .gt2-new-ui-settings-panel{--font-increment:0px;background-color:var(--color-elem);font-family:var(--font-family-override,var(--font-family-default));inset:64px 0 0;overflow-y:auto;overscroll-behavior:contain;position:absolute;z-index:20}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-hidden{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-back{display:none}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{background-color:var(--color-elem);box-sizing:border-box;color:var(--color-text)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header:not(:last-child){border-bottom:1px solid var(--color-gray-dark)!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header{align-items:center;display:flex;height:53px;padding:0 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back{align-items:center;display:flex;display:none;height:1.5em;height:39px;justify-content:center;margin-left:-4px;margin-right:18px;position:absolute;position:relative;width:1.5em;width:39px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back .gt2-icon{color:var(--color-accent);height:1em;width:1em}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover{cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover .gt2-icon-hover-dummy{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back svg{height:20px;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{font-size:calc(19px + var(--font-increment))!important;font-weight:800}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{line-height:1.3135em;padding:10px 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-separator{background-color:var(--color-elem-sel);border-bottom:1px solid var(--color-gray-dark)!important;height:8px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting{padding:15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>div{display:flex;justify-content:space-between}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle{align-items:center;display:flex;justify-content:center;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled){cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled):hover div:first-child{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle .gt2-icon-hover-dummy{background-color:var(--color-gray)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle div:nth-child(2){border:2px solid var(--color-gray);border-radius:4px;box-sizing:border-box;display:flex;height:20px;transition:all .2s ease-in-out;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle svg{height:auto;opacity:0;fill:#fff}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active div:nth-child(2){background-color:var(--color-accent);border-color:var(--color-accent)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active svg{opacity:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled{cursor:not-allowed}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled.gt2-active div:nth-child(2){background-color:var(--color-gray-dark);border-color:var(--color-gray-dark)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input{backface-visibility:hidden;border:1px solid var(--color-gray-dark-2);border-radius:4px;margin-top:10px;padding:4px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input:focus-within{border-color:var(--color-accent);box-shadow:var(--color-accent) 0 0 0 1px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input input{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;border:unset;color:var(--color-text);font-family:inherit;font-size:calc(20px + var(--font-increment));outline-style:none;width:100%}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>span{color:var(--color-gray-light);display:block;font-size:calc(13px + var(--font-increment));padding-top:10px;white-space:pre-line}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:last-child{border-bottom:unset}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection{margin-top:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection .gt2-settings-selection-header{margin:5px 0 10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]{display:flex;flex-direction:column;font-size:calc(13px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]:first-child:last-child{flex-grow:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div{display:flex;margin-left:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div:not(:last-child){margin-bottom:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div>span{margin-right:10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr{margin-top:12.5px;opacity:1;visibility:visible;width:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr input{background-color:transparent;border:1px solid var(--color-gray-dark-2);border-radius:4px;box-shadow:unset;color:var(--color-text);font-family:inherit;font-size:calc(15px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr .pcr-type.active{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-unsupported>div>span{opacity:.5}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-note{color:var(--color-gray,#536471);font-size:13px}html.gt2-new-ui[data-gt2-settings-open] nav a[aria-current=page]:not(.gt2-new-ui-settings-entry){background-color:transparent}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-entry{background-color:var(--color-elem-sel)}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-pane header h2{visibility:hidden}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-2 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/topics/picker\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-4 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-page=profile] body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-profile-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-1 aside section:has([data-who-to-follow]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has([data-who-to-follow]){display:none!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-2 aside section:has(a[href^=\"/i/topics/\"]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has(a[href^=\"/i/topics/\"]){display:none!important}@font-face{font-family:Rosetta;src:url(https://abs.twimg.com/a/1496201771/font/rosetta-icons-Regular.woff)}@font-face{font-family:Edge;src:url(https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff)}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:19px;padding:7px 8.82px 7.75px}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:25px;padding:8.5px 8px 10px}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [data-testid$=like]:hover>div:first-child>div:first-child>div{background-color:rgba(var(--color-raw-yellow),.1)!important}.gt2-opt-favorite-likes [data-testid=like]:hover>div:first-child,.gt2-opt-favorite-likes [data-testid=unlike]>div:first-child{color:var(--color-yellow)!important}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:19px;padding:7px 9.18px 7.75px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:24px;padding:8.5px 8.9px 10px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:16.5px;padding:7px 9.16px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:20px;padding:8.5px 9.3px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:20px;padding:8.5px 6.8px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:16.5px;padding:7px 7.12px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child:before{content:\"\\f196\";font-family:Rosetta;font-size:16.5px;padding:7px 9.7px 7.75px}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>svg{display:none}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:after{content:\"\\f147\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:before{background-color:rgba(var(--color-raw-yellow),.1)!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span:after{color:var(--color-yellow)}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span,html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span *{color:var(--color-yellow)!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill:after{content:\"\\f148\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill:after{content:\"\\f151\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill:after{content:\"\\f152\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"])>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"]):after{content:\"\\f196\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-square-avatars .x-avatar{border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars :is(a,button,span,div):has(>.x-avatar){border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars .gt2-dashboard-profile .gt2-avatar img{border-radius:calc(var(--square-avatars-border-radius)*1.15)!important}html.gt2-new-ui body.gt2-opt-font-override,html.gt2-new-ui body.gt2-opt-font-override .font-chirp{font-family:var(--font-family-override),var(--font-family-default)!important}.gt2-opt-highlight-link-cards [data-gt2-link-card]{outline:2px solid var(--color-accent);outline-offset:-2px}.gt2-opt-highlight-link-cards [data-gt2-link-card],.gt2-opt-highlight-link-cards [data-gt2-link-card] :not(.rounded-xs){border-radius:0!important}.gt2-opt-highlight-link-cards [data-gt2-link-card-destination],.gt2-opt-highlight-link-cards [data-gt2-link-card-destination] *{color:var(--color-accent)!important;font-size:16px!important;font-weight:700!important;line-height:22px!important}";
+	var css_248z = "/*! Pickr 1.9.1 MIT | https://github.com/Simonwep/pickr */.pickr{overflow:visible;position:relative;transform:translateY(0)}.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pickr .pcr-button{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\" stroke=\"%2342445A\" stroke-width=\"5px\" stroke-linecap=\"round\"><path d=\"M45,45L5,5\"></path><path d=\"M45,5L5,45\"></path></svg>') no-repeat 50%;background-size:0;border-radius:.15em;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;height:2em;padding:.5em;position:relative;transition:all .3s;width:2em}.pickr .pcr-button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;z-index:-1;z-index:auto}.pickr .pcr-button:after,.pickr .pcr-button:before{border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pickr .pcr-button:after{background:var(--pcr-color);transition:background .3s}.pickr .pcr-button.clear{background-size:70%}.pickr .pcr-button.clear:before{opacity:0}.pickr .pcr-button.clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pickr .pcr-button.disabled{cursor:not-allowed}.pcr-app *,.pickr *{-webkit-appearance:none;border:none;box-sizing:border-box;outline:none}.pcr-app button.pcr-active,.pcr-app button:focus,.pcr-app input.pcr-active,.pcr-app input:focus,.pickr button.pcr-active,.pickr button:focus,.pickr input.pcr-active,.pickr input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px var(--pcr-color)}.pcr-app .pcr-palette,.pcr-app .pcr-slider,.pickr .pcr-palette,.pickr .pcr-slider{transition:box-shadow .3s}.pcr-app .pcr-palette:focus,.pcr-app .pcr-slider:focus,.pickr .pcr-palette:focus,.pickr .pcr-slider:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(0,0,0,.25)}.pcr-app{background:#fff;border-radius:.1em;box-shadow:0 .15em 1.5em 0 rgba(0,0,0,.1),0 0 1em 0 rgba(0,0,0,.03);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;left:0;opacity:0;position:fixed;top:0;transition:opacity .3s,visibility 0s .3s;visibility:hidden;z-index:10000}.pcr-app.visible{opacity:1;transition:opacity .3s;visibility:visible}.pcr-app .pcr-swatches{display:flex;flex-wrap:wrap;margin-top:.75em}.pcr-app .pcr-swatches.pcr-last{margin:0}@supports (display:grid){.pcr-app .pcr-swatches{align-items:center;display:grid;grid-template-columns:repeat(auto-fit,1.75em)}}.pcr-app .pcr-swatches>button{background:transparent;border-radius:.15em;cursor:pointer;flex-shrink:0;font-size:1em;height:calc(1.75em - 5px);justify-self:center;margin:2.5px;overflow:hidden;position:relative;transition:all .15s;width:calc(1.75em - 5px);z-index:1}.pcr-app .pcr-swatches>button:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:6px;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app .pcr-swatches>button:after{background:var(--pcr-color);border:1px solid rgba(0,0,0,.05);border-radius:.15em;box-sizing:border-box;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%}.pcr-app .pcr-swatches>button:hover{filter:brightness(1.05)}.pcr-app .pcr-swatches>button:not(.pcr-active){box-shadow:none}.pcr-app .pcr-interaction{align-items:center;display:flex;flex-wrap:wrap;margin:0 -.2em}.pcr-app .pcr-interaction>*{margin:0 .2em}.pcr-app .pcr-interaction input{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:pointer;font-size:.75em;letter-spacing:.07em;margin-top:.75em;padding:.45em .5em;text-align:center;transition:all .15s}.pcr-app .pcr-interaction input:hover{filter:brightness(.975)}.pcr-app .pcr-interaction input:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(66,133,244,.75)}.pcr-app .pcr-interaction .pcr-result{background:#f1f3f4;border-radius:.15em;color:#75797e;cursor:text;flex:1 1 8em;min-width:8em;text-align:left;transition:all .2s}.pcr-app .pcr-interaction .pcr-result::-moz-selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-result::selection{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-type.active{background:#4285f4;color:#fff}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear,.pcr-app .pcr-interaction .pcr-save{color:#fff;width:auto}.pcr-app .pcr-interaction .pcr-cancel:hover,.pcr-app .pcr-interaction .pcr-clear:hover,.pcr-app .pcr-interaction .pcr-save:hover{filter:brightness(.925)}.pcr-app .pcr-interaction .pcr-save{background:#4285f4}.pcr-app .pcr-interaction .pcr-cancel,.pcr-app .pcr-interaction .pcr-clear{background:#f44250}.pcr-app .pcr-interaction .pcr-cancel:focus,.pcr-app .pcr-interaction .pcr-clear:focus{box-shadow:0 0 0 1px hsla(0,0%,100%,.85),0 0 0 3px rgba(244,66,80,.75)}.pcr-app .pcr-selection .pcr-picker{border:2px solid #fff;border-radius:100%;height:18px;position:absolute;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:18px}.pcr-app .pcr-selection .pcr-color-chooser,.pcr-app .pcr-selection .pcr-color-opacity,.pcr-app .pcr-selection .pcr-color-palette{cursor:grab;cursor:-webkit-grab;display:flex;flex-direction:column;position:relative;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pcr-app .pcr-selection .pcr-color-chooser:active,.pcr-app .pcr-selection .pcr-color-opacity:active,.pcr-app .pcr-selection .pcr-color-palette:active{cursor:grabbing;cursor:-webkit-grabbing}.pcr-app[data-theme=classic]{max-width:95vw;padding:.8em;width:28.5em}.pcr-app[data-theme=classic] .pcr-selection{display:flex;flex-grow:1;justify-content:space-between}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview{display:flex;flex-direction:column;justify-content:space-between;margin-right:.75em;position:relative;width:2em;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{border-radius:.15em .15em 0 0;cursor:pointer;z-index:2}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color{border-radius:0 0 .15em .15em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-current-color,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-preview .pcr-last-color{background:var(--pcr-color);height:50%;width:100%}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette{height:8em;width:100%;z-index:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette{border-radius:.15em;flex-grow:1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-palette .pcr-palette:before{background:url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:.5em;border-radius:.15em;content:\"\";height:100%;left:0;position:absolute;top:0;width:100%;z-index:-1}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity{margin-left:.75em}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-picker,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-picker{left:50%;transform:translateX(-50%)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider,.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{border-radius:50em;flex-grow:1;width:8px}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-chooser .pcr-slider{background:linear-gradient(180deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.pcr-app[data-theme=classic] .pcr-selection .pcr-color-opacity .pcr-slider{background:linear-gradient(180deg,transparent,#000),url('data:image/svg+xml;utf8, <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2 2\"><path fill=\"white\" d=\"M1,0H2V1H1V0ZM0,1H1V2H0V1Z\"/><path fill=\"gray\" d=\"M0,0H1V1H0V0ZM1,1H2V2H1V1Z\"/></svg>');background-size:100%,50%}:root{--color-accent:rgb(var(--color-raw-accent));--color-raw-accent:var(--color-raw-accent-override,var(--color-raw-accent-normal));--color-raw-accent-normal:29,161,242;--font-family-default:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",sans-serif,\"TwitterChirp\";--font-increment:calc(var(--font-size) - 15px);--font-size:14px;--scrollbar-width:17px;--square-avatars-border-radius:10%}[data-theme=light]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#5b7083;--color-raw-gray:91,112,131;--color-gray-dark:#e6ecf0;--color-raw-gray-dark:230,236,240;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#657786;--color-raw-gray-light:101,119,134;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#14171a;--color-raw-text:20,23,26;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#1da1f2;--color-raw-blue:29,161,242;--color-green:#17bf63;--color-raw-green:23,191,99;--color-red:#e0245e;--color-raw-red:224,36,94;--color-red-dark:#ca2055;--color-raw-red-dark:202,32,85;--color-yellow:#ffad1f;--color-raw-yellow:255,173,31}[data-theme=dim]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#1e2732;--color-raw-elem-sel:30,39,50;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#8899a6;--color-raw-gray-light:136,153,166;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=dark]{--color-bg:#000;--color-raw-bg:0,0,0;--color-elem:#000;--color-raw-elem:0,0,0;--color-elem-sel:#15181c;--color-raw-elem-sel:21,24,28;--color-gray:#657786;--color-raw-gray:101,119,134;--color-gray-dark:#38444d;--color-raw-gray-dark:56,68,77;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#6e767d;--color-raw-gray-light:110,118,125;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#d9d9d9;--color-raw-text:217,217,217;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131}[data-theme=light-hc]{--color-bg:#e6ecf0;--color-raw-bg:230,236,240;--color-elem:#fff;--color-raw-elem:255,255,255;--color-elem-sel:#f7f9fa;--color-raw-elem-sel:247,249,250;--color-gray:#3b4c5c;--color-raw-gray:59,76,92;--color-gray-dark:#aab8c2;--color-raw-gray-dark:170,184,194;--color-gray-dark-2:#c4cfd6;--color-raw-gray-dark-2:196,207,214;--color-gray-light:#3b4c5c;--color-raw-gray-light:59,76,92;--color-navbar:#fff;--color-raw-navbar:255,255,255;--color-text:#141d26;--color-raw-text:20,29,38;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:rgba(101,119,134,.15);--color-raw-shadow:101,119,134;--color-backdrop:rgba(0,0,0,.4);--color-raw-backdrop:0,0,0;--color-blue:#264a9d;--color-raw-blue:38,74,157;--color-green:#096633;--color-raw-green:9,102,51;--color-red:#9f0c3a;--color-raw-red:159,12,58;--color-red-dark:#a9244e;--color-raw-red-dark:169,36,78;--color-yellow:#79500b;--color-raw-yellow:121,80,11}[data-theme=dim-hc]{--color-bg:#10171e;--color-raw-bg:16,23,30;--color-elem:#15202b;--color-raw-elem:21,32,43;--color-elem-sel:#182430;--color-raw-elem-sel:24,36,48;--color-gray:#b8cbd9;--color-raw-gray:184,203,217;--color-gray-dark:#384458;--color-raw-gray-dark:56,68,88;--color-gray-dark-2:#3d5466;--color-raw-gray-dark-2:61,84,102;--color-gray-light:#b8cbd9;--color-raw-gray-light:184,203,217;--color-navbar:#1c2938;--color-raw-navbar:28,41,56;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#0f1419;--color-raw-text-2:15,20,25;--color-shadow:rgba(136,153,166,.15);--color-raw-shadow:136,153,166;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-blue:#70c8ff;--color-raw-blue:112,200,255;--color-green:#66d397;--color-raw-green:102,211,151;--color-red:#f098b3;--color-raw-red:240,152,179;--color-red-dark:#d889a1;--color-raw-red-dark:216,137,161;--color-yellow:#ffcb70;--color-raw-yellow:255,203,112}[data-theme=dark-hc]{--color-bg:#050505;--color-raw-bg:5,5,5;--color-elem:#050505;--color-raw-elem:5,5,5;--color-elem-sel:#0e1012;--color-raw-elem-sel:14,16,18;--color-gray:#929ca6;--color-raw-gray:146,156,166;--color-gray-dark:#3d4145;--color-raw-gray-dark:61,65,69;--color-gray-dark-2:#2f3336;--color-raw-gray-dark-2:47,51,54;--color-gray-light:#929ca6;--color-raw-gray-light:146,156,166;--color-navbar:#15181c;--color-raw-navbar:21,24,28;--color-text:#fff;--color-raw-text:255,255,255;--color-text-2:#fff;--color-raw-text-2:255,255,255;--color-shadow:hsla(0,0%,100%,.15);--color-raw-shadow:255,255,255;--color-backdrop:rgba(91,112,131,.4);--color-raw-backdrop:91,112,131;--color-text2:#0f1419;--color-raw-text2:15,20,25}html.gt2-new-ui .gt2-nav{align-items:stretch;background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;font-family:var(--font-family-override,var(--font-family-default));height:46px;justify-content:space-between;left:0;padding:0 max(10px,(100% - calc(610px + var(--gt2-sidebar-width)))/2);position:fixed;right:0;top:0;z-index:30}@media (min-width:1350px){html.gt2-new-ui .gt2-nav{padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-nav:is(body.gt2-opt-small-sidebars *){padding:0 max(10px,(100% - calc(620px + var(--gt2-sidebar-width)*2))/2)}}html.gt2-new-ui .gt2-nav svg{fill:currentColor;height:22px;width:22px}html.gt2-new-ui .gt2-nav a{text-decoration:none}html.gt2-new-ui .gt2-nav .gt2-nav-left{display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-item{align-items:center;border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);display:inline-flex;font-size:13px;font-weight:700;gap:6px;padding:3px 12px 0;position:relative;transition:color .15s ease-in-out,border-color .15s ease-in-out}html.gt2-new-ui .gt2-nav .gt2-nav-item.active,html.gt2-new-ui .gt2-nav .gt2-nav-item:hover{border-bottom-color:var(--color-accent);color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-badge{background-color:var(--color-accent);border:2px solid var(--color-navbar);border-radius:9px;color:var(--color-text-2);font-size:11px;left:22px;line-height:14px;min-width:14px;padding:0 3px;position:absolute;text-align:center;top:6px}html.gt2-new-ui .gt2-nav .gt2-nav-badge:empty{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-center{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}html.gt2-new-ui .gt2-nav .gt2-nav-center a{color:var(--color-blue);display:flex}html.gt2-new-ui .gt2-nav .gt2-nav-center svg{height:24px;width:24px}html.gt2-new-ui .gt2-nav .gt2-nav-right{align-items:center;display:flex;gap:10px;position:relative}html.gt2-new-ui .gt2-nav .gt2-search{align-items:center;background-color:var(--color-elem-sel);border:1px solid var(--color-gray-dark);border-radius:21px;color:var(--color-gray-light);display:flex;gap:6px;height:32px;padding:0 12px;transition:border-color .2s ease-in-out;width:220px}html.gt2-new-ui .gt2-nav .gt2-search svg{flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-nav .gt2-search input{background:none;border:0;color:var(--color-text);flex:1;font-size:14px;min-width:0;outline:none}html.gt2-new-ui .gt2-nav .gt2-search:focus-within{border-color:var(--color-accent)}html.gt2-new-ui .gt2-nav .gt2-nav-account{background:none;border:0;cursor:pointer;height:32px;padding:0;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-account img{border-radius:50%;height:32px;width:32px}html.gt2-new-ui .gt2-nav .gt2-nav-compose{background-color:var(--color-accent);border-radius:21px;color:var(--color-text-2);font-size:14px;font-weight:700;line-height:32px;padding:0 14px;white-space:nowrap}html.gt2-new-ui .gt2-nav .gt2-nav-compose:hover{filter:brightness(.9)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;box-shadow:0 3px 8px var(--color-shadow);display:flex;flex-direction:column;min-width:200px;padding:6px 0;position:absolute;right:0;top:42px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown[hidden]{display:none}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a{color:var(--color-text);font-size:14px;padding:6px 16px}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown a:hover{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-nav .gt2-nav-dropdown hr{border:0;border-top:1px solid var(--color-gray-dark);margin:6px 0;width:100%}@media (max-width:1000px){html.gt2-new-ui .gt2-nav .gt2-nav-label{display:none}html.gt2-new-ui .gt2-nav .gt2-search{width:160px}}html.gt2-new-ui[data-gt2-opening-settings] [role=menu]:has(a[href=\"/settings\"]){visibility:hidden!important}html.gt2-new-ui body{--gt2-sidebar-width:350px}html.gt2-new-ui body.gt2-opt-small-sidebars{--gt2-sidebar-width:290px}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky,.gt2-left-sidebar-inner){position:static!important}html.gt2-new-ui body:not(.gt2-opt-sticky-sidebars) aside div:has(+.sticky){display:none!important}html.gt2-new-ui,html.gt2-new-ui body{background-color:var(--color-bg)!important}html.gt2-new-ui [data-app-frame]{padding-top:56px}html.gt2-new-ui [data-app-frame-nav]{display:none!important}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{grid-template-columns:0 auto!important;justify-content:center}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div{-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div:is(body.gt2-opt-small-sidebars *){-moz-column-gap:10px;column-gap:10px;grid-template-columns:var(--gt2-sidebar-width) auto!important}}@media (min-width:1350px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]{max-width:none!important}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]:is(body.gt2-opt-small-sidebars *){max-width:none!important}}html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{-moz-column-gap:10px;column-gap:10px}@media (min-width:1024px){html.gt2-new-ui:not([data-gt2-page=messages]) [data-app-frame]>div>.col-start-2{grid-template-columns:var(--x-main-column-width) var(--gt2-sidebar-width)!important}}html.gt2-new-ui:not([data-gt2-page=messages]) main{background-color:var(--color-elem);border:1px solid var(--color-gray-dark)!important;border-radius:4px;overflow:clip}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]>div{-moz-column-gap:0!important;column-gap:0!important;grid-template-columns:0 minmax(0,1fr)!important}html.gt2-new-ui[data-gt2-page=messages] .gt2-left-sidebar{display:none!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame]{--x-page-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .h-svh{height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .min-h-svh{min-height:calc(100dvh - 56px)!important}html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-dvh,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-screen,html.gt2-new-ui[data-gt2-page=messages] [data-app-frame] .max-h-svh{max-height:calc(100dvh - 56px)!important}html.gt2-new-ui [data-page-header]{top:46px!important}html.gt2-new-ui aside .sticky{--sidebar-pad:0px;padding-top:0;top:56px!important}html.gt2-new-ui aside .sticky>div:first-child:has(input){display:none}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/i/premium_sign_up\"]){display:none}html.gt2-new-ui aside section{background-color:var(--color-elem);border-radius:4px}@media (min-width:1350px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui body.gt2-opt-left-trends aside .sticky>section:has(a[href^=\"/explore\"]):is(body.gt2-opt-small-sidebars *){display:none}}html.gt2-new-ui body.gt2-opt-hide-trends aside .sticky>section:has(a[href^=\"/explore\"]){display:none}html.gt2-new-ui [data-page-header] [role=tab]{color:var(--color-gray)!important;font-weight:500!important}html.gt2-new-ui [data-page-header] [role=tab] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui [data-page-header] [role=tab][aria-selected=true]{color:var(--color-text)!important;font-weight:700!important}html.gt2-new-ui [role=tab]>span.relative{position:static!important}html.gt2-new-ui [role=tab] span.bottom-0.origin-left{background-color:var(--color-accent)!important;border-radius:0!important;height:4px!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true]{color:var(--color-accent)!important;font-weight:700!important}html.gt2-new-ui:not([data-gt2-page=home]) [data-app-frame] [role=tab][aria-selected=true] *{color:inherit!important;font-weight:inherit!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2),html.gt2-new-ui aside :is(h1,h2){font-weight:800!important}html.gt2-new-ui .gt2-left-sidebar :is(h1,h2).text-headline2,html.gt2-new-ui aside :is(h1,h2).text-headline2{font-size:20px!important;line-height:24px!important}html.gt2-new-ui .gt2-left-sidebar .font-medium.text-primary:not(h1,h2),html.gt2-new-ui aside .font-medium.text-primary:not(h1,h2){font-weight:700!important}html.gt2-new-ui body.gt2-opt-hide-grok-chat-buttons [data-slot=xds-dock-window][data-closed]{display:none!important}html.gt2-new-ui .gt2-left-sidebar{display:none;grid-column:1;grid-row:1}@media (min-width:1350px){html.gt2-new-ui .gt2-left-sidebar{display:block}}@media (min-width:1230px) and (max-width:1349.98px){html.gt2-new-ui .gt2-left-sidebar:is(body.gt2-opt-small-sidebars *){display:block}}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar{display:block}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-sidebar-inner{position:static}html.gt2-new-ui .gt2-left-sidebar.gt2-in-right-sidebar .gt2-left-trends{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile a{color:inherit;text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-sidebar-inner{display:flex;flex-direction:column;gap:10px;position:sticky;top:56px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default));overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-left-trends>section{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;overflow:hidden}html.gt2-new-ui .gt2-left-sidebar .gt2-banner{background-color:var(--color-accent);background-position:50%;background-size:cover;display:block;height:95px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body{padding:0 12px 12px;position:relative}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar{left:12px;position:absolute;top:-36px}html.gt2-new-ui .gt2-left-sidebar .gt2-avatar img{background-color:var(--color-elem);border:2px solid var(--color-elem);border-radius:50%;display:block;height:72px;width:72px}html.gt2-new-ui .gt2-left-sidebar .gt2-user{display:flex;flex-direction:column;margin-left:86px;margin-right:30px;min-height:44px;padding-top:6px}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-name:hover{text-decoration:underline}html.gt2-new-ui .gt2-left-sidebar .gt2-user .gt2-screenname{color:var(--color-gray);font-size:14px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats{display:flex;gap:18px;margin-top:10px}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a{display:flex;flex-direction:column}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-label{color:var(--color-gray);font-size:11px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats .gt2-stats-value{color:var(--color-accent);font-size:18px;font-weight:700}html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-label,html.gt2-new-ui .gt2-left-sidebar .gt2-stats a:hover .gt2-stats-value{color:var(--color-accent)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice{background-color:var(--color-elem);border:1px solid var(--color-gray-dark);border-radius:4px;color:var(--color-text);font-family:var(--font-family-override,var(--font-family-default))}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice[hidden]{display:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-header{align-items:center;border-bottom:1px solid var(--color-gray-dark);display:flex;font-size:18px;font-weight:700;justify-content:space-between;padding:8px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close{background:none;border:0;border-radius:50%;color:var(--color-accent);cursor:pointer;display:flex;padding:4px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close svg{fill:currentColor;height:18px;width:18px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-close:hover{background-color:rgba(var(--color-raw-accent),.1)}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content{align-items:center;display:flex;font-size:14px;gap:8px;padding:10px 12px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content>svg{background-color:var(--color-green);border-radius:50%;fill:#fff;flex-shrink:0;height:20px;padding:5px;width:20px}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a{color:var(--color-accent);text-decoration:none}html.gt2-new-ui .gt2-left-sidebar .gt2-update-notice .gt2-sidebar-notice-content a:hover{text-decoration:underline}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2{font-size:0!important}html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends,aside .sticky>section:has(a[href^=\"/explore\"])) h2:before{content:var(--gt2-trends-title);font-size:20px}html.gt2-new-ui aside .sticky>section:has(a[href^=\"/explore\"]) [data-navigation-stop]{border-top:1px solid var(--color-gray-dark)}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown{align-items:center;background:none;border:0;border-radius:50%;color:var(--color-gray);cursor:pointer;display:flex;height:34px;justify-content:center;padding:0;position:absolute;right:8px;top:8px;width:34px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown svg{fill:currentColor;height:18.75px;width:18.75px}html.gt2-new-ui .gt2-left-sidebar .gt2-dashboard-profile-body .gt2-toggle-acc-switcher-dropdown:hover{background-color:rgba(var(--color-raw-accent),.1);color:var(--color-accent)}html.gt2-new-ui [data-gt2-acc-switcher]{bottom:auto!important;left:var(--gt2-acc-switcher-left)!important;right:auto!important;top:var(--gt2-acc-switcher-top)!important;transform:none!important}html.gt2-new-ui[data-gt2-page=profile] .gt2-dashboard-profile{display:none}html.gt2-new-ui main article [data-anchor-to-hovered-child] .font-semibold{font-weight:700!important}html.gt2-new-ui main article .text-primary{color:var(--color-text)!important}html.gt2-new-ui main article .text-secondary{color:var(--color-gray)!important}html.gt2-new-ui main [data-href] .text-body.font-medium.text-primary,html.gt2-new-ui main [data-href] .text-body.font-semibold{font-weight:700!important}html.gt2-new-ui main .text-headline1.font-semibold,html.gt2-new-ui main .text-headline1.font-semibold *{font-weight:800!important}html.gt2-new-ui main li>div.isolate{border-bottom-color:var(--color-gray-dark)!important}html.gt2-new-ui main [data-slot=embedded-tweet-frame]{border-color:var(--color-gray-dark-2)!important}html.gt2-new-ui main [data-composer] div:has(>textarea)>*{font-size:20px!important;line-height:24px!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)){font-weight:700!important}html.gt2-new-ui main [data-composer] button[data-slot=xds-button]:not(:has(svg)):disabled{opacity:.5!important}html.gt2-new-ui body.gt2-opt-bigger-previews main article [style*=\"--single-media-max-width\"]:has(a[data-engagement-action=media] img):not([data-slot=embedded-tweet-frame] *){max-width:none!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action]){justify-content:flex-start!important}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>*{flex:0 0 auto!important;margin-right:20px}html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has(>[data-engagement-action])>:last-child{margin-right:0}html.gt2-new-ui body.gt2-opt-hide-more-tweets main li[data-gt2-more-tweets]{height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *),html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article div.gap-1:has(>span:first-child>svg):has(>span:first-child+button:last-child>span.text-brand):not([data-gt2-show-translate-button] *)+button[aria-haspopup=dialog]{display:none!important}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand){margin-top:-8px;order:1}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)+*~*{order:2}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)>div.gap-1>span:first-child{display:none}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)>div.gap-1>button>span{font-size:0!important}html.gt2-new-ui main article div:has(>div.gap-1>span:first-child+button:last-child>span.text-brand)>div.gap-1>button>span:after{color:var(--color-accent);content:var(--gt2-translate-tweet-label);font-size:13px}html.gt2-new-ui body:not(.gt2-opt-hide-translate-tweet-button) [lang]:has(+.gt2-translation[data-gt2-translated]){display:none!important}html.gt2-new-ui .gt2-translation{font-size:15px}html.gt2-new-ui .gt2-translation:is(body.gt2-opt-hide-translate-tweet-button *){display:none}html.gt2-new-ui .gt2-translation .gt2-translate-tweet{background:none;border:0;color:var(--color-accent);cursor:pointer;display:block;font-size:13px;margin-top:5px;padding:0;text-align:start}html.gt2-new-ui .gt2-translation .gt2-translate-tweet[hidden]{display:none}html.gt2-new-ui .gt2-translation .gt2-translate-tweet:hover{text-decoration-line:underline}html.gt2-new-ui .gt2-translation .gt2-translate-tweet.gt2-loading{cursor:progress;opacity:.5}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info{align-items:center;color:var(--color-gray);display:flex;font-size:13px;gap:4px;line-height:16px;min-height:20px}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info[hidden]{display:none}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info svg{fill:currentColor;flex-shrink:0;height:16px;width:16px}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info .gt2-show-original{background:none;border:0;color:var(--color-accent);cursor:pointer;font:inherit;padding:0}html.gt2-new-ui .gt2-translation .gt2-translated-tweet-info .gt2-show-original:hover{text-decoration-line:underline}html.gt2-new-ui .gt2-translation .gt2-translated-tweet{color:var(--color-text);overflow-wrap:anywhere;white-space:pre-line}html.gt2-new-ui .gt2-translation .gt2-translated-tweet a{color:var(--color-accent)}html.gt2-new-ui .gt2-translation .gt2-translated-tweet a:hover{text-decoration-line:underline}html.gt2-new-ui .gt2-new-ui-settings-panel{--font-increment:0px;background-color:var(--color-elem);font-family:var(--font-family-override,var(--font-family-default));inset:64px 0 0;overflow-y:auto;overscroll-behavior:contain;position:absolute;z-index:20}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-hidden{display:none!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-back{display:none}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{background-color:var(--color-elem);box-sizing:border-box;color:var(--color-text)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header:not(:last-child),html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header:not(:last-child){border-bottom:1px solid var(--color-gray-dark)!important}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header{align-items:center;display:flex;height:53px;padding:0 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back{align-items:center;display:flex;display:none;height:1.5em;height:39px;justify-content:center;margin-left:-4px;margin-right:18px;position:absolute;position:relative;width:1.5em;width:39px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back .gt2-icon{color:var(--color-accent);height:1em;width:1em}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover{cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back:hover .gt2-icon-hover-dummy{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header .gt2-settings-back svg{height:20px;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-header,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{font-size:calc(19px + var(--font-increment))!important;font-weight:800}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-sub-header{line-height:1.3135em;padding:10px 15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-settings-separator{background-color:var(--color-elem-sel);border-bottom:1px solid var(--color-gray-dark)!important;height:8px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting{padding:15px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>div{display:flex;justify-content:space-between}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle{align-items:center;display:flex;justify-content:center;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled){cursor:pointer}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle:not(.gt2-disabled):hover div:first-child{opacity:.1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle .gt2-icon-hover-dummy{background-color:var(--color-gray)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle div:nth-child(2){border:2px solid var(--color-gray);border-radius:4px;box-sizing:border-box;display:flex;height:20px;transition:all .2s ease-in-out;width:20px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle svg{height:auto;opacity:0;fill:#fff}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active div:nth-child(2){background-color:var(--color-accent);border-color:var(--color-accent)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-active svg{opacity:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled{cursor:not-allowed}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-toggle.gt2-disabled.gt2-active div:nth-child(2){background-color:var(--color-gray-dark);border-color:var(--color-gray-dark)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input{backface-visibility:hidden;border:1px solid var(--color-gray-dark-2);border-radius:4px;margin-top:10px;padding:4px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input:focus-within{border-color:var(--color-accent);box-shadow:var(--color-accent) 0 0 0 1px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-setting-input input{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;border:unset;color:var(--color-text);font-family:inherit;font-size:calc(20px + var(--font-increment));outline-style:none;width:100%}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting>span{color:var(--color-gray-light);display:block;font-size:calc(13px + var(--font-increment));padding-top:10px;white-space:pre-line}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting:last-child{border-bottom:unset}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection{margin-top:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection .gt2-settings-selection-header{margin:5px 0 10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]{display:flex;flex-direction:column;font-size:calc(13px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]:first-child:last-child{flex-grow:1}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div{display:flex;margin-left:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div:not(:last-child){margin-bottom:12.5px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-settings-multi-selection [data-setting-name]>div>span{margin-right:10px}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr{margin-top:12.5px;opacity:1;visibility:visible;width:auto}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr,html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr input{background-color:transparent;border:1px solid var(--color-gray-dark-2);border-radius:4px;box-shadow:unset;color:var(--color-text);font-family:inherit;font-size:calc(15px + var(--font-increment))}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting .gt2-color-override-pickr .pcr-type.active{background-color:var(--color-accent);color:var(--color-text-2)}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-unsupported>div>span{opacity:.5}html.gt2-new-ui .gt2-new-ui-settings-panel .gt2-setting-new-ui-note{color:var(--color-gray,#536471);font-size:13px}html.gt2-new-ui[data-gt2-settings-open] nav a[aria-current=page]:not(.gt2-new-ui-settings-entry){background-color:transparent}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-entry{background-color:var(--color-elem-sel)}html.gt2-new-ui[data-gt2-settings-open] .gt2-new-ui-settings-pane header h2{visibility:hidden}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/connect_people\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-2 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-3 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/topics/picker\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/topics/picker\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-4 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-5 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-6 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]),html.gt2-new-ui:not([data-gt2-page=profile]) body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-timeline-sel-7 main li[data-index]:has(a[href^=\"/i/lists/suggested\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-page=profile] body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-profile-sel-1 main li[data-index]:has(a[href^=\"/i/connect_people\"]){height:1px!important;overflow:hidden!important;visibility:hidden!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-1 aside section:has([data-who-to-follow]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has([data-who-to-follow]){display:none!important}html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-2 aside section:has(a[href^=\"/i/topics/\"]),html.gt2-new-ui body.gt2-opt-hide-follow-suggestions.gt2-opt-hide-follow-suggestions-sidebar-sel-3 aside section:has(a[href^=\"/i/topics/\"]){display:none!important}@font-face{font-family:Rosetta;src:url(https://abs.twimg.com/a/1496201771/font/rosetta-icons-Regular.woff)}@font-face{font-family:Edge;src:url(https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff)}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:19px;padding:7px 8.82px 7.75px}.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f147\";font-family:Rosetta;font-size:25px;padding:8.5px 8px 10px}.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-favorite-likes [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-favorite-likes [data-testid$=like]:hover>div:first-child>div:first-child>div{background-color:rgba(var(--color-raw-yellow),.1)!important}.gt2-opt-favorite-likes [data-testid=like]:hover>div:first-child,.gt2-opt-favorite-likes [data-testid=unlike]>div:first-child{color:var(--color-yellow)!important}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:19px;padding:7px 9.18px 7.75px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet] [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:first-child:before{content:\"\\f148\";font-family:Rosetta;font-size:24px;padding:8.5px 8.9px 10px}.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [aria-modal]>div>div:first-child [data-testid$=like]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-testid=tweet]+div [data-testid$=like]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:16.5px;padding:7px 9.16px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:first-child:before{content:\"\\f151\";font-family:Rosetta;font-size:20px;padding:8.5px 9.3px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid=reply]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid=reply]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:20px;padding:8.5px 6.8px 10px}.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [aria-modal]>div>div:first-child [data-testid$=retweet]>div:first-child>div:first-child>svg,.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet]+div [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:first-child:before{content:\"\\f152\";font-family:Rosetta;font-size:16.5px;padding:7px 7.12px 7.75px}.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid=tweet] [data-testid$=retweet]>div:first-child>div:first-child>svg{display:none}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child{position:relative}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:first-child:before{content:\"\\f196\";font-family:Rosetta;font-size:16.5px;padding:7px 9.7px 7.75px}.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>div:not(:first-child),.gt2-opt-rosetta-icons [data-testid$=caret]>div:first-child>div:first-child>svg{display:none}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:after{content:\"\\f147\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button>span:before{background-color:rgba(var(--color-raw-yellow),.1)!important}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span:after{color:var(--color-yellow)}html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span,html.gt2-new-ui body.gt2-opt-favorite-likes [data-engagement-action=like] button:is(:hover,[aria-pressed=true])>span>span *{color:var(--color-yellow)!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons:not(.gt2-opt-favorite-likes) [data-engagement-action=like] button>span.x-engagement-pill:after{content:\"\\f148\";display:block;flex-shrink:0;font-family:Rosetta;font-size:19px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=reply] button>span.x-engagement-pill:after{content:\"\\f151\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons [data-engagement-action=retweet] button>span.x-engagement-pill:after{content:\"\\f152\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"])>:is(svg,:has(svg)){display:none!important}html.gt2-new-ui body.gt2-opt-rosetta-icons :is(article,aside) button>span.x-button-slot:has(>svg>use[href=\"#icon-more-dots-hor\"]):after{content:\"\\f196\";display:block;flex-shrink:0;font-family:Rosetta;font-size:16.5px;height:19px;line-height:19px;order:-1;text-align:center;width:19px}html.gt2-new-ui body.gt2-opt-square-avatars .x-avatar{border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars :is(a,button,span,div):has(>.x-avatar){border-radius:var(--square-avatars-border-radius)!important}html.gt2-new-ui body.gt2-opt-square-avatars .gt2-dashboard-profile .gt2-avatar img{border-radius:calc(var(--square-avatars-border-radius)*1.15)!important}html.gt2-new-ui body.gt2-opt-font-override,html.gt2-new-ui body.gt2-opt-font-override .font-chirp{font-family:var(--font-family-override),var(--font-family-default)!important}html.gt2-new-ui[data-gt2-legacy-profile] [data-gt2-legacy-profile-original]{height:0!important;overflow:hidden!important;pointer-events:none!important;position:absolute!important;visibility:hidden!important}html.gt2-new-ui[data-gt2-legacy-profile] main [data-page-header],html.gt2-new-ui[data-gt2-legacy-profile] main>div>.sticky:first-child{display:none!important}html.gt2-new-ui[data-gt2-legacy-profile] main .sticky:has([role=tablist]){top:106px!important}html.gt2-new-ui[data-gt2-legacy-profile] [data-app-frame]{max-width:none!important;padding-top:46px!important}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-left-sidebar .gt2-left-sidebar-inner,html.gt2-new-ui[data-gt2-legacy-profile] aside .sticky{top:116px!important}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-banner{aspect-ratio:3;background-color:var(--color-gray-dark);flex-shrink:0;overflow:hidden;width:100%}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-banner img{display:block;height:100%;-o-object-fit:cover;object-fit:cover;width:100%}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav{background-color:var(--color-navbar);border-bottom:1px solid rgba(0,0,0,.25);box-sizing:border-box;display:flex;flex-shrink:0;font-family:var(--font-family-override,var(--font-family-default));height:60px;justify-content:center;margin-bottom:10px;position:sticky;top:46px;width:100%;z-index:20}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav a{text-decoration:none}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-left,html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-right{align-items:center;display:flex;gap:10px;height:100%;position:absolute}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-left{left:max(10px,(100% - 620px - var(--gt2-sidebar-width) * 2)/2);max-width:calc(var(--gt2-sidebar-width) - 20px)}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-right{right:max(10px,(100% - 620px - var(--gt2-sidebar-width) * 2)/2)}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-right>*{flex:none!important;width:auto!important}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-avatar{align-self:flex-end;cursor:pointer;margin-bottom:-40px}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-avatar img{background-color:var(--color-navbar);border:5px solid var(--color-navbar);border-radius:50%;box-sizing:border-box;display:block;height:200px;max-width:none;width:200px}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-avatar img:hover{filter:brightness(.9)}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-avatar.gt2-square img,html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-avatar:is(body.gt2-opt-square-avatars *) img{border-radius:var(--square-avatars-border-radius)}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-name{min-width:0;overflow:hidden}html.gt2-new-ui[data-gt2-legacy-profile]:not([data-gt2-legacy-profile-scrolled]) .gt2-legacy-profile-nav-name{display:none}html.gt2-new-ui[data-gt2-legacy-profile][data-gt2-legacy-profile-scrolled] .gt2-legacy-profile-avatar{align-self:center;margin-bottom:0}html.gt2-new-ui[data-gt2-legacy-profile][data-gt2-legacy-profile-scrolled] .gt2-legacy-profile-avatar img{border-width:0;height:40px;width:40px}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center{display:flex}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a{border-bottom:3px solid transparent;box-sizing:border-box;color:var(--color-gray-light);cursor:pointer;font-weight:700;height:100%;padding:10px 15px 0;text-align:center}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a div:first-child{font-size:12px;line-height:16px}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a div:last-child{font-size:18px;line-height:22px}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a.gt2-active,html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a:hover{border-bottom-color:var(--color-accent)}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a.gt2-active div:last-child,html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-nav-center a:hover div:last-child{color:var(--color-accent)}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-info{color:var(--color-text);display:flex;flex-direction:column;gap:12px;padding:0 10px 10px 0}html.gt2-new-ui[data-gt2-legacy-profile]:not([data-gt2-legacy-profile-scrolled]) .gt2-left-sidebar:not(.gt2-in-right-sidebar) .gt2-legacy-profile-info{padding-top:40px}html.gt2-new-ui[data-gt2-legacy-profile] .gt2-legacy-profile-info>.flex-wrap{align-items:flex-start!important;flex-direction:column;gap:4px!important}.gt2-opt-highlight-link-cards [data-gt2-link-card]{outline:2px solid var(--color-accent);outline-offset:-2px}.gt2-opt-highlight-link-cards [data-gt2-link-card],.gt2-opt-highlight-link-cards [data-gt2-link-card] :not(.rounded-xs){border-radius:0!important}.gt2-opt-highlight-link-cards [data-gt2-link-card-destination],.gt2-opt-highlight-link-cards [data-gt2-link-card-destination] *{color:var(--color-accent)!important;font-size:16px!important;font-weight:700!important;line-height:22px!important}";
 
 	const _logger = new Logger("new-ui");
 
@@ -16736,6 +17141,7 @@
 	  initializeNewUiFavicon();
 	  initializeNewUiMessages();
 	  initializeNewUiProfileMediaRedirect();
+	  initializeNewUiLegacyProfile();
 	  initializeNewUiSettings();
 	  initializeNewUiLatestTweets();
 	  initializeNewUiHideMoreTweets();
