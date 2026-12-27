@@ -1,0 +1,26 @@
+// Follow buttons in the user color like on the classic UI (src/style/common/colors.scss).
+// They have no name of their own, but only their label contains the @name of a user.
+// bg-btn-primary: not following yet
+$follow-button: '.x-button[aria-label*="@"][data-base-ui-tooltip-trigger]';
+
+html.gt2-new-ui {
+    #{$follow-button}.bg-btn-primary,
+    // message, "...", edit profile, notifications
+    &[data-gt2-page=profile] main .x-button.border-normal:not([aria-label*="@"], article *),
+    .gt2-legacy-profile-nav-right .x-button.border-normal:not([aria-label*="@"]) {
+        background-color: transparent !important;
+        border-color: var(--color-accent) !important;
+        color: var(--color-accent) !important;
+
+        &:hover {
+            background-color: rgba(var(--color-raw-accent), .1) !important;
+        }
+    }
+
+    // following. x.com turns it into a red "unfollow" button on hover
+    #{$follow-button}:not(.bg-btn-primary, :hover) {
+        background-color: var(--color-accent) !important;
+        border-color: var(--color-accent) !important;
+        color: #ffffff !important;
+    }
+}
