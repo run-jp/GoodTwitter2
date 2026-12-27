@@ -102,6 +102,7 @@ settings:
 
   profile:
     legacyProfile: Стари изглед профила
+    legacyProfileDesc: Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side. # TODO translation missing!
     squareAvatars: Квадратни аватари
     squareAvatarsDesc: Shows avatars as squares with slightly rounded corners, not only on profile pages but also in timelines etc. # TODO translation missing!
     enableQuickBlock: Омогућите брзо блокирање

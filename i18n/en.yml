@@ -101,11 +101,12 @@ settings:
     leftTrendsDesc: Show the trends in the left sidebar.
 
   profile:
-    legacyProfile: Legacy profile layout
+    legacyProfile: Old Twitter layout for profile pages
+    legacyProfileDesc: Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side.
     squareAvatars: Square avatars
     squareAvatarsDesc: Shows avatars as squares with slightly rounded corners, not only on profile pages but also in timelines and on tweet pages.
-    profileMediaRedirect: Show the images first when opening a profile
-    profileMediaRedirectDesc: Profile pages normally open with the “Posts” tab. With this setting, they open with the “Media” tab (the images). On the new UI, the “Media” tab changes its name to the kind of media shown once it is open. Press it again to switch to videos etc.
+    profileMediaRedirect: Show the “Media” tab first when opening a profile
+    profileMediaRedirectDesc: Profile pages normally open with the “Posts” tab. With this setting, they open with the “Media” tab (images and videos). While it is open, the tab is named after what it shows (e.g. images or videos). Press it again to switch between them.
 
   global-look:
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists)
