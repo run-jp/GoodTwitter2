@@ -15,8 +15,7 @@
 
 
 // translate tweet
-.gt2-translate-tweet,
-.gt2-translated-tweet-info {
+.gt2-translate-tweet {
     color: var(--color-accent);
     font-size: incr(13px);
     margin-top: 5px;
@@ -26,13 +25,40 @@
         cursor: pointer;
         text-decoration-line: underline;
     }
+}
+
+// the line above a translated text, like the one of X
+.gt2-translated-tweet-info {
+    align-items: center;
+    color: var(--color-gray);
+    display: flex;
+    font-size: incr(13px);
+    gap: 4px;
+    min-height: 20px;
 
     svg {
-        fill: var(--color-text);
-        height: 1.25em;
-        margin-left: 1px;
-        vertical-align: middle;
+        fill: currentColor;
+        flex-shrink: 0;
+        height: 16px;
     }
+
+    .gt2-show-original {
+        background: none;
+        border: 0;
+        color: var(--color-accent);
+        cursor: pointer;
+        font: inherit;
+        padding: 0;
+
+        &:hover {
+            text-decoration-line: underline;
+        }
+    }
+}
+
+// the translation replaces the original text, unless there was an error
+body:not(.gt2-opt-hide-translate-tweet-button) [lang]:has(~ .gt2-translated-tweet:not(.gt2-hidden, .gt2-translation-error)) {
+    display: none !important;
 }
 
 // X's own "Show translation" button looks like GT2's "Translate Tweet" button: same label, below

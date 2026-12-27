@@ -3,6 +3,7 @@ import { getProfileTranslation, getTweetTranslation } from "../util/request"
 import { Logger } from "../util/logger"
 import { getTweetData } from "../util/tweet"
 import GoogleSvg from "@icon/vendor/google.svg"
+import GrokSvg from "@icon/vendor/grok.svg"
 import { addLinkClickHandler } from "../util/location.page"
 
 
@@ -69,22 +70,25 @@ function addInlineTranslateTweetButton(): void {
 
 
 /**
- * Handler for clicking the "Translated from <language> by <provider>"
- * button to hide it again.
+ * Handler for clicking the "Show original" button next to "Translated from <language>"
+ * to hide the translation again.
  * @param event the mouse event
  */
 function hideTranslationHandler(event: MouseEvent): void {
     let target = event.target as Element
-    if (!target.matches(".gt2-translated-tweet-info"))
+    if (!target.matches(".gt2-show-original"))
         return
 
     event.preventDefault()
+    // a click on the tweet would open it
+    event.stopPropagation()
 
-    target.parentElement
+    let info = target.closest(".gt2-translated-tweet-info")
+    info.parentElement
         .querySelectorAll(".gt2-translated-tweet, .gt2-translated-tweet-info")
         .forEach(e => e.classList.add("gt2-hidden"))
 
-    let prev = target
+    let prev = info
     while ((prev = prev.previousElementSibling) != null) {
         if (prev.matches(".gt2-translate-tweet, [role=button]"))
             prev.classList.remove("gt2-hidden")
@@ -154,9 +158,9 @@ function onTweetTranslationRequest(target: Element, sourceLanguage: string, resp
             localizedSourceLanguage: getLocalizedLanguageName(sourceLanguage),
             translationSource: "Grok"
         })
+        // the original text stays
         : /*html*/`
-            <div class="gt2-translated-tweet-info">Tweet translation</div>
-            <div class="gt2-translated-tweet">API error translating tweet</div>`
+            <div class="gt2-translated-tweet gt2-translation-error">API error translating tweet</div>`
 
     target.classList.add("gt2-hidden")
     target.insertAdjacentHTML("afterend", html)
@@ -203,6 +207,21 @@ function translateProfileHandler(event: MouseEvent): void {
 
 
 /**
+ * Gets the line above a translated text, which looks like the one of X:
+ * icon, "Translated from <language>" and "Show original".
+ * @param info the localized string "Translated from <language>"
+ */
+export function getTranslationInfoHtml(info: string): string {
+    return /*html*/`
+        <div class="gt2-translated-tweet-info">
+            ${GrokSvg}
+            <span>${info}</span>
+            <button type="button" class="gt2-show-original">${getLocalizedString("showOriginal")}</button>
+        </div>`
+}
+
+
+/**
  * Gets a translated tweet DOM object from a translation object.
  * @param translation tweet translation object
  * @returns a translated tweet DOM object
@@ -228,6 +247,6 @@ function getTranslationHtml(translation: TwitterApi.Translation): string {
     })
 
     return /*html*/`
-        <div class="gt2-translated-tweet-info">${info}</div>
+        ${getTranslationInfoHtml(info)}
         <div class="gt2-translated-tweet">${tl}</div>`
 }

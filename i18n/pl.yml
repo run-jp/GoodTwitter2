@@ -48,6 +48,7 @@ script:
   followedBy3: Obserwowany przez $p1$, $p2$ i $p3$
   followedBy4Plus: Obserwowany przez $p1$, $p2$ i $nr$ innych użytkowników, których obserwujesz
   translatedTweetInfo: Przetłumaczono z $lang$ przez $source$
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Zaktualizowano do $version$!
   updatedInfoChangelog: Lista zmian
 

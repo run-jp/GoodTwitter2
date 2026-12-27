@@ -48,6 +48,7 @@ script:
   followedBy3: Urmărit de $p1$, $p2$ și $p3$
   followedBy4Plus: Urmărit de $p1$, $p2$ și de încă $nr$ persoane pe care le urmărești
   translatedTweetInfo: Traducere din $lang$ de $source$
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Actualizat la $version$!
   updatedInfoChangelog: Jurnal de schimbări
 

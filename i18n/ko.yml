@@ -48,6 +48,7 @@ script:
   followedBy3: $p1$, $p2$, $p3$ 님이 팔로우합니다
   followedBy4Plus: $p1$ 님, $p2$ 님 외 $nr$ 명이 팔로우했습니다
   translatedTweetInfo: $lang$에서 번역 ($source$ 제공)
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: $version$ 버전으로 업데이트되었습니다!
   updatedInfoChangelog: 변경 기록
 

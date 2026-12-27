@@ -48,6 +48,7 @@ script:
   followedBy3: Последван от $p1$, $p2$ и $p3$
   followedBy4Plus: Последван от $p1$, $p2$ и $nr$ от твоите последователи
   translatedTweetInfo: Преведено от $lang$ на $source$
+  showOriginal: Show original # TODO translation missing!
   qbBlock: Блокиране
   qbBlocked: Блокиран
   qbUnblock: Разблокирай

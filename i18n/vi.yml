@@ -48,6 +48,7 @@ script:
   followedBy3: Được theo dõi bởi $p1$, $p2$ và $p3$
   followedBy4Plus: Được theo dõi bởi $p1$, $p2$ và $nr$ người khác mà bạn theo dõi
   translatedTweetInfo: Được dịch từ $lang$ bởi $source$
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Cập nhật đến $version$!
   updatedInfoChangelog: Thay đổi
 

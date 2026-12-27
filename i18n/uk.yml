@@ -48,6 +48,7 @@ script:
   followedBy3: В читаємых у $p1$, $p2$ і $p3$
   followedBy4Plus: В читаємых у $p1$, $p2$ і такоє $nr$ користувачів, яких вы читаєте
   translatedTweetInfo: "Мова оригінала: $lang$, перекладенно за допомогую $source$"
+  showOriginal: Show original # TODO translation missing!
   qbBlock: Внести в червоний список
   qbBlocked: В червоном спискі
   qbUnblock: Прибрати з черного списка

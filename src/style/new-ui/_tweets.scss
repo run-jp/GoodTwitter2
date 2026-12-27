@@ -133,6 +133,11 @@ html.gt2-new-ui main article div:has(> div.gap-1 > span:first-child + button:las
     }
 }
 
+// the translation replaces the original text
+html.gt2-new-ui body:not(.gt2-opt-hide-translate-tweet-button) [lang]:has(+ .gt2-translation[data-gt2-translated]) {
+    display: none !important;
+}
+
 // GT2's own "Translate Tweet" button and the translation (src/ts/new-ui/translation.ts)
 html.gt2-new-ui .gt2-translation {
     font-size: 15px;
@@ -142,8 +147,7 @@ html.gt2-new-ui .gt2-translation {
         display: none;
     }
 
-    .gt2-translate-tweet,
-    .gt2-translated-tweet-info {
+    .gt2-translate-tweet {
         background: none;
         border: 0;
         color: var(--color-accent);
@@ -165,6 +169,41 @@ html.gt2-new-ui .gt2-translation {
         &.gt2-loading {
             cursor: progress;
             opacity: 0.5;
+        }
+    }
+
+    // the line above the text, like the one of X
+    .gt2-translated-tweet-info {
+        align-items: center;
+        color: var(--color-gray);
+        display: flex;
+        font-size: 13px;
+        gap: 4px;
+        line-height: 16px;
+        min-height: 20px;
+
+        &[hidden] {
+            display: none;
+        }
+
+        svg {
+            fill: currentColor;
+            flex-shrink: 0;
+            height: 16px;
+            width: 16px;
+        }
+
+        .gt2-show-original {
+            background: none;
+            border: 0;
+            color: var(--color-accent);
+            cursor: pointer;
+            font: inherit;
+            padding: 0;
+
+            &:hover {
+                text-decoration-line: underline;
+            }
         }
     }
 

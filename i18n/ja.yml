@@ -47,7 +47,8 @@ script:
   followedBy2: $p1$さんと$p2$さんにフォローされています
   followedBy3: $p1$さん、$p2$さん、$p3$さんにフォローされています
   followedBy4Plus: フォローしている$p1$さん、$p2$さん、他$nr$人にフォローされています
-  translatedTweetInfo: $source$による$lang$からの翻訳
+  translatedTweetInfo: $lang$からの翻訳
+  showOriginal: 原文を表示
   updatedInfo: バージョン$version$に更新完了しました！
   updatedInfoChangelog: 更新履歴
 

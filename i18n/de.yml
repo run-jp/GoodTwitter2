@@ -48,6 +48,7 @@ script:
   followedBy3: Gefolgt von $p1$, $p2$ und $p3$
   followedBy4Plus: Gefolgt von $p1$, $p2$ und $nr$ weiteren Personen, denen du folgst
   translatedTweetInfo: Original ($lang$) übersetzt von $source$
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Aktualisiert auf $version$!
   updatedInfoChangelog: Changelog
 

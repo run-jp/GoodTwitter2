@@ -48,6 +48,7 @@ script:
   followedBy3: Seguit pels usuaris $p1$, $p2$ i $p3$
   followedBy4Plus: Seguit pels usuaris $p1$, $p2$ i per $nr$ usuaris més que segueixes
   translatedTweetInfo: Traduït del $lang$ per $source$
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Actualitzat a la versió $version$!
   updatedInfoChangelog: Registre de cambis
 

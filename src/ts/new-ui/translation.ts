@@ -2,7 +2,7 @@ import { Logger } from "../util/logger"
 import { getFiber } from "../util/react-util"
 import { getTweetTranslation } from "../util/request"
 import { getLanguage, getLocalizedReplaceableString, getLocalizedString } from "../util/util"
-import { getLocalizedLanguageName, setTranslateTweetLabel } from "../component/translation"
+import { getLocalizedLanguageName, getTranslationInfoHtml, setTranslateTweetLabel } from "../component/translation"
 import { keepAlive } from "./keep-alive"
 import { getPageType, onNewUiLocationChange } from "./location"
 
@@ -108,6 +108,8 @@ function addTranslateButton(text: HTMLElement, tweetId: string): void {
 
     const show = (translated: boolean) => {
         button.hidden = translated
+        // hides the original text (css)
+        container.toggleAttribute("data-gt2-translated", translated)
         translation?.forEach(e => e.hidden = !translated)
     }
 
@@ -125,7 +127,7 @@ function addTranslateButton(text: HTMLElement, tweetId: string): void {
                 event.preventDefault()
                 original.click()
             }
-        } else if (target.closest(".gt2-translated-tweet-info")) {
+        } else if (target.closest(".gt2-show-original")) {
             show(false)
         } else if (target == button) {
             if (translation)
@@ -189,13 +191,12 @@ function createTranslation(text: string, entities: TwitterApi.Entities, sourceLa
         return [content]
     }
 
-    const info = document.createElement("button")
-    info.type = "button"
-    info.className = "gt2-translated-tweet-info"
-    info.textContent = getLocalizedReplaceableString("translatedTweetInfo", {
+    const template = document.createElement("template")
+    template.innerHTML = getTranslationInfoHtml(getLocalizedReplaceableString("translatedTweetInfo", {
         lang: getLocalizedLanguageName(sourceLanguage),
         source: "Grok"
-    })
+    })).trim()
+    const info = template.content.firstElementChild as HTMLElement
 
     // the text is not trusted, so it is only added as text
     for (const part of text.split(/(https:\/\/t\.co\/\w+|(?<![\w/])[@＠]\w{1,15}|(?<![\w/&])[#＃][\p{L}\p{N}\p{M}_]+)/u)) {

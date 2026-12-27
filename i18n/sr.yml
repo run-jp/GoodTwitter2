@@ -48,6 +48,7 @@ script:
   followedBy3: Праћен од $p1$, $p2$ и $p3$
   followedBy4Plus: Праћен од $p1$, $p2$ и $nr$ друге које пратите
   translatedTweetInfo: Изворни језик $lang$, преведено са $source$
+  showOriginal: Show original # TODO translation missing!
   qbBlock: Блокирај корисника
   qbBlocked: Блокиран
   qbUnblock: Одблокирај

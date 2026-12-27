@@ -48,6 +48,7 @@ script:
   followedBy3: 被 $p1$、$p2 與 $p3$ 跟隨
   followedBy4Plus: 被 $p1$、$p2 與其他 $nr$ 人跟隨
   translatedTweetInfo: 由 $source$ 從 $lang$ 翻譯
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: 更新了 $version$!
   updatedInfoChangelog: 更新日誌
 

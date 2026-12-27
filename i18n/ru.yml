@@ -48,6 +48,7 @@ script:
   followedBy3: В читаемых у $p1$, $p2$ и $p3$
   followedBy4Plus: В читаемых у $p1$, $p2$ и еще $nr$ пользователей, которых вы читаете
   translatedTweetInfo: "Язык оригинала: $lang$, переведено с помощью $source$"
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Обновлено до $version$!
   updatedInfoChangelog: Список изменений
 

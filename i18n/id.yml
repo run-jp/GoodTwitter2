@@ -48,6 +48,7 @@ script:
   followedBy3: Diikuti oleh $p1$, $p2$ dan $p3$
   followedBy4Plus: Diikuti oleh $p1$, $p2$ dan $nr$ lainnya yang Anda ikuti
   translatedTweetInfo: Diterjemahkan ke $lang$ dari $source$
+  showOriginal: Show original # TODO translation missing!
   updatedInfo: Diperbaharui ke $version$!
   updatedInfoChangelog: Log perubahan
 
