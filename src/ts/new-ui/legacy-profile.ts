@@ -290,6 +290,8 @@ function copy(original: HTMLElement): HTMLElement {
     const copies = [element, ...Array.from(element.querySelectorAll<HTMLElement>("*"))]
     copies.forEach((e, i) => {
         e.removeAttribute("id")
+        // hides images until the app notices that they are loaded, which never happens in the hidden original
+        e.removeAttribute("data-loading")
         if (e.matches(CLICKABLE))
             _originals.set(e, originals[i])
         // the position is only for the original (see forwardClick)
