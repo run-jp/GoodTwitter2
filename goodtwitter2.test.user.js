@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.27.01-test.006
+// @version       1.0.0-beta.6-run.2026.12.27.01-test.007
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -112,7 +112,7 @@
         "hideFollowSuggestions": "おすすめユーザーを非表示にする",
         "hideFollowSuggestionsDesc": "サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にします。",
         "hideFollowSuggestionsBox": "項目 $type$ 場所 $location$",
-        "font": "フォント",
+        "font": "表示フォント",
         "fontDesc": "x.com 全体の表示フォントを選びます。「x.com が指定するフォントから変更しない」以外は、旧UIと新UIで同じフォントになります。",
         "fontClassic": "従来の GoodTwitter2 と同じフォント",
         "fontBrowser": "Webブラウザのゴシック体フォント (sans-serif)",
@@ -1369,7 +1369,7 @@
         "hideFollowSuggestions": "Hide follow suggestions (Topics, Users & Lists)",
         "hideFollowSuggestionsDesc": "Works not only for the sidebar, but also for suggestions in timelines and on profile pages.",
         "hideFollowSuggestionsBox": "Hide $type$ from $location$",
-        "font": "Font",
+        "font": "Display font",
         "fontDesc": "Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font.",
         "fontClassic": "Same fonts as GoodTwitter2 so far",
         "fontBrowser": "Sans-serif font of your web browser (sans-serif)",
@@ -1443,7 +1443,7 @@
         "squareAvatars": "Fyrkantiga Visningsbilder",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestionsDesc": "Works not only for the sidebar, but also for suggestions in timelines and on profile pages.",
-        "font": "Font",
+        "font": "Display font",
         "fontClassic": "Same fonts as GoodTwitter2 so far",
         "fontOriginal": "Don't change the fonts set by x.com",
         "fontStroke": "Make the text bolder",
