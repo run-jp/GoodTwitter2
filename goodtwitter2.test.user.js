@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.013
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.014
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -10872,6 +10872,16 @@
 	    return data;
 	  }
 	}
+
+	/**
+	 * Copies plain data into the page's world, the opposite of toScriptData.
+	 * Firefox doesn't let the page read objects of an isolated script.
+	 */
+	function toPageData(data) {
+	  // @ts-ignore
+	  const page = window.wrappedJSObject;
+	  return page ? page.JSON.parse(JSON.stringify(data)) : data;
+	}
 	function getRootReactPropByName(propName) {
 	  var _getRootFiber;
 	  let quiet = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
@@ -11407,8 +11417,10 @@
 	 *
 	 * Falls back to normal History.pushState if RichHistory was not found.
 	 * @param url the url to navigate to
+	 * @param replace whether to replace the current history entry instead of adding one
 	 */
 	function navigate(url) {
+	  let replace = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
 	  let richHistory = null;
 	  try {
 	    richHistory = getRootReactPropByName("history", true);
@@ -11418,18 +11430,19 @@
 	  }
 	  if (richHistory) {
 	    try {
-	      richHistory.push({
+	      const target = toPageData({
 	        pathname: url
 	      });
+	      if (replace) richHistory.replace(target);else richHistory.push(target);
 	      return;
 	    } catch (e) {
-	      _logger$m.debug("react history push failed, falling back to popstate", e);
+	      _logger$m.debug("react history navigation failed, falling back to popstate", e);
 	    }
 	  }
 
 	  // pushState alone only changes the address bar. x.com's router follows popstate events,
 	  // so fire one to make it render the new location.
-	  window.history.pushState(null, "", url);
+	  if (replace) window.history.replaceState(null, "", url);else window.history.pushState(null, "", url);
 	  window.dispatchEvent(new PopStateEvent("popstate", {
 	    state: null
 	  }));
@@ -11641,51 +11654,6 @@
 	  });
 	  return /*html*/"\n        ".concat(getTranslationInfoHtml(info), "\n        <div class=\"gt2-translated-tweet\">").concat(tl, "</div>");
 	}
-
-	var es_string_endsWith = {};
-
-	var hasRequiredEs_string_endsWith;
-
-	function requireEs_string_endsWith () {
-		if (hasRequiredEs_string_endsWith) return es_string_endsWith;
-		hasRequiredEs_string_endsWith = 1;
-		var $ = require_export();
-		var uncurryThis = requireFunctionUncurryThisClause();
-		var getOwnPropertyDescriptor = requireObjectGetOwnPropertyDescriptor().f;
-		var toLength = requireToLength();
-		var toString = requireToString();
-		var notARegExp = requireNotARegexp();
-		var requireObjectCoercible = requireRequireObjectCoercible();
-		var correctIsRegExpLogic = requireCorrectIsRegexpLogic();
-		var IS_PURE = requireIsPure();
-
-		var slice = uncurryThis(''.slice);
-		var min = Math.min;
-
-		var CORRECT_IS_REGEXP_LOGIC = correctIsRegExpLogic('endsWith');
-		// https://github.com/zloirock/core-js/pull/702
-		var MDN_POLYFILL_BUG = !IS_PURE && !CORRECT_IS_REGEXP_LOGIC && !!function () {
-		  var descriptor = getOwnPropertyDescriptor(String.prototype, 'endsWith');
-		  return descriptor && !descriptor.writable;
-		}();
-
-		// `String.prototype.endsWith` method
-		// https://tc39.es/ecma262/#sec-string.prototype.endswith
-		$({ target: 'String', proto: true, forced: !MDN_POLYFILL_BUG && !CORRECT_IS_REGEXP_LOGIC }, {
-		  endsWith: function endsWith(searchString /* , endPosition = @length */) {
-		    var that = toString(requireObjectCoercible(this));
-		    notARegExp(searchString);
-		    var endPosition = arguments.length > 1 ? arguments[1] : undefined;
-		    var len = that.length;
-		    var end = endPosition === undefined ? len : min(toLength(endPosition), len);
-		    var search = toString(searchString);
-		    return slice(that, end - search.length, end) === search;
-		  }
-		});
-		return es_string_endsWith;
-	}
-
-	requireEs_string_endsWith();
 
 	var es_array_reverse = {};
 
@@ -12295,7 +12263,413 @@
 	  _logger$j.debug("setting value changed: ".concat(settingName, " = ").concat(target.value));
 	}
 
-	const _logger$i = new Logger("timeline");
+	var es_symbol_description = {};
+
+	var hasRequiredEs_symbol_description;
+
+	function requireEs_symbol_description () {
+		if (hasRequiredEs_symbol_description) return es_symbol_description;
+		hasRequiredEs_symbol_description = 1;
+		var $ = require_export();
+		var DESCRIPTORS = requireDescriptors();
+		var globalThis = requireGlobalThis();
+		var uncurryThis = requireFunctionUncurryThis();
+		var hasOwn = requireHasOwnProperty();
+		var isCallable = requireIsCallable();
+		var isPrototypeOf = requireObjectIsPrototypeOf();
+		var toString = requireToString();
+		var defineBuiltInAccessor = requireDefineBuiltInAccessor();
+		var copyConstructorProperties = requireCopyConstructorProperties();
+
+		var NativeSymbol = globalThis.Symbol;
+		var SymbolPrototype = NativeSymbol && NativeSymbol.prototype;
+
+		if (DESCRIPTORS && isCallable(NativeSymbol) && (!('description' in SymbolPrototype) ||
+		  // Safari 12 bug
+		  NativeSymbol().description !== undefined
+		)) {
+		  var EmptyStringDescriptionStore = {};
+		  // wrap Symbol constructor for correct work with undefined description
+		  var SymbolWrapper = function Symbol() {
+		    var description = arguments.length < 1 || arguments[0] === undefined ? undefined : toString(arguments[0]);
+		    var result = isPrototypeOf(SymbolPrototype, this)
+		      // eslint-disable-next-line sonarjs/inconsistent-function-call -- ok
+		      ? new NativeSymbol(description)
+		      // in Edge 13, String(Symbol(undefined)) === 'Symbol(undefined)'
+		      : description === undefined ? NativeSymbol() : NativeSymbol(description);
+		    if (description === '') EmptyStringDescriptionStore[result] = true;
+		    return result;
+		  };
+
+		  copyConstructorProperties(SymbolWrapper, NativeSymbol);
+		  SymbolWrapper.prototype = SymbolPrototype;
+		  SymbolPrototype.constructor = SymbolWrapper;
+
+		  var NATIVE_SYMBOL = String(NativeSymbol('description detection')) === 'Symbol(description detection)';
+		  var thisSymbolValue = uncurryThis(SymbolPrototype.valueOf);
+		  var symbolDescriptiveString = uncurryThis(SymbolPrototype.toString);
+		  var regexp = /^Symbol\((.*)\)[^)]+$/;
+		  var replace = uncurryThis(''.replace);
+		  var stringSlice = uncurryThis(''.slice);
+
+		  defineBuiltInAccessor(SymbolPrototype, 'description', {
+		    configurable: true,
+		    get: function description() {
+		      var symbol = thisSymbolValue(this);
+		      if (hasOwn(EmptyStringDescriptionStore, symbol)) return '';
+		      var string = symbolDescriptiveString(symbol);
+		      var desc = NATIVE_SYMBOL ? stringSlice(string, 7, -1) : replace(string, regexp, '$1');
+		      return desc === '' ? undefined : desc;
+		    }
+		  });
+
+		  $({ global: true, constructor: true, forced: true }, {
+		    Symbol: SymbolWrapper
+		  });
+		}
+		return es_symbol_description;
+	}
+
+	requireEs_symbol_description();
+
+	var es_string_trimStart = {};
+
+	var es_string_trimLeft = {};
+
+	var stringTrimStart;
+	var hasRequiredStringTrimStart;
+
+	function requireStringTrimStart () {
+		if (hasRequiredStringTrimStart) return stringTrimStart;
+		hasRequiredStringTrimStart = 1;
+		var $trimStart = requireStringTrim().start;
+		var forcedStringTrimMethod = requireStringTrimForced();
+
+		// `String.prototype.{ trimStart, trimLeft }` method
+		// https://tc39.es/ecma262/#sec-string.prototype.trimstart
+		// https://tc39.es/ecma262/#String.prototype.trimleft
+		stringTrimStart = forcedStringTrimMethod('trimStart') ? function trimStart() {
+		  return $trimStart(this);
+		// eslint-disable-next-line es/no-string-prototype-trimstart-trimend -- safe
+		} : ''.trimStart;
+		return stringTrimStart;
+	}
+
+	var hasRequiredEs_string_trimLeft;
+
+	function requireEs_string_trimLeft () {
+		if (hasRequiredEs_string_trimLeft) return es_string_trimLeft;
+		hasRequiredEs_string_trimLeft = 1;
+		var $ = require_export();
+		var trimStart = requireStringTrimStart();
+
+		// `String.prototype.trimLeft` method
+		// https://tc39.es/ecma262/#sec-string.prototype.trimleft
+		// eslint-disable-next-line es/no-string-prototype-trimleft-trimright -- safe
+		$({ target: 'String', proto: true, name: 'trimStart', forced: ''.trimLeft !== trimStart }, {
+		  trimLeft: trimStart
+		});
+		return es_string_trimLeft;
+	}
+
+	var hasRequiredEs_string_trimStart;
+
+	function requireEs_string_trimStart () {
+		if (hasRequiredEs_string_trimStart) return es_string_trimStart;
+		hasRequiredEs_string_trimStart = 1;
+		// TODO: Remove this line from `core-js@4`
+		requireEs_string_trimLeft();
+		var $ = require_export();
+		var trimStart = requireStringTrimStart();
+
+		// `String.prototype.trimStart` method
+		// https://tc39.es/ecma262/#sec-string.prototype.trimstart
+		// eslint-disable-next-line es/no-string-prototype-trimstart-trimend -- safe
+		$({ target: 'String', proto: true, name: 'trimStart', forced: ''.trimStart !== trimStart }, {
+		  trimStart: trimStart
+		});
+		return es_string_trimStart;
+	}
+
+	requireEs_string_trimStart();
+
+	const _logger$i = new Logger("component", "profile");
+
+	/** How long to wait for the tabs of a profile. */
+	const TABS_TIMEOUT$1 = 8000;
+
+	/** The user whose data is in the legacy layout. */
+	let _legacyProfileUser = null;
+
+	/** The last visited profile (see openMediaTabOfProfile). */
+	let _lastProfile = null;
+	let _stopMediaTab = null;
+	function initializeProfile() {
+	  _logger$i.debug("initializing profile page");
+	  addLegacyProfileHeaderSkeleton();
+
+	  // these check their settings themselves, so that changes work without a reload
+	  rebuildLegacyProfilePage();
+	  expandProfileTcoShortlinks();
+	  updateLegacyProfileLayout();
+	  Settings.onChange(key => {
+	    if (key == "legacyProfile") updateLegacyProfileLayout();
+	  });
+	}
+
+	/**
+	 * Turns the legacy layout on only while its data belongs to the opened profile.
+	 * Otherwise the page would have an empty banner until (or in case of an error: although) the
+	 * profile isn't loaded.
+	 * @option legacyProfile
+	 */
+	function updateLegacyProfileLayout() {
+	  var _location$pathname$sp;
+	  // the page of a revisited profile has to load again, too
+	  if (document.body.dataset.pageType != "profile") _legacyProfileUser = null;
+	  const active = Settings.get("legacyProfile") && _legacyProfileUser != null && _legacyProfileUser == ((_location$pathname$sp = location.pathname.split("/")[1]) === null || _location$pathname$sp === void 0 ? void 0 : _location$pathname$sp.toLowerCase());
+	  if (document.body.classList.contains("gt2-opt-legacy-profile") != active) document.body.classList.toggle("gt2-opt-legacy-profile", active);
+	}
+
+	/**
+	 * Opens the media tab when a profile page is visited.
+	 * The other tabs stay reachable: it runs again only after leaving the profile,
+	 * and not when coming back with the back button.
+	 * @param traversed whether the page was opened with the back or forward button
+	 * @option profileMediaRedirect
+	 */
+	function openMediaTabOfProfile(traversed) {
+	  var _stopMediaTab2, _name$toLowerCase;
+	  (_stopMediaTab2 = _stopMediaTab) === null || _stopMediaTab2 === void 0 || _stopMediaTab2();
+	  _stopMediaTab = null;
+
+	  // dialogs and photos open over the profile
+	  const [name, tab] = location.pathname.split("/").filter(p => p.length > 0);
+	  if (onModal() || ["photo", "header_photo"].includes(tab)) return;
+	  const isProfile = document.body.dataset.pageType == "profile" || ["followers", "verified_followers", "followers_you_follow", "following"].includes(tab);
+	  const profile = isProfile ? (_name$toLowerCase = name === null || name === void 0 ? void 0 : name.toLowerCase()) !== null && _name$toLowerCase !== void 0 ? _name$toLowerCase : null : null;
+	  const isNewVisit = profile != null && profile != _lastProfile && !traversed;
+	  _lastProfile = profile;
+	  if (!isNewVisit || tab || !Settings.get("profileMediaRedirect")) return;
+	  const abortController = new AbortController();
+	  const timeout = setTimeout(() => {
+	    var _stopMediaTab3;
+	    return (_stopMediaTab3 = _stopMediaTab) === null || _stopMediaTab3 === void 0 ? void 0 : _stopMediaTab3();
+	  }, TABS_TIMEOUT$1);
+	  _stopMediaTab = () => {
+	    abortController.abort();
+	    clearTimeout(timeout);
+	  };
+	  waitForElements("main [role=tab][href=\"/".concat(name, "/media\" i][aria-selected=false]"), e => {
+	    _logger$i.debug("opening the media tab");
+	    // replace the history entry, so that the back button leaves the profile
+	    navigate(e.getAttribute("href"), true);
+	  }, {
+	    signal: abortController.signal
+	  });
+	}
+
+	/**
+	 * Checks for t.co shortlinks in the normal profile page and expands them.
+	 */
+	function expandProfileTcoShortlinks() {
+	  let urls = [];
+	  watchForElementChanges("[data-testid=UserName]", userNameElement => {
+	    var _userInfo$entities$ur, _userInfo$entities$ur2, _userInfo$entities$de, _userInfo$entities$de2;
+	    if (Settings.get("legacyProfile") || !Settings.get("expandTcoShortlinks")) return;
+	    const userInfo = getReactPropByName(userNameElement, "user", true);
+	    if (!userInfo) return;
+	    urls = ((_userInfo$entities$ur = (_userInfo$entities$ur2 = userInfo.entities.url) === null || _userInfo$entities$ur2 === void 0 ? void 0 : _userInfo$entities$ur2.urls) !== null && _userInfo$entities$ur !== void 0 ? _userInfo$entities$ur : []).concat((_userInfo$entities$de = (_userInfo$entities$de2 = userInfo.entities.description) === null || _userInfo$entities$de2 === void 0 ? void 0 : _userInfo$entities$de2.urls) !== null && _userInfo$entities$de !== void 0 ? _userInfo$entities$de : []);
+	  }, {
+	    waitOnce: false
+	  });
+	  waitForElements("[data-testid=UserName] ~ * a", anchor => {
+	    if (!Settings.get("legacyProfile") && Settings.get("expandTcoShortlinks")) expandTcoShortlink(anchor, urls);
+	  }, {
+	    waitOnce: false
+	  });
+	}
+
+	/**
+	 * Adds the skeleton HTML of the legacy profile layout to the DOM.
+	 */
+	function addLegacyProfileHeaderSkeleton() {
+	  waitForElements("header", header => {
+	    if (document.querySelector(".gt2-legacy-profile-banner")) return;
+	    header.insertAdjacentHTML("afterend", /*html*/"\n            <div class=\"gt2-legacy-profile-banner\">\n                <img src=\"\" alt=\"\" />\n            </div>\n            <div class=\"gt2-legacy-profile-nav\">\n                <div class=\"gt2-legacy-profile-nav-left\">\n                    <div class=\"gt2-legacy-profile-nav-avatar\">\n                        <img src=\"\" alt=\"\" />\n                    </div>\n                    <div>\n                        <div class=\"gt2-legacy-profile-name\"></div>\n                        <div class=\"gt2-legacy-profile-screen-name-wrap\">\n                            <span class=\"gt2-legacy-profile-screen-name\"></span>\n                            <span class=\"gt2-legacy-profile-follows-you\"></span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"gt2-legacy-profile-nav-center\">\n                    <a class=\"gt2-legacy-profile-stats-tweets\" href=\"\" title=\"\">\n                        <div>".concat(getLocalizedString("statsTweets"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                    <a class=\"gt2-legacy-profile-stats-following\" href=\"\" title=\"\">\n                        <div>").concat(getLocalizedString("statsFollowing"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                    <a class=\"gt2-legacy-profile-stats-followers\" href=\"\" title=\"\">\n                        <div>").concat(getLocalizedString("statsFollowers"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                    <a class=\"gt2-legacy-profile-stats-likes\" href=\"\" title=\"\">\n                        <div>").concat(getLocalizedString("statsLikes"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                </div>\n                <div class=\"gt2-legacy-profile-nav-right\"></div>\n            </div>"));
+	    document.querySelector(".gt2-legacy-profile-nav-center").addEventListener("click", event => {
+	      var _closest;
+	      const href = (_closest = event.target.closest("a")) === null || _closest === void 0 ? void 0 : _closest.getAttribute("href");
+	      // let the browser handle new tab/window clicks
+	      if (!href || event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
+	      event.preventDefault();
+	      navigate(href);
+	    });
+	  });
+	}
+
+	/**
+	 * Adds data to the legacy profile page skeleton.
+	 */
+	function rebuildLegacyProfilePage() {
+	  var _document$querySelect2;
+	  _logger$i.debug("rebuilding legacy profile page");
+	  let userInfo;
+	  watchForMultipleElementChanges("[data-testid=UserName]", ".gt2-legacy-profile-info", userNameElement => {
+	    var _userInfo$profile_ban;
+	    if (!Settings.get("legacyProfile")) return;
+	    userInfo = getReactPropByName(userNameElement, "user", true);
+	    if (!userInfo) return;
+	    _logger$i.debug("found changed userName element", userInfo);
+
+	    // avatar
+	    const avatarElement = document.querySelector(".gt2-legacy-profile-nav-avatar");
+	    avatarElement.querySelector("img").setAttribute("src", userInfo.profile_image_url_https.replace(REGEX.AVATAR_SUFFIX, "_400x400"));
+
+	    // banner
+	    document.querySelector(".gt2-legacy-profile-banner img").setAttribute("src", (_userInfo$profile_ban = userInfo.profile_banner_url) !== null && _userInfo$profile_ban !== void 0 ? _userInfo$profile_ban : "");
+
+	    // name
+	    const nameElement = userNameElement.querySelector(":scope > div:nth-child(1) > div > div:nth-child(1) > div");
+	    document.querySelectorAll(".gt2-legacy-profile-name").forEach(e => e.replaceChildren(nameElement.cloneNode(true)));
+
+	    // screenName
+	    document.querySelectorAll(".gt2-legacy-profile-screen-name").forEach(e => e.replaceChildren(userInfo.screen_name));
+
+	    // follows you
+	    const followsYouElement = userNameElement.querySelector("[data-testid=userFollowIndicator]");
+	    document.querySelectorAll(".gt2-legacy-profile-follows-you").forEach(e => {
+	      var _followsYouElement$cl;
+	      return e.replaceChildren((_followsYouElement$cl = followsYouElement === null || followsYouElement === void 0 ? void 0 : followsYouElement.cloneNode(true)) !== null && _followsYouElement$cl !== void 0 ? _followsYouElement$cl : "");
+	    });
+
+	    // stats
+	    const statData = [{
+	      selector: ".gt2-legacy-profile-stats-tweets",
+	      href: "/".concat(userInfo.screen_name),
+	      count: userInfo.statuses_count
+	    }, {
+	      selector: ".gt2-legacy-profile-stats-following",
+	      href: "/".concat(userInfo.screen_name, "/following"),
+	      count: userInfo.friends_count
+	    }, {
+	      selector: ".gt2-legacy-profile-stats-followers",
+	      href: "/".concat(userInfo.screen_name, "/followers"),
+	      count: userInfo.followers_count
+	    }, {
+	      selector: ".gt2-legacy-profile-stats-likes",
+	      href: "/".concat(userInfo.screen_name, "/likes"),
+	      count: userInfo.favourites_count
+	    }];
+	    for (const {
+	      selector,
+	      href,
+	      count
+	    } of statData) {
+	      const anchor = document.querySelector(selector);
+	      anchor.setAttribute("href", href);
+	      anchor.setAttribute("title", count.humanize());
+	      anchor.querySelector("[data-gt2-stat-content]").replaceChildren(count.humanizeShort());
+	    }
+
+	    // description (empty)
+	    if (!userInfo.description || userInfo.description == "") {
+	      var _document$querySelect;
+	      (_document$querySelect = document.querySelector(".gt2-legacy-profile-description")) === null || _document$querySelect === void 0 || _document$querySelect.replaceChildren("");
+	    }
+
+	    // buttons
+	    const buttons = userNameElement.previousElementSibling.querySelector(":scope > :not([data-testid])");
+	    if (buttons) {
+	      document.querySelector(".gt2-legacy-profile-nav-right").replaceChildren(buttons);
+	    }
+	    _legacyProfileUser = userInfo.screen_name.toLowerCase();
+	    updateLegacyProfileLayout();
+	  }, {
+	    waitOnce: false,
+	    mutationObserverOptions: {
+	      subtree: true
+	    }
+	  }, {
+	    waitOnce: false
+	  });
+
+	  // items
+	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserProfileHeader_Items]", ".gt2-legacy-profile-items", (source, destination) => {
+	    if (!Settings.get("legacyProfile")) return;
+	    _logger$i.debug("found items element");
+	    destination.replaceChildren(source.cloneNode(true));
+
+	    // go over all links
+	    destination.querySelectorAll("a").forEach(a => {
+	      if (Settings.get("expandTcoShortlinks")) {
+	        var _userInfo$entities$ur3, _userInfo;
+	        expandTcoShortlink(a, (_userInfo$entities$ur3 = (_userInfo = userInfo) === null || _userInfo === void 0 || (_userInfo = _userInfo.entities.url) === null || _userInfo === void 0 ? void 0 : _userInfo.urls) !== null && _userInfo$entities$ur3 !== void 0 ? _userInfo$entities$ur3 : []);
+	      }
+	    });
+
+	    // mocked click handlers
+	    const professionalCategory = destination.querySelector("[data-testid=UserProfessionalCategory]");
+	    if (professionalCategory) {
+	      addClickHandlerToMockElement(professionalCategory, source.querySelector("[data-testid=UserProfessionalCategory] [role=button]"));
+	    }
+	  }, {
+	    waitOnce: false,
+	    mutationObserverOptions: {
+	      subtree: true
+	    }
+	  }, {
+	    waitOnce: false
+	  });
+
+	  // description
+	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserDescription]", ".gt2-legacy-profile-description", (source, destination) => {
+	    if (!Settings.get("legacyProfile")) return;
+	    _logger$i.debug("found description element", source, destination);
+	    destination.replaceChildren(source.cloneNode(true));
+
+	    // go over all links
+	    destination.querySelectorAll("a").forEach(a => {
+	      // expand t.co links
+	      if (Settings.get("expandTcoShortlinks")) {
+	        var _userInfo$entities$de3, _userInfo2;
+	        expandTcoShortlink(a, (_userInfo$entities$de3 = (_userInfo2 = userInfo) === null || _userInfo2 === void 0 || (_userInfo2 = _userInfo2.entities.description) === null || _userInfo2 === void 0 ? void 0 : _userInfo2.urls) !== null && _userInfo$entities$de3 !== void 0 ? _userInfo$entities$de3 : []);
+	      }
+
+	      // clicking @user
+	      if (a.textContent.trimStart().startsWith("@")) {
+	        const href = a.getAttribute("href");
+	        const sourceA = source.querySelector("[href=\"".concat(href, "\"]"));
+	        const onClick = getReactPropByName(sourceA, "onClick");
+	        a.addEventListener("click", onClick);
+	      }
+	    });
+	  }, {
+	    waitOnce: false,
+	    mutationObserverOptions: {
+	      subtree: true
+	    }
+	  }, {
+	    waitOnce: false
+	  });
+
+	  // followers you follow
+	  (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren("");
+	  watchForMultipleElementChanges("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]", ".gt2-legacy-profile-followers-you-follow", (source, destination) => {
+	    if (!Settings.get("legacyProfile")) return;
+	    _logger$i.debug("found followers you follow element");
+	    destination.replaceChildren(source.cloneNode(true));
+	  }, {
+	    waitOnce: false,
+	    mutationObserverOptions: {
+	      subtree: true
+	    }
+	  }, {
+	    waitOnce: false
+	  });
+	}
+
+	const _logger$h = new Logger("timeline");
 
 	/**
 	 * Enables the "Latest Tweets" timeline mode.
@@ -12342,7 +12716,7 @@
 	    const entry = getReactPropByName(cell, "entry", true);
 	    if (!entry) return;
 	    if ((entry === null || entry === void 0 || (_entry$itemMetadata = entry.itemMetadata) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.clientEventInfo) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.details) === null || _entry$itemMetadata === void 0 || (_entry$itemMetadata = _entry$itemMetadata.conversationDetails) === null || _entry$itemMetadata === void 0 ? void 0 : _entry$itemMetadata.conversationSection) == "RelatedTweet") {
-	      _logger$i.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
+	      _logger$h.debug("Removed tweet from \"More tweets\" section: ", entry.entryId);
 	      cell.remove();
 	    }
 	  }, {
@@ -12350,7 +12724,7 @@
 	  });
 	}
 
-	const _logger$h = new Logger("chat");
+	const _logger$g = new Logger("chat");
 
 	// the chat (DM) app renders into a shadow root, so the page stylesheet does not reach it.
 	// it sizes itself with the viewport height, which does not leave room for the navbar,
@@ -12370,11 +12744,11 @@
 	  style.className = "gt2-shadow-style";
 	  style.textContent = SHADOW_CSS;
 	  root.append(style);
-	  _logger$h.debug("added style to the chat app");
+	  _logger$g.debug("added style to the chat app");
 	  return true;
 	}
 
-	const _logger$g = new Logger("location");
+	const _logger$f = new Logger("location");
 
 	/**
 	 * Entry function for all location adjustments.
@@ -12392,7 +12766,7 @@
 	function setPageType(type) {
 	  if (document.body.dataset.pageType != type) {
 	    document.body.dataset.pageType = type;
-	    _logger$g.debug("page type set to: ".concat(type));
+	    _logger$f.debug("page type set to: ".concat(type));
 	  }
 	}
 
@@ -12401,7 +12775,7 @@
 	 */
 	function resetPageType() {
 	  delete document.body.dataset.pageType;
-	  _logger$g.debug("reset page type");
+	  _logger$f.debug("reset page type");
 	}
 
 	/**
@@ -12409,7 +12783,7 @@
 	 */
 	function setErrorPage() {
 	  document.body.dataset.pageError = "true";
-	  _logger$g.debug("on error page");
+	  _logger$f.debug("on error page");
 	}
 
 	/**
@@ -12432,7 +12806,7 @@
 	  watchForElementChanges("head [rel=\"shortcut icon\"]:not(.gt2-favicon)", favicon => {
 	    var _document$querySelect;
 	    const href = favicon.getAttribute("href").replace(".3", ".2");
-	    _logger$g.debug("resetting favicon to twitter bird:", href);
+	    _logger$f.debug("resetting favicon to twitter bird:", href);
 	    (_document$querySelect = document.querySelector(".gt2-favicon")) === null || _document$querySelect === void 0 || _document$querySelect.remove();
 	    favicon.insertAdjacentHTML("beforebegin", /*html*/"<link rel=\"shortcut icon\" class=\"gt2-favicon\" href=\"".concat(href, "\">"));
 	  });
@@ -12445,7 +12819,7 @@
 	function changeTitle(newTitle) {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$g.error("title element not found.");
+	    _logger$f.error("title element not found.");
 	    return;
 	  }
 	  let newContent = title.textContent.replace(/(\(.*\) )?.*/, "$1".concat(newTitle, " / Twitter"));
@@ -12453,7 +12827,7 @@
 	    title.setAttribute("content-old", title.textContent);
 	    title.textContent = newContent;
 	    title.setAttribute("content", newContent);
-	    _logger$g.debug("title changed to \"".concat(newContent, "\""));
+	    _logger$f.debug("title changed to \"".concat(newContent, "\""));
 	  }
 	}
 
@@ -12463,7 +12837,7 @@
 	function resetTitle() {
 	  let title = document.querySelector("title");
 	  if (!title) {
-	    _logger$g.error("title element not found.");
+	    _logger$f.error("title element not found.");
 	    return;
 	  }
 	  let oldContent = title.getAttribute("content-old");
@@ -12471,7 +12845,7 @@
 	    title.setAttribute("content", oldContent);
 	    title.removeAttribute("content-old");
 	    title.textContent = oldContent;
-	    _logger$g.debug("reset title to: ", oldContent);
+	    _logger$f.debug("reset title to: ", oldContent);
 	  }
 	}
 
@@ -12481,7 +12855,7 @@
 	 * @param type type of the change event
 	 */
 	function onLocationChange(type) {
-	  _logger$g.info("location change: [".concat(type, "] ").concat(location.pathname));
+	  _logger$f.info("location change: [".concat(type, "] ").concat(location.pathname));
 	  document.body.dataset.pagePathname = location.pathname.slice(1);
 
 	  // not logged in
@@ -12580,14 +12954,14 @@
 	  else if (onPage(["404"])) {
 	    setErrorPage();
 	  } else if (onModal()) {
-	    _logger$g.debug("on modal");
+	    _logger$f.debug("on modal");
 	  }
 
 	  // unhandled / not important
 	  else if (onPage(["hashtag", "i", "places", "notifications"]) || onPage({
 	    "*": ["communities", "followers", "followers_you_follow", "following", "lists", "moments", "status", "topics"]
 	  })) {
-	    _logger$g.warn("on unhandled page");
+	    _logger$f.warn("on unhandled page");
 	    resetPageType();
 	  }
 
@@ -12596,19 +12970,15 @@
 	    intent: ["user"]
 	  })) {
 	    setPageType("profile");
-
-	    // @option profileMediaRedirect
-	    if (Settings.get("profileMediaRedirect") && !location.pathname.endsWith("/media")) {
-	      waitForElements("[href$=\"/media\"][aria-selected=false]", e => e.click());
-	      _logger$g.debug("redirected to /media page");
-	    }
 	  }
 
 	  // unhandled modals
 	  else {
-	    _logger$g.warn("on unhandled modal");
+	    _logger$f.warn("on unhandled modal");
 	    // resetPageType()
 	  }
+	  openMediaTabOfProfile(["traverse", "pop"].includes(type));
+	  updateLegacyProfileLayout();
 	}
 
 	/**
@@ -12994,13 +13364,13 @@
 
 	var MoonSvg = "<svg class=\"gt2-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">\n    <g>\n        <path d=\"M 13.277344 24 C 16.976562 24 20.355469 22.316406 22.597656 19.554688 C 22.929688 19.148438 22.566406 18.550781 22.054688 18.648438 C 16.234375 19.757812 10.886719 15.292969 10.886719 9.417969 C 10.886719 6.03125 12.699219 2.917969 15.644531 1.242188 C 16.097656 0.984375 15.984375 0.296875 15.46875 0.199219 C 14.746094 0.0664062 14.011719 0 13.277344 0 C 6.652344 0 1.277344 5.367188 1.277344 12 C 1.277344 18.625 6.644531 24 13.277344 24 Z M 13.277344 24 \"/>\n    </g>\n</svg>\n";
 
-	const _logger$f = new Logger("component/sidebar");
+	const _logger$e = new Logger("component/sidebar");
 
 	/**
 	 * Initializes the sidebars by adding them and watching the elements for changes.
 	 */
 	function initializeSidebar() {
-	  _logger$f.debug("initializing sidebar");
+	  _logger$e.debug("initializing sidebar");
 	  addLeftSidebar();
 	  addRightSidebar();
 	  addSidebarElements();
@@ -13059,7 +13429,7 @@
 	  waitForElements("main > div > div > div", mainView => {
 	    if (document.querySelector(".gt2-left-sidebar")) return;
 	    mainView.insertAdjacentHTML("afterbegin", /*html*/"\n            <div class=\"gt2-left-sidebar-container\">\n                <div class=\"gt2-left-sidebar\"></div>\n            </div>");
-	    _logger$f.debug("added left sidebar");
+	    _logger$e.debug("added left sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -13072,7 +13442,7 @@
 	  waitForElements("div[data-testid=sidebarColumn] > div > div:nth-child(2) > div > div > div", container => {
 	    if (document.querySelector(".gt2-right-sidebar") || container.matches("[role=progressbar]")) return;
 	    container.insertAdjacentHTML("afterbegin", /*html*/"<div class=\"gt2-right-sidebar\"></div>");
-	    _logger$f.debug("added right sidebar");
+	    _logger$e.debug("added right sidebar");
 	  }, {
 	    waitOnce: false
 	  });
@@ -13109,7 +13479,7 @@
 	  }
 	  sidebar.replaceChildren();
 	  sidebar.insertAdjacentHTML("afterbegin", /*html*/"\n        ".concat(getUpdateNoticeHtml$1(), "\n        ").concat(getDashboardProfileHtml(), "\n        ").concat(getLegacyProfileInfoHtml()));
-	  _logger$f.debug("added static elements to the ".concat(side, " sidebar"));
+	  _logger$e.debug("added static elements to the ".concat(side, " sidebar"));
 	  addClickHandlersToDashboardProfile();
 	}
 
@@ -13141,7 +13511,7 @@
 	 * Adds click handlers to the dshboard profile for soft links.
 	 */
 	function addClickHandlersToDashboardProfile() {
-	  _logger$f.debug("adding click handlers to dashboard profile");
+	  _logger$e.debug("adding click handlers to dashboard profile");
 	  document.querySelectorAll(".gt2-dashboard-profile a").forEach(e => addLinkClickHandler(e));
 	}
 
@@ -13169,7 +13539,7 @@
 	      // hide trends
 	      if (Settings.get("hideTrends")) {
 	        trendContainer.remove();
-	        _logger$f.debug("removed trends");
+	        _logger$e.debug("removed trends");
 	        return;
 	      }
 	      trendSection.classList.add("gt2-trends-handled");
@@ -13184,14 +13554,14 @@
 	          // replace existing trends
 	          if (leftSidebarTrends) {
 	            leftSidebarTrends.replaceWith(trendContainer);
-	            _logger$f.debug("replaced existing trends in left sidebar");
+	            _logger$e.debug("replaced existing trends in left sidebar");
 	          }
 
 	          // move trends
 	          else {
 	            var _document$querySelect;
 	            (_document$querySelect = document.querySelector(".gt2-left-sidebar")) === null || _document$querySelect === void 0 || _document$querySelect.append(trendContainer);
-	            _logger$f.debug("moved trends to left sidebar");
+	            _logger$e.debug("moved trends to left sidebar");
 	          }
 	        }
 	      }
@@ -13221,7 +13591,7 @@
 	  if (targetSide == "left" ? !document.querySelector(".gt2-left-sidebar-element:not(.gt2-left-sidebar > *)") : !document.querySelector(".gt2-left-sidebar > *")) return;
 	  let sidebar = document.querySelector(".gt2-".concat(targetSide, "-sidebar"));
 	  if (!sidebar) {
-	    _logger$f.error("".concat(targetSide, " sidebar not found while trying to move elements."));
+	    _logger$e.error("".concat(targetSide, " sidebar not found while trying to move elements."));
 	    return;
 	  }
 	  let elements = Array.from(document.querySelectorAll(".gt2-left-sidebar-element"));
@@ -13235,7 +13605,7 @@
 	    sidebar.parentElement.append(...trends);
 	  }
 	  sidebar.append(...elements);
-	  _logger$f.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
+	  _logger$e.debug("moved ".concat(elements.length, " elements to the ").concat(targetSide, " sidebar"));
 	}
 	function handleListenLiveInSpaces() {
 	  const key = "listen-live-in-spaces";
@@ -13262,7 +13632,7 @@
 	  container.classList.add("gt2-sidebar-element-".concat(key), "gt2-sidebar-notice");
 	  container.dataset.noticeId = key;
 	  if (isSidebarNoticeDismissed(key)) {
-	    _logger$f.debug("removing sidebar notice with key \"".concat(key, "\""));
+	    _logger$e.debug("removing sidebar notice with key \"".concat(key, "\""));
 	    container.remove();
 	    return;
 	  }
@@ -13271,7 +13641,7 @@
 	  container.insertAdjacentHTML("beforeend", /*html*/"\n        <div class=\"gt2-sidebar-notice-close\">\n            <div class=\"gt2-icon-hover-dummy\"></div>\n            ".concat(CloseSvg, "\n        </div>"));
 	}
 
-	const _logger$e = new Logger("responsive");
+	const _logger$d = new Logger("responsive");
 
 	/**
 	 * Adds an event handler for document scroll events.
@@ -13300,7 +13670,7 @@
 	    }
 	  }
 	  let previousY = window.scrollY;
-	  _logger$e.debug("adding scroll event handler");
+	  _logger$d.debug("adding scroll event handler");
 	  document.addEventListener("scroll", scrollHandler);
 	}
 
@@ -13319,7 +13689,7 @@
 	    // recreate the elements if they were removed with the right sidebar
 	    placeSidebarElements();
 	  }
-	  _logger$e.debug("adding resize event handler");
+	  _logger$d.debug("adding resize event handler");
 	  window.addEventListener("resize", resizeHandler);
 	  resizeHandler();
 	}
@@ -13332,325 +13702,6 @@
 	    Settings.setAllInDom();
 	  }, {
 	    passive: true
-	  });
-	}
-
-	var es_symbol_description = {};
-
-	var hasRequiredEs_symbol_description;
-
-	function requireEs_symbol_description () {
-		if (hasRequiredEs_symbol_description) return es_symbol_description;
-		hasRequiredEs_symbol_description = 1;
-		var $ = require_export();
-		var DESCRIPTORS = requireDescriptors();
-		var globalThis = requireGlobalThis();
-		var uncurryThis = requireFunctionUncurryThis();
-		var hasOwn = requireHasOwnProperty();
-		var isCallable = requireIsCallable();
-		var isPrototypeOf = requireObjectIsPrototypeOf();
-		var toString = requireToString();
-		var defineBuiltInAccessor = requireDefineBuiltInAccessor();
-		var copyConstructorProperties = requireCopyConstructorProperties();
-
-		var NativeSymbol = globalThis.Symbol;
-		var SymbolPrototype = NativeSymbol && NativeSymbol.prototype;
-
-		if (DESCRIPTORS && isCallable(NativeSymbol) && (!('description' in SymbolPrototype) ||
-		  // Safari 12 bug
-		  NativeSymbol().description !== undefined
-		)) {
-		  var EmptyStringDescriptionStore = {};
-		  // wrap Symbol constructor for correct work with undefined description
-		  var SymbolWrapper = function Symbol() {
-		    var description = arguments.length < 1 || arguments[0] === undefined ? undefined : toString(arguments[0]);
-		    var result = isPrototypeOf(SymbolPrototype, this)
-		      // eslint-disable-next-line sonarjs/inconsistent-function-call -- ok
-		      ? new NativeSymbol(description)
-		      // in Edge 13, String(Symbol(undefined)) === 'Symbol(undefined)'
-		      : description === undefined ? NativeSymbol() : NativeSymbol(description);
-		    if (description === '') EmptyStringDescriptionStore[result] = true;
-		    return result;
-		  };
-
-		  copyConstructorProperties(SymbolWrapper, NativeSymbol);
-		  SymbolWrapper.prototype = SymbolPrototype;
-		  SymbolPrototype.constructor = SymbolWrapper;
-
-		  var NATIVE_SYMBOL = String(NativeSymbol('description detection')) === 'Symbol(description detection)';
-		  var thisSymbolValue = uncurryThis(SymbolPrototype.valueOf);
-		  var symbolDescriptiveString = uncurryThis(SymbolPrototype.toString);
-		  var regexp = /^Symbol\((.*)\)[^)]+$/;
-		  var replace = uncurryThis(''.replace);
-		  var stringSlice = uncurryThis(''.slice);
-
-		  defineBuiltInAccessor(SymbolPrototype, 'description', {
-		    configurable: true,
-		    get: function description() {
-		      var symbol = thisSymbolValue(this);
-		      if (hasOwn(EmptyStringDescriptionStore, symbol)) return '';
-		      var string = symbolDescriptiveString(symbol);
-		      var desc = NATIVE_SYMBOL ? stringSlice(string, 7, -1) : replace(string, regexp, '$1');
-		      return desc === '' ? undefined : desc;
-		    }
-		  });
-
-		  $({ global: true, constructor: true, forced: true }, {
-		    Symbol: SymbolWrapper
-		  });
-		}
-		return es_symbol_description;
-	}
-
-	requireEs_symbol_description();
-
-	var es_string_trimStart = {};
-
-	var es_string_trimLeft = {};
-
-	var stringTrimStart;
-	var hasRequiredStringTrimStart;
-
-	function requireStringTrimStart () {
-		if (hasRequiredStringTrimStart) return stringTrimStart;
-		hasRequiredStringTrimStart = 1;
-		var $trimStart = requireStringTrim().start;
-		var forcedStringTrimMethod = requireStringTrimForced();
-
-		// `String.prototype.{ trimStart, trimLeft }` method
-		// https://tc39.es/ecma262/#sec-string.prototype.trimstart
-		// https://tc39.es/ecma262/#String.prototype.trimleft
-		stringTrimStart = forcedStringTrimMethod('trimStart') ? function trimStart() {
-		  return $trimStart(this);
-		// eslint-disable-next-line es/no-string-prototype-trimstart-trimend -- safe
-		} : ''.trimStart;
-		return stringTrimStart;
-	}
-
-	var hasRequiredEs_string_trimLeft;
-
-	function requireEs_string_trimLeft () {
-		if (hasRequiredEs_string_trimLeft) return es_string_trimLeft;
-		hasRequiredEs_string_trimLeft = 1;
-		var $ = require_export();
-		var trimStart = requireStringTrimStart();
-
-		// `String.prototype.trimLeft` method
-		// https://tc39.es/ecma262/#sec-string.prototype.trimleft
-		// eslint-disable-next-line es/no-string-prototype-trimleft-trimright -- safe
-		$({ target: 'String', proto: true, name: 'trimStart', forced: ''.trimLeft !== trimStart }, {
-		  trimLeft: trimStart
-		});
-		return es_string_trimLeft;
-	}
-
-	var hasRequiredEs_string_trimStart;
-
-	function requireEs_string_trimStart () {
-		if (hasRequiredEs_string_trimStart) return es_string_trimStart;
-		hasRequiredEs_string_trimStart = 1;
-		// TODO: Remove this line from `core-js@4`
-		requireEs_string_trimLeft();
-		var $ = require_export();
-		var trimStart = requireStringTrimStart();
-
-		// `String.prototype.trimStart` method
-		// https://tc39.es/ecma262/#sec-string.prototype.trimstart
-		// eslint-disable-next-line es/no-string-prototype-trimstart-trimend -- safe
-		$({ target: 'String', proto: true, name: 'trimStart', forced: ''.trimStart !== trimStart }, {
-		  trimStart: trimStart
-		});
-		return es_string_trimStart;
-	}
-
-	requireEs_string_trimStart();
-
-	const _logger$d = new Logger("component", "profile");
-	function initializeProfile() {
-	  _logger$d.debug("initializing profile page");
-	  addLegacyProfileHeaderSkeleton();
-	  if (Settings.get("legacyProfile")) rebuildLegacyProfilePage();else if (Settings.get("expandTcoShortlinks")) expandProfileTcoShortlinks();
-	}
-
-	/**
-	 * Checks for t.co shortlinks in the normal profile page and expands them.
-	 */
-	function expandProfileTcoShortlinks() {
-	  let urls = [];
-	  watchForElementChanges("[data-testid=UserName]", userNameElement => {
-	    var _userInfo$entities$ur, _userInfo$entities$ur2, _userInfo$entities$de, _userInfo$entities$de2;
-	    const userInfo = getReactPropByName(userNameElement, "user", true);
-	    if (!userInfo) return;
-	    urls = ((_userInfo$entities$ur = (_userInfo$entities$ur2 = userInfo.entities.url) === null || _userInfo$entities$ur2 === void 0 ? void 0 : _userInfo$entities$ur2.urls) !== null && _userInfo$entities$ur !== void 0 ? _userInfo$entities$ur : []).concat((_userInfo$entities$de = (_userInfo$entities$de2 = userInfo.entities.description) === null || _userInfo$entities$de2 === void 0 ? void 0 : _userInfo$entities$de2.urls) !== null && _userInfo$entities$de !== void 0 ? _userInfo$entities$de : []);
-	  });
-	  waitForElements("[data-testid=UserName] ~ * a", anchor => {
-	    expandTcoShortlink(anchor, urls);
-	  });
-	}
-
-	/**
-	 * Adds the skeleton HTML of the legacy profile layout to the DOM.
-	 */
-	function addLegacyProfileHeaderSkeleton() {
-	  waitForElements("header", header => {
-	    if (document.querySelector(".gt2-legacy-profile-banner")) return;
-	    header.insertAdjacentHTML("afterend", /*html*/"\n            <div class=\"gt2-legacy-profile-banner\">\n                <img src=\"\" alt=\"\" />\n            </div>\n            <div class=\"gt2-legacy-profile-nav\">\n                <div class=\"gt2-legacy-profile-nav-left\">\n                    <div class=\"gt2-legacy-profile-nav-avatar\">\n                        <img src=\"\" alt=\"\" />\n                    </div>\n                    <div>\n                        <div class=\"gt2-legacy-profile-name\"></div>\n                        <div class=\"gt2-legacy-profile-screen-name-wrap\">\n                            <span class=\"gt2-legacy-profile-screen-name\"></span>\n                            <span class=\"gt2-legacy-profile-follows-you\"></span>\n                        </div>\n                    </div>\n                </div>\n                <div class=\"gt2-legacy-profile-nav-center\">\n                    <a class=\"gt2-legacy-profile-stats-tweets\" href=\"\" title=\"\">\n                        <div>".concat(getLocalizedString("statsTweets"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                    <a class=\"gt2-legacy-profile-stats-following\" href=\"\" title=\"\">\n                        <div>").concat(getLocalizedString("statsFollowing"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                    <a class=\"gt2-legacy-profile-stats-followers\" href=\"\" title=\"\">\n                        <div>").concat(getLocalizedString("statsFollowers"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                    <a class=\"gt2-legacy-profile-stats-likes\" href=\"\" title=\"\">\n                        <div>").concat(getLocalizedString("statsLikes"), "</div>\n                        <div data-gt2-stat-content></div>\n                    </a>\n                </div>\n                <div class=\"gt2-legacy-profile-nav-right\"></div>\n            </div>"));
-	  });
-	}
-
-	/**
-	 * Adds data to the legacy profile page skeleton.
-	 */
-	function rebuildLegacyProfilePage() {
-	  var _document$querySelect2;
-	  _logger$d.debug("rebuilding legacy profile page");
-	  let userInfo;
-	  watchForMultipleElementChanges("[data-testid=UserName]", ".gt2-legacy-profile-info", userNameElement => {
-	    var _userInfo$profile_ban;
-	    userInfo = getReactPropByName(userNameElement, "user", true);
-	    if (!userInfo) return;
-	    _logger$d.debug("found changed userName element", userInfo);
-
-	    // avatar
-	    const avatarElement = document.querySelector(".gt2-legacy-profile-nav-avatar");
-	    avatarElement.querySelector("img").setAttribute("src", userInfo.profile_image_url_https.replace(REGEX.AVATAR_SUFFIX, "_400x400"));
-
-	    // banner
-	    document.querySelector(".gt2-legacy-profile-banner img").setAttribute("src", (_userInfo$profile_ban = userInfo.profile_banner_url) !== null && _userInfo$profile_ban !== void 0 ? _userInfo$profile_ban : "");
-
-	    // name
-	    const nameElement = userNameElement.querySelector(":scope > div:nth-child(1) > div > div:nth-child(1) > div");
-	    document.querySelectorAll(".gt2-legacy-profile-name").forEach(e => e.replaceChildren(nameElement.cloneNode(true)));
-
-	    // screenName
-	    document.querySelectorAll(".gt2-legacy-profile-screen-name").forEach(e => e.replaceChildren(userInfo.screen_name));
-
-	    // follows you
-	    const followsYouElement = userNameElement.querySelector("[data-testid=userFollowIndicator]");
-	    document.querySelectorAll(".gt2-legacy-profile-follows-you").forEach(e => {
-	      var _followsYouElement$cl;
-	      return e.replaceChildren((_followsYouElement$cl = followsYouElement === null || followsYouElement === void 0 ? void 0 : followsYouElement.cloneNode(true)) !== null && _followsYouElement$cl !== void 0 ? _followsYouElement$cl : "");
-	    });
-
-	    // stats
-	    const statData = [{
-	      selector: ".gt2-legacy-profile-stats-tweets",
-	      href: "/".concat(userInfo.screen_name),
-	      count: userInfo.statuses_count
-	    }, {
-	      selector: ".gt2-legacy-profile-stats-following",
-	      href: "/".concat(userInfo.screen_name, "/following"),
-	      count: userInfo.friends_count
-	    }, {
-	      selector: ".gt2-legacy-profile-stats-followers",
-	      href: "/".concat(userInfo.screen_name, "/followers"),
-	      count: userInfo.followers_count
-	    }, {
-	      selector: ".gt2-legacy-profile-stats-likes",
-	      href: "/".concat(userInfo.screen_name, "/likes"),
-	      count: userInfo.favourites_count
-	    }];
-	    for (const {
-	      selector,
-	      href,
-	      count
-	    } of statData) {
-	      const anchor = document.querySelector(selector);
-	      anchor.setAttribute("href", href);
-	      anchor.setAttribute("title", count.humanize());
-	      anchor.querySelector("[data-gt2-stat-content]").replaceChildren(count.humanizeShort());
-	      addLinkClickHandler(anchor);
-	    }
-
-	    // description (empty)
-	    if (!userInfo.description || userInfo.description == "") {
-	      var _document$querySelect;
-	      (_document$querySelect = document.querySelector(".gt2-legacy-profile-description")) === null || _document$querySelect === void 0 || _document$querySelect.replaceChildren("");
-	    }
-
-	    // buttons
-	    const buttons = userNameElement.previousElementSibling.querySelector(":scope > :not([data-testid])");
-	    if (buttons) {
-	      document.querySelector(".gt2-legacy-profile-nav-right").replaceChildren(buttons);
-	    }
-	  }, {
-	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
-	  }, {
-	    waitOnce: false
-	  });
-
-	  // items
-	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserProfileHeader_Items]", ".gt2-legacy-profile-items", (source, destination) => {
-	    _logger$d.debug("found items element");
-	    destination.replaceChildren(source.cloneNode(true));
-
-	    // go over all links
-	    destination.querySelectorAll("a").forEach(a => {
-	      if (Settings.get("expandTcoShortlinks")) {
-	        var _userInfo$entities$ur3, _userInfo$entities$ur4;
-	        expandTcoShortlink(a, (_userInfo$entities$ur3 = (_userInfo$entities$ur4 = userInfo.entities.url) === null || _userInfo$entities$ur4 === void 0 ? void 0 : _userInfo$entities$ur4.urls) !== null && _userInfo$entities$ur3 !== void 0 ? _userInfo$entities$ur3 : []);
-	      }
-	    });
-
-	    // mocked click handlers
-	    const professionalCategory = destination.querySelector("[data-testid=UserProfessionalCategory]");
-	    if (professionalCategory) {
-	      addClickHandlerToMockElement(professionalCategory, source.querySelector("[data-testid=UserProfessionalCategory] [role=button]"));
-	    }
-	  }, {
-	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
-	  }, {
-	    waitOnce: false
-	  });
-
-	  // description
-	  watchForMultipleElementChanges("[data-testid=primaryColumn] [data-testid=UserDescription]", ".gt2-legacy-profile-description", (source, destination) => {
-	    _logger$d.debug("found description element", source, destination);
-	    destination.replaceChildren(source.cloneNode(true));
-
-	    // go over all links
-	    destination.querySelectorAll("a").forEach(a => {
-	      // expand t.co links
-	      if (Settings.get("expandTcoShortlinks")) {
-	        var _userInfo$entities$de3, _userInfo$entities$de4;
-	        expandTcoShortlink(a, (_userInfo$entities$de3 = (_userInfo$entities$de4 = userInfo.entities.description) === null || _userInfo$entities$de4 === void 0 ? void 0 : _userInfo$entities$de4.urls) !== null && _userInfo$entities$de3 !== void 0 ? _userInfo$entities$de3 : []);
-	      }
-
-	      // clicking @user
-	      if (a.textContent.trimStart().startsWith("@")) {
-	        const href = a.getAttribute("href");
-	        const sourceA = source.querySelector("[href=\"".concat(href, "\"]"));
-	        const onClick = getReactPropByName(sourceA, "onClick");
-	        a.addEventListener("click", onClick);
-	      }
-	    });
-	  }, {
-	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
-	  }, {
-	    waitOnce: false
-	  });
-
-	  // followers you follow
-	  (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren("");
-	  watchForMultipleElementChanges("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]", ".gt2-legacy-profile-followers-you-follow", (source, destination) => {
-	    _logger$d.debug("found followers you follow element");
-	    destination.replaceChildren(source.cloneNode(true));
-	  }, {
-	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
-	  }, {
-	    waitOnce: false
 	  });
 	}
 
