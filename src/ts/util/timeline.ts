@@ -56,7 +56,8 @@ function expandTweetTcoShortlink(anchor: Element): void {
     if (!tweet)
         return
 
-    const urls = tweet.entities.urls.concat(tweet.note_tweet?.entity_set?.urls || [])
+    // long tweets may have their links in note_tweet only
+    const urls = (tweet.entities.urls ?? []).concat(tweet.note_tweet?.entity_set?.urls || [])
     expandTcoShortlink(anchor, urls)
 }
 

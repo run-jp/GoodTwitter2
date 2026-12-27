@@ -200,11 +200,15 @@ function showMediaWithContentWarnings(): void {
             if (!tweet)
                 return
 
-            let score = tweet.extended_entities.media.filter(e => e.hasOwnProperty("sensitive_media_warning")).map(m => {
+            // the hidden media may also belong to the quoted tweet
+            const media = [tweet, tweet.quoted_status].flatMap(t => t?.extended_entities?.media ?? [])
+            let score = media.filter(e => e.hasOwnProperty("sensitive_media_warning")).map(m => {
                 return ["adult_content", "graphic_violence", "other"].reduce((p, c, i) => {
                     return p + (m.sensitive_media_warning[c] ? Math.pow(2, i) : 0)
                 }, 0)
-            }).reduce((p, c) => p | c)
+            }).reduce((p, c) => p | c, 0)
+            if (score == 0)
+                return
 
             _logger.debug(`got content warning. tweet id: ${tweet.id_str}, opt: ${opt} score: ${score}`)
             if ((score & opt) == score) {
