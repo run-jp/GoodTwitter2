@@ -133,6 +133,11 @@ html.gt2-new-ui .gt2-translation {
         &:hover {
             text-decoration-line: underline;
         }
+
+        &.gt2-loading {
+            cursor: progress;
+            opacity: 0.5;
+        }
     }
 
     .gt2-translated-tweet {

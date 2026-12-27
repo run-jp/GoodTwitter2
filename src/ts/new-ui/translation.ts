@@ -129,11 +129,14 @@ function addTranslateButton(text: HTMLElement, tweetId: string): void {
                 show(true)
             else if (!requested) {
                 requested = true
+                button.classList.add("gt2-loading")
                 _logger.debug("translating tweet", tweetId)
                 getTweetTranslation(tweetId, response => {
                     requested = false
+                    button.classList.remove("gt2-loading")
                     const result = response?.result
-                    const elements = createTranslation(result?.text, result?.entities, sourceLanguage)
+                    const elements = createTranslation(
+                        removeHiddenUrls(result?.text, result?.entities, text), result?.entities, sourceLanguage)
                     // after an error, the next click tries again
                     container.querySelectorAll(".gt2-translated-tweet-info, .gt2-translated-tweet").forEach(e => e.remove())
                     container.append(...elements)
@@ -147,6 +150,25 @@ function addTranslateButton(text: HTMLElement, tweetId: string): void {
     })
 
     text.after(container)
+}
+
+
+/**
+ * Removes the links at the end that X does not show in the original text (link cards and media).
+ * @param translation the translated text
+ * @param entities the entities of the translated text
+ * @param original the element of the original text
+ */
+function removeHiddenUrls(translation: string, entities: TwitterApi.Entities, original: Element): string {
+    let match: RegExpMatchArray
+    while ((match = translation?.match(/\s*(https:\/\/t\.co\/\w+)\s*$/))) {
+        const shown = entities?.urls?.find(u => u.url == match[1])?.display_url
+        const rest = translation.slice(0, match.index)
+        if (!rest || (shown && original.textContent.includes(shown.replace(/…$/, ""))))
+            break
+        translation = rest
+    }
+    return translation
 }
 
 

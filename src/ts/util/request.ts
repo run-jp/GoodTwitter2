@@ -166,19 +166,49 @@ export function getTweetTranslation(
             id: tweetId,
             dst_lang: getLanguage()
         }),
+        timeout: 30000,
+        ontimeout: () => callback(null),
         onload: function(res) {
-            if (res.status == 200) {
-                callback(JSON.parse(res.response) as TwitterApi.v2.GrokTranslation)
-            } else {
+            const translation = res.status == 200 ? parseTranslation(res.responseText) : null
+            if (!translation)
                 _logger.error("Error occurred while translating.", res)
-                callback(null)
-            }
+            callback(translation)
         },
         onerror: function(res) {
             _logger.error("Error occurred while translating.", res)
             callback(null)
         }
     })
+}
+
+
+/**
+ * Parses a response of the Grok translation API: one json object per line.
+ * A tweet that was not translated before is translated on request. Its text comes
+ * in many small parts, and the entities in the last line.
+ * @param response the response
+ * @returns the whole translation, null on error
+ */
+function parseTranslation(response: string): TwitterApi.v2.GrokTranslation | null {
+    try {
+        const parts = response.split("\n")
+            .filter(line => line.trim().length > 0)
+            .map(line => JSON.parse(line) as TwitterApi.v2.GrokTranslation)
+        const text = parts.map(part => part.result?.text ?? "").join("")
+        // an error in the middle leaves an incomplete text
+        if (!text || parts.some(part => !part.result))
+            return null
+        return {
+            result: {
+                content_type: "POST",
+                text,
+                entities: parts.map(part => part.result.entities).filter(e => e).pop()
+            }
+        }
+    } catch (e) {
+        _logger.error("couldn't parse the translation", e)
+        return null
+    }
 }
 
 
