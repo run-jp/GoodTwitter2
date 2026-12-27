@@ -122,7 +122,11 @@ function expandProfileTcoShortlinks() {
             return
 
         urls = (userInfo.entities.url?.urls ?? []).concat(userInfo.entities.description?.urls ?? [])
-    }, { waitOnce: false })
+
+        // links that the app reused from the last profile
+        document.querySelectorAll<HTMLAnchorElement>(`[data-testid=UserName] ~ * a[href*="//t.co/"]`)
+            .forEach(anchor => expandTcoShortlink(anchor, urls))
+    }, { waitOnce: false, mutationObserverOptions: PROFILE_OBSERVER_OPTIONS })
 
     waitForElements(`[data-testid=UserName] ~ * a`, anchor => {
         if (!Settings.get("legacyProfile") && Settings.get("expandTcoShortlinks"))
