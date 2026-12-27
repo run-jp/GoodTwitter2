@@ -82,6 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Сгруппировать кнопки взаимодействия с твитами слева
     showMediaWithContentWarnings: Всегда показывать сразу медиафайлы с предупреждениями о содержании
+    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
     hideTweetAnalytics: Скрыть публичную аналитику твитов
     hideMoreTweets: Скрыть секцию «Больше твитов» на страницах твитов
     hideMoreTweetsDesc: Эти дополнительные твиты не имеют отношения к текущему твиту, а просто показывают популярные в данный момент твиты чтобы заполнить потенциально пустое место.

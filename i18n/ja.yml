@@ -82,6 +82,7 @@ settings:
       (自動で訳されたツイートの「原文を表示」は隠しません)
     tweetIconsPullLeft: ツイート下部のアイコンを左に寄せる
     showMediaWithContentWarnings: コンテンツ警告のあるメディアを常に表示する
+    showMediaWithContentWarningsDesc: 「センシティブな内容」などの警告で隠れている画像や動画を、「表示」を押さなくても最初から表示します。オンにすると、対象にする警告の種類を選べます。
     hideTweetAnalytics: ツイート下部のアナリティクス(インプレッション数)を非表示にする
     hideMoreTweets: ツイートページの「もっと見つける」を非表示にする
     hideMoreTweetsDesc: ツイートを開くと、返信の下に「もっと見つける」という見出しが出て、返信ではないおすすめのツイートが並ぶことがあります。この設定をオンにすると、この欄を丸ごと非表示にします。
@@ -110,9 +111,9 @@ settings:
     hideFollowSuggestionsDesc: サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にします。
     hideFollowSuggestionsBox: 項目 $type$ 場所 $location$
     fontOverride: カスタムフォントを使用する
-    fontOverrideDesc: デフォルトのフォントを設定したカスタムフォントに変更します。この機能は設定したフォントがインストールされている場合にのみ機能します。
+    fontOverrideDesc: オンにすると出てくる欄に、フォントの名前を入力してください。x.com の文字が、そのフォントで表示されます。パソコンにインストールされているフォントだけが使えます。
     colorOverride: カスタムカラーを使用する
-    colorOverrideDesc: デフォルトのカラーを設定したカスタムカラーで上書きします。
+    colorOverrideDesc: リンクやボタンなどの色を、オンにすると選べる好きな色に変えます。
     hideGrokChatButtons: Grok とチャットのボタンを非表示にする
     hideGrokChatButtonsDesc: 画面の右下に出る Grok とチャットのボタンを非表示にします。
     rosettaIcons: ツイートのアイコンを昔のデザインにする
@@ -120,7 +121,7 @@ settings:
     favoriteLikes: 「いいね」のハートを、昔の「お気に入り」の星にする
     favoriteLikesDesc: ツイートの下のハートのアイコンが星に変わり、押すと黄色になります。変わるのはアイコンだけで、「いいね」という言葉はそのままです。
     birdIcon: X のロゴの代わりに Twitter の鳥アイコンを表示する
-    birdIconDesc: ファビコンも変わります。
+    birdIconDesc: ブラウザのタブに出るアイコンも、鳥に変わります。
 
   other:
     updateNotifications: GoodTwitter2の更新通知

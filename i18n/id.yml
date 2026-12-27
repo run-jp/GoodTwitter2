@@ -82,6 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Kelompokkan tombol interaksi tweet di sebelah kiri
     showMediaWithContentWarnings: Selalu tampilkan media dengan peringatan konten
+    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
     hideTweetAnalytics: Sembunyikan analitik publik untuk tweet
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
     hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section. # TODO translation missing!
@@ -120,7 +121,7 @@ settings:
     favoriteLikes: Mengganti suka dengan favorit (hanya ikonnya saja untuk saat ini)
     favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: Gunakan ikon Twitter normal alih-alih meme dari tahun 2010
-    birdIconDesc: This also changes the favicon for now. # TODO translation missing!
+    birdIconDesc: The icon in the browser tab becomes the bird, too. # TODO translation missing!
 
   other:
     updateNotifications: Notifikasi pembaruan GoodTwitter 2

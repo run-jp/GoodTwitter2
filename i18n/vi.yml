@@ -82,6 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Dịch các nút tương tác với tweet về phía bên trái
     showMediaWithContentWarnings: Luôn hiển thị ảnh và video với cảnh báo nội dung
+    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
     hideTweetAnalytics: Ẩn các số liệu công khai
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
     hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section. # TODO translation missing!
@@ -120,7 +121,7 @@ settings:
     favoriteLikes: Thay thế thích với yêu thích (chỉ biểu tượng)
     favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: Hiện thị biểu tượng chim xanh thay vì biểu tượng doge ở logo
-    birdIconDesc: This also changes the favicon for now. # TODO translation missing!
+    birdIconDesc: The icon in the browser tab becomes the bird, too. # TODO translation missing!
 
   other:
     updateNotifications: Thông báo cập nhật GoodTwitter 2

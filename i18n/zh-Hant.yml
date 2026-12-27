@@ -82,6 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: 將推文互動按鈕移至左側
     showMediaWithContentWarnings: 總是顯示敏感內容媒體警告
+    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
     hideTweetAnalytics: 隱藏推文統計資料
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
     hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section. # TODO translation missing!
@@ -122,7 +123,7 @@ settings:
     favoriteLikes: 以星號取代愛心圖示
     favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: 顯示正常推特圖示而不是 2010 年所推出的特別版迷因款式
-    birdIconDesc: This also changes the favicon for now. # TODO translation missing!
+    birdIconDesc: The icon in the browser tab becomes the bird, too. # TODO translation missing!
 
   other:
     updateNotifications: GoodTwitter 2 更新通知
