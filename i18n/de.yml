@@ -82,7 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Linksbündige Tweet-Interaktions-Knöpfe
     showMediaWithContentWarnings: Medien mit Inhaltswarnung immer anzeigen
-    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
+    showMediaWithContentWarningsDesc: 'Images and videos hidden because of "Sensitive content" etc. are shown without having to press "Show". The kinds to show can be chosen after turning this on.' # TODO translation missing!
     hideTweetAnalytics: Statistiken/Analytics für Tweets verstecken
     hideMoreTweets: „Mehr Tweets“-Abschnitt auf Tweetseiten verstecken
     hideMoreTweetsDesc: Diese zusätzlichen Tweets haben inhaltlich nichts mit dem aktuell betrachteten Tweet zu tun und sind nur dafür da, den evtl. leeren Raum unterhalb des Tweets zu füllen.
@@ -121,7 +121,7 @@ settings:
     favoriteLikes: Ersetzt „Gefällt mir“-Angaben durch Favoriten
     favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: Ersetze X-Icon durch den Twitter-Vogel
-    birdIconDesc: The icon in the browser tab becomes the bird, too. # TODO translation missing!
+    birdIconDesc: The icon of x.com in the browser tab (favicon) becomes the bird, too. # TODO translation missing!
 
   other:
     updateNotifications: GoodTwitter-2-Update-Benachrichtigungen

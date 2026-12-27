@@ -85,7 +85,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Bunch up tweet interaction buttons to the left
     showMediaWithContentWarnings: Always show media with content warnings
-    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.'
+    showMediaWithContentWarningsDesc: 'Images and videos hidden because of "Sensitive content" etc. are shown without having to press "Show". The kinds to show can be chosen after turning this on.'
     hideTweetAnalytics: Hide public analytics for tweets
     hideMoreTweets: Hide “More Tweets” section on tweet page
     hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.
@@ -114,9 +114,9 @@ settings:
     hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages.
     hideFollowSuggestionsBox: Hide $type$ from $location$
     fontOverride: Use custom font
-    fontOverrideDesc: Enter the name of a font to show the text of x.com in it. Only fonts that are installed on your computer work.
+    fontOverrideDesc: Changes the font set by x.com. Turn this on and enter the name of a font that is installed on your OS into the box that appears.
     colorOverride: Use custom color
-    colorOverrideDesc: Changes the color of links, buttons, etc. to a color of your choice.
+    colorOverrideDesc: Changes the color of links, buttons, etc. Turn this on and choose a color.
     hideGrokChatButtons: Hide the Grok and chat buttons
     hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner.
     rosettaIcons: Old tweet icons (Rosetta)
@@ -124,7 +124,7 @@ settings:
     favoriteLikes: Show the like heart as the old “favorite” star
     favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.
     birdIcon: Replace X icon with bird
-    birdIconDesc: The icon in the browser tab becomes the bird, too.
+    birdIconDesc: The icon of x.com in the browser tab (favicon) becomes the bird, too.
 
   other:
     updateNotifications: GoodTwitter 2 update notifications

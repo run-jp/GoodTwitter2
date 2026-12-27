@@ -82,7 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Agrupar botões de interação do Tweet à esquerda.
     showMediaWithContentWarnings: Always show media with content warnings # TODO translation missing!
-    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
+    showMediaWithContentWarningsDesc: 'Images and videos hidden because of "Sensitive content" etc. are shown without having to press "Show". The kinds to show can be chosen after turning this on.' # TODO translation missing!
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!
     hideMoreTweets: Hide “More Tweets” section on tweet page # TODO translation missing!
     hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section. # TODO translation missing!
@@ -121,7 +121,7 @@ settings:
     favoriteLikes: Replace likes with favorites (only icons for now) # TODO translation missing!
     favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: Show normal twitter icon instead of memes from 2010 # TODO translation missing!
-    birdIconDesc: The icon in the browser tab becomes the bird, too. # TODO translation missing!
+    birdIconDesc: The icon of x.com in the browser tab (favicon) becomes the bird, too. # TODO translation missing!
 
   other:
     updateNotifications: Notificações de atualização do GoodTwitter 2

@@ -82,7 +82,7 @@ settings:
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Mou els botons per interactuar amb tuits a l'esquerra
     showMediaWithContentWarnings: Mostra sempre el contingut mutlimèdia amb advertències
-    showMediaWithContentWarningsDesc: 'Images and videos hidden behind a warning such as "Sensitive content" are shown right away, without having to press "Show". The kinds of warnings can be chosen after turning it on.' # TODO translation missing!
+    showMediaWithContentWarningsDesc: 'Images and videos hidden because of "Sensitive content" etc. are shown without having to press "Show". The kinds to show can be chosen after turning this on.' # TODO translation missing!
     hideTweetAnalytics: Amaga les estadístiques públiques dels tuits
     hideMoreTweets: Amaga la secció “Més tuits” a les pàgines del tuits
     hideMoreTweetsDesc: Aquests tuits adicionals no tenen res a veure amb el tuit actual i solament mostren tuits en tendència per omplir espai buit.
