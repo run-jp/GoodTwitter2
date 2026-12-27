@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.012
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.013
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -102,13 +102,14 @@
         "hideTrends": "トレンドを非表示にする",
         "leftTrends": "トレンドを左に表示する",
         "leftTrendsDesc": "トレンドを左サイドバーに表示します。",
-        "legacyProfile": "プロフィールページを旧UIのレイアウトに変更する",
+        "legacyProfile": "プロフィールページを昔の Twitter のレイアウトにする",
+        "legacyProfileDesc": "ヘッダー画像を画面の横幅いっぱいに表示し、そのすぐ下にツイート数、フォロー中、フォロワーの数を並べます。名前や自己紹介は左側に移ります。",
         "squareAvatars": "プロフィール画像を四角く表示する",
         "squareAvatarsDesc": "丸いプロフィール画像(アイコン)を、角が少し丸い四角にします。プロフィールページだけでなく、タイムライン、個別のツイートでも変わります。",
-        "profileMediaRedirect": "プロフィールを開いたとき、最初に画像の一覧を表示する",
-        "profileMediaRedirectDesc": "プロフィールページは、通常は「ポスト」タブが最初に開きます。この設定をオンにすると、「メディア」タブ(画像の一覧)が最初に開きます。新UIでは、「メディア」タブを開くとタブの名前が「画像」に変わり、もう一度押すと動画などに切り替えられます。",
+        "profileMediaRedirect": "プロフィールを開いたとき、最初に「メディア」タブを表示する",
+        "profileMediaRedirectDesc": "プロフィールページは、通常は「ポスト」タブが最初に開きます。この設定をオンにすると、画像や動画が並ぶ「メディア」タブが最初に開きます。開いている間は、タブの名前が「画像」や「動画」に変わります。もう一度押すと、画像と動画などを切り替えられます。",
         "hideFollowSuggestions": "おすすめユーザーを非表示にする",
-        "hideFollowSuggestionsDesc": "サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にできます。",
+        "hideFollowSuggestionsDesc": "サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にします。",
         "hideFollowSuggestionsBox": "項目 $type$ 場所 $location$",
         "fontOverride": "カスタムフォントを使用する",
         "fontOverrideDesc": "デフォルトのフォントを設定したカスタムフォントに変更します。この機能は設定したフォントがインストールされている場合にのみ機能します。",
@@ -123,8 +124,8 @@
         "birdIcon": "X のロゴの代わりに Twitter の鳥アイコンを表示する",
         "birdIconDesc": "ファビコンも変わります。",
         "updateNotifications": "GoodTwitter2の更新通知",
-        "expandTcoShortlinks": "t.co のリンクを、実際の行き先のURLに置き換える",
-        "expandTcoShortlinksDesc": "ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際の行き先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。"
+        "expandTcoShortlinks": "t.co のリンクを、実際のリンク先のURLに置き換える",
+        "expandTcoShortlinksDesc": "ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際のリンク先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。"
     },
     "es": {
         "composeNewTweet": "Twittear",
@@ -1315,11 +1316,12 @@
         "hideTrends": "Hide trends",
         "leftTrends": "Left sidebar trends",
         "leftTrendsDesc": "Show the trends in the left sidebar.",
-        "legacyProfile": "Legacy profile layout",
+        "legacyProfile": "Old Twitter layout for profile pages",
+        "legacyProfileDesc": "Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side.",
         "squareAvatars": "Square avatars",
         "squareAvatarsDesc": "Shows avatars as squares with slightly rounded corners, not only on profile pages but also in timelines and on tweet pages.",
-        "profileMediaRedirect": "Show the images first when opening a profile",
-        "profileMediaRedirectDesc": "Profile pages normally open with the “Posts” tab. With this setting, they open with the “Media” tab (the images). On the new UI, the “Media” tab changes its name to the kind of media shown once it is open. Press it again to switch to videos etc.",
+        "profileMediaRedirect": "Show the “Media” tab first when opening a profile",
+        "profileMediaRedirectDesc": "Profile pages normally open with the “Posts” tab. With this setting, they open with the “Media” tab (images and videos). While it is open, the tab is named after what it shows (e.g. images or videos). Press it again to switch between them.",
         "hideFollowSuggestions": "Hide follow suggestions (Topics, Users & Lists)",
         "hideFollowSuggestionsDesc": "Works not only for the sidebar, but also for suggestions in timelines and on profile pages.",
         "hideFollowSuggestionsBox": "Hide $type$ from $location$",
@@ -1385,6 +1387,7 @@
         "smallSidebarsDesc": "290px istället för 350px breda sidofält.",
         "leftTrends": "Trender i Vänster Sidofält",
         "leftTrendsDesc": "Visar trender i vänster sidofält.",
+        "legacyProfileDesc": "Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side.",
         "squareAvatars": "Fyrkantiga Visningsbilder",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
         "hideFollowSuggestionsDesc": "Works not only for the sidebar, but also for suggestions in timelines and on profile pages.",
