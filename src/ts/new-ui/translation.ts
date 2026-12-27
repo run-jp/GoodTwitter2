@@ -2,7 +2,7 @@ import { Logger } from "../util/logger"
 import { getFiber } from "../util/react-util"
 import { getTweetTranslation } from "../util/request"
 import { getLanguage, getLocalizedReplaceableString, getLocalizedString } from "../util/util"
-import { getLocalizedLanguageName } from "../component/translation"
+import { getLocalizedLanguageName, setTranslateTweetLabel } from "../component/translation"
 import { keepAlive } from "./keep-alive"
 import { getPageType, onNewUiLocationChange } from "./location"
 
@@ -38,6 +38,9 @@ export function initializeNewUiTranslation(): void {
     })
 
     keepAlive(() => {
+        // the app may render <html> again, which drops the inline style
+        setTranslateTweetLabel()
+
         for (const text of Array.from(document.querySelectorAll<HTMLElement>(TWEET_TEXT))) {
             const next = text.nextElementSibling
             const existing = next?.classList.contains("gt2-translation") ? next : null

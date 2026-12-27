@@ -35,6 +35,37 @@
     }
 }
 
+// X's own "Show translation" button looks like GT2's "Translate Tweet" button: same label, below
+// the text. The auto translation settings stay next to it.
+[data-testid=tweet] div[dir=ltr]:has(> svg[viewBox="0 0 33 32"] + button) {
+    margin: 5px 0 0;
+    order: 1;
+
+    // everything below the text
+    & + * ~ * {
+        order: 2;
+    }
+
+    > svg:first-child {
+        display: none;
+    }
+
+    > svg + button {
+        margin-left: 0;
+        padding-left: 0;
+
+        div > span > span {
+            font-size: 0;
+
+            &::after {
+                color: var(--color-accent);
+                content: var(--gt2-translate-tweet-label);
+                font-size: incr(13px);
+            }
+        }
+    }
+}
+
 .gt2-translated-tweet {
     @include standard-link;
     color: var(--color-text);

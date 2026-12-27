@@ -78,10 +78,9 @@ settings:
 
       * How to switch automatic translation: use the gear next to “Show original” on a translated tweet
 
-      Tweets in languages with automatic translation turned off show buttons to translate them manually.
-      (GoodTwitter2 adds “Translate Tweet” in timelines, X adds “Show translation” on the page of a single tweet)
+      Tweets in languages with automatic translation turned off show a “Translate Tweet” button to translate them manually.
 
-      Check this box to hide those manual translation buttons.
+      Check this box to hide those buttons.
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Групирай бутоните за взаимодействие на туит вляво
     showMediaWithContentWarnings: Винаги показва медията с предупреждения за съдържанието

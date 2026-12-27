@@ -10,11 +10,24 @@ const _logger = new Logger("component", "translation")
 
 
 /**
+ * Sets the label of the "Translate Tweet" button as `--gt2-translate-tweet-label` on <html>.
+ * X's own "Show translation" button shows it too (css), so that both look the same.
+ */
+export function setTranslateTweetLabel(): void {
+    const root = document.documentElement
+    const label = JSON.stringify(getLocalizedString("translateTweet"))
+    if (root.style.getPropertyValue("--gt2-translate-tweet-label") != label)
+        root.style.setProperty("--gt2-translate-tweet-label", label)
+}
+
+
+/**
  * Entry function for the inline translation component.
  */
 export function initializeInlineTranslation(): void {
     // @option hideTranslateTweetButton: hidden by css, so that it has an effect right away
     addInlineTranslateTweetButton()
+    setTranslateTweetLabel()
 
 
     // translate quoted tweet

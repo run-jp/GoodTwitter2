@@ -105,6 +105,34 @@ html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article {
     }
 }
 
+// X's own "Show translation" button looks like GT2's "Translate Tweet" button: same label, below
+// the text. The auto translation settings stay next to it.
+html.gt2-new-ui main article div:has(> div.gap-1 > span:first-child + button:last-child > span.text-brand) {
+    margin-top: -8px;
+    order: 1;
+
+    // everything below the text
+    & + * ~ * {
+        order: 2;
+    }
+
+    > div.gap-1 {
+        > span:first-child {
+            display: none;
+        }
+
+        > button > span {
+            font-size: 0 !important;
+
+            &::after {
+                color: var(--color-accent);
+                content: var(--gt2-translate-tweet-label);
+                font-size: 13px;
+            }
+        }
+    }
+}
+
 // GT2's own "Translate Tweet" button and the translation (src/ts/new-ui/translation.ts)
 html.gt2-new-ui .gt2-translation {
     font-size: 15px;
