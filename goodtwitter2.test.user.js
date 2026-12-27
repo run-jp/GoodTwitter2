@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.011
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.012
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -13,8 +13,6 @@
 // @grant         GM_info
 // @grant         GM_setValue
 // @grant         GM_xmlhttpRequest
-// @match         https://mobile.twitter.com/*
-// @match         https://mobile.x.com/*
 // @match         https://twitter.com/*
 // @match         https://x.com/*
 // @exclude       https://twitter.com/*/privacy
@@ -126,8 +124,7 @@
         "birdIconDesc": "ファビコンも変わります。",
         "updateNotifications": "GoodTwitter2の更新通知",
         "expandTcoShortlinks": "t.co のリンクを、実際の行き先のURLに置き換える",
-        "expandTcoShortlinksDesc": "ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際の行き先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。",
-        "mobileRedirect": "モバイル版からデスクトップ版へ自動でリダイレクトする"
+        "expandTcoShortlinksDesc": "ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際の行き先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。"
     },
     "es": {
         "composeNewTweet": "Twittear",
@@ -203,8 +200,7 @@
         "favoriteLikes": "Reemplazar los \"Me gusta\" por \"Favoritos\" (por ahora solamente iconos)",
         "birdIcon": "Mostrar el icono normal de Twitter en vez de un icono personalizado o temático",
         "updateNotifications": "Notificaciones de actualización de GoodTwitter 2",
-        "expandTcoShortlinks": "Expandir enlaces abreviados de t.co",
-        "mobileRedirect": "Redirigir las URL para móviles"
+        "expandTcoShortlinks": "Expandir enlaces abreviados de t.co"
     },
     "zh-Hant": {
         "composeNewTweet": "推文",
@@ -282,8 +278,7 @@
         "favoriteLikes": "以星號取代愛心圖示",
         "birdIcon": "顯示正常推特圖示而不是 2010 年所推出的特別版迷因款式",
         "updateNotifications": "GoodTwitter 2 更新通知",
-        "expandTcoShortlinks": "擴展 t.co 短連結",
-        "mobileRedirect": "自動導向行動版連結"
+        "expandTcoShortlinks": "擴展 t.co 短連結"
     },
     "ru": {
         "composeNewTweet": "Твитнуть",
@@ -361,8 +356,7 @@
         "birdIcon": "Показывать лого твиттера с птицей вместо его замены",
         "birdIconDesc": "Это также заменяет иконку сайта во вкладке.",
         "updateNotifications": "Уведомления об обновлениях GoodTwitter 2",
-        "expandTcoShortlinks": "Расшифровать короткие ссылки t.co",
-        "mobileRedirect": "Исправлять мобильные адреса"
+        "expandTcoShortlinks": "Расшифровать короткие ссылки t.co"
     },
     "id": {
         "composeNewTweet": "Tweet",
@@ -437,8 +431,7 @@
         "favoriteLikes": "Mengganti suka dengan favorit (hanya ikonnya saja untuk saat ini)",
         "birdIcon": "Gunakan ikon Twitter normal alih-alih meme dari tahun 2010",
         "updateNotifications": "Notifikasi pembaruan GoodTwitter 2",
-        "expandTcoShortlinks": "Perluas tautan pendek t.co",
-        "mobileRedirect": "Alihkan URL mobile"
+        "expandTcoShortlinks": "Perluas tautan pendek t.co"
     },
     "ca": {
         "composeNewTweet": "Tuiteja",
@@ -516,8 +509,7 @@
         "birdIcon": "Mostra l'icona normal de Twiter en comptes de mems del 2010",
         "birdIconDesc": "També canvia el “favicon”.",
         "updateNotifications": "Notificacions d'actualitzacions de GoodTwitter 2",
-        "expandTcoShortlinks": "Expandeix els enllaços curts t.co",
-        "mobileRedirect": "Redirecciona URLs mòvils"
+        "expandTcoShortlinks": "Expandeix els enllaços curts t.co"
     },
     "zh": {
         "composeNewTweet": "推文",
@@ -661,8 +653,7 @@
         "favoriteLikes": "Ersetzt „Gefällt mir“-Angaben durch Favoriten",
         "birdIcon": "Ersetze X-Icon durch den Twitter-Vogel",
         "updateNotifications": "GoodTwitter-2-Update-Benachrichtigungen",
-        "expandTcoShortlinks": "t.co-Links auflösen",
-        "mobileRedirect": "mobile.twitter.com-Links umleiten"
+        "expandTcoShortlinks": "t.co-Links auflösen"
     },
     "bg": {
         "composeNewTweet": "Туитване",
@@ -741,8 +732,7 @@
         "favoriteLikes": "Замяна на \"харесвания\" с \"добавяне в любими\" (засега само икони)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 известия за обновяване",
-        "expandTcoShortlinks": "Разкриване на връзките t.co до пълен адрес",
-        "mobileRedirect": "Пренасочване на мобилните адреси"
+        "expandTcoShortlinks": "Разкриване на връзките t.co до пълен адрес"
     },
     "ro": {
         "composeNewTweet": "Dă Tweet",
@@ -818,8 +808,7 @@
         "favoriteLikes": "Înlocuiți Aprecierile cu Favorite",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Notificări de Actualizare GoodTwitter 2",
-        "expandTcoShortlinks": "Extinde link-uri scurte t.co",
-        "mobileRedirect": "Redirecționează adresele din mobil"
+        "expandTcoShortlinks": "Extinde link-uri scurte t.co"
     },
     "fr": {
         "composeNewTweet": "Tweeter",
@@ -895,8 +884,7 @@
         "favoriteLikes": "Remplacer les \"j'aime\" par les anciens \"favoris\" (effectue uniquement un changement d'icône pour le moment)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Notification de mise à jour de GoodTwitter 2",
-        "expandTcoShortlinks": "Étendre les liens raccourcis t.co",
-        "mobileRedirect": "Rediriger les URLs pour mobile"
+        "expandTcoShortlinks": "Étendre les liens raccourcis t.co"
     },
     "pl": {
         "composeNewTweet": "Tweet",
@@ -963,8 +951,7 @@
         "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
         "birdIconDesc": "This also changes the favicon for now.",
         "updateNotifications": "Powiadomienia o aktualizacjach GoodTwitter 2",
-        "expandTcoShortlinks": "Rozwijaj skrócone linki t.co",
-        "mobileRedirect": "Redirect mobile URLs"
+        "expandTcoShortlinks": "Rozwijaj skrócone linki t.co"
     },
     "nl": {
         "composeNewTweet": "Tweeten",
@@ -1038,8 +1025,7 @@
         "favoriteLikes": "Vervang vind-ik-leuks door favorieten (voor nu alleen pictogrammen)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 Update Notificaties",
-        "expandTcoShortlinks": "Vouw t.co shortlinks uit",
-        "mobileRedirect": "Redirect mobile URLs"
+        "expandTcoShortlinks": "Vouw t.co shortlinks uit"
     },
     "pt": {
         "composeNewTweet": "Tweetar",
@@ -1109,8 +1095,7 @@
         "favoriteLikesDesc": "The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays.",
         "birdIconDesc": "This also changes the favicon for now.",
         "updateNotifications": "Notificações de atualização do GoodTwitter 2",
-        "expandTcoShortlinks": "Expandir Links Curtos t.co",
-        "mobileRedirect": "Redirect mobile URLs"
+        "expandTcoShortlinks": "Expandir Links Curtos t.co"
     },
     "tr": {
         "composeNewTweet": "Tweetle",
@@ -1185,8 +1170,7 @@
         "favoriteLikes": "Kalbi yıldız ile değiştir (şimdilik sadece simge olarak)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 güncelleme bildirimleri",
-        "expandTcoShortlinks": "t.co kısa linklerini uzun olarak göster",
-        "mobileRedirect": "Mobil bağlantıları yönlendir"
+        "expandTcoShortlinks": "t.co kısa linklerini uzun olarak göster"
     },
     "vi": {
         "composeNewTweet": "Tweet",
@@ -1262,8 +1246,7 @@
         "favoriteLikes": "Thay thế thích với yêu thích (chỉ biểu tượng)",
         "birdIcon": "Hiện thị biểu tượng chim xanh thay vì biểu tượng doge ở logo",
         "updateNotifications": "Thông báo cập nhật GoodTwitter 2",
-        "expandTcoShortlinks": "Mở rộng liên kết t.co",
-        "mobileRedirect": "Chuyển hướng liên kết mobile"
+        "expandTcoShortlinks": "Mở rộng liên kết t.co"
     },
     "en": {
         "composeNewTweet": "Tweet",
@@ -1354,8 +1337,7 @@
         "birdIconDesc": "This also changes the favicon for now.",
         "updateNotifications": "GoodTwitter 2 update notifications",
         "expandTcoShortlinks": "Replace t.co links with the URLs they lead to",
-        "expandTcoShortlinksDesc": "Links in tweets etc. are short URLs (t.co) that don't tell where they lead. With this setting, hovering over a link shows the actual URL. Clicking also opens it directly, without t.co.",
-        "mobileRedirect": "Redirect mobile URLs"
+        "expandTcoShortlinksDesc": "Links in tweets etc. are short URLs (t.co) that don't tell where they lead. With this setting, hovering over a link shows the actual URL. Clicking also opens it directly, without t.co."
     },
     "sv": {
         "composeNewTweet": "Tweeta",
@@ -1412,8 +1394,7 @@
         "rosettaIcons": "Rosetta icons",
         "favoriteLikes": "Replace likes with favorites (only icons for now)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
-        "expandTcoShortlinks": "Expand t.co shortlinks",
-        "mobileRedirect": "Redirect mobile URLs"
+        "expandTcoShortlinks": "Expand t.co shortlinks"
     },
     "uk": {
         "composeNewTweet": "Твітнути",
@@ -1492,8 +1473,7 @@
         "favoriteLikes": "Замінити Лайки на Вибране",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Сповіщення о обновленнях GoodTwitter 2",
-        "expandTcoShortlinks": "Розшифрувати короткі посилання t.co",
-        "mobileRedirect": "Виправляти мобільні адреса"
+        "expandTcoShortlinks": "Розшифрувати короткі посилання t.co"
     },
     "sr": {
         "composeNewTweet": "Твитуј",
@@ -1572,8 +1552,7 @@
         "favoriteLikes": "Замените лајкове са омиљеним (за сада само иконе)",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "Обавештења о ажурирању ГоодТвиттер 2",
-        "expandTcoShortlinks": "Дешифрујте кратке везе t.co",
-        "mobileRedirect": "Преусмери УРЛ-ове за мобилне уређаје"
+        "expandTcoShortlinks": "Дешифрујте кратке везе t.co"
     },
     "ko": {
         "composeNewTweet": "트윗",
@@ -1648,8 +1627,7 @@
         "favoriteLikes": "좋아요를 관심글로 바꾸기",
         "birdIcon": "Show normal twitter icon instead of memes from 2010",
         "updateNotifications": "GoodTwitter 2 업데이트 알림",
-        "expandTcoShortlinks": "t.co 주소 확장하기",
-        "mobileRedirect": "모바일 URL 넘겨주기"
+        "expandTcoShortlinks": "t.co 주소 확장하기"
     }
 } })();
 
@@ -3653,26 +3631,7 @@
 
 	requireEs_regexp_exec();
 
-	var es_string_replace = {};
-
-	var functionApply;
-	var hasRequiredFunctionApply;
-
-	function requireFunctionApply () {
-		if (hasRequiredFunctionApply) return functionApply;
-		hasRequiredFunctionApply = 1;
-		var NATIVE_BIND = requireFunctionBindNative();
-
-		var FunctionPrototype = Function.prototype;
-		var apply = FunctionPrototype.apply;
-		var call = FunctionPrototype.call;
-
-		// eslint-disable-next-line es/no-function-prototype-bind, es/no-reflect -- safe
-		functionApply = typeof Reflect == 'object' && Reflect.apply || (NATIVE_BIND ? call.bind(apply) : function () {
-		  return call.apply(apply, arguments);
-		});
-		return functionApply;
-	}
+	var es_string_match = {};
 
 	var fixRegexpWellKnownSymbolLogic;
 	var hasRequiredFixRegexpWellKnownSymbolLogic;
@@ -3819,60 +3778,6 @@
 		return advanceStringIndex;
 	}
 
-	var getSubstitution;
-	var hasRequiredGetSubstitution;
-
-	function requireGetSubstitution () {
-		if (hasRequiredGetSubstitution) return getSubstitution;
-		hasRequiredGetSubstitution = 1;
-		var uncurryThis = requireFunctionUncurryThis();
-		var toObject = requireToObject();
-
-		var floor = Math.floor;
-		var charAt = uncurryThis(''.charAt);
-		var replace = uncurryThis(''.replace);
-		var stringSlice = uncurryThis(''.slice);
-		// eslint-disable-next-line redos/no-vulnerable -- safe
-		var SUBSTITUTION_SYMBOLS = /\$([$&'`]|\d{1,2}|<[^>]*>)/g;
-		var SUBSTITUTION_SYMBOLS_NO_NAMED = /\$([$&'`]|\d{1,2})/g;
-
-		// `GetSubstitution` abstract operation
-		// https://tc39.es/ecma262/#sec-getsubstitution
-		getSubstitution = function (matched, str, position, captures, namedCaptures, replacement) {
-		  var tailPos = position + matched.length;
-		  var m = captures.length;
-		  var symbols = SUBSTITUTION_SYMBOLS_NO_NAMED;
-		  if (namedCaptures !== undefined) {
-		    namedCaptures = toObject(namedCaptures);
-		    symbols = SUBSTITUTION_SYMBOLS;
-		  }
-		  return replace(replacement, symbols, function (match, ch) {
-		    var capture;
-		    switch (charAt(ch, 0)) {
-		      case '$': return '$';
-		      case '&': return matched;
-		      case '`': return stringSlice(str, 0, position);
-		      case "'": return stringSlice(str, tailPos);
-		      case '<':
-		        capture = namedCaptures[stringSlice(ch, 1, -1)];
-		        break;
-		      default: // \d\d?
-		        var n = +ch;
-		        if (n === 0) return match;
-		        if (n > m) {
-		          var f = floor(n / 10);
-		          if (f === 0) return match;
-		          if (f <= m) return captures[f - 1] === undefined ? charAt(ch, 1) : captures[f - 1] + charAt(ch, 1);
-		          return match;
-		        }
-		        capture = captures[n - 1];
-		    }
-		    return capture === undefined ? '' : capture;
-		  });
-		};
-		return getSubstitution;
-	}
-
 	var regexpFlagsDetection;
 	var hasRequiredRegexpFlagsDetection;
 
@@ -3979,6 +3884,144 @@
 		  throw new $TypeError('RegExp#exec called on incompatible receiver');
 		};
 		return regexpExecAbstract;
+	}
+
+	var hasRequiredEs_string_match;
+
+	function requireEs_string_match () {
+		if (hasRequiredEs_string_match) return es_string_match;
+		hasRequiredEs_string_match = 1;
+		var call = requireFunctionCall();
+		var uncurryThis = requireFunctionUncurryThis();
+		var fixRegExpWellKnownSymbolLogic = requireFixRegexpWellKnownSymbolLogic();
+		var anObject = requireAnObject();
+		var isObject = requireIsObject();
+		var toLength = requireToLength();
+		var toString = requireToString();
+		var requireObjectCoercible = requireRequireObjectCoercible();
+		var getMethod = requireGetMethod();
+		var advanceStringIndex = requireAdvanceStringIndex();
+		var getRegExpFlags = requireRegexpGetFlags();
+		var regExpExec = requireRegexpExecAbstract();
+
+		var stringIndexOf = uncurryThis(''.indexOf);
+
+		// @@match logic
+		fixRegExpWellKnownSymbolLogic('match', function (MATCH, nativeMatch, maybeCallNative) {
+		  return [
+		    // `String.prototype.match` method
+		    // https://tc39.es/ecma262/#sec-string.prototype.match
+		    function match(regexp) {
+		      var O = requireObjectCoercible(this);
+		      var matcher = isObject(regexp) ? getMethod(regexp, MATCH) : undefined;
+		      return matcher ? call(matcher, regexp, O) : new RegExp(regexp)[MATCH](toString(O));
+		    },
+		    // `RegExp.prototype[@@match]` method
+		    // https://tc39.es/ecma262/#sec-regexp.prototype-@@match
+		    function (string) {
+		      var rx = anObject(this);
+		      var S = toString(string);
+		      var res = maybeCallNative(nativeMatch, rx, S);
+
+		      if (res.done) return res.value;
+
+		      var flags = toString(getRegExpFlags(rx));
+
+		      if (stringIndexOf(flags, 'g') === -1) return regExpExec(rx, S);
+
+		      var fullUnicode = stringIndexOf(flags, 'u') !== -1;
+		      rx.lastIndex = 0;
+		      var A = [];
+		      var n = 0;
+		      var result;
+		      while ((result = regExpExec(rx, S)) !== null) {
+		        var matchStr = toString(result[0]);
+		        A[n] = matchStr;
+		        if (matchStr === '') rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode);
+		        n++;
+		      }
+		      return n === 0 ? null : A;
+		    }
+		  ];
+		});
+		return es_string_match;
+	}
+
+	requireEs_string_match();
+
+	var es_string_replace = {};
+
+	var functionApply;
+	var hasRequiredFunctionApply;
+
+	function requireFunctionApply () {
+		if (hasRequiredFunctionApply) return functionApply;
+		hasRequiredFunctionApply = 1;
+		var NATIVE_BIND = requireFunctionBindNative();
+
+		var FunctionPrototype = Function.prototype;
+		var apply = FunctionPrototype.apply;
+		var call = FunctionPrototype.call;
+
+		// eslint-disable-next-line es/no-function-prototype-bind, es/no-reflect -- safe
+		functionApply = typeof Reflect == 'object' && Reflect.apply || (NATIVE_BIND ? call.bind(apply) : function () {
+		  return call.apply(apply, arguments);
+		});
+		return functionApply;
+	}
+
+	var getSubstitution;
+	var hasRequiredGetSubstitution;
+
+	function requireGetSubstitution () {
+		if (hasRequiredGetSubstitution) return getSubstitution;
+		hasRequiredGetSubstitution = 1;
+		var uncurryThis = requireFunctionUncurryThis();
+		var toObject = requireToObject();
+
+		var floor = Math.floor;
+		var charAt = uncurryThis(''.charAt);
+		var replace = uncurryThis(''.replace);
+		var stringSlice = uncurryThis(''.slice);
+		// eslint-disable-next-line redos/no-vulnerable -- safe
+		var SUBSTITUTION_SYMBOLS = /\$([$&'`]|\d{1,2}|<[^>]*>)/g;
+		var SUBSTITUTION_SYMBOLS_NO_NAMED = /\$([$&'`]|\d{1,2})/g;
+
+		// `GetSubstitution` abstract operation
+		// https://tc39.es/ecma262/#sec-getsubstitution
+		getSubstitution = function (matched, str, position, captures, namedCaptures, replacement) {
+		  var tailPos = position + matched.length;
+		  var m = captures.length;
+		  var symbols = SUBSTITUTION_SYMBOLS_NO_NAMED;
+		  if (namedCaptures !== undefined) {
+		    namedCaptures = toObject(namedCaptures);
+		    symbols = SUBSTITUTION_SYMBOLS;
+		  }
+		  return replace(replacement, symbols, function (match, ch) {
+		    var capture;
+		    switch (charAt(ch, 0)) {
+		      case '$': return '$';
+		      case '&': return matched;
+		      case '`': return stringSlice(str, 0, position);
+		      case "'": return stringSlice(str, tailPos);
+		      case '<':
+		        capture = namedCaptures[stringSlice(ch, 1, -1)];
+		        break;
+		      default: // \d\d?
+		        var n = +ch;
+		        if (n === 0) return match;
+		        if (n > m) {
+		          var f = floor(n / 10);
+		          if (f === 0) return match;
+		          if (f <= m) return captures[f - 1] === undefined ? charAt(ch, 1) : captures[f - 1] + charAt(ch, 1);
+		          return match;
+		        }
+		        capture = captures[n - 1];
+		    }
+		    return capture === undefined ? '' : capture;
+		  });
+		};
+		return getSubstitution;
 	}
 
 	var hasRequiredEs_string_replace;
@@ -4133,195 +4176,6 @@
 	}
 
 	requireEs_string_replace();
-
-	var es_string_startsWith = {};
-
-	var functionUncurryThisClause;
-	var hasRequiredFunctionUncurryThisClause;
-
-	function requireFunctionUncurryThisClause () {
-		if (hasRequiredFunctionUncurryThisClause) return functionUncurryThisClause;
-		hasRequiredFunctionUncurryThisClause = 1;
-		var classofRaw = requireClassofRaw();
-		var uncurryThis = requireFunctionUncurryThis();
-
-		functionUncurryThisClause = function (fn) {
-		  // Nashorn bug:
-		  //   https://github.com/zloirock/core-js/issues/1128
-		  //   https://github.com/zloirock/core-js/issues/1130
-		  if (classofRaw(fn) === 'Function') return uncurryThis(fn);
-		};
-		return functionUncurryThisClause;
-	}
-
-	var isRegexp;
-	var hasRequiredIsRegexp;
-
-	function requireIsRegexp () {
-		if (hasRequiredIsRegexp) return isRegexp;
-		hasRequiredIsRegexp = 1;
-		var isObject = requireIsObject();
-		var classof = requireClassofRaw();
-		var wellKnownSymbol = requireWellKnownSymbol();
-
-		var MATCH = wellKnownSymbol('match');
-
-		// `IsRegExp` abstract operation
-		// https://tc39.es/ecma262/#sec-isregexp
-		isRegexp = function (it) {
-		  var isRegExp;
-		  return isObject(it) && ((isRegExp = it[MATCH]) !== undefined ? !!isRegExp : classof(it) === 'RegExp');
-		};
-		return isRegexp;
-	}
-
-	var notARegexp;
-	var hasRequiredNotARegexp;
-
-	function requireNotARegexp () {
-		if (hasRequiredNotARegexp) return notARegexp;
-		hasRequiredNotARegexp = 1;
-		var isRegExp = requireIsRegexp();
-
-		var $TypeError = TypeError;
-
-		notARegexp = function (it) {
-		  if (isRegExp(it)) {
-		    throw new $TypeError("The method doesn't accept regular expressions");
-		  } return it;
-		};
-		return notARegexp;
-	}
-
-	var correctIsRegexpLogic;
-	var hasRequiredCorrectIsRegexpLogic;
-
-	function requireCorrectIsRegexpLogic () {
-		if (hasRequiredCorrectIsRegexpLogic) return correctIsRegexpLogic;
-		hasRequiredCorrectIsRegexpLogic = 1;
-		var wellKnownSymbol = requireWellKnownSymbol();
-
-		var MATCH = wellKnownSymbol('match');
-
-		correctIsRegexpLogic = function (METHOD_NAME) {
-		  var regexp = /./;
-		  try {
-		    '/./'[METHOD_NAME](regexp);
-		  } catch (error1) {
-		    try {
-		      regexp[MATCH] = false;
-		      return '/./'[METHOD_NAME](regexp);
-		    } catch (error2) { /* empty */ }
-		  } return false;
-		};
-		return correctIsRegexpLogic;
-	}
-
-	var hasRequiredEs_string_startsWith;
-
-	function requireEs_string_startsWith () {
-		if (hasRequiredEs_string_startsWith) return es_string_startsWith;
-		hasRequiredEs_string_startsWith = 1;
-		var $ = require_export();
-		var uncurryThis = requireFunctionUncurryThisClause();
-		var getOwnPropertyDescriptor = requireObjectGetOwnPropertyDescriptor().f;
-		var toLength = requireToLength();
-		var toString = requireToString();
-		var notARegExp = requireNotARegexp();
-		var requireObjectCoercible = requireRequireObjectCoercible();
-		var correctIsRegExpLogic = requireCorrectIsRegexpLogic();
-		var IS_PURE = requireIsPure();
-
-		var stringSlice = uncurryThis(''.slice);
-		var min = Math.min;
-
-		var CORRECT_IS_REGEXP_LOGIC = correctIsRegExpLogic('startsWith');
-		// https://github.com/zloirock/core-js/pull/702
-		var MDN_POLYFILL_BUG = !IS_PURE && !CORRECT_IS_REGEXP_LOGIC && !!function () {
-		  var descriptor = getOwnPropertyDescriptor(String.prototype, 'startsWith');
-		  return descriptor && !descriptor.writable;
-		}();
-
-		// `String.prototype.startsWith` method
-		// https://tc39.es/ecma262/#sec-string.prototype.startswith
-		$({ target: 'String', proto: true, forced: !MDN_POLYFILL_BUG && !CORRECT_IS_REGEXP_LOGIC }, {
-		  startsWith: function startsWith(searchString /* , position = 0 */) {
-		    var that = toString(requireObjectCoercible(this));
-		    notARegExp(searchString);
-		    var index = toLength(min(arguments.length > 1 ? arguments[1] : undefined, that.length));
-		    var search = toString(searchString);
-		    return stringSlice(that, index, index + search.length) === search;
-		  }
-		});
-		return es_string_startsWith;
-	}
-
-	requireEs_string_startsWith();
-
-	var es_string_match = {};
-
-	var hasRequiredEs_string_match;
-
-	function requireEs_string_match () {
-		if (hasRequiredEs_string_match) return es_string_match;
-		hasRequiredEs_string_match = 1;
-		var call = requireFunctionCall();
-		var uncurryThis = requireFunctionUncurryThis();
-		var fixRegExpWellKnownSymbolLogic = requireFixRegexpWellKnownSymbolLogic();
-		var anObject = requireAnObject();
-		var isObject = requireIsObject();
-		var toLength = requireToLength();
-		var toString = requireToString();
-		var requireObjectCoercible = requireRequireObjectCoercible();
-		var getMethod = requireGetMethod();
-		var advanceStringIndex = requireAdvanceStringIndex();
-		var getRegExpFlags = requireRegexpGetFlags();
-		var regExpExec = requireRegexpExecAbstract();
-
-		var stringIndexOf = uncurryThis(''.indexOf);
-
-		// @@match logic
-		fixRegExpWellKnownSymbolLogic('match', function (MATCH, nativeMatch, maybeCallNative) {
-		  return [
-		    // `String.prototype.match` method
-		    // https://tc39.es/ecma262/#sec-string.prototype.match
-		    function match(regexp) {
-		      var O = requireObjectCoercible(this);
-		      var matcher = isObject(regexp) ? getMethod(regexp, MATCH) : undefined;
-		      return matcher ? call(matcher, regexp, O) : new RegExp(regexp)[MATCH](toString(O));
-		    },
-		    // `RegExp.prototype[@@match]` method
-		    // https://tc39.es/ecma262/#sec-regexp.prototype-@@match
-		    function (string) {
-		      var rx = anObject(this);
-		      var S = toString(string);
-		      var res = maybeCallNative(nativeMatch, rx, S);
-
-		      if (res.done) return res.value;
-
-		      var flags = toString(getRegExpFlags(rx));
-
-		      if (stringIndexOf(flags, 'g') === -1) return regExpExec(rx, S);
-
-		      var fullUnicode = stringIndexOf(flags, 'u') !== -1;
-		      rx.lastIndex = 0;
-		      var A = [];
-		      var n = 0;
-		      var result;
-		      while ((result = regExpExec(rx, S)) !== null) {
-		        var matchStr = toString(result[0]);
-		        A[n] = matchStr;
-		        if (matchStr === '') rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode);
-		        n++;
-		      }
-		      return n === 0 ? null : A;
-		    }
-		  ];
-		});
-		return es_string_match;
-	}
-
-	requireEs_string_match();
 
 	var es_weakMap = {};
 
@@ -4543,6 +4397,24 @@
 
 		hiddenKeys[METADATA] = true;
 		return internalMetadata.exports;
+	}
+
+	var functionUncurryThisClause;
+	var hasRequiredFunctionUncurryThisClause;
+
+	function requireFunctionUncurryThisClause () {
+		if (hasRequiredFunctionUncurryThisClause) return functionUncurryThisClause;
+		hasRequiredFunctionUncurryThisClause = 1;
+		var classofRaw = requireClassofRaw();
+		var uncurryThis = requireFunctionUncurryThis();
+
+		functionUncurryThisClause = function (fn) {
+		  // Nashorn bug:
+		  //   https://github.com/zloirock/core-js/issues/1128
+		  //   https://github.com/zloirock/core-js/issues/1130
+		  if (classofRaw(fn) === 'Function') return uncurryThis(fn);
+		};
+		return functionUncurryThisClause;
 	}
 
 	var functionBindContext;
@@ -8733,6 +8605,112 @@
 
 	requireEs_object_assign();
 
+	var es_string_startsWith = {};
+
+	var isRegexp;
+	var hasRequiredIsRegexp;
+
+	function requireIsRegexp () {
+		if (hasRequiredIsRegexp) return isRegexp;
+		hasRequiredIsRegexp = 1;
+		var isObject = requireIsObject();
+		var classof = requireClassofRaw();
+		var wellKnownSymbol = requireWellKnownSymbol();
+
+		var MATCH = wellKnownSymbol('match');
+
+		// `IsRegExp` abstract operation
+		// https://tc39.es/ecma262/#sec-isregexp
+		isRegexp = function (it) {
+		  var isRegExp;
+		  return isObject(it) && ((isRegExp = it[MATCH]) !== undefined ? !!isRegExp : classof(it) === 'RegExp');
+		};
+		return isRegexp;
+	}
+
+	var notARegexp;
+	var hasRequiredNotARegexp;
+
+	function requireNotARegexp () {
+		if (hasRequiredNotARegexp) return notARegexp;
+		hasRequiredNotARegexp = 1;
+		var isRegExp = requireIsRegexp();
+
+		var $TypeError = TypeError;
+
+		notARegexp = function (it) {
+		  if (isRegExp(it)) {
+		    throw new $TypeError("The method doesn't accept regular expressions");
+		  } return it;
+		};
+		return notARegexp;
+	}
+
+	var correctIsRegexpLogic;
+	var hasRequiredCorrectIsRegexpLogic;
+
+	function requireCorrectIsRegexpLogic () {
+		if (hasRequiredCorrectIsRegexpLogic) return correctIsRegexpLogic;
+		hasRequiredCorrectIsRegexpLogic = 1;
+		var wellKnownSymbol = requireWellKnownSymbol();
+
+		var MATCH = wellKnownSymbol('match');
+
+		correctIsRegexpLogic = function (METHOD_NAME) {
+		  var regexp = /./;
+		  try {
+		    '/./'[METHOD_NAME](regexp);
+		  } catch (error1) {
+		    try {
+		      regexp[MATCH] = false;
+		      return '/./'[METHOD_NAME](regexp);
+		    } catch (error2) { /* empty */ }
+		  } return false;
+		};
+		return correctIsRegexpLogic;
+	}
+
+	var hasRequiredEs_string_startsWith;
+
+	function requireEs_string_startsWith () {
+		if (hasRequiredEs_string_startsWith) return es_string_startsWith;
+		hasRequiredEs_string_startsWith = 1;
+		var $ = require_export();
+		var uncurryThis = requireFunctionUncurryThisClause();
+		var getOwnPropertyDescriptor = requireObjectGetOwnPropertyDescriptor().f;
+		var toLength = requireToLength();
+		var toString = requireToString();
+		var notARegExp = requireNotARegexp();
+		var requireObjectCoercible = requireRequireObjectCoercible();
+		var correctIsRegExpLogic = requireCorrectIsRegexpLogic();
+		var IS_PURE = requireIsPure();
+
+		var stringSlice = uncurryThis(''.slice);
+		var min = Math.min;
+
+		var CORRECT_IS_REGEXP_LOGIC = correctIsRegExpLogic('startsWith');
+		// https://github.com/zloirock/core-js/pull/702
+		var MDN_POLYFILL_BUG = !IS_PURE && !CORRECT_IS_REGEXP_LOGIC && !!function () {
+		  var descriptor = getOwnPropertyDescriptor(String.prototype, 'startsWith');
+		  return descriptor && !descriptor.writable;
+		}();
+
+		// `String.prototype.startsWith` method
+		// https://tc39.es/ecma262/#sec-string.prototype.startswith
+		$({ target: 'String', proto: true, forced: !MDN_POLYFILL_BUG && !CORRECT_IS_REGEXP_LOGIC }, {
+		  startsWith: function startsWith(searchString /* , position = 0 */) {
+		    var that = toString(requireObjectCoercible(this));
+		    notARegExp(searchString);
+		    var index = toLength(min(arguments.length > 1 ? arguments[1] : undefined, that.length));
+		    var search = toString(searchString);
+		    return stringSlice(that, index, index + search.length) === search;
+		  }
+		});
+		return es_string_startsWith;
+	}
+
+	requireEs_string_startsWith();
+
 	var esnext_iterator_filter = {};
 
 	var es_iterator_filter = {};
@@ -9416,8 +9394,7 @@
 	  birdIcon: true,
 	  // other
 	  updateNotifications: true,
-	  expandTcoShortlinks: true,
-	  mobileRedirect: true
+	  expandTcoShortlinks: true
 	};
 	/**
 	 * Settings helper class.
@@ -12101,7 +12078,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["forceLatest", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "fontOverride", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards", "mobileRedirect"];
+	const NEW_UI_SETTINGS = ["forceLatest", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "fontOverride", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -12130,7 +12107,7 @@
 	 * @returns the HTML of the settings page
 	 */
 	function getSettingsHtml() {
-	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderSidebars"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("navProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getSettingToggleHtml("fontOverride", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontOverrideValue\">\n                    <input type=\"text\" value=\"".concat(Settings.get("fontOverrideValue"), "\">\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n            ").concat(getSettingToggleHtml("mobileRedirect"), "\n        </div>");
+	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderSidebars"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("navProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getSettingToggleHtml("fontOverride", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontOverrideValue\">\n                    <input type=\"text\" value=\"".concat(Settings.get("fontOverrideValue"), "\">\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n        </div>");
 	}
 
 	/**
@@ -17162,13 +17139,6 @@
 	(() => {
 	  // do not execute on these pages
 	  if (!isLoggedIn() && location.pathname == "") return;
-
-	  // redirect for mobile urls
-	  if (location.host.startsWith("mobile.")) {
-	    if (Settings.get("mobileRedirect")) {
-	      location.href = location.href.replace("//mobile.", "//");
-	    } else return;
-	  }
 
 	  // the new x.com web app has a different structure, see ./new-ui
 	  if (isNewUi()) {
