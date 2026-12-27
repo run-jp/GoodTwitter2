@@ -124,6 +124,45 @@
             }
         }
 
+        // choices of which exactly one is active (@option font)
+        .gt2-setting-radios {
+            flex-direction: column;
+            margin-top: 5px;
+        }
+
+        .gt2-setting-radio {
+            align-items: center;
+            cursor: pointer;
+            display: flex;
+            padding: 5px 0;
+
+            > div {
+                border: 2px solid var(--color-gray);
+                border-radius: 50%;
+                box-sizing: border-box;
+                flex-shrink: 0;
+                height: 20px;
+                margin-right: 10px;
+                transition: border .1s ease-in-out;
+                width: 20px;
+            }
+
+            &:hover > div,
+            &:focus-visible > div {
+                border-color: var(--color-accent);
+            }
+
+            &.gt2-active > div {
+                border: 6px solid var(--color-accent);
+            }
+
+            small {
+                color: var(--color-gray-light);
+                display: block;
+                font-size: incr(13px);
+            }
+        }
+
         .gt2-setting-input {
             backface-visibility: hidden;
             border: solid 1px var(--color-gray-dark-2);
@@ -145,6 +184,16 @@
                 font-size: incr(20px);
                 outline-style: none;
                 width: 100%;
+
+                &[type=number] {
+                    appearance: auto;
+                }
+            }
+
+            // width of the outline, with its unit
+            &[data-setting-name=fontStrokeValue] {
+                align-items: center;
+                width: 100px;
             }
         }
 

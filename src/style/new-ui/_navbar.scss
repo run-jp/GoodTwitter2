@@ -6,7 +6,7 @@ html.gt2-new-ui .gt2-nav {
     border-bottom: 1px solid rgba(0, 0, 0, .25);
     box-sizing: border-box;
     display: flex;
-    font-family: var(--font-family-override, var(--font-family-default));
+    font-family: var(--font-family, inherit);
     height: $navbar-height;
     justify-content: space-between;
     left: 0;

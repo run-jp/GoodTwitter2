@@ -33,6 +33,7 @@ $edge: "https://abs.twimg.com/a/1569889127/font/edge-icons-Regular.woff";
                 content: string.unquote("\"\\#{$glyph}\"");
                 font-family: $font;
                 font-size: $size;
+                -webkit-text-stroke-width: 0;
                 padding: $pad;
             }
         }

@@ -18,9 +18,9 @@ import { initializeNewUiLegacyProfile } from "./legacy-profile"
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
 import { initializeNewUiColors } from "./colors"
-import { initializeNewUiFont } from "./fonts"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
+import { applyFont, initializeFont } from "../util/font"
 import { addUiIndicatorToFooter } from "../util/ui-indicator"
 import newUiCss from "../../style/new-ui/main.scss"
 
@@ -69,7 +69,8 @@ export function initializeNewUi(): void {
     })
 
     initializeNewUiColors()
-    initializeNewUiFont()
+    initializeFont()
+    keepAlive(applyFont)
     initializeNewUiLocation()
     initializeNewUiNavbar()
     initializeNewUiSidebar()

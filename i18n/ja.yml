@@ -110,8 +110,14 @@ settings:
     hideFollowSuggestions: おすすめユーザーを非表示にする
     hideFollowSuggestionsDesc: サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にします。
     hideFollowSuggestionsBox: 項目 $type$ 場所 $location$
-    fontOverride: カスタムフォントを使用する
-    fontOverrideDesc: 表示フォントを、x.com が指定するフォントから変更します。チェックボックスをオンにすると出てくる入力欄に、OSにインストールされているフォント名を入力してください。
+    font: 表示フォント
+    fontDesc: x.com 全体の表示フォントを選びます。「x.com が指定するフォントから変更しない」以外は、旧UIと新UIで同じフォントになります。
+    fontClassic: 従来の GoodTwitter2 と同じフォント
+    fontBrowser: Webブラウザのゴシック体フォント (sans-serif)
+    fontOriginal: x.com が指定するフォントから変更しない
+    fontCustom: 任意のフォント (OSにインストールされているフォント名を入力)
+    fontStroke: 文字を太くする
+    fontStrokeDesc: 文字の輪郭を太らせる幅を、ピクセル単位で入力してください (0.1〜1 くらい)。どのフォントでも、少しずつ調整できます。
     colorOverride: カスタムカラーを使用する
     colorOverrideDesc: リンクやボタンなどの表示色を変更できます。チェックボックスをオンにして、表示色を選択してください。
     hideGrokChatButtons: Grok とチャットのボタンを非表示にする

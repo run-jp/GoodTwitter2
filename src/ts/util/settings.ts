@@ -1,4 +1,4 @@
-import { GM_KEYS } from "../constants"
+import { Font, FONTS, GM_KEYS } from "../constants"
 
 const INITIAL_SETTINGS = {
     // timeline
@@ -29,8 +29,10 @@ const INITIAL_SETTINGS = {
     hideFollowSuggestionsTimelineSel: 7,
     hideFollowSuggestionsSidebarSel: 3,
     hideFollowSuggestionsProfileSel: 1,
-    fontOverride: false,
+    font: "classic" as Font,
     fontOverrideValue: "Arial",
+    fontStroke: false,
+    fontStrokeValue: "0.3",
     colorOverride: false,
     colorOverrideValue: "85, 102, 68",
     hideGrokChatButtons: false,
@@ -65,7 +67,14 @@ export class Settings {
         let value = { ...INITIAL_SETTINGS }
         // Unknown keys are kept, so that a tab still running an older or newer version
         // does not drop the settings it does not know when it saves. They are not put in the DOM.
-        Object.assign(value, GM_getValue(GM_KEYS.SETTINGS, {}))
+        const saved = GM_getValue(GM_KEYS.SETTINGS, {}) as Record<string, unknown>
+        Object.assign(value, saved)
+        // "fontOverride" was the setting for a custom font before there were more choices
+        if (!saved.font && saved.fontOverride)
+            value.font = "custom"
+        // a choice of another version
+        if (!FONTS.includes(value.font))
+            value.font = INITIAL_SETTINGS.font
         return new Proxy(value, {
             set(target: SettingsType, prop, value): boolean {
                 target[prop] = value
@@ -105,15 +114,6 @@ export class Settings {
                 document.documentElement.style.setProperty("--color-raw-accent-override", Settings.get("colorOverrideValue"))
             } else {
                 document.documentElement.style.removeProperty("--color-raw-accent-override")
-            }
-        }
-
-        // @option fontOverride
-        if (key == "fontOverride" || key == "fontOverrideValue") {
-            if (Settings.get("fontOverride")) {
-                document.documentElement.style.setProperty("--font-family-override", Settings.get("fontOverrideValue"))
-            } else {
-                document.documentElement.style.removeProperty("--font-family-override")
             }
         }
 

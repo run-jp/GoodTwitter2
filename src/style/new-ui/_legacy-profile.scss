@@ -56,7 +56,7 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
         box-sizing: border-box;
         display: flex;
         flex-shrink: 0;
-        font-family: var(--font-family-override, var(--font-family-default));
+        font-family: var(--font-family, inherit);
         height: $nav-height;
         justify-content: center;
         margin-bottom: $gap;

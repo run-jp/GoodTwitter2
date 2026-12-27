@@ -171,3 +171,11 @@ export enum ESidebar {
     Right = 1 << 2,
     Both = 1 << 1 | 1 << 2
 }
+
+
+/** The choices of the setting "font", in the order they are shown. */
+export const FONTS = ["classic", "browser", "original", "custom"] as const
+export type Font = typeof FONTS[number]
+
+/** The fonts of the choice "classic", as shown in the settings (set in style/common/font-setting.scss). */
+export const CLASSIC_FONTS = `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif`

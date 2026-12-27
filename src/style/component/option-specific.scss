@@ -1,5 +1,6 @@
 @use "../util/functions" as *;
 @use "../util/mixins" as *;
+@use "../common/font-setting" as *;
 
 // sticky sidebars
 .gt2-opt-sticky-sidebars {
@@ -154,24 +155,32 @@ body:not(.gt2-opt-small-sidebars) {
     }
 }
 
-// font global override
-.gt2-opt-font-override {
-    &,
-    .r-1qd0xha,
-    .r-1tl8opc,
-    .r-37j5jr {
-        font-family: var(--font-family-override), var(--font-family-default) !important;
+// @option font
+@include font-setting("html");
+
+// the fonts of x.com: only for the elements of GT2
+html[data-gt2-font=original] {
+    --font-family: TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    &:lang(ja) {
+        --font-family: "Segoe UI", Meiryo, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 }
 
-body:not(.gt2-opt-font-override) {
-    &,
+body {
+    font-family: var(--font-family) !important;
+}
+
+html:not([data-gt2-font=original]) body {
     .r-1qd0xha,
     .r-1tl8opc,
     .r-37j5jr {
-        font-family: var(--font-family-default) !important;
+        font-family: var(--font-family) !important;
     }
 }
+
+// @option fontStroke
+@include font-stroke;
 
 
 // bigger image previews

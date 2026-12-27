@@ -112,8 +112,14 @@ settings:
     hideFollowSuggestions: 隱藏跟隨誰
     hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: 從 $location$ 中隱藏 $type
-    fontOverride: 使用自訂字體
-    fontOverrideDesc: 使用自訂的字體以複寫預設字體。僅能使用以安裝的字體。
+    font: Display font # TODO translation missing!
+    fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font. # TODO translation missing!
+    fontClassic: Same fonts as GoodTwitter2 so far # TODO translation missing!
+    fontBrowser: Sans-serif font of your web browser (sans-serif) # TODO translation missing!
+    fontOriginal: Don't change the fonts set by x.com # TODO translation missing!
+    fontCustom: Any font (enter the name of a font that is installed on your OS) # TODO translation missing!
+    fontStroke: Make the text bolder # TODO translation missing!
+    fontStrokeDesc: Enter the width in pixels by which the outlines of the letters get thicker (about 0.1 to 1). This allows small steps with any font. # TODO translation missing!
     colorOverride: 使用自訂顏色
     colorOverrideDesc: 使用自訂的顏色以複寫預設顏色。
     hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!

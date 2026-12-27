@@ -1,6 +1,7 @@
 import { Settings, SettingsKey } from "../util/settings"
 import { getLocalizedString, hasLocalizedString, waitForElements } from "../util/util"
 import Pickr from "@simonwep/pickr"
+import { CLASSIC_FONTS, Font, FONTS } from "../constants"
 import { Logger } from "../util/logger"
 import CheckSvg from "@icon/2022/check.svg"
 import ChevronRightSvg from "@icon/2022/chevron-right.svg"
@@ -72,7 +73,8 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "favoriteLikes",
     "rosettaIcons",
     "squareAvatars",
-    "fontOverride",
+    "font",
+    "fontStroke",
     "hideTrends",
     "leftTrends",
     "colorOverride",
@@ -125,6 +127,38 @@ function getSettingSelectionHtml(settingName: SettingsKey, options: string[]): s
     }
 
     return /*html*/`<div data-setting-name="${settingName}">${html}</div>`
+}
+
+
+/**
+ * Gets the HTML of the font setting, of which exactly one choice is active.
+ * @option font
+ * @returns the HTML of the setting
+ */
+function getFontSettingHtml(): string {
+    const choices = FONTS.map(font => /*html*/`
+        <div
+            class="gt2-setting-radio ${Settings.get("font") == font ? "gt2-active" : ""}"
+            role="radio"
+            aria-checked="${Settings.get("font") == font}"
+            tabindex="0"
+            data-font="${font}"
+        >
+            <div></div>
+            <span>${getLocalizedString(`font${font.charAt(0).toUpperCase()}${font.slice(1)}`)}
+                ${font == "classic" ? /*html*/`<small>${CLASSIC_FONTS}</small>` : ""}
+            </span>
+        </div>`)
+
+    return /*html*/`
+        <div class="gt2-setting">
+            <div><span>${getLocalizedString("font")}</span></div>
+            <span>${getLocalizedString("fontDesc")}</span>
+            <div class="gt2-setting-radios" role="radiogroup">${choices.join("")}</div>
+            <div class="gt2-setting-input" data-setting-name="fontOverrideValue">
+                <input type="text">
+            </div>
+        </div>`
 }
 
 
@@ -219,9 +253,10 @@ function getSettingsHtml(): string {
             <div class="gt2-settings-sub-header">
                 ${getLocalizedString("settingsHeaderGlobalLook")}
             </div>
-            ${getSettingToggleHtml("fontOverride", /*html*/`
-                <div class="gt2-setting-input" data-setting-name="fontOverrideValue">
-                    <input type="text" value="${Settings.get("fontOverrideValue")}">
+            ${getFontSettingHtml()}
+            ${getSettingToggleHtml("fontStroke", /*html*/`
+                <div class="gt2-setting-input" data-setting-name="fontStrokeValue">
+                    <input type="number" min="0" max="2" step="0.1" value="${Settings.get("fontStrokeValue")}">px
                 </div>`)}
             ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
             ${getSettingToggleHtml("hideGrokChatButtons")}
@@ -285,9 +320,24 @@ export function renderSettings(container: Element, position: InsertPosition): vo
     document.querySelectorAll(".gt2-setting-toggle")
         .forEach(e => e.addEventListener("click", toggleClickHandler))
 
+    // handler for the font choices
+    document.querySelectorAll(".gt2-setting-radio").forEach(e => {
+        e.addEventListener("click", () => selectFont(e.getAttribute("data-font") as Font))
+        e.addEventListener("keydown", (event: KeyboardEvent) => {
+            if (event.key == " " || event.key == "Enter") {
+                event.preventDefault()
+                selectFont(e.getAttribute("data-font") as Font)
+            }
+        })
+    })
+
+    // set as a property, because a font name can have quotes
+    document.querySelectorAll<HTMLInputElement>("[data-setting-name=fontOverrideValue] input")
+        .forEach(e => e.value = Settings.get("fontOverrideValue"))
+
     // handler for inputs
     document.querySelectorAll(".gt2-setting-input input")
-        .forEach(e => e.addEventListener("keyup", inputKeyupHandler))
+        .forEach(e => e.addEventListener("input", inputHandler))
 }
 
 
@@ -353,8 +403,12 @@ function disableTogglesIfNeeded(): void {
             }
         })
 
-    // @option fontOverride: hide font input if fontOverride is disabled
-    hideBasedOnToggle("fontOverride", "[data-setting-name=fontOverrideValue]")
+    // @option font: the font name is only needed for a custom font
+    document.querySelector("[data-setting-name=fontOverrideValue]")
+        ?.classList.toggle("gt2-hidden", Settings.get("font") != "custom")
+
+    // @option fontStroke
+    hideBasedOnToggle("fontStroke", "[data-setting-name=fontStrokeValue]")
 
     // @option colorOverride: hide color input if colorOverride is disabled
     hideBasedOnToggle("colorOverride", ".gt2-color-override-pickr")
@@ -428,10 +482,26 @@ function toggleClickHandler(event: MouseEvent): void {
 
 
 /**
+ * Selects a font.
+ * @option font
+ * @param font the font
+ */
+function selectFont(font: Font): void {
+    Settings.set("font", font)
+    document.querySelectorAll(".gt2-setting-radio").forEach(e => {
+        const isActive = e.getAttribute("data-font") == font
+        e.classList.toggle("gt2-active", isActive)
+        e.setAttribute("aria-checked", isActive.toString())
+    })
+    disableTogglesIfNeeded()
+}
+
+
+/**
  * Handler for input events on text fields.
  * @param event the event
  */
-function inputKeyupHandler(event: InputEvent): void {
+function inputHandler(event: InputEvent): void {
     let target = event.target as HTMLInputElement
     let settingName = target.closest("[data-setting-name]").getAttribute("data-setting-name")
     Settings.set(settingName as SettingsKey, target.value)

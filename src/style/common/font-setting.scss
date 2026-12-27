@@ -1,0 +1,33 @@
+// @option font: --font-family by html[data-gt2-font], which is set by src/ts/util/font.ts.
+// $before and $after are the fonts to add around the chosen ones (emojis on the new UI).
+
+// (shown in the settings, too: CLASSIC_FONTS in src/ts/constants.ts)
+$classic: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
+
+// TwitterChirp has X's private use symbols, which other fonts don't have
+@mixin font-setting($selector, $before: (), $after: ()) {
+    $fonts: (
+        "browser": (sans-serif,),
+        // --font-family-custom is not set as long as no name was entered
+        "custom": join((var(--font-family-custom, system-ui),), $classic),
+    );
+
+    #{$selector} {
+        --font-family: #{join(join($before, $classic, comma), join($after, "TwitterChirp", comma), comma)};
+    }
+
+    @each $name, $font in $fonts {
+        #{$selector}[data-gt2-font=#{$name}] {
+            --font-family: #{join(join($before, $font, comma), join($after, "TwitterChirp", comma), comma)};
+        }
+    }
+}
+
+// @option fontStroke. An outline makes the text of any font bolder in small steps, while font-weight
+// only has the steps the font comes with (often just two). It doesn't change the width of the text.
+// The outline is inherited, so icon fonts have to set it back.
+@mixin font-stroke {
+    body.gt2-opt-font-stroke {
+        -webkit-text-stroke-width: var(--font-stroke);
+    }
+}

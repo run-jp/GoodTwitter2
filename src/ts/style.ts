@@ -3,6 +3,7 @@ import { getTweetData } from "./util/tweet"
 import { BG_COLOR_TO_THEME, GM_KEYS, RESOURCE, TEXT_COLOR_TO_THEME } from "./constants"
 import { Settings } from "./util/settings"
 import { Logger } from "./util/logger"
+import { initializeFont } from "./util/font"
 import { getFiber } from "./util/react-util"
 import { keepAlive } from "./new-ui/keep-alive"
 import NotificationsActiveSvg from "@icon/2022/notifications-active.svg"
@@ -74,12 +75,8 @@ export function initializeStyle(): void {
     _logger.debug(`set --scrollbar-width to "${scrollbarWidth}px"`)
 
 
-    // @option fontOverride
-    if (Settings.get("fontOverride")) {
-        let fontOverride = Settings.get("fontOverrideValue")
-        document.documentElement.style.setProperty("--font-family-override", fontOverride)
-        _logger.debug(`set --font-family-override to "${fontOverride}"`)
-    }
+    // @option font
+    initializeFont()
 
     // @option colorOverride
     if (Settings.get("colorOverride")) {

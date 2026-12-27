@@ -113,8 +113,14 @@ settings:
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists)
     hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages.
     hideFollowSuggestionsBox: Hide $type$ from $location$
-    fontOverride: Use custom font
-    fontOverrideDesc: Changes the font set by x.com. Turn this on and enter the name of a font that is installed on your OS into the box that appears.
+    font: Display font
+    fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font.
+    fontClassic: Same fonts as GoodTwitter2 so far
+    fontBrowser: Sans-serif font of your web browser (sans-serif)
+    fontOriginal: Don't change the fonts set by x.com
+    fontCustom: Any font (enter the name of a font that is installed on your OS)
+    fontStroke: Make the text bolder
+    fontStrokeDesc: Enter the width in pixels by which the outlines of the letters get thicker (about 0.1 to 1). This allows small steps with any font.
     colorOverride: Use custom color
     colorOverrideDesc: Changes the color of links, buttons, etc. Turn this on and choose a color.
     hideGrokChatButtons: Hide the Grok and chat buttons

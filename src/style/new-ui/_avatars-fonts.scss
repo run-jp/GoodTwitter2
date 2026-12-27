@@ -1,3 +1,5 @@
+@use "../common/font-setting" as *;
+
 // @option squareAvatars (new UI): X's avatars are div.x-avatar (rounded-full), on the
 // timeline, profile pages, hover cards and dialogs alike. Squares (10%) for business
 // accounts are kept as they are.
@@ -17,11 +19,28 @@ html.gt2-new-ui body.gt2-opt-square-avatars {
     }
 }
 
-// @option fontOverride (new UI): X sets its font stack on <html> and everything inherits it.
-// --font-family-override is set on <html> by new-ui/fonts.ts.
-html.gt2-new-ui body.gt2-opt-font-override {
+// @option font (new UI). X shows emojis as text here, so its emoji fonts are kept: without
+// XEmojiFlags, Windows shows flags as letters. The first two only have a few emojis; the others
+// also have digits, so they come after the chosen font.
+@include font-setting(
+    "html.gt2-new-ui",
+    (var(--x-font-emoji-overrides, "XEmojiOverrides"), XEmojiFlags),
+    ("Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", "Twemoji Mozilla")
+);
+
+// the fonts of x.com: the elements of GT2 inherit them from <body>
+html.gt2-new-ui[data-gt2-font=original] {
+    --font-family: initial;
+}
+
+// X sets its font stack on <body> and again on every element with a lang attribute (tweet texts).
+html.gt2-new-ui:not([data-gt2-font=original]) body {
     &,
-    .font-chirp {
-        font-family: var(--font-family-override), var(--font-family-default) !important;
+    .font-chirp,
+    [lang]:not(.font-mono, .font-article) {
+        font-family: var(--font-family) !important;
     }
 }
+
+// @option fontStroke
+@include font-stroke;

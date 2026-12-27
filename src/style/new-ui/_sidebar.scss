@@ -40,7 +40,7 @@ html.gt2-new-ui .gt2-left-sidebar {
         border: 1px solid var(--color-gray-dark);
         border-radius: 4px;
         color: var(--color-text);
-        font-family: var(--font-family-override, var(--font-family-default));
+        font-family: var(--font-family, inherit);
         overflow: hidden;
     }
 
@@ -152,7 +152,7 @@ html.gt2-new-ui .gt2-left-sidebar {
         border: 1px solid var(--color-gray-dark);
         border-radius: 4px;
         color: var(--color-text);
-        font-family: var(--font-family-override, var(--font-family-default));
+        font-family: var(--font-family, inherit);
 
         .gt2-sidebar-notice-header {
             align-items: center;

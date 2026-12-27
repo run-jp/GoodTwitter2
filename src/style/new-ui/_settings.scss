@@ -5,7 +5,7 @@ html.gt2-new-ui {
     .gt2-new-ui-settings-panel {
         --font-increment: 0px;
         background-color: var(--color-elem);
-        font-family: var(--font-family-override, var(--font-family-default));
+        font-family: var(--font-family, inherit);
         // below the dialog's header, which keeps its close button
         inset: 64px 0 0;
         overflow-y: auto;

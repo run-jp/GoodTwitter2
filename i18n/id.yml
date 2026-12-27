@@ -110,8 +110,14 @@ settings:
     hideFollowSuggestions: Sembunyikan saran ikuti (Topik, Pengguna & Daftar)
     hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Sembunyikan $type$ dari $location$
-    fontOverride: Gunakan font kustom
-    fontOverrideDesc: Setel font khusus untuk mengganti font default. Ini hanya berfungsi jika Anda telah menginstal font.
+    font: Display font # TODO translation missing!
+    fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font. # TODO translation missing!
+    fontClassic: Same fonts as GoodTwitter2 so far # TODO translation missing!
+    fontBrowser: Sans-serif font of your web browser (sans-serif) # TODO translation missing!
+    fontOriginal: Don't change the fonts set by x.com # TODO translation missing!
+    fontCustom: Any font (enter the name of a font that is installed on your OS) # TODO translation missing!
+    fontStroke: Make the text bolder # TODO translation missing!
+    fontStrokeDesc: Enter the width in pixels by which the outlines of the letters get thicker (about 0.1 to 1). This allows small steps with any font. # TODO translation missing!
     colorOverride: Gunakan warna kustom
     colorOverrideDesc: Tetapkan warna khusus untuk mengganti warna default.
     hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
