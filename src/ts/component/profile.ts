@@ -20,6 +20,8 @@ const TABS_TIMEOUT = 8000
 
 /** The user whose data is in the legacy layout. */
 let _legacyProfileUser: string = null
+/** The element that data was read from. */
+let _legacyProfileSource: { element: HTMLElement, user: string } = null
 
 /** The last visited profile (see openMediaTabOfProfile). */
 let _lastProfile: string = null
@@ -51,6 +53,9 @@ export function updateLegacyProfileLayout(): void {
     // the page of a revisited profile has to load again, too
     if (document.body.dataset.pageType != "profile")
         _legacyProfileUser = null
+    // unless it only was covered by a dialog that has its own page
+    else if (_legacyProfileUser == null && _legacyProfileSource?.element.isConnected)
+        _legacyProfileUser = _legacyProfileSource.user
 
     const active = Settings.get("legacyProfile")
         && _legacyProfileUser != null
@@ -268,6 +273,7 @@ function rebuildLegacyProfilePage(): void {
         }
 
         _legacyProfileUser = userInfo.screen_name.toLowerCase()
+        _legacyProfileSource = { element: userNameElement, user: _legacyProfileUser }
         updateLegacyProfileLayout()
     }, {
         waitOnce: false,
