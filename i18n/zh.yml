@@ -80,8 +80,6 @@ settings:
 
       Check this box to hide those manual translation buttons.
       (“Show original” on automatically translated tweets stays)
-
-      * After changing this box, reload the page (e.g. with F5)
     tweetIconsPullLeft: Bunch up tweet interaction buttons to the left # TODO translation missing!
     showMediaWithContentWarnings: Always show media with content warnings # TODO translation missing!
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!

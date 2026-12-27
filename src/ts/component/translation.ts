@@ -1,5 +1,4 @@
 import { getLanguage, getLocalizedReplaceableString, getLocalizedString, waitForElements } from "../util/util"
-import { Settings } from "../util/settings"
 import { getProfileTranslation, getTweetTranslation } from "../util/request"
 import { Logger } from "../util/logger"
 import { getTweetData } from "../util/tweet"
@@ -14,8 +13,7 @@ const _logger = new Logger("component", "translation")
  * Entry function for the inline translation component.
  */
 export function initializeInlineTranslation(): void {
-    // @option hideTranslateTweetButton
-    if (!Settings.get("hideTranslateTweetButton"))
+    // @option hideTranslateTweetButton: hidden by css, so that it has an effect right away
     addInlineTranslateTweetButton()
 
 
@@ -159,7 +157,7 @@ function onTweetTranslationRequest(target: Element, sourceLanguage: string, resp
  * @param lang language code, e.g. "en"
  * @returns the localized name, e.g. "英語", or the code if unknown
  */
-function getLocalizedLanguageName(lang: string): string {
+export function getLocalizedLanguageName(lang: string): string {
     try {
         return new Intl.DisplayNames([getLanguage()], { type: "language" }).of(lang) ?? lang
     } catch {

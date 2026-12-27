@@ -80,8 +80,6 @@ settings:
 
       Check this box to hide those manual translation buttons.
       (“Show original” on automatically translated tweets stays)
-
-      * After changing this box, reload the page (e.g. with F5)
     tweetIconsPullLeft: Resserrer tous les boutons d'interaction à un tweet sur la gauche
     showMediaWithContentWarnings: Toujours afficher les médias marqués comme sensibles
     hideTweetAnalytics: Cacher le nombre de vues sur les tweets

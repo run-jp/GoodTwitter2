@@ -232,6 +232,12 @@ body:not(.gt2-opt-font-override) {
 
 // hide translated tweets
 .gt2-opt-hide-translate-tweet-button {
+    .gt2-translate-tweet,
+    .gt2-translated-tweet-info,
+    .gt2-translated-tweet {
+        display: none;
+    }
+
     [data-testid=tweet] div[lang] + div[role=button] {
         display: none;
     }

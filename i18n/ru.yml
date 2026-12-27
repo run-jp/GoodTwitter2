@@ -80,8 +80,6 @@ settings:
 
       Check this box to hide those manual translation buttons.
       (“Show original” on automatically translated tweets stays)
-
-      * After changing this box, reload the page (e.g. with F5)
     tweetIconsPullLeft: Сгруппировать кнопки взаимодействия с твитами слева
     showMediaWithContentWarnings: Всегда показывать сразу медиафайлы с предупреждениями о содержании
     hideTweetAnalytics: Скрыть публичную аналитику твитов

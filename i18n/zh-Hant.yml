@@ -80,8 +80,6 @@ settings:
 
       Check this box to hide those manual translation buttons.
       (“Show original” on automatically translated tweets stays)
-
-      * After changing this box, reload the page (e.g. with F5)
     tweetIconsPullLeft: 將推文互動按鈕移至左側
     showMediaWithContentWarnings: 總是顯示敏感內容媒體警告
     hideTweetAnalytics: 隱藏推文統計資料

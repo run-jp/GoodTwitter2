@@ -80,8 +80,6 @@ settings:
 
       Check this box to hide those manual translation buttons.
       (“Show original” on automatically translated tweets stays)
-
-      * After changing this box, reload the page (e.g. with F5)
     tweetIconsPullLeft: Dịch các nút tương tác với tweet về phía bên trái
     showMediaWithContentWarnings: Luôn hiển thị ảnh và video với cảnh báo nội dung
     hideTweetAnalytics: Ẩn các số liệu công khai

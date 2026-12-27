@@ -13,6 +13,7 @@ import {
     initializeNewUiTcoExpansion
 } from "./timeline"
 import { initializeNewUiProfileMediaRedirect } from "./profile"
+import { initializeNewUiTranslation } from "./translation"
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
 import { initializeNewUiColors } from "./colors"
@@ -77,6 +78,7 @@ export function initializeNewUi(): void {
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
     initializeNewUiHideMoreTweets()
+    initializeNewUiTranslation()
     initializeNewUiHideTranslateButton()
     initializeNewUiMediaWithContentWarnings()
     initializeNewUiTcoExpansion()

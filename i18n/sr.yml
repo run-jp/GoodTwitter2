@@ -83,8 +83,6 @@ settings:
 
       Check this box to hide those manual translation buttons.
       (“Show original” on automatically translated tweets stays)
-
-      * After changing this box, reload the page (e.g. with F5)
     tweetIconsPullLeft: Скупите дугмад за интеракцију са твитовима са леве стране
     showMediaWithContentWarnings: Увек прикажите медије са упозорењима о садржају
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!

@@ -104,3 +104,48 @@ html.gt2-new-ui body.gt2-opt-hide-translate-tweet-button main article {
         }
     }
 }
+
+// GT2's own "Translate Tweet" button and the translation (src/ts/new-ui/translation.ts)
+html.gt2-new-ui .gt2-translation {
+    font-size: 15px;
+
+    // @option hideTranslateTweetButton
+    &:is(body.gt2-opt-hide-translate-tweet-button *) {
+        display: none;
+    }
+
+    .gt2-translate-tweet,
+    .gt2-translated-tweet-info {
+        background: none;
+        border: 0;
+        color: var(--color-accent);
+        cursor: pointer;
+        display: block;
+        font-size: 13px;
+        margin-top: 5px;
+        padding: 0;
+        text-align: start;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &:hover {
+            text-decoration-line: underline;
+        }
+    }
+
+    .gt2-translated-tweet {
+        color: var(--color-text);
+        overflow-wrap: anywhere;
+        white-space: pre-line;
+
+        a {
+            color: var(--color-accent);
+
+            &:hover {
+                text-decoration-line: underline;
+            }
+        }
+    }
+}
