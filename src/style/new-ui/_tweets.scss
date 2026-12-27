@@ -221,3 +221,13 @@ html.gt2-new-ui .gt2-translation {
         }
     }
 }
+
+// @option showMediaWithContentWarnings
+// covers in the media tab of profiles (see src/ts/new-ui/timeline.ts)
+html.gt2-new-ui [data-gt2-show-media] > .blur-2xl {
+    filter: none !important;
+
+    + .absolute {
+        display: none !important;
+    }
+}

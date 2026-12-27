@@ -235,6 +235,17 @@ body:not(.gt2-opt-font-override) {
     }
 }
 
+// showMediaWithContentWarnings: media tab of profiles and media viewer
+[data-gt2-show-covered-media] {
+    > :nth-child(1) {
+        filter: none !important;
+    }
+
+    > :nth-child(2) {
+        display: none !important;
+    }
+}
+
 // hide follow suggestions (divider line)
 [data-testid=cellInnerDiv].gt2-hidden + div > div > div:empty {
     height: 0;

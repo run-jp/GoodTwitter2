@@ -3,6 +3,8 @@ import { getTweetData } from "./util/tweet"
 import { BG_COLOR_TO_THEME, GM_KEYS, RESOURCE, TEXT_COLOR_TO_THEME } from "./constants"
 import { Settings } from "./util/settings"
 import { Logger } from "./util/logger"
+import { getFiber } from "./util/react-util"
+import { keepAlive } from "./new-ui/keep-alive"
 import NotificationsActiveSvg from "@icon/2022/notifications-active.svg"
 import NotificationAddSvg from "@icon/2022/notification-add.svg"
 
@@ -179,6 +181,9 @@ function hideFollowSuggestions(): void {
 }
 
 
+/** The icon on the cover of media with content warnings. */
+const COVER_ICON = `[d^="M3.693 21.707l-1.414-1.414 2.429-2.429c-2.479-2.421-3.606-5.376-3.658-5.513l-.131-."]`
+
 /**
  * Shows media with content warnings.
  * @option showMediaWithContentWarnings
@@ -195,7 +200,7 @@ function showMediaWithContentWarnings(): void {
         let tweetArticle = e.closest("[data-testid=tweet]")
         let opt = Settings.get("showMediaWithContentWarningsSel")
 
-        if (tweetArticle.querySelector(`[d^="M3.693 21.707l-1.414-1.414 2.429-2.429c-2.479-2.421-3.606-5.376-3.658-5.513l-.131-."]`)) {
+        if (tweetArticle.querySelector(COVER_ICON)) {
             const tweet = getTweetData(tweetArticle)
             if (!tweet)
                 return
@@ -220,6 +225,72 @@ function showMediaWithContentWarnings(): void {
 
 
 /**
+ * Shows media with content warnings in the media tab of profiles and in the media viewer.
+ * These are not inside of a tweet element, so the covers are marked one by one.
+ * @option showMediaWithContentWarnings
+ */
+function showMediaWithContentWarningsOutsideTweets(): void {
+    keepAlive(() => {
+        const selected = Settings.get("showMediaWithContentWarnings")
+            ? Settings.get("showMediaWithContentWarningsSel") as number
+            : null
+
+        for (const icon of Array.from(document.querySelectorAll(`main li ${COVER_ICON}, [role=dialog] ${COVER_ICON}`))) {
+            if (icon.closest("[data-testid=tweet]"))
+                continue
+
+            // wrapper > (blurred media) + (cover with the icon)
+            let cover = icon.closest("svg") as Element
+            for (let i = 0; i < 5 && cover && !cover.previousElementSibling; i++)
+                cover = cover.parentElement
+            if (!cover?.previousElementSibling)
+                continue
+
+            let show = selected == 7
+            if (selected != null && !show) {
+                // the link of the item in the media tab, or the address of the viewer
+                const href = icon.closest("li")?.querySelector("a[href*='/status/']")?.getAttribute("href") ?? location.pathname
+                const score = getContentWarnings(icon, href.match(/\/status\/(\d+)/)?.[1])
+                show = (score & selected) == score
+            }
+            if (cover.parentElement.hasAttribute("data-gt2-show-covered-media") != show)
+                cover.parentElement.toggleAttribute("data-gt2-show-covered-media", show)
+        }
+    })
+}
+
+
+/**
+ * Gets the content warnings of the media of a tweet from X's store, as a bit mask
+ * (1: adult content, 2: graphic violence, 4: other).
+ * @param element an element of the app
+ * @param tweetId the id of the tweet
+ */
+function getContentWarnings(element: Element, tweetId: string): number {
+    try {
+        let fiber = getFiber(element.closest("svg"))
+        while (fiber && !fiber.memoizedProps?.store?.getState && !fiber.memoizedProps?.value?.store?.getState)
+            fiber = fiber.return
+        const store = fiber?.memoizedProps.store ?? fiber?.memoizedProps.value.store
+        const media = store?.getState().entities.tweets.entities[tweetId]?.extended_entities?.media
+
+        let score = 0
+        for (const { sensitive_media_warning: warning } of Array.from<any>(media ?? [])) {
+            ["adult_content", "graphic_violence", "other"].forEach((name, i) => {
+                if (warning?.[name])
+                    score |= 1 << i
+            })
+        }
+        // x.com calls media without a specific warning "sensitive content", too
+        return score || 4
+    } catch (e) {
+        _logger.error("couldn't read the content warnings of the media", e)
+        return 7
+    }
+}
+
+
+/**
  * Sets additional style rules.
  * Mostly based on user specified options.
  */
@@ -227,6 +298,7 @@ function setAdditionalStyleRules(): void {
     // these check their settings themselves, so that changes work without a reload
     hideFollowSuggestions()
     showMediaWithContentWarnings()
+    showMediaWithContentWarningsOutsideTweets()
 
     // @option colorOverride: ignore reply/like/retweet/share on tweets
     waitForElements(`[data-testid=tweet] [role=group] [role=button] *`, e => {

@@ -153,11 +153,19 @@ export function initializeNewUiMediaWithContentWarnings(): void {
                     wrapper.lastElementChild.querySelector<HTMLElement>("button")?.click()
             }
         }
+
+        // media tab of profiles: the covers have no button and nothing is inert, so css is enough
+        for (const media of Array.from(document.querySelectorAll("main .blur-2xl:not([inert])"))) {
+            const show = selected != null && isSelected(media)
+            if (media.parentElement.hasAttribute("data-gt2-show-media") != show)
+                media.parentElement.toggleAttribute("data-gt2-show-media", show)
+        }
+
         if (selected == null)
             return
 
         // wrapper > (div > blurred media) + (cover with the button)
-        for (const media of Array.from(document.querySelectorAll("main .blur-2xl[inert]"))) {
+        for (const media of Array.from(document.querySelectorAll(":is(main, [role=dialog]) .blur-2xl[inert]"))) {
             const wrapper = media.parentElement.parentElement
             const button = media.parentElement.nextElementSibling?.querySelector<HTMLElement>("button")
             // before hydration, clicks have no effect
@@ -196,7 +204,8 @@ function getContentWarnings(media: Element): number {
                     score |= 1 << i
             })
         }
-        return score
+        // x.com calls media without a specific warning "sensitive content", too
+        return score || 1 << CONTENT_WARNINGS.indexOf("other")
     } catch (e) {
         _logger.error("couldn't read the content warnings", e)
         return 7
