@@ -107,6 +107,13 @@ $themes: (
 // create color schemes from theme
 @each $theme, $map in $themes {
     [data-theme="#{$theme}"] {
+        // the base colors are only defined for the light theme
+        @if $theme == "dim" or $theme == "dark" {
+            @each $color in ("blue", "green", "red", "red-dark", "yellow") {
+                $map: map.merge(($color: map.get($themes, "light", $color)), $map);
+            }
+        }
+
         // add missing colors to hc-themes
         @if string.index($theme, "-hc") {
             $map: map.merge(map.get($themes, string.slice($theme, 1, -4)), $map);
