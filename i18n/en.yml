@@ -65,8 +65,8 @@ settings:
   timeline:
     forceLatest: Force “Following” as default timeline
     forceLatestDesc: With this setting active, the “Following” tab will be selected everytime you visit /home.
-    biggerPreviews: Bigger image previews
-    biggerPreviewsDesc: Tall images in tweets are shown in their full height.
+    biggerPreviews: Show tall images bigger
+    biggerPreviewsDesc: "Tall images are normally limited in height. With this setting, the whole image is shown in full width. (Only tweets with a single image)"
 
   tweets:
     hideTranslateTweetButton: Hide the buttons for manual translation

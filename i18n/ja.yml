@@ -60,10 +60,10 @@ settings:
     settingsHeaderOther: その他
 
   timeline:
-    forceLatest: 最新ツイート表示を強制する
-    forceLatestDesc: 本来、最新ツイート表示モードを永続的に表示することはできません。この設定を有効にすると自動かつ強制的に最新ツイート表示モードに切り替えることができます。
-    biggerPreviews: プレビュー画像の表示を拡張する
-    biggerPreviewsDesc: ツイート内のプレビュー画像を完全表示します。
+    forceLatest: ホームを開いたとき、いつも「フォロー中」タブを表示する
+    forceLatestDesc: x.com は最後に見ていたタブを開きますが、この設定をオンにすると、前回「おすすめ」を見ていても「フォロー中」を開きます。
+    biggerPreviews: 縦長の画像を大きく表示する
+    biggerPreviewsDesc: 縦長の画像は通常、高さを抑えて小さめに表示されます。この設定をオンにすると、画像全体を横幅いっぱいに表示します。(画像が1枚だけのツイートが対象です)
 
   tweets:
     hideTranslateTweetButton: 手動翻訳のボタンを非表示にする
