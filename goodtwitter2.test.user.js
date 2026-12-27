@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.007
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.008
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -12602,16 +12602,6 @@
 	  Range.prototype.selectNodeContents = function (node) {
 	    node.textContent = node.textContent.replace(/&t=.*$/, "");
 	    Range_selectNodeContents.call(this, node);
-	  };
-
-	  // Node removal interception
-	  const Node_removeChild = Node.prototype.removeChild;
-	  Node.prototype.removeChild = function (child) {
-	    // prevent removal of untranslated tweet texts in timeline
-	    if (child instanceof HTMLElement && child.dataset.testid == "tweetText") {
-	      return child;
-	    }
-	    return Node_removeChild.call(this, child);
 	  };
 
 	  // location change: push / replace / back and forward
