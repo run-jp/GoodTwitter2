@@ -125,4 +125,3 @@ settings:
     updateNotifications: GoodTwitter2の更新通知
     expandTcoShortlinks: t.co のリンクを、実際の行き先のURLに置き換える
     expandTcoShortlinksDesc: ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際の行き先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。
-    mobileRedirect: モバイル版からデスクトップ版へ自動でリダイレクトする

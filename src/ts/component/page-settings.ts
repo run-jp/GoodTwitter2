@@ -80,7 +80,6 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "updateNotifications",
     "expandTcoShortlinks",
     "highlightLinkCards",
-    "mobileRedirect",
 ]
 
 
@@ -231,7 +230,6 @@ function getSettingsHtml(): string {
 
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderOther")}</div>
             ${getSettingToggleHtml("updateNotifications")}
-            ${getSettingToggleHtml("mobileRedirect")}
         </div>`
 }
 

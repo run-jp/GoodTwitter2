@@ -125,4 +125,3 @@ settings:
     updateNotifications: Notification de mise à jour de GoodTwitter 2
     expandTcoShortlinks: Étendre les liens raccourcis t.co
     expandTcoShortlinksDesc: Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co. # TODO translation missing!
-    mobileRedirect: Rediriger les URLs pour mobile

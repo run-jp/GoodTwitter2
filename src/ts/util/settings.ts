@@ -41,7 +41,6 @@ const INITIAL_SETTINGS = {
     // other
     updateNotifications: true,
     expandTcoShortlinks: true,
-    mobileRedirect: true,
 }
 
 type SettingsType = typeof INITIAL_SETTINGS

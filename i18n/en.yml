@@ -128,4 +128,3 @@ settings:
     updateNotifications: GoodTwitter 2 update notifications
     expandTcoShortlinks: Replace t.co links with the URLs they lead to
     expandTcoShortlinksDesc: Links in tweets etc. are short URLs (t.co) that don't tell where they lead. With this setting, hovering over a link shows the actual URL. Clicking also opens it directly, without t.co.
-    mobileRedirect: Redirect mobile URLs

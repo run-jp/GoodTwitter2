@@ -68,9 +68,7 @@ export default {
                 "run-at": "document-body",
                 match: [
                     "https://twitter.com/*",
-                    "https://mobile.twitter.com/*",
                     "https://x.com/*",
-                    "https://mobile.x.com/*"
                 ],
                 exclude: [
                     "https://twitter.com/i/cards/*",

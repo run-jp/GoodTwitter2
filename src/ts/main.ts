@@ -22,13 +22,6 @@ import { addUiIndicatorToFooter } from "./util/ui-indicator"
     // do not execute on these pages
     if (!isLoggedIn() && location.pathname == "") return
 
-    // redirect for mobile urls
-    if (location.host.startsWith("mobile.")) {
-        if (Settings.get("mobileRedirect")) {
-            location.href = location.href.replace("//mobile.", "//")
-        } else return
-    }
-
     // the new x.com web app has a different structure, see ./new-ui
     if (isNewUi()) {
         initializeNewUi()
