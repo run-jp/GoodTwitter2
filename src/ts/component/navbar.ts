@@ -180,7 +180,13 @@ function addOrUpdateNavbarElement(selector: string, localizedString: string): vo
  */
 function addSearch(): void {
     _logger.debug("waiting for search to appear")
+    let abortController: AbortController = null
     waitForElements(".gt2-search", mockSearch => {
+        // the navbar is added again after a change of the theme: a search box that is still waiting
+        // for the previous one would take the element away
+        abortController?.abort()
+        abortController = new AbortController()
+
         waitForElements(`[data-testid=sidebarColumn] [data-testid=SearchBox_Search_Input]`, search => {
             let searchContainer = search.closest("form")
                 ?.parentElement?.parentElement?.parentElement?.parentElement
@@ -194,7 +200,7 @@ function addSearch(): void {
             let hadInput = mockSearch.querySelector("input") != null
             mockSearch.replaceChildren(searchContainer)
             _logger.debug(hadInput ? "updated search in navbar" : "added search to navbar")
-        }, { waitOnce: false })
+        }, { waitOnce: false, signal: abortController.signal })
     }, { waitOnce: false })
 }
 

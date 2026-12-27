@@ -121,6 +121,7 @@ function expandProfileTcoShortlinks() {
 
 /**
  * Adds the skeleton HTML of the legacy profile layout to the DOM.
+ * The app renders everything again when the theme is changed, so it can be needed more than once.
  */
 function addLegacyProfileHeaderSkeleton(): void {
     waitForElements("header", header => {
@@ -173,7 +174,7 @@ function addLegacyProfileHeaderSkeleton(): void {
             event.preventDefault()
             navigate(href)
         })
-    })
+    }, { waitOnce: false })
 }
 
 /**
