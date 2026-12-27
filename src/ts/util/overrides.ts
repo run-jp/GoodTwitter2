@@ -20,16 +20,6 @@ export function overrideFunctions(): void {
         Range_selectNodeContents.call(this, node)
     }
 
-    // Node removal interception
-    const Node_removeChild = Node.prototype.removeChild
-    Node.prototype.removeChild = function<T extends Node>(child: T): T {
-        // prevent removal of untranslated tweet texts in timeline
-        if (child instanceof HTMLElement && child.dataset.testid == "tweetText") {
-            return child
-        }
-        return Node_removeChild.call(this, child)
-    }
-
     // location change: push / replace / back and forward
     // Tampermonkey may run this script in an isolated world (e.g. on the first
     // load after an update), where overriding History here would not see the
