@@ -24,15 +24,15 @@ export function enableLatestTweets(): void {
  * Actions to execute when a new tweet is added to the DOM.
  */
 export function watchForTweets(): void {
-    if (Settings.get("expandTcoShortlinks"))
-        expandTweetTcoShortlinks()
-    if (Settings.get("hideMoreTweets"))
-        hideMoreTweets()
+    // these check their settings themselves, so that changes work without a reload
+    expandTweetTcoShortlinks()
+    hideMoreTweets()
 }
 
 
 /**
  * Expands t.co shortlinks in a tweet element.
+ * @option expandTcoShortlinks
  */
 function expandTweetTcoShortlinks(): void {
     const selector = `
@@ -47,6 +47,9 @@ function expandTweetTcoShortlinks(): void {
  * @param anchor the t.co shortlink DOM element
  */
 function expandTweetTcoShortlink(anchor: Element): void {
+    if (!Settings.get("expandTcoShortlinks"))
+        return
+
     const tweetArticle = anchor.closest(`article[data-testid=tweet]`)
 
     const tweet = getTweetData(tweetArticle)
@@ -58,8 +61,15 @@ function expandTweetTcoShortlink(anchor: Element): void {
 }
 
 
-function hideMoreTweets() {
+/**
+ * Removes the tweets of the "More tweets" section below a tweet.
+ * @option hideMoreTweets
+ */
+function hideMoreTweets(): void {
     waitForElements(`[data-testid=cellInnerDiv]`, cell => {
+        if (!Settings.get("hideMoreTweets"))
+            return
+
         const entry = getReactPropByName<Entry>(cell, "entry", true)
         if (!entry)
             return

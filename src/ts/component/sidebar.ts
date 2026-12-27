@@ -37,23 +37,29 @@ export function initializeSidebar(): void {
     handleGetVerified()
 
     // @option hideFollowSuggestions
-    if (Settings.get("hideFollowSuggestions")) {
-        let sel = Settings.get("hideFollowSuggestionsSidebarSel")
+    // the sidebar is rendered again after leaving the settings, so changes work without a reload
+    const hidesSuggestions = (type: number) =>
+        Settings.get("hideFollowSuggestions") && (Settings.get("hideFollowSuggestionsSidebarSel") & type) == type
 
-        // user suggestions (Who to follow, You might like)
-        if ((sel & 1) == 1) {
-            waitForElements(`div[data-testid=sidebarColumn] aside [data-testid=UserCell]`, e => {
-                e.closest("aside").parentElement.remove()
-            }, { waitOnce: false })
-        }
+    // user suggestions (Who to follow, You might like)
+    waitForElements(`div[data-testid=sidebarColumn] aside [data-testid=UserCell]`, e => {
+        if (hidesSuggestions(1))
+            e.closest("aside")?.parentElement.remove()
+    }, { waitOnce: false })
 
-        // topic suggestions
-        if ((sel & 2) == 2) {
-            waitForElements(`div[data-testid=sidebarColumn] section [href^="/i/topics/"]`, e => {
-                e.closest("section").parentElement.parentElement.remove()
-            }, { waitOnce: false })
+    // topic suggestions
+    waitForElements(`div[data-testid=sidebarColumn] section [href^="/i/topics/"]`, e => {
+        if (hidesSuggestions(2))
+            e.closest("section")?.parentElement.parentElement.remove()
+    }, { waitOnce: false })
+
+    Settings.onChange(key => {
+        if (key == "updateNotifications") {
+            document.querySelector(".gt2-update-notice")?.remove()
+            document.querySelector(".gt2-dashboard-profile")
+                ?.insertAdjacentHTML("beforebegin", getUpdateNoticeHtml())
         }
-    }
+    })
 
     waitForElements(".gt2-sidebar-notice-close > *", e => e.addEventListener("click", event => {
         let container = (event.target as HTMLElement).closest(".gt2-sidebar-notice") as HTMLElement

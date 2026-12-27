@@ -215,17 +215,29 @@ export function removeSearch(): void {
  * Adds the twitter bird to the navbar.
  */
 function addBird(): void {
+    // The bird option replaces the X logo with a css mask, which Firefox
+    // does not apply to svg paths, so the bird is inserted directly.
+    const insertLogo = (mockBird: Element, logo: Element) =>
+        mockBird.insertAdjacentHTML("beforeend", Settings.get("birdIcon") ? BirdSvg : logo.outerHTML)
+
     // the logo may be rendered after the navbar elements
     waitForElements("header h1 svg", logo => {
         let mockBird = document.querySelector(".gt2-nav-bird")
         if (!mockBird || mockBird.querySelector("svg"))
             return
 
-        // The bird option replaces the X logo with a css mask, which Firefox
-        // does not apply to svg paths, so the bird is inserted directly.
-        mockBird.insertAdjacentHTML("beforeend", Settings.get("birdIcon") ? BirdSvg : logo.outerHTML)
+        insertLogo(mockBird, logo)
         addLinkClickHandler(mockBird)
         _logger.debug("added twitter bird to navbar")
+    })
+
+    Settings.onChange(key => {
+        const mockBird = document.querySelector(".gt2-nav-bird")
+        const logo = document.querySelector("header h1 svg")
+        if (key != "birdIcon" || !mockBird || !logo)
+            return
+        mockBird.querySelectorAll("svg").forEach(e => e.remove())
+        insertLogo(mockBird, logo)
     })
 }
 

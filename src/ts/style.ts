@@ -151,14 +151,14 @@ function hideFollowSuggestions(): void {
         return div
     }
 
-    let selector = ["connect_people", "topics/picker", "lists/suggested"]
-        .filter((_e, i) => {
-            return (Settings.get("hideFollowSuggestionsTimelineSel") & Math.pow(2, i)) == Math.pow(2, i)
-        })
-        .map(e => `[data-testid=primaryColumn] section [href^="/i/${e}"]`)
-        .join(", ")
+    const links = ["connect_people", "topics/picker", "lists/suggested"].map(e => `[href^="/i/${e}"]`)
+    const selector = links.map(e => `[data-testid=primaryColumn] section ${e}`).join(", ")
 
     waitForElements(selector, e => {
+        const type = Math.pow(2, links.findIndex(link => e.matches(link)))
+        if (!Settings.get("hideFollowSuggestions") || !(Settings.get("hideFollowSuggestionsTimelineSel") & type))
+            return
+
         let div = e.closest(`[data-testid=cellInnerDiv]`)
 
         div?.classList?.add("gt2-hidden")
@@ -169,14 +169,13 @@ function hideFollowSuggestions(): void {
         for (let i = 0; i < 6; i++) {
             div = hideFromTimeline(div)
         }
-    })
+    }, { waitOnce: false })
 
     // profile page (Who to follow / Suggested)
-    if ((Settings.get("hideFollowSuggestionsProfileSel") & 1) == 1) {
-        waitForElements(`a[href$="/header_photo"] ~ [style=""] aside [data-testid=UserCell]:nth-child(1)`, e => {
+    waitForElements(`a[href$="/header_photo"] ~ [style=""] aside [data-testid=UserCell]:nth-child(1)`, e => {
+        if (Settings.get("hideFollowSuggestions") && (Settings.get("hideFollowSuggestionsProfileSel") & 1) == 1)
             e.closest(`[style=""]`).classList.add("gt2-hidden")
-        })
-    }
+    }, { waitOnce: false })
 }
 
 
@@ -189,6 +188,10 @@ function showMediaWithContentWarnings(): void {
         [data-testid=tweet] [href^="/"][href*="/photo/1"] [data-testid=tweetPhoto],
         [data-testid=tweet] [data-testid=previewInterstitial]`
     waitForElements(selector, e => {
+        // all types: done by css
+        if (!Settings.get("showMediaWithContentWarnings") || Settings.get("showMediaWithContentWarningsSel") == 7)
+            return
+
         let tweetArticle = e.closest("[data-testid=tweet]")
         let opt = Settings.get("showMediaWithContentWarningsSel")
 
@@ -217,16 +220,9 @@ function showMediaWithContentWarnings(): void {
  * Mostly based on user specified options.
  */
 function setAdditionalStyleRules(): void {
-    // @option hideFollowSuggestions
-    if (Settings.get("hideFollowSuggestions")) {
-        hideFollowSuggestions()
-    }
-
-    // @option showMediaWithContentWarnings
-    if (Settings.get("showMediaWithContentWarnings")
-        && Settings.get("showMediaWithContentWarningsSel") < 7) {
-        showMediaWithContentWarnings()
-    }
+    // these check their settings themselves, so that changes work without a reload
+    hideFollowSuggestions()
+    showMediaWithContentWarnings()
 
     // @option colorOverride: ignore reply/like/retweet/share on tweets
     waitForElements(`[data-testid=tweet] [role=group] [role=button] *`, e => {

@@ -70,6 +70,11 @@ export function addResizeHandler(): void {
 
     _logger.debug("adding resize event handler")
     window.addEventListener("resize", resizeHandler)
+    // the width of the sidebars decides which ones fit
+    Settings.onChange(key => {
+        if (key == "smallSidebars")
+            resizeHandler()
+    })
     resizeHandler()
 }
 

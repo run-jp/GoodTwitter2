@@ -20,8 +20,7 @@ const _logger = new Logger("location")
 export function initializeLocation(): void {
     onLocationChange("init")
     watchTitle()
-    if (Settings.get("birdIcon"))
-        watchFavicon()
+    watchFavicon()
 }
 
 
@@ -73,12 +72,27 @@ function watchTitle(): void {
     })
 }
 
+/**
+ * Replaces the favicon with the twitter bird.
+ * @option birdIcon
+ */
 function watchFavicon(): void {
-    watchForElementChanges(`head [rel="shortcut icon"]:not(.gt2-favicon)`, favicon => {
+    const selector = `head [rel="shortcut icon"]:not(.gt2-favicon)`
+    const update = (favicon: HTMLElement) => {
+        if (!Settings.get("birdIcon")) {
+            document.querySelector(".gt2-favicon")?.remove()
+            return
+        }
         const href = favicon.getAttribute("href").replace(".3", ".2")
         _logger.debug("resetting favicon to twitter bird:", href)
         document.querySelector(".gt2-favicon")?.remove()
         favicon.insertAdjacentHTML("beforebegin", /*html*/`<link rel="shortcut icon" class="gt2-favicon" href="${href}">`)
+    }
+    watchForElementChanges(selector, update)
+    Settings.onChange(key => {
+        const favicon = document.querySelector<HTMLElement>(selector)
+        if (key == "birdIcon" && favicon)
+            update(favicon)
     })
 }
 

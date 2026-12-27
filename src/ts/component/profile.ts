@@ -3,6 +3,7 @@ import { getReactPropByName } from "../util/react-util"
 import {
     addClickHandlerToMockElement,
     expandTcoShortlink,
+    getCurrentUserInfo,
     getLocalizedString,
     waitForElements,
     watchForElementChanges,
@@ -244,7 +245,11 @@ function rebuildLegacyProfilePage(): void {
 
         for (const { selector, href, count } of statData) {
             const anchor = document.querySelector(selector)
-            anchor.setAttribute("href", href)
+            // the likes of other users aren't public anymore, x.com would go back to the profile
+            if (href.endsWith("/likes") && userInfo.screen_name != getCurrentUserInfo().screenName)
+                anchor.removeAttribute("href")
+            else
+                anchor.setAttribute("href", href)
             anchor.setAttribute("title", count.humanize())
             anchor.querySelector(`[data-gt2-stat-content]`)
                 .replaceChildren(count.humanizeShort())
