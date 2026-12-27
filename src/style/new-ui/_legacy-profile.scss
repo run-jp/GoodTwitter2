@@ -70,7 +70,7 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
         }
     }
 
-    // left and right end of the three columns
+    // aligned with the columns: avatar | numbers | buttons
     .gt2-legacy-profile-nav-left,
     .gt2-legacy-profile-nav-right {
         align-items: center;
@@ -81,17 +81,36 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
     }
 
     .gt2-legacy-profile-nav-left {
-        left: max(10px, calc((100% - 620px - var(--gt2-sidebar-width) * 2) / 2));
-        max-width: calc(var(--gt2-sidebar-width) - 20px);
+        left: max($gap, calc((100% - #{$content-width-3}) / 2));
+        max-width: calc(#{$sidebar-width} - 20px);
     }
 
     .gt2-legacy-profile-nav-right {
-        right: max(10px, calc((100% - 620px - var(--gt2-sidebar-width) * 2) / 2));
+        right: max($gap, calc((100% - #{$content-width-3}) / 2));
 
         // the buttons fill a whole line in X's layout
         > * {
             flex: none !important;
             width: auto !important;
+        }
+    }
+
+    // two columns, the sidebar is on the right: numbers | buttons | avatar
+    &:has(.gt2-in-right-sidebar) .gt2-legacy-profile-nav {
+        --gt2-content-left: max(#{$gap}, calc((100% - #{$content-width-2}) / 2));
+
+        .gt2-legacy-profile-nav-left {
+            left: calc(var(--gt2-content-left) + #{$main-width + $gap});
+        }
+
+        .gt2-legacy-profile-nav-center {
+            left: var(--gt2-content-left);
+            height: 100%;
+            position: absolute;
+        }
+
+        .gt2-legacy-profile-nav-right {
+            right: calc(100% - var(--gt2-content-left) - #{$main-width});
         }
     }
 
@@ -118,16 +137,6 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
         &.gt2-square img,
         &:is(body.gt2-opt-square-avatars *) img {
             border-radius: var(--square-avatars-border-radius);
-        }
-    }
-
-    // narrow windows: the tweets are below the avatar, so it must not hang over them
-    &:not([data-gt2-legacy-profile-scrolled]):has(.gt2-in-right-sidebar) .gt2-legacy-profile-avatar {
-        margin-bottom: 0;
-
-        img {
-            height: 120px;
-            width: 120px;
         }
     }
 
@@ -195,7 +204,7 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
     }
 
     // room for the lower part of the avatar
-    &:not([data-gt2-legacy-profile-scrolled]) .gt2-left-sidebar:not(.gt2-in-right-sidebar) .gt2-legacy-profile-info {
+    &:not([data-gt2-legacy-profile-scrolled]) .gt2-legacy-profile-info {
         padding-top: 40px;
     }
 

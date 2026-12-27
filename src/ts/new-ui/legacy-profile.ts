@@ -13,6 +13,12 @@ const _logger = new Logger("new-ui", "legacy-profile")
 /** Elements of the copies that forward clicks to the original element. */
 const CLICKABLE = "a, button"
 
+/** X's ad for the verified badge, shown on the own profile. */
+const PREMIUM_LINK = `a[href^="/i/premium_sign_up"]`
+
+/** Below this width X has no right sidebar, which holds name, bio, etc. in narrow windows. */
+const TWO_COLUMNS_MIN_WIDTH = 1024
+
 /** The parts of X's profile header. */
 interface OriginalHeader {
     /** the link around the banner, null without a banner */
@@ -101,7 +107,13 @@ export function initializeNewUiLegacyProfile(): void {
         avatar.classList.toggle("gt2-square", user.squareAvatar)
         setOriginal(avatar, original.avatar)
 
-        nav.querySelector(".gt2-legacy-profile-nav-name").replaceChildren(copy(original.name))
+        const copyInfo = (line: HTMLElement) => {
+            const element = copy(line)
+            if (line == original.name)
+                element.querySelectorAll(".x-button").forEach(e => e.remove())
+            return element
+        }
+        nav.querySelector(".gt2-legacy-profile-nav-name").replaceChildren(copyInfo(original.name))
 
         // numbers
         const stats: [string, number, HTMLElement][] = [
@@ -125,12 +137,14 @@ export function initializeNewUiLegacyProfile(): void {
             }))
 
         nav.querySelector(".gt2-legacy-profile-nav-right").replaceChildren(...original.buttons.map(copy))
-        info.replaceChildren(...[...original.info, original.affiliates].filter(e => e).map(copy))
+        info.replaceChildren(...[...original.info, original.affiliates].filter(e => e).map(copyInfo))
     }
 
+    const twoColumns = window.matchMedia(`(min-width: ${TWO_COLUMNS_MIN_WIDTH}px)`)
     let lastContent: string = null
-    keepAlive(() => {
-        const original = Settings.get("legacyProfile") && getPageType(_pathname) == "profile" ? findHeader() : null
+    const update = () => {
+        const original = Settings.get("legacyProfile") && twoColumns.matches && getPageType(_pathname) == "profile"
+            ? findHeader() : null
         const frame = document.querySelector("[data-app-frame]")
         const sidebar = document.querySelector(".gt2-left-sidebar-inner")
         if (!original || !frame || !sidebar) {
@@ -167,7 +181,9 @@ export function initializeNewUiLegacyProfile(): void {
         render(original, user)
         updateScrolled()
         _logger.debug("updated legacy profile header")
-    })
+    }
+    keepAlive(update)
+    twoColumns.addEventListener("change", update)
 }
 
 
@@ -198,7 +214,8 @@ function findHeader(): OriginalHeader {
     const blocks = children.slice(0, children.findIndex(e => e.contains(tabs)))
 
     const following = lines.querySelector<HTMLElement>(`a[href$="/following"]`)
-    const info = (Array.from(lines.children).slice(1) as HTMLElement[]).filter(e => !following || !e.contains(following))
+    const info = (Array.from(lines.children).slice(1) as HTMLElement[])
+        .filter(e => (!following || !e.contains(following)) && !e.querySelector(PREMIUM_LINK))
     return {
         banner: blocks.map(e => e.matches(`a[href$="/header_photo"]`)
             ? e : e.querySelector<HTMLElement>(`a[href$="/header_photo"]`)).find(e => e) ?? null,
@@ -207,7 +224,8 @@ function findHeader(): OriginalHeader {
         info: [name, ...info],
         // not <span>: the follow button has hidden ones that reserve the width of its other labels
         buttons: blocks.flatMap(e => Array.from(e.querySelectorAll<HTMLElement>(":is(a, button).x-button")))
-            .filter(e => !info.some(line => line.contains(e))),
+            // the name can have a button to get verified
+            .filter(e => !e.matches(PREMIUM_LINK) && ![name, ...info].some(line => line.contains(e))),
         following,
         followers: lines.querySelector<HTMLElement>(`a:is([href$="/verified_followers"], [href$="/followers"])`),
         affiliates: lines.querySelector<HTMLElement>(`a[href$="/affiliates"]`),
