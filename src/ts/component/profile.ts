@@ -18,6 +18,12 @@ const _logger = new Logger("component", "profile")
 /** How long to wait for the tabs of a profile. */
 const TABS_TIMEOUT = 8000
 
+/**
+ * When going from one profile to another, the app reuses the elements. If both have the same
+ * structure (e.g. both are verified), only the texts change.
+ */
+const PROFILE_OBSERVER_OPTIONS: MutationObserverInit = { characterData: true, subtree: true }
+
 /** The user whose data is in the legacy layout. */
 let _legacyProfileUser: string = null
 /** The element that data was read from. */
@@ -266,6 +272,10 @@ function rebuildLegacyProfilePage(): void {
             document.querySelector(".gt2-legacy-profile-description")?.replaceChildren("")
         }
 
+        // followers you follow (still those of the last profile, if this one has none)
+        if (!document.querySelector(`[data-testid=primaryColumn] [href$="/followers_you_follow"]`))
+            document.querySelector(".gt2-legacy-profile-followers-you-follow")?.replaceChildren()
+
         // buttons
         const buttons = userNameElement.previousElementSibling.querySelector(`:scope > :not([data-testid])`)
         if (buttons) {
@@ -277,9 +287,7 @@ function rebuildLegacyProfilePage(): void {
         updateLegacyProfileLayout()
     }, {
         waitOnce: false,
-        mutationObserverOptions: {
-            subtree: true
-        }
+        mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
     }, { waitOnce: false })
 
     // items
@@ -309,9 +317,7 @@ function rebuildLegacyProfilePage(): void {
         }
     }, {
         waitOnce: false,
-        mutationObserverOptions: {
-            subtree: true
-        }
+        mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
     }, { waitOnce: false })
 
     // description
@@ -342,9 +348,7 @@ function rebuildLegacyProfilePage(): void {
         })
     }, {
         waitOnce: false,
-        mutationObserverOptions: {
-            subtree: true
-        }
+        mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
     }, { waitOnce: false })
 
     // followers you follow
@@ -355,14 +359,12 @@ function rebuildLegacyProfilePage(): void {
         `.gt2-legacy-profile-followers-you-follow`,
         (source, destination) =>
     {
-        if (!Settings.get("legacyProfile"))
+        if (!Settings.get("legacyProfile") || !source.isConnected)
             return
         _logger.debug("found followers you follow element")
         destination.replaceChildren(source.cloneNode(true))
     }, {
         waitOnce: false,
-        mutationObserverOptions: {
-            subtree: true
-        }
+        mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
     }, { waitOnce: false })
 }
