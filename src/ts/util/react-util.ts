@@ -126,16 +126,6 @@ function toScriptData<T>(data: T): T {
     }
 }
 
-/**
- * Copies plain data into the page's world, the opposite of toScriptData.
- * Firefox doesn't let the page read objects of an isolated script.
- */
-export function toPageData<T>(data: T): T {
-    // @ts-ignore
-    const page = window.wrappedJSObject
-    return page ? page.JSON.parse(JSON.stringify(data)) : data
-}
-
 export function getRootReactPropByName<T>(propName: string, quiet = false): T | null {
     const root = document.querySelector("#react-root")
     const component = getRootFiber()?.child

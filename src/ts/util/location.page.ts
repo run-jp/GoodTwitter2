@@ -1,6 +1,6 @@
 import { MODAL_PAGES } from "../constants"
 import { Logger } from "./logger"
-import { getRootReactPropByName, toPageData } from "./react-util"
+import { getRootReactPropByName } from "./react-util"
 
 const _logger = new Logger("location.page")
 
@@ -67,11 +67,11 @@ export function navigate(url: string, replace = false) {
 
     if (richHistory) {
         try {
-            const target = toPageData({ pathname: url })
+            // pass plain strings: Firefox doesn't let the page read objects of an isolated script
             if (replace)
-                richHistory.replace(target)
+                richHistory.replace(url)
             else
-                richHistory.push(target)
+                richHistory.push(url)
             return
         } catch (e) {
             _logger.debug("react history navigation failed, falling back to popstate", e)
@@ -84,7 +84,8 @@ export function navigate(url: string, replace = false) {
         window.history.replaceState(null, "", url)
     else
         window.history.pushState(null, "", url)
-    window.dispatchEvent(new PopStateEvent("popstate", { state: null }))
+    // Tampermonkey's own `window` object has no dispatchEvent in an isolated world
+    document.defaultView.dispatchEvent(new PopStateEvent("popstate", { state: null }))
 }
 
 
