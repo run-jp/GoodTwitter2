@@ -205,7 +205,8 @@ function findHeader(): OriginalHeader {
         avatar,
         name,
         info: [name, ...info],
-        buttons: blocks.flatMap(e => Array.from(e.querySelectorAll<HTMLElement>(".x-button")))
+        // not <span>: the follow button has hidden ones that reserve the width of its other labels
+        buttons: blocks.flatMap(e => Array.from(e.querySelectorAll<HTMLElement>(":is(a, button).x-button")))
             .filter(e => !info.some(line => line.contains(e))),
         following,
         followers: lines.querySelector<HTMLElement>(`a:is([href$="/verified_followers"], [href$="/followers"])`),

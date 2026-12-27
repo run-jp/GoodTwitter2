@@ -121,6 +121,16 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
         }
     }
 
+    // narrow windows: the tweets are below the avatar, so it must not hang over them
+    &:not([data-gt2-legacy-profile-scrolled]):has(.gt2-in-right-sidebar) .gt2-legacy-profile-avatar {
+        margin-bottom: 0;
+
+        img {
+            height: 120px;
+            width: 120px;
+        }
+    }
+
     .gt2-legacy-profile-nav-name {
         min-width: 0;
         overflow: hidden;
