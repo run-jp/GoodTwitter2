@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.23.01-test.022
+// @version       1.0.0-beta.6-run.2026.12.23.01-test.023
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -12515,8 +12515,19 @@
 	/** How long to wait for the tabs of a profile. */
 	const TABS_TIMEOUT$1 = 8000;
 
+	/**
+	 * When going from one profile to another, the app reuses the elements. If both have the same
+	 * structure (e.g. both are verified), only the texts change.
+	 */
+	const PROFILE_OBSERVER_OPTIONS = {
+	  characterData: true,
+	  subtree: true
+	};
+
 	/** The user whose data is in the legacy layout. */
 	let _legacyProfileUser = null;
+	/** The element that data was read from. */
+	let _legacyProfileSource = null;
 
 	/** The last visited profile (see openMediaTabOfProfile). */
 	let _lastProfile = null;
@@ -12541,9 +12552,11 @@
 	 * @option legacyProfile
 	 */
 	function updateLegacyProfileLayout() {
-	  var _location$pathname$sp;
+	  var _legacyProfileSource2, _location$pathname$sp;
 	  // the page of a revisited profile has to load again, too
 	  if (document.body.dataset.pageType != "profile") _legacyProfileUser = null;
+	  // unless it only was covered by a dialog that has its own page
+	  else if (_legacyProfileUser == null && (_legacyProfileSource2 = _legacyProfileSource) !== null && _legacyProfileSource2 !== void 0 && _legacyProfileSource2.element.isConnected) _legacyProfileUser = _legacyProfileSource.user;
 	  const active = Settings.get("legacyProfile") && _legacyProfileUser != null && _legacyProfileUser == ((_location$pathname$sp = location.pathname.split("/")[1]) === null || _location$pathname$sp === void 0 ? void 0 : _location$pathname$sp.toLowerCase());
 	  if (document.body.classList.contains("gt2-opt-legacy-profile") != active) document.body.classList.toggle("gt2-opt-legacy-profile", active);
 	}
@@ -12632,11 +12645,11 @@
 	 * Adds data to the legacy profile page skeleton.
 	 */
 	function rebuildLegacyProfilePage() {
-	  var _document$querySelect2;
+	  var _document$querySelect3;
 	  _logger$i.debug("rebuilding legacy profile page");
 	  let userInfo;
 	  watchForMultipleElementChanges("[data-testid=UserName]", ".gt2-legacy-profile-info", userNameElement => {
-	    var _userInfo$profile_ban;
+	    var _userInfo$profile_ban, _document$querySelect2;
 	    if (!Settings.get("legacyProfile")) return;
 	    userInfo = getReactPropByName(userNameElement, "user", true);
 	    if (!userInfo) return;
@@ -12699,18 +12712,23 @@
 	      (_document$querySelect = document.querySelector(".gt2-legacy-profile-description")) === null || _document$querySelect === void 0 || _document$querySelect.replaceChildren("");
 	    }
 
+	    // followers you follow (still those of the last profile, if this one has none)
+	    if (!document.querySelector("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]")) (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren();
+
 	    // buttons
 	    const buttons = userNameElement.previousElementSibling.querySelector(":scope > :not([data-testid])");
 	    if (buttons) {
 	      document.querySelector(".gt2-legacy-profile-nav-right").replaceChildren(buttons);
 	    }
 	    _legacyProfileUser = userInfo.screen_name.toLowerCase();
+	    _legacyProfileSource = {
+	      element: userNameElement,
+	      user: _legacyProfileUser
+	    };
 	    updateLegacyProfileLayout();
 	  }, {
 	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
+	    mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
 	  }, {
 	    waitOnce: false
 	  });
@@ -12736,9 +12754,7 @@
 	    }
 	  }, {
 	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
+	    mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
 	  }, {
 	    waitOnce: false
 	  });
@@ -12767,24 +12783,20 @@
 	    });
 	  }, {
 	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
+	    mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
 	  }, {
 	    waitOnce: false
 	  });
 
 	  // followers you follow
-	  (_document$querySelect2 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect2 === void 0 || _document$querySelect2.replaceChildren("");
+	  (_document$querySelect3 = document.querySelector(".gt2-legacy-profile-followers-you-follow")) === null || _document$querySelect3 === void 0 || _document$querySelect3.replaceChildren("");
 	  watchForMultipleElementChanges("[data-testid=primaryColumn] [href$=\"/followers_you_follow\"]", ".gt2-legacy-profile-followers-you-follow", (source, destination) => {
-	    if (!Settings.get("legacyProfile")) return;
+	    if (!Settings.get("legacyProfile") || !source.isConnected) return;
 	    _logger$i.debug("found followers you follow element");
 	    destination.replaceChildren(source.cloneNode(true));
 	  }, {
 	    waitOnce: false,
-	    mutationObserverOptions: {
-	      subtree: true
-	    }
+	    mutationObserverOptions: PROFILE_OBSERVER_OPTIONS
 	  }, {
 	    waitOnce: false
 	  });
