@@ -111,6 +111,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Сакриј предлоге за праћење (теме, корисници и листе)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Сакриј $type$ са $location$
     fontOverride: Користите прилагођени фонт
     fontOverrideDesc: Подесите прилагођени фонт који ће заменити подразумевани. Ово ради само ако имате инсталиран фонт.

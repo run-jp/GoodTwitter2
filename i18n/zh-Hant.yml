@@ -108,6 +108,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: 隱藏跟隨誰
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: 從 $location$ 中隱藏 $type
     fontOverride: 使用自訂字體
     fontOverrideDesc: 使用自訂的字體以複寫預設字體。僅能使用以安裝的字體。

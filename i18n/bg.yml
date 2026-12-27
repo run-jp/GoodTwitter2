@@ -111,6 +111,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Скриване на предложения за следване (Теми, Потребители и Списъци)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Скриване на $type$ от $location$
     fontOverride: Използване на собствен шрифт
     fontOverrideDesc: Избор на собствен шрифт вместо този по подразбиране. Работи само ако имате инсталиран шрифта.

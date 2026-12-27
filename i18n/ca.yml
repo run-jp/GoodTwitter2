@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Amaga les sugerències de seguiment (Temes, usuaris i llistes)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Amaga $type$ de $location$
     fontOverride: Utilitza una font personalitzada
     fontOverrideDesc: Extableix una font personalitzada que substitueixi la preestablerta. Només funciona si tens la font instal·lada.

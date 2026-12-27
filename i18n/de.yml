@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Folgen-Vorschläge verstecken (Themen, Nutzer & Listen)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Verstecke $type$ in $location$
     fontOverride: Schriftart
     fontOverrideDesc: Schriftart, die anstelle des Systemstandards benutzt wird. Funktioniert nur, wenn die Schriftart auch installiert ist.

@@ -100,12 +100,13 @@ settings:
   profile:
     legacyProfile: プロフィールページを旧UIのレイアウトに変更する
     squareAvatars: プロフィール画像を四角く表示する
-    squareAvatarsDesc: 丸いプロフィール画像を、角が少し丸い四角にします。プロフィールページだけでなく、タイムラインなどでも変わります。
-    profileMediaRedirect: プロフィールを開いたとき、最初に「メディア」タブを表示する
-    profileMediaRedirectDesc: プロフィールページには「ポスト」「返信」「メディア」などのタブがあり、通常は「ポスト」が最初に開きます。この設定をオンにすると、画像や動画が並ぶ「メディア」が最初に開きます。
+    squareAvatarsDesc: 丸いプロフィール画像(アイコン)を、角が少し丸い四角にします。プロフィールページだけでなく、タイムライン、個別のツイートでも変わります。
+    profileMediaRedirect: プロフィールを開いたとき、最初に画像の一覧を表示する
+    profileMediaRedirectDesc: プロフィールページは、通常は「ポスト」タブが最初に開きます。この設定をオンにすると、「メディア」タブ(画像の一覧)が最初に開きます。新UIでは、「メディア」タブを開くとタブの名前が「画像」に変わり、もう一度押すと動画などに切り替えられます。
 
   global-look:
     hideFollowSuggestions: おすすめユーザーを非表示にする
+    hideFollowSuggestionsDesc: サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にできます。
     hideFollowSuggestionsBox: 項目 $type$ 場所 $location$
     fontOverride: カスタムフォントを使用する
     fontOverrideDesc: デフォルトのフォントを設定したカスタムフォントに変更します。この機能は設定したフォントがインストールされている場合にのみ機能します。
@@ -122,6 +123,6 @@ settings:
 
   other:
     updateNotifications: GoodTwitter2の更新通知
-    expandTcoShortlinks: 外部サイトへのリンクを直接開く
-    expandTcoShortlinksDesc: ツイートなどにあるリンクは、通常、短縮URL(t.co)を通ってから目的のページに移動します。この設定をオンにすると、t.co を通らずに目的のページを直接開きます。
+    expandTcoShortlinks: t.co のリンクを、実際の行き先のURLに置き換える
+    expandTcoShortlinksDesc: ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際の行き先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。
     mobileRedirect: モバイル版からデスクトップ版へ自動でリダイレクトする

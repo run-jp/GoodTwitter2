@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Ẩn các gợi ý từ theo dõi (Chủ đề, Người dùng & Danh sách)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Ẩn $type$ từ $location$
     fontOverride: Dùng phông chữ tuỳ chỉnh
     fontOverrideDesc: Thay thế phông chữ mặc định. Chỉ hoạt động nếu thiết bị của bạn có cài đặt phông chữ này.

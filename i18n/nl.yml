@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Verberg Wie te volgen
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Verberg $type$ van $location$
     fontOverride: Aangepast lettertype gebruiken
     fontOverrideDesc: Stel een aangepast lettertype in om het standaardlettertype te overschrijven. Dit werkt alleen als je het lettertype hebt geïnstalleerd.

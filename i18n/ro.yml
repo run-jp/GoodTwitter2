@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Ascunde sugestii de urmărit (Subiecte și Utilizatori)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Ascunde $type$ din $location$
     fontOverride: Folosește un font personalizat
     fontOverrideDesc: Setează un font personalizat pentru a înlocui fontul implicit. Asta merge doar când ai fontul instalat.

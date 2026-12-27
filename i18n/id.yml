@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Sembunyikan saran ikuti (Topik, Pengguna & Daftar)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Sembunyikan $type$ dari $location$
     fontOverride: Gunakan font kustom
     fontOverrideDesc: Setel font khusus untuk mengganti font default. Ini hanya berfungsi jika Anda telah menginstal font.

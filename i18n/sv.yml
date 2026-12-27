@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists) # TODO translation missing!
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Hide $type$ from $location$ # TODO translation missing!
     fontOverride: Use custom font # TODO translation missing!
     fontOverrideDesc: Set a custom font to override the default one. This works only if you have the font installed. # TODO translation missing!

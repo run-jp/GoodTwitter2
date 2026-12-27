@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Ocultar "A quién seguir"
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Ocultar $type$ de $location$
     fontOverride: Utilizar una fuente personalizada
     fontOverrideDesc: Establece una fuente personalizada para sustituir la fuente predeterminada. Esto sólo funciona si tienes instalada una fuente.

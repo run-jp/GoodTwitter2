@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Скрыть «Кого читать»
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Скрыть $type$ в $location$
     fontOverride: Использовать свой шрифт
     fontOverrideDesc: Установить свой шрифт вместо шрифта по умолчанию. Это работает только с установленными шрифтами.

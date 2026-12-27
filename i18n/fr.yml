@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Cacher Suggestions et Vous pourriez aimer
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Cacher $type$ de $location$
     fontOverride: Utiliser une police personnalisée
     fontOverrideDesc: Permet de choisir une police personnalisée pour remplacer celle par défaut. Fonctionne uniquement si vous avez la police d'installée.

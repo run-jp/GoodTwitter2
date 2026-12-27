@@ -106,6 +106,7 @@ settings:
 
   global-look:
     hideFollowSuggestions: Takip önerilerini gizle (Gündemler, Kullanıcılar ve Listeler)
+    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
     hideFollowSuggestionsBox: Hide $type$ from $location$
     fontOverride: Kişisel yazı tipi kullan
     fontOverrideDesc: Varsayılan yazı tipi yerine kişisel yazı tipi kullan. Yazı tipi indirilmiş olmalıdır.

@@ -149,10 +149,12 @@ function getSettingsHtml(): string {
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("statsTweets")}</div>
-            ${getSettingToggleHtml("hideTranslateTweetButton")}
-            ${getSettingToggleHtml("tweetIconsPullLeft")}
-            ${getSettingToggleHtml("rosettaIcons")}
+            ${getSettingToggleHtml("hideMoreTweets")}
+            ${getSettingToggleHtml("expandTcoShortlinks")}
+            ${getSettingToggleHtml("highlightLinkCards")}
             ${getSettingToggleHtml("favoriteLikes")}
+            ${getSettingToggleHtml("rosettaIcons")}
+            ${getSettingToggleHtml("tweetIconsPullLeft")}
             ${getSettingToggleHtml("showMediaWithContentWarnings", /*html*/`
                 <div
                     data-multi-selection-name="showMediaWithContentWarningsBox"
@@ -164,9 +166,7 @@ function getSettingsHtml(): string {
                         "contentWarningSensitiveContent"
                     ])}
                 </div>`)}
-            ${getSettingToggleHtml("hideMoreTweets")}
-            ${getSettingToggleHtml("highlightLinkCards")}
-            ${getSettingToggleHtml("expandTcoShortlinks")}
+            ${getSettingToggleHtml("hideTranslateTweetButton")}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderSidebars")}</div>
@@ -213,6 +213,7 @@ function getSettingsHtml(): string {
 
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
             ${getSettingToggleHtml("legacyProfile")}
+            ${getSettingToggleHtml("squareAvatars")}
             ${getSettingToggleHtml("profileMediaRedirect")}
             <div class="gt2-settings-separator"></div>
 
@@ -226,7 +227,6 @@ function getSettingsHtml(): string {
             ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
             ${getSettingToggleHtml("hideGrokChatButtons")}
             ${getSettingToggleHtml("birdIcon")}
-            ${getSettingToggleHtml("squareAvatars")}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderOther")}</div>
