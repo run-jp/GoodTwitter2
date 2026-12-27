@@ -124,6 +124,7 @@ settings:
     birdIconDesc: ブラウザのタブに出るx.comのアイコン(favicon)も、鳥に変わります。
 
   other:
-    updateNotifications: GoodTwitter2の更新通知
+    updateNotifications: GoodTwitter2の更新後に「更新完了」のお知らせを表示する
+    updateNotificationsDesc: GoodTwitter2が新しいバージョンに更新されると、サイドバーに更新履歴へのリンク付きのお知らせを表示します。「×」を押すと、次の更新まで表示されません。
     expandTcoShortlinks: t.co のリンクを、実際のリンク先のURLに置き換える
     expandTcoShortlinksDesc: ツイートなどにあるリンクは、どこに飛ばされるかわからない短縮URL(t.co)になっています。この設定をオンにすると、リンクにマウスを重ねたときに、実際のリンク先のURLが表示されるようになります。クリックしたときも、t.co を通らずに直接開きます。

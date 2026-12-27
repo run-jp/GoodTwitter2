@@ -127,6 +127,7 @@ settings:
     birdIconDesc: The icon of x.com in the browser tab (favicon) becomes the bird, too.
 
   other:
-    updateNotifications: GoodTwitter 2 update notifications
+    updateNotifications: Show an “Updated” notice after GoodTwitter 2 was updated
+    updateNotificationsDesc: When GoodTwitter 2 has been updated to a new version, a notice with a link to the changelog appears in the sidebar. Pressing “×” hides it until the next update.
     expandTcoShortlinks: Replace t.co links with the URLs they lead to
     expandTcoShortlinksDesc: Links in tweets etc. are short URLs (t.co) that don't tell where they lead. With this setting, hovering over a link shows the actual URL. Clicking also opens it directly, without t.co.

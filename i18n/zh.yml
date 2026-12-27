@@ -125,5 +125,6 @@ settings:
 
   other:
     updateNotifications: GoodTwitter 2 更新通知
+    updateNotificationsDesc: When GoodTwitter 2 has been updated to a new version, a notice with a link to the changelog appears in the sidebar. Pressing “×” hides it until the next update. # TODO translation missing!
     expandTcoShortlinks: Expand t.co shortlinks # TODO translation missing!
     expandTcoShortlinksDesc: Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co. # TODO translation missing!
