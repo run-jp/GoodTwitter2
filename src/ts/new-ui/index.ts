@@ -14,6 +14,7 @@ import {
 } from "./timeline"
 import { initializeNewUiProfileMediaRedirect } from "./profile"
 import { initializeNewUiTranslation } from "./translation"
+import { initializeNewUiLegacyProfile } from "./legacy-profile"
 import { initializeNewUiMessages } from "./messages"
 import { initializeNewUiSettings } from "./settings"
 import { initializeNewUiColors } from "./colors"
@@ -75,6 +76,7 @@ export function initializeNewUi(): void {
     initializeNewUiFavicon()
     initializeNewUiMessages()
     initializeNewUiProfileMediaRedirect()
+    initializeNewUiLegacyProfile()
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
     initializeNewUiHideMoreTweets()

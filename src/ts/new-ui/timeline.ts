@@ -262,7 +262,7 @@ let _relayEnvironment: any = null
  * Gets the data the app has loaded (the record source of its Relay store).
  * @param element any element rendered by the app, used to find the store
  */
-function getRelaySource(element: Element): any {
+export function getRelaySource(element: Element): any {
     if (!_relayEnvironment) {
         for (let fiber = getFiber(element); fiber && !_relayEnvironment; fiber = fiber.return) {
             const value = fiber.memoizedProps?.value

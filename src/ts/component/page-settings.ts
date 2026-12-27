@@ -66,6 +66,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "stickySidebars",
     "smallSidebars",
     "profileMediaRedirect",
+    "legacyProfile",
     "hideFollowSuggestions",
     "hideGrokChatButtons",
     "favoriteLikes",

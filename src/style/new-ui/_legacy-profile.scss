@@ -1,0 +1,198 @@
+@use "./variables" as *;
+
+// @option legacyProfile (src/ts/new-ui/legacy-profile.ts)
+$nav-height: 60px;
+$avatar-size: 200px;
+$sticky-top: $navbar-height + $nav-height + $gap;
+
+html.gt2-new-ui[data-gt2-legacy-profile] {
+    // X's own header is only used to forward clicks
+    [data-gt2-legacy-profile-original] {
+        height: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+
+    main [data-page-header],
+    main > div > .sticky:first-child {
+        display: none !important;
+    }
+
+    // the tabs stick below the bar
+    main .sticky:has([role=tablist]) {
+        top: $navbar-height + $nav-height !important;
+    }
+
+    [data-app-frame] {
+        max-width: none !important;
+        padding-top: $navbar-height !important;
+    }
+
+    .gt2-left-sidebar .gt2-left-sidebar-inner,
+    aside .sticky {
+        top: $sticky-top !important;
+    }
+
+    .gt2-legacy-profile-banner {
+        aspect-ratio: 3;
+        background-color: var(--color-gray-dark);
+        flex-shrink: 0;
+        overflow: hidden;
+        width: 100%;
+
+        img {
+            display: block;
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+
+    .gt2-legacy-profile-nav {
+        background-color: var(--color-navbar);
+        border-bottom: 1px solid rgba(0, 0, 0, .25);
+        box-sizing: border-box;
+        display: flex;
+        flex-shrink: 0;
+        font-family: var(--font-family-override, var(--font-family-default));
+        height: $nav-height;
+        justify-content: center;
+        margin-bottom: $gap;
+        position: sticky;
+        top: $navbar-height;
+        width: 100%;
+        z-index: 20;
+
+        a {
+            text-decoration: none;
+        }
+    }
+
+    // left and right end of the three columns
+    .gt2-legacy-profile-nav-left,
+    .gt2-legacy-profile-nav-right {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+        height: 100%;
+        position: absolute;
+    }
+
+    .gt2-legacy-profile-nav-left {
+        left: max(10px, calc((100% - 620px - var(--gt2-sidebar-width) * 2) / 2));
+        max-width: calc(var(--gt2-sidebar-width) - 20px);
+    }
+
+    .gt2-legacy-profile-nav-right {
+        right: max(10px, calc((100% - 620px - var(--gt2-sidebar-width) * 2) / 2));
+
+        // the buttons fill a whole line in X's layout
+        > * {
+            flex: none !important;
+            width: auto !important;
+        }
+    }
+
+    .gt2-legacy-profile-avatar {
+        align-self: flex-end;
+        cursor: pointer;
+        margin-bottom: -40px;
+
+        img {
+            background-color: var(--color-navbar);
+            border: 5px solid var(--color-navbar);
+            border-radius: 50%;
+            box-sizing: border-box;
+            display: block;
+            height: $avatar-size;
+            max-width: none;
+            width: $avatar-size;
+
+            &:hover {
+                filter: brightness(.9);
+            }
+        }
+
+        &.gt2-square img,
+        &:is(body.gt2-opt-square-avatars *) img {
+            border-radius: var(--square-avatars-border-radius);
+        }
+    }
+
+    .gt2-legacy-profile-nav-name {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    &:not([data-gt2-legacy-profile-scrolled]) .gt2-legacy-profile-nav-name {
+        display: none;
+    }
+
+    // small avatar and the name once the banner is scrolled away
+    &[data-gt2-legacy-profile-scrolled] .gt2-legacy-profile-avatar {
+        align-self: center;
+        margin-bottom: 0;
+
+        img {
+            border-width: 0;
+            height: 40px;
+            width: 40px;
+        }
+    }
+
+    .gt2-legacy-profile-nav-center {
+        display: flex;
+
+        a {
+            border-bottom: 3px solid transparent;
+            box-sizing: border-box;
+            color: var(--color-gray-light);
+            cursor: pointer;
+            font-weight: 700;
+            height: 100%;
+            padding: 10px 15px 0;
+            text-align: center;
+
+            div:first-child {
+                font-size: 12px;
+                line-height: 16px;
+            }
+
+            div:last-child {
+                font-size: 18px;
+                line-height: 22px;
+            }
+
+            &:hover,
+            &.gt2-active {
+                border-bottom-color: var(--color-accent);
+
+                div:last-child {
+                    color: var(--color-accent);
+                }
+            }
+        }
+    }
+
+    .gt2-legacy-profile-info {
+        color: var(--color-text);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 10px 10px 0;
+    }
+
+    // room for the lower part of the avatar
+    &:not([data-gt2-legacy-profile-scrolled]) .gt2-left-sidebar:not(.gt2-in-right-sidebar) .gt2-legacy-profile-info {
+        padding-top: 40px;
+    }
+
+    // one item (place, website, birthday, ...) per line
+    .gt2-legacy-profile-info > .flex-wrap {
+        align-items: flex-start !important;
+        flex-direction: column;
+        gap: 4px !important;
+    }
+}
