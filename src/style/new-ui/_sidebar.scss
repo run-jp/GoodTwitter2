@@ -144,6 +144,10 @@ html.gt2-new-ui .gt2-left-sidebar {
     }
 
     .gt2-update-notice {
+        &[hidden] {
+            display: none;
+        }
+
         background-color: var(--color-elem);
         border: 1px solid var(--color-gray-dark);
         border-radius: 4px;

@@ -52,6 +52,16 @@ export type SettingsKey = keyof SettingsType
  * Settings helper class.
  */
 export class Settings {
+    private static listeners: ((key: SettingsKey) => void)[] = []
+
+    /**
+     * Registers a callback that runs after a setting was changed on this page.
+     * @param listener the callback
+     */
+    static onChange(listener: (key: SettingsKey) => void): void {
+        Settings.listeners.push(listener)
+    }
+
     private static get data(): SettingsType {
         let value = { ...INITIAL_SETTINGS }
         // Unknown keys are kept, so that a tab still running an older or newer version
@@ -107,6 +117,8 @@ export class Settings {
                 document.documentElement.style.removeProperty("--font-family-override")
             }
         }
+
+        Settings.listeners.forEach(l => l(key))
     }
 
     /**

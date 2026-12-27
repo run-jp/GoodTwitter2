@@ -14,14 +14,11 @@ const _logger = new Logger("new-ui", "timeline")
  * @option forceLatest
  */
 export function initializeNewUiLatestTweets(): void {
-    if (!Settings.get("forceLatest"))
-        return
-
     let stop: () => void = null
     onNewUiLocationChange(pathname => {
         stop?.()
         stop = null
-        if (pathname != "/home")
+        if (pathname != "/home" || !Settings.get("forceLatest"))
             return
 
         // The tabs may be rendered on the server and become interactive only after
@@ -63,12 +60,10 @@ export function initializeNewUiLatestTweets(): void {
  *
  * The section is a single row of the list of replies. Nothing in the DOM tells it apart
  * from the other rows, but React's key of the row is the entry id of the timeline.
+ * The rows are marked even when the option is off, so that toggling it has an effect right away.
  * @option hideMoreTweets
  */
 export function initializeNewUiHideMoreTweets(): void {
-    if (!Settings.get("hideMoreTweets"))
-        return
-
     keepAlive(() => {
         if (document.documentElement.dataset.gt2Page != "tweet")
             return
@@ -78,7 +73,7 @@ export function initializeNewUiHideMoreTweets(): void {
             if (row.hasAttribute("data-gt2-more-tweets") == isMoreTweets)
                 continue
             row.toggleAttribute("data-gt2-more-tweets", isMoreTweets)
-            _logger.debug(isMoreTweets ? `hid the "discover more" section` : "row is no longer hidden")
+            _logger.debug(isMoreTweets ? `marked the "discover more" section` : "row is no longer marked")
         }
     })
 }
@@ -107,12 +102,10 @@ const TRANSLATED_ROW = "main article div.gap-1:has(> span > svg) > span + span +
  *
  * The button for translating by hand is hidden by css. After pressing "Show original" on an
  * automatically translated tweet, X shows the very same button, which has to stay.
+ * This is remembered even when the option is off, in case it is turned on later.
  * @option hideTranslateTweetButton
  */
 export function initializeNewUiHideTranslateButton(): void {
-    if (!Settings.get("hideTranslateTweetButton"))
-        return
-
     document.addEventListener("click", event => {
         (event.target as Element).closest?.(TRANSLATED_ROW)
             ?.closest("[data-slot=embedded-tweet-frame], article")
@@ -128,16 +121,41 @@ const CONTENT_WARNINGS = ["adult_content", "graphic_violence", "other"]
  * Shows media with content warnings, by pressing the "Show" button of the cover once.
  * The cover is not only a style: the media below it is inert until it is revealed.
  * Media that needs an age verification has a link instead of the button and stays covered.
+ * When the option (or a kind of warning) is turned off, the media shown by it is covered again.
  * @option showMediaWithContentWarnings
  */
 export function initializeNewUiMediaWithContentWarnings(): void {
-    if (!Settings.get("showMediaWithContentWarnings"))
-        return
-
     // covers that were handled, so that media hidden again by the user stays hidden
-    const handled = new WeakSet<Element>()
+    let handled = new WeakSet<Element>()
+    // the kinds of warnings to show, null when the option is off
+    let selected: number = null
+
+    const isSelected = (media: Element) => {
+        const score = selected == 7 ? 0 : getContentWarnings(media)
+        return (score & selected) == score
+    }
 
     keepAlive(() => {
+        const current = Settings.get("showMediaWithContentWarnings")
+            ? Settings.get("showMediaWithContentWarningsSel") as number
+            : null
+        if (current !== selected) {
+            selected = current
+            handled = new WeakSet()
+            for (const wrapper of Array.from(document.querySelectorAll("[data-gt2-shown-media]"))) {
+                if (selected != null && isSelected(wrapper)) {
+                    handled.add(wrapper)
+                    continue
+                }
+                wrapper.removeAttribute("data-gt2-shown-media")
+                // shown media has the "Hide" button in the last child instead of the cover
+                if (!wrapper.querySelector(".blur-2xl[inert]") && wrapper.childElementCount > 1)
+                    wrapper.lastElementChild.querySelector<HTMLElement>("button")?.click()
+            }
+        }
+        if (selected == null)
+            return
+
         // wrapper > (div > blurred media) + (cover with the button)
         for (const media of Array.from(document.querySelectorAll("main .blur-2xl[inert]"))) {
             const wrapper = media.parentElement.parentElement
@@ -147,12 +165,11 @@ export function initializeNewUiMediaWithContentWarnings(): void {
                 continue
             handled.add(wrapper)
 
-            const selected = Settings.get("showMediaWithContentWarningsSel") as number
-            const score = selected == 7 ? 0 : getContentWarnings(media)
-            if ((score & selected) != score)
+            if (!isSelected(media))
                 continue
+            wrapper.setAttribute("data-gt2-shown-media", "")
             button.click()
-            _logger.debug("showed media with a content warning", score)
+            _logger.debug("showed media with a content warning")
         }
     })
 }
@@ -193,16 +210,26 @@ function getContentWarnings(media: Element): number {
  * Links in the tweet text carry the full url in their title. Link cards do not,
  * nor do some tweet texts and profile bios, so their urls are read from the app's
  * Relay store, which holds the url entities of the loaded data. No requests are made.
+ * When the option is turned off, the t.co links are put back.
  * @option expandTcoShortlinks
  */
 export function initializeNewUiTcoExpansion(): void {
-    if (!Settings.get("expandTcoShortlinks"))
-        return
-
     const urls = new Map<string, string>()
+    const expanded = new WeakMap<Element, { from: string, to: string }>()
     let lastRead = 0
 
     keepAlive(() => {
+        if (!Settings.get("expandTcoShortlinks")) {
+            for (const anchor of Array.from(document.querySelectorAll("a[data-gt2-expanded]"))) {
+                const link = expanded.get(anchor)
+                // the app may have reused the element for another link
+                if (link && anchor.getAttribute("href") == link.to)
+                    anchor.setAttribute("href", link.from)
+                anchor.removeAttribute("data-gt2-expanded")
+            }
+            return
+        }
+
         const anchors = document.querySelectorAll<HTMLAnchorElement>(`a[href^="https://t.co/"]`)
         if (!anchors.length)
             return
@@ -221,6 +248,8 @@ export function initializeNewUiTcoExpansion(): void {
                 continue
 
             _logger.debug("expanded", tcoUrl, "to", url)
+            expanded.set(anchor, { from: anchor.getAttribute("href"), to: url })
+            anchor.setAttribute("data-gt2-expanded", "")
             anchor.setAttribute("href", url)
         }
     })

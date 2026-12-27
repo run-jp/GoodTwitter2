@@ -12,9 +12,6 @@ const _logger = new Logger("new-ui", "favicon")
  * @option birdIcon
  */
 export function initializeNewUiFavicon(): void {
-    if (!Settings.get("birdIcon"))
-        return
-
     const svg = BirdSvg
         .replace(/\s+class="[^"]*"/, "")
         .replace("<svg", `<svg fill="#1da1f2"`)
@@ -29,6 +26,13 @@ export function initializeNewUiFavicon(): void {
         const head = document.head
         if (!head)
             return
+        if (!Settings.get("birdIcon")) {
+            if (link.isConnected) {
+                link.remove()
+                _logger.debug("restored the favicon")
+            }
+            return
+        }
         const icons = head.querySelectorAll("link[rel~=icon]")
         if (icons[icons.length - 1] != link) {
             head.append(link)

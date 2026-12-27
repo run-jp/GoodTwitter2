@@ -104,8 +104,16 @@ export function initializeNewUiSidebar(): void {
     keepAlive(() => {
         placeSidebar()
 
+        const trends = sidebar.querySelector<HTMLElement>(".gt2-left-trends")
         if (Settings.get("leftTrends") && !Settings.get("hideTrends"))
-            mirrorTrends(sidebar.querySelector(".gt2-left-trends"))
+            mirrorTrends(trends)
+        else if (!trends.hidden)
+            trends.hidden = true
+
+        // @option updateNotifications
+        const notice = sidebar.querySelector<HTMLElement>(".gt2-update-notice")
+        if (notice && notice.hidden == Settings.get("updateNotifications"))
+            notice.hidden = !notice.hidden
 
         if (!requested) {
             const screenName = getOwnScreenName()
@@ -317,8 +325,11 @@ function mirrorTrends(container: HTMLElement): void {
     }
 
     const text = original.textContent
-    if (text == _lastTrendsText && container.childElementCount > 0)
+    if (text == _lastTrendsText && container.childElementCount > 0) {
+        if (container.hidden)
+            container.hidden = false
         return
+    }
     _lastTrendsText = text
 
     const copy = original.cloneNode(true) as HTMLElement
@@ -363,17 +374,16 @@ function addTrendsClickHandler(container: HTMLElement): void {
 
 /**
  * Gets the HTML of the update notice of the current version (shown until dismissed).
- * @option updateNotifications
  */
 function getUpdateNoticeHtml(): string {
     const version = GM_info.script.version
     const key = `gt2-update-${version}`
-    if (!Settings.get("updateNotifications") || isSidebarNoticeDismissed(key))
+    if (isSidebarNoticeDismissed(key))
         return ""
 
     // the version comes from our own script header
     return /*html*/`
-        <div class="gt2-update-notice" data-notice-id="${key}">
+        <div class="gt2-update-notice" hidden data-notice-id="${key}">
             <div class="gt2-sidebar-notice-header">
                 <span>GoodTwitter2</span>
                 <button type="button" class="gt2-sidebar-notice-close">${CloseSvg}</button>

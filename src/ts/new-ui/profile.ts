@@ -17,9 +17,6 @@ const TABS_TIMEOUT = 8000
  * @option profileMediaRedirect
  */
 export function initializeNewUiProfileMediaRedirect(): void {
-    if (!Settings.get("profileMediaRedirect"))
-        return
-
     let lastProfile: string = null
     let stop: () => void = null
     onNewUiLocationChange((pathname, traversed) => {
@@ -34,7 +31,7 @@ export function initializeNewUiProfileMediaRedirect(): void {
         const profile = getPageType(pathname) == "profile" ? name.toLowerCase() : null
         const isNewVisit = profile != null && profile != lastProfile && !traversed
         lastProfile = profile
-        if (!isNewVisit || tab)
+        if (!isNewVisit || tab || !Settings.get("profileMediaRedirect"))
             return
 
         // the tabs may appear later, and clicks have no effect before hydration

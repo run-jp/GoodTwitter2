@@ -10,16 +10,15 @@ const _logger = new Logger("component", "link-cards")
  * Makes link cards (images that open an external site) easy to tell apart from photos.
  * The border comes from CSS. Here the "From example.com" line below the card is
  * replaced with where the card leads to ("↗ example.com").
- * Works on both the classic and the new UI.
+ * Works on both the classic and the new UI. Turning the option off restores the line.
  * @option highlightLinkCards
  */
 export function initializeLinkCardHighlight(): void {
-    if (!Settings.get("highlightLinkCards"))
-        return
-
     let scheduled = false
     const update = () => {
         scheduled = false
+        if (!Settings.get("highlightLinkCards"))
+            return
         // classic UI: the card is [data-testid="card.wrapper"], followed by a box holding the "From …" link
         document.querySelectorAll(`[data-testid="card.wrapper"]`).forEach(wrapper => {
             const from = wrapper.nextElementSibling?.querySelector<HTMLAnchorElement>(`a[target=_blank]`)
@@ -45,7 +44,41 @@ export function initializeLinkCardHighlight(): void {
         attributes: true,
         attributeFilter: ["href"],
     })
+    Settings.onChange(key => {
+        if (key != "highlightLinkCards")
+            return
+        if (Settings.get(key))
+            update()
+        else
+            restoreLabels()
+    })
     update()
+}
+
+
+/** The replaced "From …" lines: the element holding the text, our text and X's text. */
+const _labels = new WeakMap<Element, { label: Element, text: string, original: string }>()
+
+/** The inline colors that X gave the elements of these lines. */
+const _colors = new WeakMap<HTMLElement, { value: string, priority: string }>()
+
+/**
+ * Puts the "From …" lines of X back. The marks of the cards can stay, their style depends on the option.
+ */
+function restoreLabels(): void {
+    document.querySelectorAll<HTMLElement>("[data-gt2-link-card-destination]").forEach(from => {
+        const replaced = _labels.get(from)
+        if (replaced && replaced.label.textContent == replaced.text)
+            replaced.label.textContent = replaced.original
+        for (const el of [from, replaced?.label as HTMLElement]) {
+            const color = _colors.get(el)
+            if (color?.value)
+                el.style.setProperty("color", color.value, color.priority)
+            else
+                el?.style.removeProperty("color")
+        }
+        from.removeAttribute("data-gt2-link-card-destination")
+    })
 }
 
 
@@ -85,6 +118,10 @@ function highlight(card: Element, from: HTMLAnchorElement | null): void {
     }
     const text = getLocalizedString("linkCardDestination").replace("$domain$", host)
     if (label.textContent != text) {
+        // our own text is replaced when the destination gets known later
+        const previous = _labels.get(from)
+        const original = previous?.text == label.textContent ? previous.original : label.textContent
+        _labels.set(from, { label, text, original })
         label.textContent = text
         _logger.debug("link card destination:", host)
     }
@@ -92,8 +129,10 @@ function highlight(card: Element, from: HTMLAnchorElement | null): void {
         from.setAttribute("data-gt2-link-card-destination", "")
     // the new UI colors the text with an !important rule in a cascade layer, which beats our stylesheet
     for (const el of [from, label] as HTMLElement[]) {
-        if (el.style.getPropertyValue("color") != "var(--color-accent)")
+        if (el.style.getPropertyValue("color") != "var(--color-accent)") {
+            _colors.set(el, { value: el.style.getPropertyValue("color"), priority: el.style.getPropertyPriority("color") })
             el.style.setProperty("color", "var(--color-accent)", "important")
+        }
     }
 }
 
