@@ -100,7 +100,9 @@ settings:
   profile:
     legacyProfile: Stary układ profilu
     squareAvatars: Kwadratowe awatary
+    squareAvatarsDesc: Shows avatars as squares with slightly rounded corners, not only on profile pages but also in timelines etc. # TODO translation missing!
     profileMediaRedirect: Redirect to /media when visiting profile pages. # TODO translation missing!
+    profileMediaRedirectDesc: Profile pages have tabs like “Posts”, “Replies” and “Media”, and normally open with “Posts”. With this setting, they open with “Media”, which shows images and videos. # TODO translation missing!
 
   global-look:
     hideFollowSuggestions: Ukryj Może Ci się spodobać
@@ -114,10 +116,12 @@ settings:
     rosettaIcons: Rosetta icons # TODO translation missing!
     rosettaIconsDesc: Use the pre 2017 Rosetta icon font # TODO translation missing!
     favoriteLikes: Replace likes with favorites (only icons for now) # TODO translation missing!
+    favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: Show normal twitter icon instead of memes from 2010 # TODO translation missing!
     birdIconDesc: This also changes the favicon for now. # TODO translation missing!
 
   other:
     updateNotifications: Powiadomienia o aktualizacjach GoodTwitter 2
     expandTcoShortlinks: Rozwijaj skrócone linki t.co
+    expandTcoShortlinksDesc: Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co. # TODO translation missing!
     mobileRedirect: Redirect mobile URLs # TODO translation missing!

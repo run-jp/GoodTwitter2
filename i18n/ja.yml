@@ -99,8 +99,10 @@ settings:
 
   profile:
     legacyProfile: プロフィールページを旧UIのレイアウトに変更する
-    squareAvatars: 四角いアイコン表示
+    squareAvatars: プロフィール画像を四角く表示する
+    squareAvatarsDesc: 丸いプロフィール画像を、角が少し丸い四角にします。プロフィールページだけでなく、タイムラインなどでも変わります。
     profileMediaRedirect: プロフィールを開いたとき、最初に「メディア」タブを表示する
+    profileMediaRedirectDesc: プロフィールページには「ポスト」「返信」「メディア」などのタブがあり、通常は「ポスト」が最初に開きます。この設定をオンにすると、画像や動画が並ぶ「メディア」が最初に開きます。
 
   global-look:
     hideFollowSuggestions: おすすめユーザーを非表示にする
@@ -111,13 +113,15 @@ settings:
     colorOverrideDesc: デフォルトのカラーを設定したカスタムカラーで上書きします。
     hideGrokChatButtons: Grok とチャットのボタンを非表示にする
     hideGrokChatButtonsDesc: 画面の右下に出る Grok とチャットのボタンを非表示にします。
-    rosettaIcons: ロゼッタアイコンの変更
-    rosettaIconsDesc: 2017年以前のロゼッタアイコン（ツイート下部のアイコン群）を使用します。
-    favoriteLikes: いいね！をお気に入りに置き換える
+    rosettaIcons: ツイートのアイコンを昔のデザインにする
+    rosettaIconsDesc: 返信、リツイート、いいねなどのアイコンが、2017年以前の Twitter のデザインになります。
+    favoriteLikes: 「いいね」のハートを、昔の「お気に入り」の星にする
+    favoriteLikesDesc: ツイートの下のハートのアイコンが星に変わり、押すと黄色になります。変わるのはアイコンだけで、「いいね」という言葉はそのままです。
     birdIcon: X のロゴの代わりに Twitter の鳥アイコンを表示する
     birdIconDesc: ファビコンも変わります。
 
   other:
     updateNotifications: GoodTwitter2の更新通知
-    expandTcoShortlinks: t.co リンクを自動的に展開
+    expandTcoShortlinks: 外部サイトへのリンクを直接開く
+    expandTcoShortlinksDesc: ツイートなどにあるリンクは、通常、短縮URL(t.co)を通ってから目的のページに移動します。この設定をオンにすると、t.co を通らずに目的のページを直接開きます。
     mobileRedirect: モバイル版からデスクトップ版へ自動でリダイレクトする

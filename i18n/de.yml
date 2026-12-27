@@ -100,7 +100,9 @@ settings:
   profile:
     legacyProfile: Altes Profil-Layout
     squareAvatars: Eckige Avatare
+    squareAvatarsDesc: Shows avatars as squares with slightly rounded corners, not only on profile pages but also in timelines etc. # TODO translation missing!
     profileMediaRedirect: Umleiten auf /media beim Besuch von Profilen
+    profileMediaRedirectDesc: Profile pages have tabs like “Posts”, “Replies” and “Media”, and normally open with “Posts”. With this setting, they open with “Media”, which shows images and videos. # TODO translation missing!
 
   global-look:
     hideFollowSuggestions: Folgen-Vorschläge verstecken (Themen, Nutzer & Listen)
@@ -114,10 +116,12 @@ settings:
     rosettaIcons: Rosetta Icons
     rosettaIconsDesc: Ersetzt manche Icons mit denen der Rosetta-Schriftart von vor 2017
     favoriteLikes: Ersetzt „Gefällt mir“-Angaben durch Favoriten
+    favoriteLikesDesc: The heart below tweets becomes a star, which turns yellow when pressed. Only the icon changes, the word “like” stays. # TODO translation missing!
     birdIcon: Ersetze X-Icon durch den Twitter-Vogel
     birdIconDesc: This also changes the favicon for now. # TODO translation missing!
 
   other:
     updateNotifications: GoodTwitter-2-Update-Benachrichtigungen
     expandTcoShortlinks: t.co-Links auflösen
+    expandTcoShortlinksDesc: Links in tweets etc. normally go through the short URL (t.co) before the page opens. With this setting, the page opens directly, without t.co. # TODO translation missing!
     mobileRedirect: mobile.twitter.com-Links umleiten
