@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.27.02-test.001
+// @version       1.0.0-beta.6-run.2026.12.27.02-test.002
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -9996,11 +9996,12 @@
 	/**
 	 * Adds a click EventListener to a mock element.
 	 * @param mockElement the mock element to append the listener to
-	 * @param originalElement the original element to click on
+	 * @param original the original element to click on
 	 * @param callback an optional callback
 	 */
-	function addClickHandlerToMockElement(mockElement, originalElement, callback) {
+	function addClickHandlerToMockElement(mockElement, original, callback) {
 	  mockElement.addEventListener("click", event => {
+	    const originalElement = typeof original == "function" ? original() : original;
 	    if (event.ctrlKey || originalElement == null) return;
 	    event.preventDefault();
 	    if (originalElement.onclick) originalElement.click();else originalElement.dispatchEvent(new MouseEvent("click", {
@@ -12066,13 +12067,11 @@
 	 * x.com changes its own notifications link to the tab that was opened last, until the page
 	 * is reloaded. On the notifications page itself the link keeps its behavior (scroll to top).
 	 * @option forceAllNotifications
-	 * @param originalLink the link of x.com that belongs to the clicked one
 	 * @returns true if the page was opened, so that the original link must not be clicked
 	 */
-	function openAllNotifications(originalLink) {
-	  var _originalLink$getAttr;
-	  if (!(originalLink !== null && originalLink !== void 0 && (_originalLink$getAttr = originalLink.getAttribute("href")) !== null && _originalLink$getAttr !== void 0 && _originalLink$getAttr.startsWith("/notifications/")) || onPage(["notifications"]) || !Settings.get("forceAllNotifications")) return false;
-	  _logger$k.debug("opening all notifications instead of", originalLink.getAttribute("href"));
+	function openAllNotifications() {
+	  if (onPage(["notifications"]) || !Settings.get("forceAllNotifications")) return false;
+	  _logger$k.debug("opening all notifications");
 	  navigate("/notifications");
 	  return true;
 	}
@@ -12429,16 +12428,21 @@
 	    mockElem = document.querySelector(".gt2-nav ".concat(selector));
 
 	    // runs before the click handler below
-	    mockElem.addEventListener("click", event => {
-	      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
-	      if (openAllNotifications(document.querySelector("header ".concat(selector)))) {
-	        event.preventDefault();
-	        event.stopImmediatePropagation();
-	      }
-	    });
+	    if (selector.includes("AppTabBar_Notifications_Link")) {
+	      mockElem.addEventListener("click", event => {
+	        if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
+	        if (openAllNotifications()) {
+	          event.preventDefault();
+	          event.stopImmediatePropagation();
+	        }
+	      });
+	    }
 
-	    // click handler
-	    addClickHandlerToMockElement(mockElem, origElem);
+	    // click handler: x.com may have replaced its link since, and the old one keeps its old url
+	    addClickHandlerToMockElement(mockElem, () => {
+	      var _document$querySelect2;
+	      return (_document$querySelect2 = document.querySelector("header ".concat(selector))) !== null && _document$querySelect2 !== void 0 ? _document$querySelect2 : origElem;
+	    });
 	  }
 
 	  // mock element already exists
@@ -14631,7 +14635,7 @@
 	      const original = findRailLink(a.dataset.gt2Href);
 	      if (original) {
 	        event.preventDefault();
-	        if (!openAllNotifications(original)) original.click();
+	        if (!original.getAttribute("href").startsWith("/notifications/") || !openAllNotifications()) original.click();
 	      }
 	    });
 	  });
