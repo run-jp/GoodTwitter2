@@ -6,6 +6,7 @@ import { initializeNewUiSidebar } from "./sidebar"
 import { initializeNewUiFavicon } from "./favicon"
 import { initializeNewUiLocation } from "./location"
 import {
+    initializeNewUiHideAds,
     initializeNewUiHideMoreTweets,
     initializeNewUiHideTranslateButton,
     initializeNewUiLatestTweets,
@@ -81,6 +82,7 @@ export function initializeNewUi(): void {
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
     initializeNewUiHideMoreTweets()
+    initializeNewUiHideAds()
     initializeNewUiTranslation()
     initializeNewUiHideTranslateButton()
     initializeNewUiMediaWithContentWarnings()

@@ -1,0 +1,19 @@
+// @option hideAds (classic UI)
+
+// the icon next to "Promoted" (trends, users)
+$promoted-icon: 'path[d^="M19.498 3h-15c-1.381"]';
+
+.gt2-opt-hide-ads {
+    // timelines, replies
+    [data-testid=cellInnerDiv]:has([data-testid=placementTracking] > article[data-testid=tweet]) > *,
+    // explore page (big ad on top, trends), lists of users
+    [data-testid=cellInnerDiv]:has(:is([data-testid=eventHero], [data-testid=trend], [data-testid=UserCell]) #{$promoted-icon}) > *,
+    // trends in the sidebars
+    :is(.gt2-sidebar-element-trends, [data-testid=sidebarColumn]) section > div > div > div:has([data-testid=trend] #{$promoted-icon}),
+    // users in the right sidebar
+    [data-testid=sidebarColumn] [data-testid=UserCell]:has(#{$promoted-icon}),
+    // x.com promoting its own services (e.g. Grok Bot): the other boxes are not direct children
+    .gt2-right-sidebar ~ aside[role=complementary]:not(:has([data-testid=UserCell])) {
+        display: none !important;
+    }
+}

@@ -1,0 +1,23 @@
+// @option hideAds (new UI)
+
+// the icon next to "Promoted" (trends)
+$promoted-icon: '[data-icon^="icon-promoted"]';
+
+html.gt2-new-ui body.gt2-opt-hide-ads {
+    // Timelines, replies (marked in src/ts/new-ui/timeline.ts) and the big ad of the explore page.
+    // A hidden row of a virtual list keeps its space, so it is shrunk to 1px (see _follow-suggestions.scss).
+    main li[data-index]:is([data-gt2-ad], :has(#{$promoted-icon})) {
+        height: 1px !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+    }
+
+    // an ad among other tweets of the same row
+    main li[data-index] [data-gt2-ad],
+    // trends in the right sidebar and their copy in the left one
+    :is(aside, .gt2-left-trends) [data-href]:has(#{$promoted-icon}),
+    // x.com promoting its own services (e.g. Grok Bot): the other boxes are sections
+    aside .sticky > [role=complementary] {
+        display: none !important;
+    }
+}

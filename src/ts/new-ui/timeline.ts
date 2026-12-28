@@ -94,6 +94,45 @@ function getEntryId(row: Element): string {
 }
 
 
+/**
+ * Marks the ads in timelines and replies, which are hidden by css.
+ *
+ * The label of an ad is only a localized text, but the component around the tweet has
+ * the data of the ad (`promotion`), which is null for all other tweets.
+ * The tweets are marked even when the option is off, so that toggling it has an effect right away.
+ * @option hideAds
+ */
+export function initializeNewUiHideAds(): void {
+    keepAlive(() => {
+        for (const article of Array.from(document.querySelectorAll("main li[data-index] article"))) {
+            const row = article.closest("li[data-index]")
+            // a row can also hold a conversation or a list of tweets, of which only the ad has to go
+            const target = row.querySelectorAll("article").length == 1
+                ? row
+                : article.closest("[role=article]") ?? article
+            const ad = isAd(article)
+            if (target.hasAttribute("data-gt2-ad") != ad)
+                target.toggleAttribute("data-gt2-ad", ad)
+        }
+    })
+}
+
+
+/**
+ * Checks whether a tweet is an ad.
+ * @param article the tweet
+ */
+function isAd(article: Element): boolean {
+    let fiber = getFiber(article)
+    // the components of the tweet are at most 10 levels above
+    for (let i = 0; fiber && i < 14; i++, fiber = fiber.return) {
+        if (fiber.memoizedProps?.promotion)
+            return true
+    }
+    return false
+}
+
+
 /** The row above a translated text: icon, "Translated from …" and the "Show original" button. */
 const TRANSLATED_ROW = "main article div.gap-1:has(> span > svg) > span + span + button"
 

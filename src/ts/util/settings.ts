@@ -36,6 +36,7 @@ const INITIAL_SETTINGS = {
     fontStrokeValue: "0.3",
     colorOverride: false,
     colorOverrideValue: "85, 102, 68",
+    hideAds: false,
     hideGrokChatButtons: false,
     rosettaIcons: false,
     favoriteLikes: false,

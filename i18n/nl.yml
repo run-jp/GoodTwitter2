@@ -122,6 +122,8 @@ settings:
     fontStrokeDesc: Enter the width in pixels by which the outlines of the letters get thicker (about 0.1 to 1). This allows small steps with any font. # TODO translation missing!
     colorOverride: Aangepaste kleur gebruiken
     colorOverrideDesc: Stel een aangepaste kleur in om de standaardkleur te overschrijven.
+    hideAds: Hide ads # TODO translation missing!
+    hideAdsDesc: Hides the ads in timelines, replies and trends (“Ad”, “Promoted”), and the boxes at the top of the right sidebar in which x.com promotes its own services. # TODO translation missing!
     hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
     hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Rosetta-pictogrammen

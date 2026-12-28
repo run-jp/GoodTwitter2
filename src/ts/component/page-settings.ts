@@ -70,6 +70,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "profileMediaRedirect",
     "legacyProfile",
     "hideFollowSuggestions",
+    "hideAds",
     "hideGrokChatButtons",
     "favoriteLikes",
     "rosettaIcons",
@@ -261,6 +262,7 @@ function getSettingsHtml(): string {
                     <input type="number" min="0" max="2" step="0.1" value="${Settings.get("fontStrokeValue")}">px
                 </div>`)}
             ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
+            ${getSettingToggleHtml("hideAds")}
             ${getSettingToggleHtml("hideGrokChatButtons")}
             ${getSettingToggleHtml("birdIcon")}
             <div class="gt2-settings-separator"></div>
