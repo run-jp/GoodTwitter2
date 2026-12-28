@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Forcer les tout derniers Tweets
     forceLatestDesc: Activer le mode « tout derniers Tweets » n'est plus permanent. En activant cette option, le site revient automatiquement à ce mode.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Plus grand aperçu des images
     biggerPreviewsDesc: Les grandes images dans les tweets sont affichées entièrement.
 

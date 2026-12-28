@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: ホームを開いたとき、いつも「フォロー中」タブを表示する
     forceLatestDesc: x.com は最後に見ていたタブを開きますが、この設定をオンにすると、前回「おすすめ」を見ていても「フォロー中」を開きます。
+    forceAllNotifications: 通知を開いたとき、いつも「すべて」タブを表示する
+    forceAllNotificationsDesc: x.com は最後に見ていたタブを開きますが、この設定をオンにすると、前回「@ツイート」を見ていても「すべて」を開きます。
     biggerPreviews: 縦長の画像を大きく表示する
     biggerPreviewsDesc: 縦長の画像は通常、高さを抑えて小さめに表示されます。この設定をオンにすると、画像全体を横幅いっぱいに表示します。(画像が1枚だけのツイートが対象です)
 

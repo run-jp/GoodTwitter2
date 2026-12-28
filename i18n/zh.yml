@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: 强制使用最近推文模式
     forceLatestDesc: 推特已经无法永久启用最近推文模式；当启用此选项时，GoodTwitter 2 会帮你自动切换回最近推文模式。
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: 预览更大尺寸的图片
     biggerPreviewsDesc: 推文中的长图会以其原始长度来显示
 

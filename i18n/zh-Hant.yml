@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: 強制最新貼文模式
     forceLatestDesc: 最新貼文模式不再是永久啟用的。啟用這個選項後網站會自動切換回最新貼文模式
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: 更大的圖片預覽
     biggerPreviewsDesc: 長的圖片在推文內顯示完整的高度
 

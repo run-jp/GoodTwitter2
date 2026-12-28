@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Força “Seguint” com a cronologia per omissió
     forceLatestDesc: Amb aquesta preferència activa, la pestanya “Seguint” estarà seleccionada sempre que visitis /home.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Previsualitzacions d'imatge més grans
     biggerPreviewsDesc: Les imatges altes dels tuits es mostren amb la seva altura completa.
 

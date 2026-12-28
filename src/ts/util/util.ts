@@ -264,11 +264,12 @@ export function getCurrentUserInfo(): UserInfo {
 /**
  * Adds a click EventListener to a mock element.
  * @param mockElement the mock element to append the listener to
- * @param originalElement the original element to click on
+ * @param original the original element to click on
  * @param callback an optional callback
  */
-export function addClickHandlerToMockElement(mockElement: Element, originalElement: HTMLElement, callback?: () => void): void {
+export function addClickHandlerToMockElement(mockElement: Element, original: HTMLElement | (() => HTMLElement), callback?: () => void): void {
     mockElement.addEventListener("click", (event: MouseEvent) => {
+        const originalElement = typeof original == "function" ? original() : original
         if (event.ctrlKey || originalElement == null)
             return
 

@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: 항상 최신 트윗 보기
     forceLatestDesc: 최신 트윗 보기 모드는 더이상 저장되지 않습니다. 이 설정을 활성화하면 항상 자동으로 최신 트윗 보기 모드로 전환합니다.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: 큰 이미지 미리보기
     biggerPreviewsDesc: 길이가 긴 이미지도 미리보기에서 크게 보이게 합니다.
 

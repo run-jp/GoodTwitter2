@@ -59,6 +59,7 @@ export function addSettingsMenuEntry(): void {
 // settings that also work on the new x.com web app
 const NEW_UI_SETTINGS: SettingsKey[] = [
     "forceLatest",
+    "forceAllNotifications",
     "biggerPreviews",
     "hideTranslateTweetButton",
     "tweetIconsPullLeft",
@@ -178,6 +179,7 @@ function getSettingsHtml(): string {
         <div class="gt2-settings">
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderTimeline")}</div>
             ${getSettingToggleHtml("forceLatest")}
+            ${getSettingToggleHtml("forceAllNotifications")}
             ${getSettingToggleHtml("biggerPreviews")}
             <div class="gt2-settings-separator"></div>
 

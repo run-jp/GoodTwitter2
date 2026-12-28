@@ -1,6 +1,7 @@
 import { MODAL_PAGES } from "../constants"
 import { Logger } from "./logger"
 import { getRootReactPropByName } from "./react-util"
+import { Settings } from "./settings"
 
 const _logger = new Logger("location.page")
 
@@ -86,6 +87,24 @@ export function navigate(url: string, replace = false) {
         window.history.pushState(null, "", url)
     // Tampermonkey's own `window` object has no dispatchEvent in an isolated world
     document.defaultView.dispatchEvent(new PopStateEvent("popstate", { state: null }))
+}
+
+
+/**
+ * Opens the "All" tab when the notifications page is opened from a link of the navbar.
+ *
+ * x.com changes its own notifications link to the tab that was opened last, until the page
+ * is reloaded. On the notifications page itself the link keeps its behavior (scroll to top).
+ * @option forceAllNotifications
+ * @returns true if the page was opened, so that the original link must not be clicked
+ */
+export function openAllNotifications(): boolean {
+    if (onPage(["notifications"]) || !Settings.get("forceAllNotifications"))
+        return false
+
+    _logger.debug("opening all notifications")
+    navigate("/notifications")
+    return true
 }
 
 

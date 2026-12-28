@@ -66,6 +66,8 @@ settings:
   timeline:
     forceLatest: Задължителна подредба "Най-новите Туитове първи"
     forceLatestDesc: Режимът "Най-новите Туитове първи" вече не е постоянен. Активирайки тази настройка ще направите сайта винаги да работи в този режим.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: По-големи прегледи на картинките.
     biggerPreviewsDesc: Високите картинки се показват в пълен размер.
 

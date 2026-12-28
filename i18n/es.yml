@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Forzar "Tweets más recientes"
     forceLatestDesc: Al activar el modo "Tweets más recientes" en Twitter, no se mantiene en ese modo. Tras activar este ajuste, la página cambiará automáticamente el modo de "Tweets más recientes".
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Previsualizaciones de imágenes más grandes
     biggerPreviewsDesc: Las imágenes más largas de algunos tweets se muestran en toda su longitud.
 

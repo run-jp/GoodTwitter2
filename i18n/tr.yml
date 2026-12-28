@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: “Son tweetleri başta göster” moduna zorla
     forceLatestDesc: Son atılan tweetleri başta görme modunu etkinleştirmek artık kalıcı değil. Bu ayar aktifken site otomatik olarak “Son Tweetler” moduna geri döner.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Daha büyük resim ön izlemeleri
     biggerPreviewsDesc: Tweetlerdeki uzun fotoğraflar tam boyutuyla görünür.
 

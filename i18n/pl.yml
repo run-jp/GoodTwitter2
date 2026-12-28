@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Wymuś najnowsze
     forceLatestDesc: Wymuszanie trybu najnowszych wpisów nie jest już trwałe. Gdy włączysz tę opcję, strona będzie automatycznie przywracała opcję wyświetlania najnowszych tweetów.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Większy podgląd obrazków
     biggerPreviewsDesc: Wysokie obrazki będą zawsze wyświetlane w ich pełnej wysokości.
 

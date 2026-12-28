@@ -3,6 +3,7 @@ import { Font, FONTS, GM_KEYS } from "../constants"
 const INITIAL_SETTINGS = {
     // timeline
     forceLatest: false,
+    forceAllNotifications: false,
     biggerPreviews: false,
 
     // tweets

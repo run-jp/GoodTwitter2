@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Sử dụng “Đang theo dõi” như là timeline mặc định
     forceLatestDesc: Với thiết đặt này, Twitter sẽ tự động chuyển sang trang “Đang theo dõi” mỗi lần bạn truy cập vào /home
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Ảnh xem trước lớn hơn
     biggerPreviewsDesc: Những bức ảnh cao trong các tweet sẽ được hiện ở độ phân giải tối đa.
 

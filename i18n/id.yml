@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Paksa mode "Tweet Terbaru Lebih Dahulu"
     forceLatestDesc: Mengaktifkan mode tweet terbaru sudah tidak permanen lagi. Dengan mengaktifkan pengaturan ini, situs secara otomatis beralih kembali ke mode "Tweet Terbaru".
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Pratinjau gambar yang lebih besar
     biggerPreviewsDesc: Gambar tinggi dalam tweet ditampilkan dalam ukuran penuh.
 

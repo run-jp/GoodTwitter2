@@ -1,4 +1,4 @@
-import { addLinkClickHandler, onModal } from "../util/location.page"
+import { addLinkClickHandler, onModal, openAllNotifications } from "../util/location.page"
 import { Logger } from "../util/logger"
 import {
     addClickHandlerToMockElement,
@@ -159,8 +159,20 @@ function addOrUpdateNavbarElement(selector: string, localizedString: string): vo
         _logger.debug(`added navbar element with selector "${selector}"`)
         mockElem = document.querySelector(`.gt2-nav ${selector}`)
 
-        // click handler
-        addClickHandlerToMockElement(mockElem, origElem)
+        // runs before the click handler below
+        if (selector.includes("AppTabBar_Notifications_Link")) {
+            mockElem.addEventListener("click", (event: MouseEvent) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0)
+                    return
+                if (openAllNotifications()) {
+                    event.preventDefault()
+                    event.stopImmediatePropagation()
+                }
+            })
+        }
+
+        // click handler: x.com may have replaced its link since, and the old one keeps its old url
+        addClickHandlerToMockElement(mockElem, () => document.querySelector<HTMLElement>(`header ${selector}`) ?? origElem)
     }
 
     // mock element already exists

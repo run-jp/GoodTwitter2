@@ -66,6 +66,8 @@ settings:
   timeline:
     forceLatest: Force “Following” as default timeline
     forceLatestDesc: With this setting active, the “Following” tab will be selected everytime you visit /home.
+    forceAllNotifications: Always show the “All” tab when opening the notifications
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.
     biggerPreviews: Show tall images bigger
     biggerPreviewsDesc: "Tall images are normally limited in height. With this setting, the whole image is shown in full width. (Only tweets with a single image)"
 

@@ -66,6 +66,8 @@ settings:
   timeline:
     forceLatest: Завжди останні твіти
     forceLatestDesc: Вибір режима показу останніх твітов теперь є тимчасовим. Но якщо увімкнути цей параметр, сайт буде автоматично переключатися на режим показу останніх твітов.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Велике превью зображення
     biggerPreviewsDesc: Показувати превью високих зображеннь в твітах на всю висоту
 

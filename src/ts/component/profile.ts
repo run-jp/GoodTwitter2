@@ -313,11 +313,11 @@ function rebuildLegacyProfilePage(): void {
         })
 
         // mocked click handlers
-        const professionalCategory = destination.querySelector(`[data-testid=UserProfessionalCategory]`)
+        const professionalCategory = destination.querySelector<HTMLElement>(`[data-testid=UserProfessionalCategory]`)
         if (professionalCategory) {
             addClickHandlerToMockElement(
                 professionalCategory,
-                source.querySelector(`[data-testid=UserProfessionalCategory] [role=button]`))
+                source.querySelector<HTMLElement>(`[data-testid=UserProfessionalCategory] [role=button]`))
         }
     }, {
         waitOnce: false,

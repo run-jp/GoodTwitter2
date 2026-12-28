@@ -63,6 +63,8 @@ settings:
   timeline:
     forceLatest: Forțează „Cele mai recente Tweeturi”
     forceLatestDesc: Activarea modului „Cele mai recente Tweeturi” nu mai este permanent. Cu acest setare activat, site-ul se schimbă automat înapoi la modul „Cele mai recente Tweeturi”.
+    forceAllNotifications: Always show the “All” tab when opening the notifications # TODO translation missing!
+    forceAllNotificationsDesc: x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before. # TODO translation missing!
     biggerPreviews: Previzualizări de imagini mai mari
     biggerPreviewsDesc: Imagini mai lungi în tweeturi sunt afișate la înălțimea maximă.
 

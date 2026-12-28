@@ -1,5 +1,6 @@
 import { Logger } from "../util/logger"
 import { getLocalizedString, isLoggedIn } from "../util/util"
+import { openAllNotifications } from "../util/location.page"
 import { onNewUiLocationChange } from "./location"
 import { keepAlive } from "./keep-alive"
 import HomeSvg from "@icon/2022/home.svg"
@@ -73,7 +74,8 @@ export function initializeNewUiNavbar(): void {
             const original = findRailLink(a.dataset.gt2Href)
             if (original) {
                 event.preventDefault()
-                original.click()
+                if (!original.getAttribute("href").startsWith("/notifications/") || !openAllNotifications())
+                    original.click()
             }
         })
     })
@@ -100,11 +102,13 @@ export function initializeNewUiNavbar(): void {
 
 /**
  * Finds a link of the left rail by pathname.
+ * The app changes the notifications link to the tab opened last (/notifications/mentions).
  * @param href the pathname
  */
 function findRailLink(href: string): HTMLAnchorElement {
     return document.querySelector<HTMLAnchorElement>(`${RAIL} a[href="${href}"]`)
         ?? document.querySelector<HTMLAnchorElement>(`${RAIL} a[href^="${href}?"]`)
+        ?? document.querySelector<HTMLAnchorElement>(`${RAIL} a[href^="${href}/"]`)
 }
 
 
@@ -306,7 +310,7 @@ function fillAccountMenu(menu: HTMLElement): void {
             href: a.getAttribute("href").split("?")[0],
             label: a.getAttribute("aria-label") || a.textContent.trim()
         }))
-        .filter(l => !inNavbar.includes(l.href) && l.label.length > 0)
+        .filter(l => !inNavbar.some(href => l.href == href || l.href.startsWith(`${href}/`)) && l.label.length > 0)
 
     menu.innerHTML = [
         ...links.map(l => /*html*/`<a role="menuitem" href="${l.href}" data-gt2-href="${l.href}"></a>`),
