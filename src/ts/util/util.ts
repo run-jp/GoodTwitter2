@@ -112,6 +112,9 @@ export function waitForElements(
         ...(options.mutationObserverOptions ?? {})
     })
 
+    // the callback may have aborted already
+    if (options.signal?.aborted)
+        observer.disconnect()
     options.signal?.addEventListener("abort", () => observer.disconnect())
 }
 

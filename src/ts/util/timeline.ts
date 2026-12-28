@@ -1,3 +1,4 @@
+import { onPage } from "./location.page"
 import { Logger } from "./logger"
 import { getReactPropByName } from "./react-util"
 import { Settings } from "./settings"
@@ -8,15 +9,28 @@ import { expandTcoShortlink, waitForElements } from "./util"
 const _logger = new Logger("timeline")
 
 
+let _stopLatestTweets: AbortController = null
+
 /**
  * Enables the "Latest Tweets" timeline mode.
+ * Has to be called on every location change, so that it stops after leaving the home page.
  * @option forceLatest
  */
 export function enableLatestTweets(): void {
-    if (!Settings.get("forceLatest"))
+    _stopLatestTweets?.abort()
+    _stopLatestTweets = null
+    if (!onPage(["home"]) || !Settings.get("forceLatest"))
         return
 
-    waitForElements(`[data-testid=primaryColumn] > :first-child > :first-child nav [role=presentation]:nth-child(2) > [aria-selected=false]`, header => header.click())
+    // The previous page may still be shown. The tabs of other pages (e.g. of the notifications)
+    // are links, those of the home page are not.
+    _stopLatestTweets = new AbortController()
+    waitForElements(`[data-testid=primaryColumn] > :first-child > :first-child nav [role=presentation]:nth-child(2) > [role=tab]:not([href])`, tab => {
+        // no longer needed, or it would take the user back after choosing another tab
+        _stopLatestTweets?.abort()
+        if (tab.getAttribute("aria-selected") == "false")
+            tab.click()
+    }, { signal: _stopLatestTweets.signal })
 }
 
 

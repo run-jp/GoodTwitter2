@@ -179,8 +179,6 @@ export function onLocationChange(type: string): void {
     // home
     else if (onPage(["home"])) {
         setPageType("home")
-
-        enableLatestTweets()
     }
 
     // search/explore
@@ -248,6 +246,7 @@ export function onLocationChange(type: string): void {
         // resetPageType()
     }
 
+    enableLatestTweets()
     openMediaTabOfProfile(["traverse", "pop"].includes(type))
     updateLegacyProfileLayout()
 }
