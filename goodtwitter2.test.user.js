@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.27.01-test.007
+// @version       1.0.0-beta.6-run.2026.12.27.02-test.001
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -84,6 +84,8 @@
         "settingsHeaderOther": "その他",
         "forceLatest": "ホームを開いたとき、いつも「フォロー中」タブを表示する",
         "forceLatestDesc": "x.com は最後に見ていたタブを開きますが、この設定をオンにすると、前回「おすすめ」を見ていても「フォロー中」を開きます。",
+        "forceAllNotifications": "通知を開いたとき、いつも「すべて」タブを表示する",
+        "forceAllNotificationsDesc": "x.com は最後に見ていたタブを開きますが、この設定をオンにすると、前回「@ツイート」を見ていても「すべて」を開きます。",
         "biggerPreviews": "縦長の画像を大きく表示する",
         "biggerPreviewsDesc": "縦長の画像は通常、高さを抑えて小さめに表示されます。この設定をオンにすると、画像全体を横幅いっぱいに表示します。(画像が1枚だけのツイートが対象です)",
         "hideTranslateTweetButton": "手動翻訳のボタンを非表示にする",
@@ -180,6 +182,7 @@
         "settingsHeaderOther": "Otros",
         "forceLatest": "Forzar \"Tweets más recientes\"",
         "forceLatestDesc": "Al activar el modo \"Tweets más recientes\" en Twitter, no se mantiene en ese modo. Tras activar este ajuste, la página cambiará automáticamente el modo de \"Tweets más recientes\".",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Previsualizaciones de imágenes más grandes",
         "biggerPreviewsDesc": "Las imágenes más largas de algunos tweets se muestran en toda su longitud.",
         "hideTranslateTweetButton": "Ocultar el botón de \"Traducir Tweet\"",
@@ -258,6 +261,7 @@
         "settingsHeaderOther": "其他",
         "forceLatest": "強制最新貼文模式",
         "forceLatestDesc": "最新貼文模式不再是永久啟用的。啟用這個選項後網站會自動切換回最新貼文模式",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "更大的圖片預覽",
         "biggerPreviewsDesc": "長的圖片在推文內顯示完整的高度",
         "hideTranslateTweetButton": "隱藏翻譯此推文按鈕",
@@ -338,6 +342,7 @@
         "settingsHeaderOther": "Другое",
         "forceLatest": "Всегда открывать в ленте вкладку «Вы читаете»",
         "forceLatestDesc": "Если включен этот параметр, то всегда, когда вы посещаете /home, в ленте будет выбираться вкладка «Вы читаете» вместо «Для вас».",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Большие превью изображений",
         "biggerPreviewsDesc": "Показывать превью высоких изображений в твитах во всю высоту.",
         "hideTranslateTweetButton": "Скрыть строку «Перевести твит»",
@@ -417,6 +422,7 @@
         "settingsHeaderOther": "Lainnya",
         "forceLatest": "Paksa mode \"Tweet Terbaru Lebih Dahulu\"",
         "forceLatestDesc": "Mengaktifkan mode tweet terbaru sudah tidak permanen lagi. Dengan mengaktifkan pengaturan ini, situs secara otomatis beralih kembali ke mode \"Tweet Terbaru\".",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Pratinjau gambar yang lebih besar",
         "biggerPreviewsDesc": "Gambar tinggi dalam tweet ditampilkan dalam ukuran penuh.",
         "hideTranslateTweetButton": "Sembunykan tombol “Terjemahkan Tweet”",
@@ -495,6 +501,7 @@
         "settingsHeaderOther": "Altres",
         "forceLatest": "Força “Seguint” com a cronologia per omissió",
         "forceLatestDesc": "Amb aquesta preferència activa, la pestanya “Seguint” estarà seleccionada sempre que visitis /home.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Previsualitzacions d'imatge més grans",
         "biggerPreviewsDesc": "Les imatges altes dels tuits es mostren amb la seva altura completa.",
         "hideTranslateTweetButton": "Amaga el botó “Tradueix el Tuit”",
@@ -570,6 +577,7 @@
         "settingsHeaderOther": "其它",
         "forceLatest": "强制使用最近推文模式",
         "forceLatestDesc": "推特已经无法永久启用最近推文模式；当启用此选项时，GoodTwitter 2 会帮你自动切换回最近推文模式。",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "预览更大尺寸的图片",
         "biggerPreviewsDesc": "推文中的长图会以其原始长度来显示",
         "hideTranslateTweetButton": "隐藏翻译推文按钮",
@@ -645,6 +653,7 @@
         "settingsHeaderOther": "Diverses",
         "forceLatest": "„Folge ich“ als Standard-Timeline",
         "forceLatestDesc": "Wählt „Folge ich“ standardmäßig aus, wenn man die Startseite aufruft.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Größere Bildervorschauen",
         "biggerPreviewsDesc": "Bildervorschauen in Tweets werden komplett angezeigt.",
         "hideTranslateTweetButton": "„Tweet übersetzen“ verstecken",
@@ -726,6 +735,7 @@
         "settingsHeaderOther": "Други",
         "forceLatest": "Задължителна подредба \"Най-новите Туитове първи\"",
         "forceLatestDesc": "Режимът \"Най-новите Туитове първи\" вече не е постоянен. Активирайки тази настройка ще направите сайта винаги да работи в този режим.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "По-големи прегледи на картинките.",
         "biggerPreviewsDesc": "Високите картинки се показват в пълен размер.",
         "hideTranslateTweetButton": "Скрий бутона “Превод на Туит”",
@@ -806,6 +816,7 @@
         "settingsHeaderOther": "Alte",
         "forceLatest": "Forțează „Cele mai recente Tweeturi”",
         "forceLatestDesc": "Activarea modului „Cele mai recente Tweeturi” nu mai este permanent. Cu acest setare activat, site-ul se schimbă automat înapoi la modul „Cele mai recente Tweeturi”.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Previzualizări de imagini mai mari",
         "biggerPreviewsDesc": "Imagini mai lungi în tweeturi sunt afișate la înălțimea maximă.",
         "hideTranslateTweetButton": "Ascunde butonul de tradus Tweetul",
@@ -884,6 +895,7 @@
         "settingsHeaderOther": "Autres",
         "forceLatest": "Forcer les tout derniers Tweets",
         "forceLatestDesc": "Activer le mode « tout derniers Tweets » n'est plus permanent. En activant cette option, le site revient automatiquement à ce mode.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Plus grand aperçu des images",
         "biggerPreviewsDesc": "Les grandes images dans les tweets sont affichées entièrement.",
         "hideTranslateTweetButton": "Cacher le bouton Traduire le Tweet",
@@ -957,6 +969,7 @@
         "settingsHeaderOther": "Inne",
         "forceLatest": "Wymuś najnowsze",
         "forceLatestDesc": "Wymuszanie trybu najnowszych wpisów nie jest już trwałe. Gdy włączysz tę opcję, strona będzie automatycznie przywracała opcję wyświetlania najnowszych tweetów.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Większy podgląd obrazków",
         "biggerPreviewsDesc": "Wysokie obrazki będą zawsze wyświetlane w ich pełnej wysokości.",
         "hideTranslateTweetButton": "Ukryj przycisk tłumaczenia tweetów",
@@ -1031,6 +1044,7 @@
         "settingsHeaderOther": "Diversen",
         "forceLatest": "Forceer Nieuwste",
         "forceLatestDesc": "Inschakelen van de Nieuwste tweets modus is niet meer permanent. Met deze optie actief, schakelt de website automatisch terug naar de nieuwste tweets modus.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Grotere Voorbeelden",
         "biggerPreviewsDesc": "Afbeeldingen in tweets worden volledig afgebeeld.",
         "hideTranslateTweetButton": "Verberg de Vertaal Tweet knop",
@@ -1105,6 +1119,7 @@
         "settingsHeaderOther": "Outros",
         "forceLatest": "Forçar Tweets Mais Recentes",
         "forceLatestDesc": "Habilitando o modo de Tweets mais recentes não é mais permanente. Com esta opção ativada, o site automaticamente ativa a opção de Tweets mais recentes.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Pré-visualização de Imagens Grandes",
         "biggerPreviewsDesc": "Imagens altas em Tweets são exibidas em sua altura original.",
         "hideTranslateTweetButton": "Esconder Botão de Traduzir Tweet",
@@ -1181,6 +1196,7 @@
         "settingsHeaderOther": "Diğer",
         "forceLatest": "“Son tweetleri başta göster” moduna zorla",
         "forceLatestDesc": "Son atılan tweetleri başta görme modunu etkinleştirmek artık kalıcı değil. Bu ayar aktifken site otomatik olarak “Son Tweetler” moduna geri döner.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Daha büyük resim ön izlemeleri",
         "biggerPreviewsDesc": "Tweetlerdeki uzun fotoğraflar tam boyutuyla görünür.",
         "hideTranslateTweetButton": "“Çeviriyi göster” butonunu gizle",
@@ -1259,6 +1275,7 @@
         "settingsHeaderOther": "Khác",
         "forceLatest": "Sử dụng “Đang theo dõi” như là timeline mặc định",
         "forceLatestDesc": "Với thiết đặt này, Twitter sẽ tự động chuyển sang trang “Đang theo dõi” mỗi lần bạn truy cập vào /home",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Ảnh xem trước lớn hơn",
         "biggerPreviewsDesc": "Những bức ảnh cao trong các tweet sẽ được hiện ở độ phân giải tối đa.",
         "hideTranslateTweetButton": "Ẩn nút “Dịch Tweet”",
@@ -1341,6 +1358,8 @@
         "settingsHeaderOther": "Other",
         "forceLatest": "Force “Following” as default timeline",
         "forceLatestDesc": "With this setting active, the “Following” tab will be selected everytime you visit /home.",
+        "forceAllNotifications": "Always show the “All” tab when opening the notifications",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Show tall images bigger",
         "biggerPreviewsDesc": "Tall images are normally limited in height. With this setting, the whole image is shown in full width. (Only tweets with a single image)",
         "hideTranslateTweetButton": "Hide the buttons for manual translation",
@@ -1427,6 +1446,7 @@
         "settingsHeaderOther": "Other",
         "forceLatest": "Tvinga senaste",
         "forceLatestDesc": "Att aktivera läget för senaste tweets är inte längre permanent. Med den här inställningen aktiv kommer sidan automatiskt byta tillbaka till läget Senaste Tweets.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Större Bildförhandsvisningar",
         "biggerPreviewsDesc": "Långa bilder i tweets visas i sin fulla längd.",
         "hideTranslateTweetButtonDesc": "This setting is for people who don't use automatic translation of tweets in other languages. If you use automatic translation, you can ignore it.\n\n[About this setting]\nX translates tweets in other languages automatically, but automatic translation can be turned off (manual translation) per language.\n\n* How to switch automatic translation: use the gear next to “Show original” on a translated tweet\n\nTweets in languages with automatic translation turned off show a “Translate Tweet” button to translate them manually.\n\nCheck this box to hide those buttons.\n(“Show original” on automatically translated tweets stays)",
@@ -1502,6 +1522,7 @@
         "settingsHeaderOther": "Друге",
         "forceLatest": "Завжди останні твіти",
         "forceLatestDesc": "Вибір режима показу останніх твітов теперь є тимчасовим. Но якщо увімкнути цей параметр, сайт буде автоматично переключатися на режим показу останніх твітов.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Велике превью зображення",
         "biggerPreviewsDesc": "Показувати превью високих зображеннь в твітах на всю висоту",
         "hideTranslateTweetButton": "Сховати кнопку «Перекласти твіт»",
@@ -1584,6 +1605,7 @@
         "settingsHeaderOther": "Остало",
         "forceLatest": "Присилите режим „Прво најновији твитови“.",
         "forceLatestDesc": "Омогућавање најновијег режима твитова више није трајно. Када је ово подешавање активно, сајт се аутоматски враћа у режим „Најновији твитови“.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "Већи прегледи слика",
         "biggerPreviewsDesc": "Високе слике у твитовима су приказане у пуној висини.",
         "hideTranslateTweetButton": "Сакриј дугме „Преведи твит“.",
@@ -1664,6 +1686,7 @@
         "settingsHeaderOther": "기타",
         "forceLatest": "항상 최신 트윗 보기",
         "forceLatestDesc": "최신 트윗 보기 모드는 더이상 저장되지 않습니다. 이 설정을 활성화하면 항상 자동으로 최신 트윗 보기 모드로 전환합니다.",
+        "forceAllNotificationsDesc": "x.com opens the tab you viewed last. With this setting, “All” is opened even if you viewed “Mentions” before.",
         "biggerPreviews": "큰 이미지 미리보기",
         "biggerPreviewsDesc": "길이가 긴 이미지도 미리보기에서 크게 보이게 합니다.",
         "hideTranslateTweetButton": "트윗 번역 버튼 숨기기",
@@ -9500,6 +9523,7 @@
 	const INITIAL_SETTINGS = {
 	  // timeline
 	  forceLatest: false,
+	  forceAllNotifications: false,
 	  biggerPreviews: false,
 	  // tweets
 	  hideTranslateTweetButton: false,
@@ -12037,6 +12061,23 @@
 	}
 
 	/**
+	 * Opens the "All" tab when the notifications page is opened from a link of the navbar.
+	 *
+	 * x.com changes its own notifications link to the tab that was opened last, until the page
+	 * is reloaded. On the notifications page itself the link keeps its behavior (scroll to top).
+	 * @option forceAllNotifications
+	 * @param originalLink the link of x.com that belongs to the clicked one
+	 * @returns true if the page was opened, so that the original link must not be clicked
+	 */
+	function openAllNotifications(originalLink) {
+	  var _originalLink$getAttr;
+	  if (!(originalLink !== null && originalLink !== void 0 && (_originalLink$getAttr = originalLink.getAttribute("href")) !== null && _originalLink$getAttr !== void 0 && _originalLink$getAttr.startsWith("/notifications/")) || onPage(["notifications"]) || !Settings.get("forceAllNotifications")) return false;
+	  _logger$k.debug("opening all notifications instead of", originalLink.getAttribute("href"));
+	  navigate("/notifications");
+	  return true;
+	}
+
+	/**
 	 * Adds a link handler to an element for soft navigation
 	 * @param element the element to add the handler to
 	 * @param url the url to navigate to. leave out if element is an anchor
@@ -12387,6 +12428,15 @@
 	    _logger$i.debug("added navbar element with selector \"".concat(selector, "\""));
 	    mockElem = document.querySelector(".gt2-nav ".concat(selector));
 
+	    // runs before the click handler below
+	    mockElem.addEventListener("click", event => {
+	      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button != 0) return;
+	      if (openAllNotifications(document.querySelector("header ".concat(selector)))) {
+	        event.preventDefault();
+	        event.stopImmediatePropagation();
+	      }
+	    });
+
 	    // click handler
 	    addClickHandlerToMockElement(mockElem, origElem);
 	  }
@@ -12652,7 +12702,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["forceLatest", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "font", "fontStroke", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards"];
+	const NEW_UI_SETTINGS = ["forceLatest", "forceAllNotifications", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "font", "fontStroke", "hideTrends", "leftTrends", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -12691,7 +12741,7 @@
 	 * @returns the HTML of the settings page
 	 */
 	function getSettingsHtml() {
-	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderSidebars"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("navProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getFontSettingHtml(), "\n            ").concat(getSettingToggleHtml("fontStroke", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontStrokeValue\">\n                    <input type=\"number\" min=\"0\" max=\"2\" step=\"0.1\" value=\"".concat(Settings.get("fontStrokeValue"), "\">px\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n        </div>");
+	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("forceAllNotifications"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("settingsHeaderSidebars"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("navProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getFontSettingHtml(), "\n            ").concat(getSettingToggleHtml("fontStroke", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontStrokeValue\">\n                    <input type=\"number\" min=\"0\" max=\"2\" step=\"0.1\" value=\"".concat(Settings.get("fontStrokeValue"), "\">px\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n        </div>");
 	}
 
 	/**
@@ -14581,7 +14631,7 @@
 	      const original = findRailLink(a.dataset.gt2Href);
 	      if (original) {
 	        event.preventDefault();
-	        original.click();
+	        if (!openAllNotifications(original)) original.click();
 	      }
 	    });
 	  });
@@ -14604,11 +14654,12 @@
 
 	/**
 	 * Finds a link of the left rail by pathname.
+	 * The app changes the notifications link to the tab opened last (/notifications/mentions).
 	 * @param href the pathname
 	 */
 	function findRailLink(href) {
-	  var _document$querySelect;
-	  return (_document$querySelect = document.querySelector("".concat(RAIL$1, " a[href=\"").concat(href, "\"]"))) !== null && _document$querySelect !== void 0 ? _document$querySelect : document.querySelector("".concat(RAIL$1, " a[href^=\"").concat(href, "?\"]"));
+	  var _ref, _document$querySelect;
+	  return (_ref = (_document$querySelect = document.querySelector("".concat(RAIL$1, " a[href=\"").concat(href, "\"]"))) !== null && _document$querySelect !== void 0 ? _document$querySelect : document.querySelector("".concat(RAIL$1, " a[href^=\"").concat(href, "?\"]"))) !== null && _ref !== void 0 ? _ref : document.querySelector("".concat(RAIL$1, " a[href^=\"").concat(href, "/\"]"));
 	}
 
 	/**
@@ -14794,7 +14845,7 @@
 	  const links = Array.from(document.querySelectorAll("".concat(RAIL$1, " nav a[href]"))).map(a => ({
 	    href: a.getAttribute("href").split("?")[0],
 	    label: a.getAttribute("aria-label") || a.textContent.trim()
-	  })).filter(l => !inNavbar.includes(l.href) && l.label.length > 0);
+	  })).filter(l => !inNavbar.some(href => l.href == href || l.href.startsWith("".concat(href, "/"))) && l.label.length > 0);
 	  menu.innerHTML = [...links.map(l => /*html*/"<a role=\"menuitem\" href=\"".concat(l.href, "\" data-gt2-href=\"").concat(l.href, "\"></a>")), "<hr />", /*html*/"<a role=\"menuitem\" href=\"/settings\" class=\"gt2-nav-dropdown-settings\"></a>", /*html*/"<a role=\"menuitem\" href=\"/logout\" class=\"gt2-nav-dropdown-logout\"></a>"].join("");
 
 	  // set labels as text to avoid injecting markup
