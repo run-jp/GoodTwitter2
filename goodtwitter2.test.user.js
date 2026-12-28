@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.27.02-test.002
+// @version       1.0.0-beta.6-run.2026.12.27.02-test.003
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -9854,7 +9854,7 @@
 	 * @param callback the callback function to execute. Gets passed the added element node
 	 */
 	function waitForElements(selector, callback) {
-	  var _options$parentElemen, _options$mutationObse, _options$signal;
+	  var _options$parentElemen, _options$mutationObse, _options$signal, _options$signal2;
 	  let options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
 	  const parentElement = (_options$parentElemen = options.parentElement) !== null && _options$parentElemen !== void 0 ? _options$parentElemen : document.documentElement;
 	  const waitOnce = typeof options.waitOnce == "undefined" ? true : options.waitOnce;
@@ -9871,7 +9871,10 @@
 	    childList: true,
 	    subtree: true
 	  }, (_options$mutationObse = options.mutationObserverOptions) !== null && _options$mutationObse !== void 0 ? _options$mutationObse : {}));
-	  (_options$signal = options.signal) === null || _options$signal === void 0 || _options$signal.addEventListener("abort", () => observer.disconnect());
+
+	  // the callback may have aborted already
+	  if ((_options$signal = options.signal) !== null && _options$signal !== void 0 && _options$signal.aborted) observer.disconnect();
+	  (_options$signal2 = options.signal) === null || _options$signal2 === void 0 || _options$signal2.addEventListener("abort", () => observer.disconnect());
 	}
 	function forEachNode(results, callback) {
 	  results.forEach(node => {
@@ -9890,7 +9893,7 @@
 	 * @param waitOnce if set to false, continue to search for new elements even after the first match is found
 	 */
 	function watchForElementChanges(selector, callback) {
-	  var _options$mutationObse2, _options$signal2;
+	  var _options$mutationObse2, _options$signal3;
 	  let options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
 	  let observer;
 	  const observerOptions = (_options$mutationObse2 = options.mutationObserverOptions) !== null && _options$mutationObse2 !== void 0 ? _options$mutationObse2 : {};
@@ -9906,7 +9909,7 @@
 	      childList: true
 	    }, observerOptions));
 	  }, options);
-	  (_options$signal2 = options.signal) === null || _options$signal2 === void 0 || _options$signal2.addEventListener("abort", () => {
+	  (_options$signal3 = options.signal) === null || _options$signal3 === void 0 || _options$signal3.addEventListener("abort", () => {
 	    var _observer;
 	    return (_observer = observer) === null || _observer === void 0 ? void 0 : _observer.disconnect();
 	  });
@@ -13435,14 +13438,30 @@
 	}
 
 	const _logger$f = new Logger("timeline");
+	let _stopLatestTweets = null;
 
 	/**
 	 * Enables the "Latest Tweets" timeline mode.
+	 * Has to be called on every location change, so that it stops after leaving the home page.
 	 * @option forceLatest
 	 */
 	function enableLatestTweets() {
-	  if (!Settings.get("forceLatest")) return;
-	  waitForElements("[data-testid=primaryColumn] > :first-child > :first-child nav [role=presentation]:nth-child(2) > [aria-selected=false]", header => header.click());
+	  var _stopLatestTweets2;
+	  (_stopLatestTweets2 = _stopLatestTweets) === null || _stopLatestTweets2 === void 0 || _stopLatestTweets2.abort();
+	  _stopLatestTweets = null;
+	  if (!onPage(["home"]) || !Settings.get("forceLatest")) return;
+
+	  // The previous page may still be shown. The tabs of other pages (e.g. of the notifications)
+	  // are links, those of the home page are not.
+	  _stopLatestTweets = new AbortController();
+	  waitForElements("[data-testid=primaryColumn] > :first-child > :first-child nav [role=presentation]:nth-child(2) > [role=tab]:not([href])", tab => {
+	    var _stopLatestTweets3;
+	    // no longer needed, or it would take the user back after choosing another tab
+	    (_stopLatestTweets3 = _stopLatestTweets) === null || _stopLatestTweets3 === void 0 || _stopLatestTweets3.abort();
+	    if (tab.getAttribute("aria-selected") == "false") tab.click();
+	  }, {
+	    signal: _stopLatestTweets.signal
+	  });
 	}
 
 	/**
@@ -13700,7 +13719,6 @@
 	  // home
 	  else if (onPage(["home"])) {
 	    setPageType("home");
-	    enableLatestTweets();
 	  }
 
 	  // search/explore
@@ -13769,6 +13787,7 @@
 	    _logger$d.warn("on unhandled modal");
 	    // resetPageType()
 	  }
+	  enableLatestTweets();
 	  openMediaTabOfProfile(["traverse", "pop"].includes(type));
 	  updateLegacyProfileLayout();
 	}
