@@ -17,3 +17,8 @@ $promoted-icon: 'path[d^="M19.498 3h-15c-1.381"]';
         display: none !important;
     }
 }
+
+// the full screen ad for the paid plans while it is being closed (src/ts/util/paywall.ts)
+html[data-gt2-closing-paywall] #layers {
+    display: none !important;
+}

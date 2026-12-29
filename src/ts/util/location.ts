@@ -4,6 +4,7 @@ import { openMediaTabOfProfile, updateLegacyProfileLayout } from "../component/p
 import { TITLE_ADJUSTMENTS } from "../constants"
 import { onModal, onPage } from "./location.page"
 import { Logger } from "./logger"
+import { closePaywallOnLoad } from "./paywall"
 import { Settings } from "./settings"
 import { enableLatestTweets } from "./timeline"
 import { addSourceLabel, labelMoreTweetsElement, scrollTweetUp } from "./tweet"
@@ -145,6 +146,10 @@ export function resetTitle(): void {
  */
 export function onLocationChange(type: string): void {
     _logger.info(`location change: [${type}] ${location.pathname}`)
+
+    // @option hideAds
+    if (closePaywallOnLoad())
+        return
 
     document.body.dataset.pagePathname = location.pathname.slice(1)
 

@@ -66,7 +66,8 @@ export const MODAL_PAGES: Path = {
             "lists": ["add_member", "create"]
         },
         "report",
-        "twitter_blue_sign_up"
+        "twitter_blue_sign_up",
+        "premium_sign_up"
     ],
     "intent": [],
     "search_advanced": [],

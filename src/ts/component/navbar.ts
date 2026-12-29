@@ -130,7 +130,9 @@ function addNavbar(): void {
 function highlightNavbarLocation(): void {
     document.querySelectorAll(`.gt2-nav-left > a`)
         ?.forEach(e => e.classList.remove("active"))
-    let elem = document.querySelector(`.gt2-nav a[href^='/${location.pathname.split("/")[1]}']`)
+    // pages below /i/ have nothing in common, e.g. /i/chat and /i/bookmarks
+    const path = location.pathname.split("/").slice(1)
+    let elem = document.querySelector(`.gt2-nav a[href^='/${path.slice(0, path[0] == "i" ? 2 : 1).join("/")}']`)
     if (elem) {
         elem.classList.add("active")
         _logger.debug("highlighted location on navbar element:", elem)

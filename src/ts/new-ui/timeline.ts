@@ -1,6 +1,6 @@
 import { Logger } from "../util/logger"
 import { Settings } from "../util/settings"
-import { getFiber, pageView } from "../util/react-util"
+import { getFiber } from "../util/react-util"
 import { keepAlive } from "./keep-alive"
 import { onNewUiLocationChange } from "./location"
 
@@ -130,29 +130,6 @@ function isAd(article: Element): boolean {
             return true
     }
     return false
-}
-
-
-/**
- * Closes the full screen ad for the paid plans that x.com opens by itself after the page was loaded.
- *
- * It is the normal sign-up dialog, opened by a navigation of the app. The history entry says
- * where it was opened from, so the dialog still works when the user opens it.
- * @option hideAds
- */
-export function initializeNewUiHidePaywallOnLoad(): void {
-    onNewUiLocationChange(pathname => {
-        if (pathname != "/i/premium_sign_up" || !Settings.get("hideAds")
-            || pageView(history).state?.referring_page != "web_app_load")
-            return
-
-        // the dialog may be rendered for a moment, so it is hidden by css until it is gone
-        const root = document.documentElement
-        root.setAttribute("data-gt2-closing-paywall", "")
-        setTimeout(() => root.removeAttribute("data-gt2-closing-paywall"), 1000)
-        history.back()
-        _logger.debug("closed the ad for the paid plans")
-    })
 }
 
 

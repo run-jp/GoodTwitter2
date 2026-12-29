@@ -4,11 +4,10 @@ import { Settings } from "../util/settings"
 import { initializeNewUiNavbar } from "./navbar"
 import { initializeNewUiSidebar } from "./sidebar"
 import { initializeNewUiFavicon } from "./favicon"
-import { initializeNewUiLocation } from "./location"
+import { initializeNewUiLocation, onNewUiLocationChange } from "./location"
 import {
     initializeNewUiHideAds,
     initializeNewUiHideMoreTweets,
-    initializeNewUiHidePaywallOnLoad,
     initializeNewUiHideTranslateButton,
     initializeNewUiLatestTweets,
     initializeNewUiMediaWithContentWarnings,
@@ -23,6 +22,7 @@ import { initializeNewUiColors } from "./colors"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
 import { applyFont, initializeFont } from "../util/font"
+import { closePaywallOnLoad } from "../util/paywall"
 import { addUiIndicatorToFooter } from "../util/ui-indicator"
 import newUiCss from "../../style/new-ui/main.scss"
 
@@ -84,7 +84,7 @@ export function initializeNewUi(): void {
     initializeNewUiLatestTweets()
     initializeNewUiHideMoreTweets()
     initializeNewUiHideAds()
-    initializeNewUiHidePaywallOnLoad()
+    onNewUiLocationChange(() => { closePaywallOnLoad() })
     initializeNewUiTranslation()
     initializeNewUiHideTranslateButton()
     initializeNewUiMediaWithContentWarnings()

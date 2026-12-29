@@ -22,7 +22,7 @@ html.gt2-new-ui body.gt2-opt-hide-ads {
     }
 }
 
-// the full screen ad for the paid plans while it is being closed (src/ts/new-ui/timeline.ts)
+// the full screen ad for the paid plans while it is being closed (src/ts/util/paywall.ts)
 html.gt2-new-ui[data-gt2-closing-paywall] [data-base-ui-portal]:has([data-slot=xds-modal-viewport]) {
     display: none !important;
 }
