@@ -77,6 +77,12 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
 // The trends are moved to the left sidebar, after which X may insert the news
 // at the end of the column, below the footer.
 .gt2-right-sidebar ~ div {
+    // boxes without content: the spacer left behind by the search box, or an empty box between the
+    // others, which would show as a line with a gap. They may hold an empty text node, so not :empty.
+    &:not(:has(*)) {
+        display: none;
+    }
+
     &:has([data-testid=news_sidebar]) {
         order: 1;
     }
@@ -101,12 +107,6 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
 
 .gt2-right-sidebar + div {
     padding-top: 0;
-
-    // spacer left behind by the search box (it may hold an empty text node)
-    &:empty,
-    &:not(:has(*)) {
-        display: none;
-    }
 
     [data-testid=super-upsell-UpsellCardRenderProperties] > div {
         border-width: 0;
