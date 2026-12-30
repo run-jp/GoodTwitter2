@@ -211,6 +211,23 @@ function getSettingsHtml(): string {
             ${getSettingToggleHtml("smallSidebars")}
             ${getSettingToggleHtml("hideTrends")}
             ${getSettingToggleHtml("leftTrends")}
+            <div class="gt2-settings-separator"></div>
+
+            <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
+            ${getSettingToggleHtml("legacyProfile")}
+            ${getSettingToggleHtml("squareAvatars")}
+            ${getSettingToggleHtml("profileMediaRedirect")}
+            <div class="gt2-settings-separator"></div>
+
+            <div class="gt2-settings-sub-header">
+                ${getLocalizedString("settingsHeaderGlobalLook")}
+            </div>
+            ${getFontSettingHtml()}
+            ${getSettingToggleHtml("fontStroke", /*html*/`
+                <div class="gt2-setting-input" data-setting-name="fontStrokeValue">
+                    <input type="number" min="0" max="2" step="0.1" value="${Settings.get("fontStrokeValue")}">px
+                </div>`)}
+            ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
             ${getSettingToggleHtml("hideFollowSuggestions", /*html*/`
                 <div
                     data-multi-selection-name="hideFollowSuggestionsBox"
@@ -256,23 +273,6 @@ function getSettingsHtml(): string {
                         "panelRight"
                     ])}
                 </div>`)}
-            <div class="gt2-settings-separator"></div>
-
-            <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
-            ${getSettingToggleHtml("legacyProfile")}
-            ${getSettingToggleHtml("squareAvatars")}
-            ${getSettingToggleHtml("profileMediaRedirect")}
-            <div class="gt2-settings-separator"></div>
-
-            <div class="gt2-settings-sub-header">
-                ${getLocalizedString("settingsHeaderGlobalLook")}
-            </div>
-            ${getFontSettingHtml()}
-            ${getSettingToggleHtml("fontStroke", /*html*/`
-                <div class="gt2-setting-input" data-setting-name="fontStrokeValue">
-                    <input type="number" min="0" max="2" step="0.1" value="${Settings.get("fontStrokeValue")}">px
-                </div>`)}
-            ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
             ${getSettingToggleHtml("hideAds")}
             ${getSettingToggleHtml("hideGrokChatButtons")}
             ${getSettingToggleHtml("birdIcon")}
