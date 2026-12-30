@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.30.01-test.002
+// @version       1.0.0-beta.6-run.2026.12.30.01-test.003
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -11768,7 +11768,9 @@
 	  waitForElements(selector, e => {
 	    var _div, _div2;
 	    const type = Math.pow(2, links.findIndex(link => e.matches(link)));
-	    if (!Settings.get("hideFollowSuggestions") || !(Settings.get("hideFollowSuggestionsTimelineSel") & type)) return;
+	    // users between the tweets of a profile belong to the profile page, like on the new UI
+	    const selection = type == 1 && document.body.dataset.pageType == "profile" ? Settings.get("hideFollowSuggestionsProfileSel") : Settings.get("hideFollowSuggestionsTimelineSel");
+	    if (!Settings.get("hideFollowSuggestions") || !(selection & type)) return;
 	    let div = e.closest("[data-testid=cellInnerDiv]");
 	    (_div = div) === null || _div === void 0 || (_div = _div.classList) === null || _div === void 0 || _div.add("gt2-hidden");
 	    if ((_div2 = div) !== null && _div2 !== void 0 && (_div2 = _div2.nextElementSibling) !== null && _div2 !== void 0 && _div2.querySelector("div > div:empty")) {
