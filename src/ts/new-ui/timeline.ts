@@ -95,7 +95,8 @@ function getEntryId(row: Element): string {
 
 
 /**
- * Marks the ads in timelines and replies, which are hidden by css.
+ * Marks the ads in timelines, replies and trends, which are hidden by css.
+ * Has to be initialized before the sidebar, which copies the marked trends.
  *
  * The label of an ad is only a localized text, but the component around the tweet has
  * the data of the ad (`promotion`), which is null for all other tweets.
@@ -110,11 +111,21 @@ export function initializeNewUiHideAds(): void {
             const target = row.querySelectorAll("article").length == 1
                 ? row
                 : article.closest("[role=article]") ?? article
-            const ad = isAd(article)
-            if (target.hasAttribute("data-gt2-ad") != ad)
-                target.toggleAttribute("data-gt2-ad", ad)
+            markAd(target, isAd(article))
+        }
+
+        // trends in the sidebar and on the explore page (with the big ad on top)
+        for (const trend of Array.from(document.querySelectorAll(`aside section [data-href], main li[data-index]:not(:has(article)) [data-href]`))) {
+            const row = trend.closest("main li[data-index]")
+            markAd(row?.querySelectorAll("[data-href]").length == 1 ? row : trend, isPromotedTrend(trend))
         }
     })
+}
+
+
+function markAd(element: Element, ad: boolean): void {
+    if (element.hasAttribute("data-gt2-ad") != ad)
+        element.toggleAttribute("data-gt2-ad", ad)
 }
 
 
@@ -128,6 +139,35 @@ function isAd(article: Element): boolean {
     for (let i = 0; fiber && i < 14; i++, fiber = fiber.return) {
         if (fiber.memoizedProps?.promotion)
             return true
+    }
+    return false
+}
+
+
+/**
+ * Checks whether a trend is an ad, by the data the app has loaded.
+ * The icon next to "Promoted" is not enough: it may be missing, e.g. when the user blocked the advertiser.
+ * @param trend the element of the trend
+ */
+function isPromotedTrend(trend: Element): boolean {
+    try {
+        let source: any = null
+        let fiber = getFiber(trend)
+        // the trend and its timeline item are 3 and 4 levels above
+        for (let i = 0; fiber && i < 7; i++, fiber = fiber.return) {
+            const props = fiber.memoizedProps
+            for (const id of [props?.trend?.__id, props?.eventSummary?.__id, props?.item?.__id]) {
+                if (!id)
+                    continue
+                source ??= getRelaySource(trend)
+                const record = source?.get(id)
+                const info = source?.get(record?.client_event_info?.__ref)
+                if (record?.promoted_metadata || [info?.component, info?.element].some(e => e?.startsWith("promoted")))
+                    return true
+            }
+        }
+    } catch (e) {
+        _logger.error("couldn't read the data of a trend", e)
     }
     return false
 }

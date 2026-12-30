@@ -324,7 +324,8 @@ function mirrorTrends(container: HTMLElement): void {
         return
     }
 
-    const text = original.textContent
+    // the ads are marked in src/ts/new-ui/timeline.ts, possibly later than the first copy
+    const text = original.textContent + original.querySelectorAll("[data-gt2-ad]").length
     if (text == _lastTrendsText && container.childElementCount > 0) {
         if (container.hidden)
             container.hidden = false
