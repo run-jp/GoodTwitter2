@@ -116,6 +116,8 @@ settings:
     profileMediaRedirectDesc: Profile pages normally open with the “Posts” tab. With this setting, they open with the “Media” tab (images and videos). While it is open, the tab is named after what it shows (e.g. images or videos). Press it again to switch between them.
 
   global-look:
+    widerMain: Make the center panel wider
+    widerMainDesc: Enter the width of the center panel with the tweets in pixels (600 is the normal width, about 700 to 1000 is recommended). In narrow windows it only gets as wide as fits next to the sidebars.
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists)
     hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide.
     hideFollowSuggestionsBox: Hide $type$ from $location$

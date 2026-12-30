@@ -1,7 +1,7 @@
 import { Settings, SettingsKey } from "../util/settings"
 import { getLocalizedString, hasLocalizedString, waitForElements } from "../util/util"
 import Pickr from "@simonwep/pickr"
-import { CLASSIC_FONTS, Font, FONTS } from "../constants"
+import { CLASSIC_FONTS, Font, FONTS, MAX_MAIN_WIDTH, MIN_MAIN_WIDTH } from "../constants"
 import { Logger } from "../util/logger"
 import CheckSvg from "@icon/2022/check.svg"
 import ChevronRightSvg from "@icon/2022/chevron-right.svg"
@@ -67,6 +67,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "hideMoreTweets",
     "stickySidebars",
     "smallSidebars",
+    "widerMain",
     "profileMediaRedirect",
     "legacyProfile",
     "hideFollowSuggestions",
@@ -222,6 +223,10 @@ function getSettingsHtml(): string {
             <div class="gt2-settings-sub-header">
                 ${getLocalizedString("settingsHeaderGlobalLook")}
             </div>
+            ${getSettingToggleHtml("widerMain", /*html*/`
+                <div class="gt2-setting-input" data-setting-name="widerMainWidth">
+                    <input type="number" min="${MIN_MAIN_WIDTH}" max="${MAX_MAIN_WIDTH}" step="10" value="${Settings.get("widerMainWidth")}">px
+                </div>`)}
             ${getFontSettingHtml()}
             ${getSettingToggleHtml("fontStroke", /*html*/`
                 <div class="gt2-setting-input" data-setting-name="fontStrokeValue">
@@ -421,6 +426,9 @@ function disableTogglesIfNeeded(): void {
     // @option font: the font name is only needed for a custom font
     document.querySelector("[data-setting-name=fontOverrideValue]")
         ?.classList.toggle("gt2-hidden", Settings.get("font") != "custom")
+
+    // @option widerMain
+    hideBasedOnToggle("widerMain", "[data-setting-name=widerMainWidth]")
 
     // @option fontStroke
     hideBasedOnToggle("fontStroke", "[data-setting-name=fontStrokeValue]")

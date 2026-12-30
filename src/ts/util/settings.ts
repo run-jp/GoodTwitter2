@@ -26,6 +26,8 @@ const INITIAL_SETTINGS = {
     profileMediaRedirect: false,
 
     // global look
+    widerMain: false,
+    widerMainWidth: "800",
     hideFollowSuggestions: false,
     hideFollowSuggestionsTimelineSel: 7,
     hideFollowSuggestionsSidebarSel: 3,

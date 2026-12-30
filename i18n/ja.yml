@@ -113,6 +113,8 @@ settings:
     profileMediaRedirectDesc: プロフィールページは、通常は「ポスト」タブが最初に開きます。この設定をオンにすると、画像や動画が並ぶ「メディア」タブが最初に開きます。開いている間は、タブの名前が「画像」や「動画」に変わります。もう一度押すと、画像と動画などを切り替えられます。
 
   global-look:
+    widerMain: 中央パネルの幅を広げる
+    widerMainDesc: ツイートが並ぶ中央パネルの幅を、ピクセル単位で入力してください (通常は600、おすすめは700〜1000くらい)。ウィンドウの幅が足りないときは、左右のサイドバーと並べて収まる幅までになります。
     hideFollowSuggestions: おすすめユーザーを非表示にする
     hideFollowSuggestionsDesc: オンにすると、非表示にする場所 (中央パネル、右パネル) と項目を選べます。
     hideFollowSuggestionsBox: 項目 $type$ 場所 $location$

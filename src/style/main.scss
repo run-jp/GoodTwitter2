@@ -8,6 +8,7 @@
 @use "./common/fonts";
 @use "./common/icons";
 @use "./common/link-cards";
+@use "./common/main-width" with ($two-columns-min-width: 1005px, $small-right-sidebar-max-width: 1095px);
 
 // components
 @use "./component/ads";

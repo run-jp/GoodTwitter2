@@ -7,26 +7,26 @@
     body:not(.gt2-opt-small-sidebars) {
         main > div,
         main > div > div > div {
-            width: 1320px !important;
+            width: calc(720px + #{$main-width}) !important;
         }
 
         .gt2-nav-left,
         .gt2-legacy-profile-nav-left,
         .gt2-legacy-profile-nav-center {
-            margin-left: space(1318px);
+            margin-left: space-main(718px);
         }
 
         .gt2-nav-right,
         .gt2-legacy-profile-nav-right {
-            margin-right: space(1318px);
+            margin-right: space-main(718px);
         }
 
         .gt2-navbar-dropdown {
-            right: space(1320px) !important;
+            right: space-main(720px) !important;
         }
 
         .gt2-search-overflow-hider {
-            right: calc(50% - 310px);
+            right: calc(50% - #{$main-width} / 2 - 10px);
         }
 
         &.gt2-opt-sticky-sidebars {
@@ -67,7 +67,7 @@
 
             &[data-page-type="settings"] {
                 main > div > div > div {
-                    max-width: 1310px;
+                    max-width: calc(710px + #{$main-width});
                 }
             }
         }
@@ -79,31 +79,31 @@
 @media only screen and (min-width: 1230px) {
     .gt2-opt-small-sidebars {
         main > div {
-            width: 1200px !important;
+            width: calc(600px + #{$main-width}) !important;
 
             > div > div {
-                max-width: 1200px !important;
-                width: 1200px !important;
+                max-width: calc(600px + #{$main-width}) !important;
+                width: calc(600px + #{$main-width}) !important;
             }
         }
 
         .gt2-nav-left,
         .gt2-legacy-profile-nav-left,
         .gt2-legacy-profile-nav-center {
-            margin-left: space(1198px);
+            margin-left: space-main(598px);
         }
 
         .gt2-nav-right,
         .gt2-legacy-profile-nav-right {
-            margin-right: space(1198px);
+            margin-right: space-main(598px);
         }
 
         .gt2-navbar-dropdown {
-            right: space(1200px) !important;
+            right: space-main(600px) !important;
         }
 
         .gt2-search-overflow-hider {
-            right: calc(50% - 310px);
+            right: calc(50% - #{$main-width} / 2 - 10px);
         }
 
         &.gt2-opt-sticky-sidebars {
@@ -151,31 +151,31 @@
 and (min-width: 1095px) {
     body:not(.gt2-opt-small-sidebars) {
         main > div {
-            width: 960px !important;
+            width: calc(360px + #{$main-width}) !important;
 
             > div > div {
                 left: 0 !important;
-                width: 960px !important;
+                width: calc(360px + #{$main-width}) !important;
             }
         }
 
         .gt2-nav-left,
         .gt2-legacy-profile-nav-left,
         .gt2-legacy-profile-nav-center {
-            margin-left: space(958px);
+            margin-left: space-main(358px);
         }
 
         .gt2-nav-right,
         .gt2-legacy-profile-nav-right {
-            margin-right: space(958px);
+            margin-right: space-main(358px);
         }
 
         .gt2-navbar-dropdown {
-            right: space(960px) !important;
+            right: space-main(360px) !important;
         }
 
         .gt2-search-overflow-hider {
-            right: calc(50% - 120px);
+            right: calc(50% - #{$main-width} / 2 + 180px);
         }
 
         // hide sidebar
@@ -208,11 +208,11 @@ and (min-width: 1095px) {
 // right small sidebar (for reuse)
 @mixin display-right-small-sidebar {
     main > div {
-        width: 900px !important;
+        width: calc(300px + #{$main-width}) !important;
 
         > div > div {
             justify-content: unset !important;
-            width: 900px !important;
+            width: calc(300px + #{$main-width}) !important;
 
             div[data-testid=sidebarColumn],
             div[data-testid=sidebarColumn] > div > div {
@@ -224,12 +224,12 @@ and (min-width: 1095px) {
     .gt2-nav-left,
     .gt2-legacy-profile-nav-left,
     .gt2-legacy-profile-nav-center {
-        margin-left: space(898px);
+        margin-left: space-main(298px);
     }
 
     .gt2-nav-right,
     .gt2-legacy-profile-nav-right {
-        margin-right: space(898px);
+        margin-right: space-main(298px);
     }
 
     .gt2-legacy-profile-nav-right {
@@ -237,11 +237,11 @@ and (min-width: 1095px) {
     }
 
     .gt2-navbar-dropdown {
-        right: space(900px) !important;
+        right: space-main(300px) !important;
     }
 
     .gt2-search-overflow-hider {
-        right: calc(50% - 150px);
+        right: calc(50% - #{$main-width} / 2 + 150px);
     }
 
     // smaller search
@@ -311,7 +311,7 @@ and (max-width: 1095px) {
 
     .gt2-legacy-profile-nav {
         .gt2-legacy-profile-nav-left {
-            padding-left: 610px;
+            padding-left: calc(#{$main-width} + 10px);
         }
 
         .gt2-legacy-profile-nav-center {
@@ -350,7 +350,7 @@ and (min-width: 1005px) {
 // no sidebars at all
 @media only screen and (max-width: 1005px) {
     main > div {
-        width: 600px !important;
+        width: $main-width !important;
 
         > div > div > div:nth-child(1) {
             margin-right: 0 !important;
@@ -360,7 +360,7 @@ and (min-width: 1005px) {
     .gt2-nav-left,
     .gt2-legacy-profile-nav-left,
     .gt2-legacy-profile-nav-center {
-        margin-left: space(598px);
+        margin-left: space-main(-2px);
 
         .gt2-nav-header {
             display: none;
@@ -369,11 +369,11 @@ and (min-width: 1005px) {
 
     .gt2-nav-right,
     .gt2-legacy-profile-nav-right {
-        margin-right: space(598px);
+        margin-right: space-main(-2px);
     }
 
     .gt2-navbar-dropdown {
-        right: space(600px) !important;
+        right: space-main(0px) !important;
     }
 
     .gt2-left-sidebar-container {

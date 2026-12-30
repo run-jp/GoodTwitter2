@@ -113,6 +113,8 @@ settings:
     profileMediaRedirectDesc: Profile pages have tabs like “Posts”, “Replies” and “Media”, and normally open with “Posts”. With this setting, they open with “Media”, which shows images and videos. # TODO translation missing!
 
   global-look:
+    widerMain: Make the center panel wider # TODO translation missing!
+    widerMainDesc: Enter the width of the center panel with the tweets in pixels (600 is the normal width, about 700 to 1000 is recommended). In narrow windows it only gets as wide as fits next to the sidebars. # TODO translation missing!
     hideFollowSuggestions: Ẩn các gợi ý từ theo dõi (Chủ đề, Người dùng & Danh sách)
     hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide. # TODO translation missing!
     hideFollowSuggestionsBox: Ẩn $type$ từ $location$

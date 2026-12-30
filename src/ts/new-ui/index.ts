@@ -23,6 +23,7 @@ import { initializeNewUiColors } from "./colors"
 import { keepAlive } from "./keep-alive"
 import { applyClassicTrendsTitle } from "../util/trends-title"
 import { applyFont, initializeFont } from "../util/font"
+import { applyMainWidth, initializeMainWidth } from "../util/main-width"
 import { closePaywallOnLoad } from "../util/paywall"
 import { addUiIndicatorToFooter } from "../util/ui-indicator"
 import newUiCss from "../../style/new-ui/main.scss"
@@ -74,6 +75,8 @@ export function initializeNewUi(): void {
     initializeNewUiColors()
     initializeFont()
     keepAlive(applyFont)
+    initializeMainWidth()
+    keepAlive(applyMainWidth)
     initializeNewUiLocation()
     initializeNewUiNavbar()
     initializeNewUiHideAds()

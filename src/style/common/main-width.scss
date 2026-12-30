@@ -1,0 +1,51 @@
+// Width of the main column (center panel), used by the layout of both UIs.
+
+// from this width of the window on, there is a sidebar next to the main column
+$two-columns-min-width: 1005px !default;
+// up to this width, that sidebar is always a small one (0: never)
+$small-right-sidebar-max-width: 0 !default;
+
+// width of a sidebar and the gap next to it
+$sidebar: 360px;
+$sidebar-small: 300px;
+
+body {
+    --gt2-main-width: 600px;
+}
+
+// @option widerMain: never wider than what fits next to the sidebars, so that they stay visible.
+// The entered width is set by src/ts/util/main-width.ts. Not for the chat, which has its own layout.
+body.gt2-opt-wider-main:not([data-page-type=messages]):not([data-gt2-page=messages] *) {
+    --gt2-sidebars-space: 0px;
+    --gt2-main-width: clamp(
+        600px,
+        100vw - var(--scrollbar-width, 17px) - var(--gt2-sidebars-space) - 20px,
+        var(--gt2-wider-main-width, 800px)
+    );
+
+    @media (min-width: $two-columns-min-width) {
+        --gt2-sidebars-space: #{$sidebar};
+
+        &.gt2-opt-small-sidebars {
+            --gt2-sidebars-space: #{$sidebar-small};
+        }
+    }
+
+    @if $small-right-sidebar-max-width != 0 {
+        @media (min-width: $two-columns-min-width) and (max-width: $small-right-sidebar-max-width) {
+            --gt2-sidebars-space: #{$sidebar-small};
+        }
+    }
+
+    @media (min-width: 1230px) {
+        &.gt2-opt-small-sidebars {
+            --gt2-sidebars-space: #{2 * $sidebar-small};
+        }
+    }
+
+    @media (min-width: 1350px) {
+        &:not(.gt2-opt-small-sidebars) {
+            --gt2-sidebars-space: #{2 * $sidebar};
+        }
+    }
+}

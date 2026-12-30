@@ -10,6 +10,13 @@ html.gt2-new-ui {
         --gt2-sidebar-width: 290px;
     }
 
+    // @option widerMain: X limits the main column and the timeline inside of it separately
+    body.gt2-opt-wider-main,
+    body.gt2-opt-wider-main [data-app-frame] {
+        --x-main-column-width: #{$main-width} !important;
+        --x-timeline-max-width: #{$main-width} !important;
+    }
+
     // @option stickySidebars: when off, the sidebars scroll away with the page
     body:not(.gt2-opt-sticky-sidebars) :is(aside .sticky, .gt2-left-sidebar-inner) {
         position: static !important;

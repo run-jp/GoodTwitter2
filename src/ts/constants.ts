@@ -180,3 +180,11 @@ export type Font = typeof FONTS[number]
 
 /** The fonts of the choice "classic", as shown in the settings (set in style/common/font-setting.scss). */
 export const CLASSIC_FONTS = `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif`
+
+
+/**
+ * The narrowest (= x.com's own) and the widest main column in px.
+ * @option widerMain
+ */
+export const MIN_MAIN_WIDTH = 600
+export const MAX_MAIN_WIDTH = 2000

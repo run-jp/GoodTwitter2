@@ -100,7 +100,7 @@ html.gt2-new-ui[data-gt2-legacy-profile] {
         --gt2-content-left: max(#{$gap}, calc((100% - #{$content-width-2}) / 2));
 
         .gt2-legacy-profile-nav-left {
-            left: calc(var(--gt2-content-left) + #{$main-width + $gap});
+            left: calc(var(--gt2-content-left) + #{$main-width} + #{$gap});
         }
 
         .gt2-legacy-profile-nav-center {

@@ -1,3 +1,5 @@
+@use "../util/variables" as *;
+
 // make show more tweets more noticeable
 body[data-page-type=home],
 body[data-page-type=search] {
@@ -23,7 +25,7 @@ body[data-page-error] {
                 background-color: var(--color-elem);
                 float: left;
                 margin: 0 10px;
-                width: 600px;
+                width: $main-width;
             }
         }
     }

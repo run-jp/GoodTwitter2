@@ -3,6 +3,7 @@
 
 @use "~@simonwep/pickr/dist/themes/classic.min";
 @use "../common/theme-vars";
+@use "../common/main-width" with ($two-columns-min-width: 1024px);
 @use "./navbar";
 @use "./layout";
 @use "./sidebar";

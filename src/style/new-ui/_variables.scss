@@ -9,12 +9,13 @@ $sidebar-width: var(--gt2-sidebar-width);
 $three-columns-min-width: 1350px;
 $three-columns-min-width-small: 1230px;
 
-// width of the main column of X
-$main-width: 600px;
+// width of the main column: 600px like on X, or wider with the option widerMain
+// (set in common/_main-width.scss)
+$main-width: var(--gt2-main-width);
 
 // width of the content below the navbar, with two and three columns
-$content-width-2: calc(#{$main-width + $gap} + #{$sidebar-width});
-$content-width-3: calc(#{$main-width + 2 * $gap} + 2 * #{$sidebar-width});
+$content-width-2: calc(#{$main-width} + #{$gap} + #{$sidebar-width});
+$content-width-3: calc(#{$main-width} + #{2 * $gap} + 2 * #{$sidebar-width});
 
 // styles for windows with room for three columns, which need less with small sidebars
 @mixin three-columns {

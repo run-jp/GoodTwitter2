@@ -115,6 +115,8 @@ settings:
     profileMediaRedirect: 在查看個人資料時自動導向至 /media
 
   global-look:
+    widerMain: Make the center panel wider # TODO translation missing!
+    widerMainDesc: Enter the width of the center panel with the tweets in pixels (600 is the normal width, about 700 to 1000 is recommended). In narrow windows it only gets as wide as fits next to the sidebars. # TODO translation missing!
     hideFollowSuggestions: 隱藏跟隨誰
     hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide. # TODO translation missing!
     hideFollowSuggestionsBox: 從 $location$ 中隱藏 $type

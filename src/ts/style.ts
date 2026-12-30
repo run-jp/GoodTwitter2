@@ -4,6 +4,7 @@ import { BG_COLOR_TO_THEME, GM_KEYS, RESOURCE, TEXT_COLOR_TO_THEME } from "./con
 import { Settings } from "./util/settings"
 import { Logger } from "./util/logger"
 import { initializeFont } from "./util/font"
+import { initializeMainWidth } from "./util/main-width"
 import { getFiber } from "./util/react-util"
 import { keepAlive } from "./new-ui/keep-alive"
 import NotificationsActiveSvg from "@icon/2022/notifications-active.svg"
@@ -77,6 +78,9 @@ export function initializeStyle(): void {
 
     // @option font
     initializeFont()
+
+    // @option widerMain
+    initializeMainWidth()
 
     // @option colorOverride
     if (Settings.get("colorOverride")) {

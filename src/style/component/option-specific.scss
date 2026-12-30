@@ -1,6 +1,7 @@
 @use "../util/functions" as *;
 @use "../util/mixins" as *;
 @use "../common/font-setting" as *;
+@use "../util/variables" as *;
 
 // sticky sidebars
 .gt2-opt-sticky-sidebars {
@@ -83,6 +84,11 @@ body:not(.gt2-opt-sticky-sidebars) {
             top: 0 !important;
         }
     }
+}
+
+// wider main column (r-1ye8kvj is X's class for max-width: 600px)
+.gt2-opt-wider-main main .r-1ye8kvj {
+    max-width: $main-width !important;
 }
 
 // small sidebars

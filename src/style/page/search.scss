@@ -1,4 +1,5 @@
 @use "../util/mixins" as *;
+@use "../util/variables" as *;
 
 // search & explore specific
 
@@ -8,7 +9,7 @@
     height: 9px;
     position: fixed;
     top: 47px;
-    width: calc(600px + var(--scrollbar-width));
+    width: calc(#{$main-width} + var(--scrollbar-width));
     z-index: 1;
 }
 
