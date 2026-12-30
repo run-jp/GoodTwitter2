@@ -8,6 +8,7 @@ import { initializeNewUiLocation, onNewUiLocationChange } from "./location"
 import {
     initializeNewUiHideAds,
     initializeNewUiHideMoreTweets,
+    initializeNewUiHideRelevantPeople,
     initializeNewUiHideTranslateButton,
     initializeNewUiLatestTweets,
     initializeNewUiMediaWithContentWarnings,
@@ -84,6 +85,7 @@ export function initializeNewUi(): void {
     initializeNewUiSettings()
     initializeNewUiLatestTweets()
     initializeNewUiHideMoreTweets()
+    initializeNewUiHideRelevantPeople()
     onNewUiLocationChange(() => { closePaywallOnLoad() })
     initializeNewUiTranslation()
     initializeNewUiHideTranslateButton()

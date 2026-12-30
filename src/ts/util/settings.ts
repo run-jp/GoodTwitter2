@@ -30,6 +30,8 @@ const INITIAL_SETTINGS = {
     hideFollowSuggestionsTimelineSel: 7,
     hideFollowSuggestionsSidebarSel: 3,
     hideFollowSuggestionsProfileSel: 1,
+    hideRelevantPeople: false,
+    hideRelevantPeopleSel: 3,
     font: "classic" as Font,
     fontOverrideValue: "Arial",
     fontStroke: false,

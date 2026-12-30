@@ -1,0 +1,17 @@
+// @option hideRelevantPeople (classic UI)
+
+.gt2-opt-hide-relevant-people {
+    // center: news stories (marked in src/ts/util/timeline.ts)
+    &:is(.gt2-opt-hide-relevant-people-sel-1, .gt2-opt-hide-relevant-people-sel-3) {
+        [data-testid=cellInnerDiv][data-gt2-relevant-people] > * {
+            display: none !important;
+        }
+    }
+
+    // right sidebar: tweets, news stories. The follow suggestions have a "Show more" link.
+    &:is(.gt2-opt-hide-relevant-people-sel-2, .gt2-opt-hide-relevant-people-sel-3) {
+        .gt2-right-sidebar ~ div:has([data-testid=UserCell]):not(:has(a[href^="/i/connect_people"])) {
+            display: none !important;
+        }
+    }
+}

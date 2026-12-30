@@ -57,6 +57,10 @@ settings:
   headers:
     settingsHeaderTimeline: 时间线
     settingsHeaderSidebars: 侧边栏
+    panelCenter: Center panel # TODO translation missing!
+    panelCenterTimeline: Center panel (timelines) # TODO translation missing!
+    panelCenterProfile: Center panel (profile pages) # TODO translation missing!
+    panelRight: Right panel # TODO translation missing!
     settingsHeaderGlobalLook: Global Look # TODO translation missing!
     settingsHeaderOther: 其它
 
@@ -110,8 +114,10 @@ settings:
 
   global-look:
     hideFollowSuggestions: 隐藏推荐关注
-    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages. # TODO translation missing!
+    hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide. # TODO translation missing!
     hideFollowSuggestionsBox: Hide $type$ from $location$ # TODO translation missing!
+    hideRelevantPeople: Hide relevant people # TODO translation missing!
+    hideRelevantPeopleDesc: Hides the “Relevant people” shown when opening a news story or a tweet. After turning this on, you can choose where to hide them (center panel, right panel). # TODO translation missing!
     font: Display font # TODO translation missing!
     fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font. # TODO translation missing!
     fontClassic: Same fonts as GoodTwitter2 so far # TODO translation missing!

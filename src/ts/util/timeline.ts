@@ -42,6 +42,7 @@ export function watchForTweets(): void {
     expandTweetTcoShortlinks()
     hideMoreTweets()
     markPromotedTrends()
+    markRelevantPeople()
 }
 
 
@@ -135,4 +136,41 @@ function hideMoreTweets(): void {
             cell.remove()
         }
     }, { waitOnce: false })
+}
+
+
+/**
+ * Marks the "Relevant people" between the tweets of a news story, which are hidden by css.
+ *
+ * The heading, every user and the divider are separate cells. Only the key of a cell, the id of
+ * its timeline entry, tells what it belongs to.
+ * The cells are marked even when the option is off, so that toggling it has an effect right away.
+ * @option hideRelevantPeople
+ */
+function markRelevantPeople(): void {
+    const mark = () => {
+        if (!onPage({ i: ["trending"] }))
+            return
+        document.querySelectorAll("[data-testid=primaryColumn] [data-testid=cellInnerDiv]").forEach(cell => {
+            const isRelevantPeople = getCellKey(cell)?.includes("trends-accounts-") ?? false
+            if (cell.hasAttribute("data-gt2-relevant-people") != isRelevantPeople)
+                cell.toggleAttribute("data-gt2-relevant-people", isRelevantPeople)
+        })
+    }
+    new MutationObserver(mark).observe(document.documentElement, { childList: true, subtree: true })
+    mark()
+}
+
+
+/**
+ * Gets the key of a timeline cell, which contains the id of the timeline entry.
+ * @param cell the cell ([data-testid=cellInnerDiv])
+ */
+function getCellKey(cell: Element): string {
+    let fiber = getFiber(cell)
+    for (let i = 0; fiber && i < 14; i++, fiber = fiber.return) {
+        if (typeof fiber.key == "string")
+            return fiber.key
+    }
+    return null
 }

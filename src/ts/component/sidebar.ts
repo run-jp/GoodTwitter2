@@ -43,8 +43,10 @@ export function initializeSidebar(): void {
 
     // user suggestions (Who to follow, You might like)
     waitForElements(`div[data-testid=sidebarColumn] aside [data-testid=UserCell]`, e => {
-        if (hidesSuggestions(1))
-            e.closest("aside")?.parentElement.remove()
+        const box = e.closest("aside")
+        // the "Relevant people" box has no such link (@option hideRelevantPeople)
+        if (hidesSuggestions(1) && box?.querySelector(`a[href^="/i/connect_people"]`))
+            box.parentElement.remove()
     }, { waitOnce: false })
 
     // topic suggestions

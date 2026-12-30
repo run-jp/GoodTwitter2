@@ -57,6 +57,10 @@ settings:
   headers:
     settingsHeaderTimeline: タイムライン
     settingsHeaderSidebars: サイドバー
+    panelCenter: 中央パネル
+    panelCenterTimeline: 中央パネル (タイムライン)
+    panelCenterProfile: 中央パネル (プロフィールページ)
+    panelRight: 右パネル
     settingsHeaderGlobalLook: 全体的な見た目
     settingsHeaderOther: その他
 
@@ -110,8 +114,10 @@ settings:
 
   global-look:
     hideFollowSuggestions: おすすめユーザーを非表示にする
-    hideFollowSuggestionsDesc: サイドバーだけでなく、タイムラインとプロフィールページに出るおすすめも非表示にします。
+    hideFollowSuggestionsDesc: オンにすると、非表示にする場所 (中央パネル、右パネル) と項目を選べます。
     hideFollowSuggestionsBox: 項目 $type$ 場所 $location$
+    hideRelevantPeople: 関連性の高いユーザーを非表示にする
+    hideRelevantPeopleDesc: ニュースやツイートを開いたときに出る「関連性の高いユーザー」(「関連性の高いアカウント」) を非表示にします。オンにすると、非表示にする場所 (中央パネル、右パネル) を選べます。
     font: 表示フォント
     fontDesc: x.com 全体の表示フォントを選びます。「x.com が指定するフォントから変更しない」以外は、旧UIと新UIで同じフォントになります。
     fontClassic: 従来の GoodTwitter2 と同じフォント

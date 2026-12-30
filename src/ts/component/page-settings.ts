@@ -70,6 +70,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "profileMediaRedirect",
     "legacyProfile",
     "hideFollowSuggestions",
+    "hideRelevantPeople",
     "hideAds",
     "hideGrokChatButtons",
     "favoriteLikes",
@@ -217,7 +218,7 @@ function getSettingsHtml(): string {
                 >
                 <div>
                     <div class="gt2-settings-selection-header">
-                        ${getLocalizedString("settingsHeaderTimeline")}
+                        ${getLocalizedString("panelCenterTimeline")}
                     </div>
                     ${getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", [
                         "users",
@@ -228,7 +229,7 @@ function getSettingsHtml(): string {
 
                 <div>
                     <div class="gt2-settings-selection-header">
-                        ${getLocalizedString("settingsHeaderSidebars")}
+                        ${getLocalizedString("panelRight")}
                     </div>
                     ${getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", [
                         "users",
@@ -238,13 +239,23 @@ function getSettingsHtml(): string {
 
                 <div>
                     <div class="gt2-settings-selection-header">
-                        ${getLocalizedString("navProfile")}
+                        ${getLocalizedString("panelCenterProfile")}
                     </div>
                     ${getSettingSelectionHtml("hideFollowSuggestionsProfileSel", [
                         "users",
                     ])}
                 </div>
             </div>`)}
+            ${getSettingToggleHtml("hideRelevantPeople", /*html*/`
+                <div
+                    data-multi-selection-name="hideRelevantPeopleBox"
+                    class="gt2-settings-multi-selection ${Settings.get("hideRelevantPeople") ? "" : "gt2-hidden"}"
+                >
+                    ${getSettingSelectionHtml("hideRelevantPeopleSel", [
+                        "panelCenter",
+                        "panelRight"
+                    ])}
+                </div>`)}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
@@ -419,6 +430,9 @@ function disableTogglesIfNeeded(): void {
 
     // @option hideFollowSuggestions
     hideBasedOnToggle("hideFollowSuggestions", "[data-multi-selection-name=hideFollowSuggestionsBox]")
+
+    // @option hideRelevantPeople
+    hideBasedOnToggle("hideRelevantPeople", "[data-multi-selection-name=hideRelevantPeopleBox]")
 
     // @option showMediaWithContentWarnings
     hideBasedOnToggle("showMediaWithContentWarnings", "[data-multi-selection-name=showMediaWithContentWarningsBox]")

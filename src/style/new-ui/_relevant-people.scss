@@ -1,0 +1,21 @@
+// @option hideRelevantPeople (new UI)
+
+html.gt2-new-ui body.gt2-opt-hide-relevant-people {
+    // center: news stories (marked in src/ts/new-ui/timeline.ts)
+    &:is(.gt2-opt-hide-relevant-people-sel-1, .gt2-opt-hide-relevant-people-sel-3) {
+        // a hidden row keeps its space, so it is shrunk to 1px (see _follow-suggestions.scss)
+        main li[data-index][data-gt2-relevant-people] {
+            height: 1px !important;
+            overflow: hidden !important;
+            visibility: hidden !important;
+        }
+    }
+
+    // Right sidebar: tweets, news stories. The only boxes with users (recognized by the
+    // @name) besides the follow suggestions.
+    &:is(.gt2-opt-hide-relevant-people-sel-2, .gt2-opt-hide-relevant-people-sel-3) {
+        aside section:has([data-href] a[tabindex="-1"] > span[dir=ltr]):not(:has([data-who-to-follow])) {
+            display: none !important;
+        }
+    }
+}

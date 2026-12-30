@@ -80,6 +80,25 @@ export function initializeNewUiHideMoreTweets(): void {
 
 
 /**
+ * Marks the "Relevant people" between the tweets of a news story, which are hidden by css.
+ * Like the "Discover more" section, only the entry id tells them apart from other rows.
+ * @option hideRelevantPeople
+ */
+export function initializeNewUiHideRelevantPeople(): void {
+    keepAlive(() => {
+        if (!location.pathname.startsWith("/i/trending/"))
+            return
+
+        for (const row of Array.from(document.querySelectorAll<HTMLElement>("main li[data-index]"))) {
+            const isRelevantPeople = getEntryId(row)?.startsWith("trends-accounts-") ?? false
+            if (row.hasAttribute("data-gt2-relevant-people") != isRelevantPeople)
+                row.toggleAttribute("data-gt2-relevant-people", isRelevantPeople)
+        }
+    })
+}
+
+
+/**
  * Gets the timeline entry id of a row of a timeline.
  * @param row the row (li[data-index])
  */

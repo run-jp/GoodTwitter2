@@ -60,6 +60,10 @@ settings:
   headers:
     settingsHeaderTimeline: Timeline
     settingsHeaderSidebars: Sidebars
+    panelCenter: Center panel
+    panelCenterTimeline: Center panel (timelines)
+    panelCenterProfile: Center panel (profile pages)
+    panelRight: Right panel
     settingsHeaderGlobalLook: Global Look
     settingsHeaderOther: Other
 
@@ -113,8 +117,10 @@ settings:
 
   global-look:
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists)
-    hideFollowSuggestionsDesc: Works not only for the sidebar, but also for suggestions in timelines and on profile pages.
+    hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide.
     hideFollowSuggestionsBox: Hide $type$ from $location$
+    hideRelevantPeople: Hide relevant people
+    hideRelevantPeopleDesc: Hides the “Relevant people” shown when opening a news story or a tweet. After turning this on, you can choose where to hide them (center panel, right panel).
     font: Display font
     fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font.
     fontClassic: Same fonts as GoodTwitter2 so far
