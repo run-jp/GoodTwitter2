@@ -96,7 +96,7 @@ settings:
     hideMoreTweets: Hide “More Tweets” section on tweet page
     hideMoreTweetsDesc: Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.
     highlightLinkCards: Highlight external link images
-    highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.
+    highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead, so they are easy to tell apart from photos.
 
   sidebars:
     stickySidebars: Keep both sidebars visible while scrolling

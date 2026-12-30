@@ -10,6 +10,7 @@ const _logger = new Logger("component", "link-cards")
  * Makes link cards (images that open an external site) easy to tell apart from photos.
  * The border comes from CSS. Here the "From example.com" line below the card is
  * replaced with where the card leads to ("↗ example.com").
+ * Small cards (with a small image or none) have no such line, but name the site inside the card.
  * Works on both the classic and the new UI. Turning the option off restores the line.
  * @option highlightLinkCards
  */
@@ -32,12 +33,21 @@ export function initializeLinkCardHighlight(): void {
                 return
             }
             const from = wrapper.nextElementSibling?.querySelector<HTMLAnchorElement>(`a[target=_blank]`)
-            if (wrapper.querySelector(`a[target=_blank]`))
-                highlight(wrapper, from)
+            const link = wrapper.querySelector<HTMLAnchorElement>(`a[target=_blank]`)
+            // small card: no line below, the first line inside the card is the domain
+            const domain = wrapper.querySelector<HTMLElement>(`[data-testid="card.layoutSmall.detail"] > :first-child:not(:only-child)`)
+            if (link)
+                highlight(wrapper, from ?? domain, link)
         })
         // new UI: the card is a link holding the image, directly followed by the "From …" link
         document.querySelectorAll(`a[target=_blank]:has(img) + a[target=_blank]:not(:has(img))`).forEach(from => {
             highlight(from.previousElementSibling, from as HTMLAnchorElement)
+        })
+        // new UI, small card: one link holding a square (image or icon) and the texts, the first one is the domain
+        document.querySelectorAll<HTMLAnchorElement>(`article a[target=_blank]:has(> .aspect-square)`).forEach(card => {
+            const domain = card.querySelector<HTMLElement>(`:scope > .aspect-square + div > :first-child:not(:only-child)`)
+            if (domain)
+                highlight(card, domain, card)
         })
         // new UI, several images: every slide is a link of its own, the "From …" link follows the whole carousel
         document.querySelectorAll(`:has([data-card-slide] a[target=_blank]) + a[target=_blank]:not(:has(img))`).forEach(from => {
@@ -104,18 +114,20 @@ function restoreLabels(): void {
  * elements (which drops added classes without any childList change), but keeps other attributes.
  * Every step checks first, so that it never writes an unchanged value (that would wake the observer again).
  * @param card the card element
- * @param from the "From …" link (or button) below the card
+ * @param from the "From …" link (or button) below the card, or the domain inside a small card
+ * @param link the link to take the destination from if `from` is not a link itself
  */
-function highlight(card: Element, from: HTMLElement | null): void {
+function highlight(card: Element, from: HTMLElement | null, link?: HTMLAnchorElement): void {
     if (!card.hasAttribute("data-gt2-link-card"))
         card.setAttribute("data-gt2-link-card", "")
     if (!from)
         return
 
     let host = ""
-    if (from instanceof HTMLAnchorElement) {
+    const target = from instanceof HTMLAnchorElement ? from : link
+    if (target) {
         try {
-            host = new URL(from.href).hostname.replace(/^www\./, "")
+            host = new URL(target.href).hostname.replace(/^www\./, "")
         } catch {
             return
         }
