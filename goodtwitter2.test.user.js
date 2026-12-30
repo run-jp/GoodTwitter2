@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.30.01-test.004
+// @version       1.0.0-beta.6-run.2026.12.30.01-test.005
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -101,7 +101,7 @@
         "hideMoreTweets": "ツイートページの「もっと見つける」を非表示にする",
         "hideMoreTweetsDesc": "ツイートを開くと、返信の下に「もっと見つける」という見出しが出て、返信ではないおすすめのツイートが並ぶことがあります。この設定をオンにすると、この欄を丸ごと非表示にします。",
         "highlightLinkCards": "外部リンク画像を目立たせる",
-        "highlightLinkCardsDesc": "外部リンク画像(押すと外部のサイトが開く画像)の角を直角にして色付きの枠を付け、下の「〜から」を「↗ 〜 へ」と行き先がわかる表示にします。写真と見分けやすくなります。",
+        "highlightLinkCardsDesc": "外部リンク画像(押すと外部のサイトが開く画像)の角を直角にして色付きの枠を付け、「〜から」などのサイト名を「↗ 〜 へ」と行き先がわかる表示にします。写真と見分けやすくなります。",
         "stickySidebars": "スクロールしても左右のサイドバーを常に表示する",
         "stickySidebarsDesc": "オフにすると、左右のサイドバーもタイムラインと一緒にスクロールします。",
         "smallSidebars": "左右のサイドバーをコンパクトにする(幅350px→290px)",
@@ -1443,7 +1443,7 @@
         "hideMoreTweets": "Hide “More Tweets” section on tweet page",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCards": "Highlight external link images",
-        "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
+        "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead, so they are easy to tell apart from photos.",
         "stickySidebars": "Keep both sidebars visible while scrolling",
         "stickySidebarsDesc": "When turned off, both sidebars scroll together with the timeline.",
         "smallSidebars": "Compact sidebars (350px → 290px wide)",
@@ -10198,6 +10198,7 @@
 	 * Makes link cards (images that open an external site) easy to tell apart from photos.
 	 * The border comes from CSS. Here the "From example.com" line below the card is
 	 * replaced with where the card leads to ("↗ example.com").
+	 * Small cards (with a small image or none) have no such line, but name the site inside the card.
 	 * Works on both the classic and the new UI. Turning the option off restores the line.
 	 * @option highlightLinkCards
 	 */
@@ -10220,11 +10221,19 @@
 	        return;
 	      }
 	      const from = (_wrapper$nextElementS2 = wrapper.nextElementSibling) === null || _wrapper$nextElementS2 === void 0 ? void 0 : _wrapper$nextElementS2.querySelector("a[target=_blank]");
-	      if (wrapper.querySelector("a[target=_blank]")) highlight(wrapper, from);
+	      const link = wrapper.querySelector("a[target=_blank]");
+	      // small card: no line below, the first line inside the card is the domain
+	      const domain = wrapper.querySelector("[data-testid=\"card.layoutSmall.detail\"] > :first-child:not(:only-child)");
+	      if (link) highlight(wrapper, from !== null && from !== void 0 ? from : domain, link);
 	    });
 	    // new UI: the card is a link holding the image, directly followed by the "From …" link
 	    document.querySelectorAll("a[target=_blank]:has(img) + a[target=_blank]:not(:has(img))").forEach(from => {
 	      highlight(from.previousElementSibling, from);
+	    });
+	    // new UI, small card: one link holding a square (image or icon) and the texts, the first one is the domain
+	    document.querySelectorAll("article a[target=_blank]:has(> .aspect-square)").forEach(card => {
+	      const domain = card.querySelector(":scope > .aspect-square + div > :first-child:not(:only-child)");
+	      if (domain) highlight(card, domain, card);
 	    });
 	    // new UI, several images: every slide is a link of its own, the "From …" link follows the whole carousel
 	    document.querySelectorAll(":has([data-card-slide] a[target=_blank]) + a[target=_blank]:not(:has(img))").forEach(from => {
@@ -10279,15 +10288,17 @@
 	 * elements (which drops added classes without any childList change), but keeps other attributes.
 	 * Every step checks first, so that it never writes an unchanged value (that would wake the observer again).
 	 * @param card the card element
-	 * @param from the "From …" link (or button) below the card
+	 * @param from the "From …" link (or button) below the card, or the domain inside a small card
+	 * @param link the link to take the destination from if `from` is not a link itself
 	 */
-	function highlight(card, from) {
+	function highlight(card, from, link) {
 	  if (!card.hasAttribute("data-gt2-link-card")) card.setAttribute("data-gt2-link-card", "");
 	  if (!from) return;
 	  let host = "";
-	  if (from instanceof HTMLAnchorElement) {
+	  const target = from instanceof HTMLAnchorElement ? from : link;
+	  if (target) {
 	    try {
-	      host = new URL(from.href).hostname.replace(/^www\./, "");
+	      host = new URL(target.href).hostname.replace(/^www\./, "");
 	    } catch (_unused) {
 	      return;
 	    }
