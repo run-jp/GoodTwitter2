@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.28.01-test.004
+// @version       1.0.0-beta.6-run.2026.12.28.01-test.005
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -13564,20 +13564,36 @@
 	 * @option hideAds
 	 */
 	function markPromotedTrends() {
-	  waitForElements("[data-testid=trend], [data-testid=eventHero]", trend => {
-	    var _fiber, _entry$itemMetadata, _entry$content, _entry$content2;
-	    let fiber = getFiber(trend);
-	    // the entry is about 10 levels above
-	    for (let i = 0; fiber && i < 20 && !((_fiber$memoizedProps = fiber.memoizedProps) !== null && _fiber$memoizedProps !== void 0 && _fiber$memoizedProps.entry); i++) {
-	      var _fiber$memoizedProps;
-	      fiber = fiber.return;
-	    }
-	    const entry = (_fiber = fiber) === null || _fiber === void 0 || (_fiber = _fiber.memoizedProps) === null || _fiber === void 0 ? void 0 : _fiber.entry;
-	    const info = entry === null || entry === void 0 || (_entry$itemMetadata = entry.itemMetadata) === null || _entry$itemMetadata === void 0 ? void 0 : _entry$itemMetadata.clientEventInfo;
-	    if (entry !== null && entry !== void 0 && (_entry$content = entry.content) !== null && _entry$content !== void 0 && _entry$content.promoted_metadata || entry !== null && entry !== void 0 && (_entry$content2 = entry.content) !== null && _entry$content2 !== void 0 && _entry$content2.promotedMetadata || [info === null || info === void 0 ? void 0 : info.component, info === null || info === void 0 ? void 0 : info.element].some(e => e === null || e === void 0 ? void 0 : e.startsWith("promoted"))) trend.setAttribute("data-gt2-ad", "");
-	  }, {
-	    waitOnce: false
+	  // not with waitForElements: it hands every element to one caller only, and the
+	  // sidebar needs the trends, too
+	  const mark = () => {
+	    document.querySelectorAll("[data-testid=trend], [data-testid=eventHero]").forEach(trend => {
+	      const ad = isPromotedTrend$1(trend);
+	      if (trend.hasAttribute("data-gt2-ad") != ad) trend.toggleAttribute("data-gt2-ad", ad);
+	    });
+	  };
+	  new MutationObserver(mark).observe(document.documentElement, {
+	    childList: true,
+	    subtree: true
 	  });
+	  mark();
+	}
+
+	/**
+	 * Checks whether a trend is an ad, by the data of its timeline entry.
+	 * @param trend the element of the trend
+	 */
+	function isPromotedTrend$1(trend) {
+	  var _fiber, _entry$itemMetadata, _entry$content, _entry$content2;
+	  let fiber = getFiber(trend);
+	  // the entry is about 10 levels above
+	  for (let i = 0; fiber && i < 20 && !((_fiber$memoizedProps = fiber.memoizedProps) !== null && _fiber$memoizedProps !== void 0 && _fiber$memoizedProps.entry); i++) {
+	    var _fiber$memoizedProps;
+	    fiber = fiber.return;
+	  }
+	  const entry = (_fiber = fiber) === null || _fiber === void 0 || (_fiber = _fiber.memoizedProps) === null || _fiber === void 0 ? void 0 : _fiber.entry;
+	  const info = entry === null || entry === void 0 || (_entry$itemMetadata = entry.itemMetadata) === null || _entry$itemMetadata === void 0 ? void 0 : _entry$itemMetadata.clientEventInfo;
+	  return !!(entry !== null && entry !== void 0 && (_entry$content = entry.content) !== null && _entry$content !== void 0 && _entry$content.promoted_metadata || entry !== null && entry !== void 0 && (_entry$content2 = entry.content) !== null && _entry$content2 !== void 0 && _entry$content2.promotedMetadata) || [info === null || info === void 0 ? void 0 : info.component, info === null || info === void 0 ? void 0 : info.element].some(e => !!(e !== null && e !== void 0 && e.startsWith("promoted")));
 	}
 
 	/**
