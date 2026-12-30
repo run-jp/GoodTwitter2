@@ -21,6 +21,16 @@ export function initializeLinkCardHighlight(): void {
             return
         // classic UI: the card is [data-testid="card.wrapper"], followed by a box holding the "From …" link
         document.querySelectorAll(`[data-testid="card.wrapper"]`).forEach(wrapper => {
+            // several images: every slide is a link of its own, and the "From …" line is a button without a link
+            const slides = wrapper.querySelectorAll(`[data-testid="ScrollSnap-List"] a[target=_blank]:has(img)`)
+            if (slides.length) {
+                // marked before the slides were there
+                if (wrapper.hasAttribute("data-gt2-link-card"))
+                    wrapper.removeAttribute("data-gt2-link-card")
+                const button = wrapper.nextElementSibling?.querySelector<HTMLElement>("a[target=_blank], button")
+                slides.forEach(card => highlight(card, button))
+                return
+            }
             const from = wrapper.nextElementSibling?.querySelector<HTMLAnchorElement>(`a[target=_blank]`)
             if (wrapper.querySelector(`a[target=_blank]`))
                 highlight(wrapper, from)
@@ -28,6 +38,12 @@ export function initializeLinkCardHighlight(): void {
         // new UI: the card is a link holding the image, directly followed by the "From …" link
         document.querySelectorAll(`a[target=_blank]:has(img) + a[target=_blank]:not(:has(img))`).forEach(from => {
             highlight(from.previousElementSibling, from as HTMLAnchorElement)
+        })
+        // new UI, several images: every slide is a link of its own, the "From …" link follows the whole carousel
+        document.querySelectorAll(`:has([data-card-slide] a[target=_blank]) + a[target=_blank]:not(:has(img))`).forEach(from => {
+            from.previousElementSibling.querySelectorAll(`[data-card-slide] a[target=_blank]:has(img)`).forEach(card => {
+                highlight(card, from as HTMLAnchorElement)
+            })
         })
     }
 
@@ -88,19 +104,21 @@ function restoreLabels(): void {
  * elements (which drops added classes without any childList change), but keeps other attributes.
  * Every step checks first, so that it never writes an unchanged value (that would wake the observer again).
  * @param card the card element
- * @param from the "From …" link below the card
+ * @param from the "From …" link (or button) below the card
  */
-function highlight(card: Element, from: HTMLAnchorElement | null): void {
+function highlight(card: Element, from: HTMLElement | null): void {
     if (!card.hasAttribute("data-gt2-link-card"))
         card.setAttribute("data-gt2-link-card", "")
     if (!from)
         return
 
-    let host: string
-    try {
-        host = new URL(from.href).hostname.replace(/^www\./, "")
-    } catch {
-        return
+    let host = ""
+    if (from instanceof HTMLAnchorElement) {
+        try {
+            host = new URL(from.href).hostname.replace(/^www\./, "")
+        } catch {
+            return
+        }
     }
     // the element holding the text
     let label: Element = from
@@ -109,8 +127,8 @@ function highlight(card: Element, from: HTMLAnchorElement | null): void {
 
     // The link can still be a t.co link (GT2 cannot always expand it, e.g. when it runs
     // isolated from the page in Firefox). X's own line names the site ("From example.com"),
-    // so take the domain from there.
-    if (isTwitterHost(host)) {
+    // so take the domain from there. The same goes for the buttons, which have no link.
+    if (!host || isTwitterHost(host)) {
         const shown = label.textContent.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}/i)?.[0]?.toLowerCase().replace(/^www\./, "")
         if (!shown || isTwitterHost(shown))
             return
