@@ -113,6 +113,20 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
     }
 }
 
+// footer of the right sidebar: closer lines, 18px each (14px + x.com's margins of 2px).
+// x.com's lines are 24px, but only 16px with just the copyright, whose element is less high.
+// x.com's text sizes are fixed px values, so no incr() here.
+nav:has(> div > a[href*="/tos"]) {
+    > * {
+        height: 14px;
+    }
+
+    > button > div,
+    > div:last-child {
+        line-height: 14px;
+    }
+}
+
 // dashboard profile
 .gt2-dashboard-profile {
     background-color: var(--color-elem);

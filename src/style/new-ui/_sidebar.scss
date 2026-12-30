@@ -272,3 +272,17 @@ html.gt2-new-ui [data-gt2-acc-switcher] {
 html.gt2-new-ui[data-gt2-page=profile]:has(main div.items-start h1) .gt2-dashboard-profile {
     display: none;
 }
+
+// footer of the right sidebar: closer lines, 18px each like on the classic UI
+// (14px + x.com's gap of 4px; x.com's lines are 28px)
+html.gt2-new-ui nav:has(a[href*="/tos"]):not(.gt2-nav) {
+    > * {
+        height: 14px;
+        min-height: 0;
+    }
+
+    > button,
+    > :last-child {
+        line-height: 14px;
+    }
+}
