@@ -155,7 +155,11 @@ function hideFollowSuggestions(): void {
 
     waitForElements(selector, e => {
         const type = Math.pow(2, links.findIndex(link => e.matches(link)))
-        if (!Settings.get("hideFollowSuggestions") || !(Settings.get("hideFollowSuggestionsTimelineSel") & type))
+        // users between the tweets of a profile belong to the profile page, like on the new UI
+        const selection = type == 1 && document.body.dataset.pageType == "profile"
+            ? Settings.get("hideFollowSuggestionsProfileSel")
+            : Settings.get("hideFollowSuggestionsTimelineSel")
+        if (!Settings.get("hideFollowSuggestions") || !(selection & type))
             return
 
         let div = e.closest(`[data-testid=cellInnerDiv]`)
