@@ -123,7 +123,7 @@ settings:
     colorOverride: Использовать свой цвет
     colorOverrideDesc: Установить свой цвет вместо цвета по умолчанию.
     hideAds: Hide ads # TODO translation missing!
-    hideAdsDesc: Hides the ads in timelines, replies and trends (“Ad”, “Promoted”), and the boxes at the top of the right sidebar in which x.com promotes its own services. The full screen offer of paid plans that may appear right after opening x.com is closed automatically. # TODO translation missing!
+    hideAdsDesc: Hides the ads in timelines, replies and trends (“Ad”, “Promoted”), and the boxes at the top of the right sidebar in which x.com promotes its own services. The full screen offer of paid plans that may appear right after opening x.com is closed automatically. Not every ad can be recognized, so some may still appear. # TODO translation missing!
     hideGrokChatButtons: Hide the Grok and chat buttons # TODO translation missing!
     hideGrokChatButtonsDesc: Hides the Grok and chat buttons in the bottom right corner. # TODO translation missing!
     rosettaIcons: Иконки Rosetta
