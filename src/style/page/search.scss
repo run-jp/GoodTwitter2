@@ -53,3 +53,24 @@ body[data-page-pathname="search"].gt2-scrolled-down div[data-testid=primaryColum
 body[data-page-pathname="explore"].gt2-scrolled-down div[data-testid=primaryColumn] > div > div:nth-child(1) {
     top: calc(56px - 54px);
 }
+
+// Search filters: x.com puts the heading and the filters in two rounded boxes. They are placed
+// next to each other above, so also remove the corners and the double line in between.
+body[data-page-pathname="search"] .gt2-right-sidebar + div {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+
+    > div {
+        margin-bottom: 0 !important;
+    }
+
+    + div {
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+
+        &,
+        > div {
+            border-top-width: 0 !important;
+        }
+    }
+}
