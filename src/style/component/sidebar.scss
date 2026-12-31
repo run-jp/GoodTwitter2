@@ -103,6 +103,23 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
     &:has(a[href^="/i/premium_sign_up"]) {
         display: none;
     }
+
+    // x.com puts some boxes (news, search filters) in a rounded box with its own border, which shows
+    // as a double line at the bottom: only keep the outer one, in the color of the other boxes
+    border-color: var(--color-gray-dark);
+
+    > div {
+        border-width: 0 !important;
+
+        &:last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+}
+
+// the line below the heading of the search filters
+body[data-page-pathname="search"] .gt2-right-sidebar + div > div {
+    border-bottom-width: 1px !important;
 }
 
 // @option leftSidebarOnly: the trends stay right below the profile card if they are shown on the left
