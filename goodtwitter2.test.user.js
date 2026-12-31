@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.31.01-test.003
+// @version       1.0.0-beta.6-run.2026.12.31.01-test.004
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -112,7 +112,7 @@
         "leftTrends": "トレンドを左に表示する",
         "leftTrendsDesc": "トレンドを左サイドバーに表示します。",
         "moreTrends": "トレンドを10件表示する",
-        "moreTrendsDesc": "サイドバーのトレンドを3件ほどから10件に増やします(広告は数えません)。増やした分には、ポスト数は表示されません。",
+        "moreTrendsDesc": "サイドバーのトレンドを3件ほどから10件に増やします(広告は数えません)。増やす分は、「話題を検索」ページの「トレンド」タブで上位のものです。ポスト数は表示されません。",
         "leftSidebarOnly": "右サイドバーの項目をすべて左サイドバーに移す",
         "leftSidebarOnlyDesc": "「本日のニュース」やおすすめユーザーなどを、左サイドバーのプロフィールの下に並べます。右サイドバーはなくなり、左サイドバーと中央パネルの2列になります。",
         "legacyProfile": "プロフィールページを昔の Twitter のレイアウトにする",
@@ -216,7 +216,7 @@
         "hideTrends": "Ocultar las Tendencias",
         "leftTrends": "Barra lateral de Tendencias hacia la izquierda",
         "leftTrendsDesc": "Muestra las tendencias de la barra lateral hacia la izquierda.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Diseño Clásico de Perfil",
         "squareAvatars": "Avatares Cuadrados",
@@ -303,7 +303,7 @@
         "hideTrends": "隱藏流行趨勢",
         "leftTrends": "側邊欄流行趨勢",
         "leftTrendsDesc": "在左側邊欄顯示流行趨勢",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "舊版個人資料外觀",
         "squareAvatars": "方形頭像",
@@ -393,7 +393,7 @@
         "hideTrends": "Скрыть «Что нового?» (тренды)",
         "leftTrends": "«Что нового?» слева",
         "leftTrendsDesc": "Отображать «Что нового?» в левой колонке.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Старый дизайн профиля",
         "squareAvatars": "Квадратные аватары",
@@ -480,7 +480,7 @@
         "hideTrends": "Sembunyikan tren",
         "leftTrends": "Bilah sisi tren kiri",
         "leftTrendsDesc": "Tampilkan tren di bilah sisi kiri.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Tampilan profil lawas",
         "squareAvatars": "Avatar kotak",
@@ -568,7 +568,7 @@
         "hideTrends": "Amaga les tendències",
         "leftTrends": "Tendències de la barra lateral esquerra",
         "leftTrendsDesc": "Mostra les tendències a la barra lateral esquerra.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Antic disseny de perfil",
         "squareAvatars": "Avatars quadrats",
@@ -650,7 +650,7 @@
         "hideTrends": "隐藏趋势",
         "leftTrends": "侧边栏趋势",
         "leftTrendsDesc": "在左侧的侧边栏显示趋势。",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "以传统方式显示个人资料",
         "squareAvatars": "正方形头像",
@@ -736,7 +736,7 @@
         "hideTrends": "Trends verstecken",
         "leftTrends": "Trends in der linken Seitenleiste",
         "leftTrendsDesc": "Verschiebt die Trends in die linke Seitenleiste.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Altes Profil-Layout",
         "squareAvatars": "Eckige Avatare",
@@ -825,7 +825,7 @@
         "hideTrends": "Скрий тенденциите",
         "leftTrends": "Актуални теми вляво",
         "leftTrendsDesc": "Покажи актуалните теми в левият панел.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Legacy profile layout",
         "squareAvatars": "Квадратни снимки на профила",
@@ -914,7 +914,7 @@
         "hideTrends": "Ascunde Tendințele",
         "leftTrends": "Bara laterală de Tendințe în stânga",
         "leftTrendsDesc": "Arată tendințele în bara laterală de stânga.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Design de Profil Clasic",
         "squareAvatars": "Avatare Pătrate",
@@ -1001,7 +1001,7 @@
         "hideTrends": "Cacher les Tendances",
         "leftTrends": "Barre des Tendances à gauche",
         "leftTrendsDesc": "Affiche les Tendances dans la barre de gauche.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Affichage du profil de l'ancien Twitter",
         "squareAvatars": "Avatars Carrés",
@@ -1082,7 +1082,7 @@
         "hideTrends": "Ukryj trendy",
         "leftTrends": "Trendy na pasku po lewej",
         "leftTrendsDesc": "Pokazuj trendy na pasku po lewej.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Stary układ profilu",
         "squareAvatars": "Kwadratowe awatary",
@@ -1166,7 +1166,7 @@
         "hideTrends": "Verberg Trends",
         "leftTrends": "Linker Zijbalk Trends",
         "leftTrendsDesc": "Toon de trends in de linker zijbalk.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Verouderde profiellay-out",
         "squareAvatars": "Vierkante Avatars",
@@ -1248,7 +1248,7 @@
         "hideTrends": "Esconder Trends",
         "leftTrends": "Barra lateral esquerda de Trends",
         "leftTrendsDesc": "Mostre os trends na barra lateral esquerda.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Layout de Perfil Legado",
         "squareAvatars": "Avatares Quadrados",
@@ -1334,7 +1334,7 @@
         "hideTrends": "Trendleri gizle",
         "leftTrends": "Trendler sol kenar çubuğunda",
         "leftTrendsDesc": "Trendleri sol kenar çubuğunda göster.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Eski profil düzeni",
         "squareAvatars": "Kare avatarlar",
@@ -1421,7 +1421,7 @@
         "hideTrends": "Ẩn xu hướng",
         "leftTrends": "Xu hướng ở bên trái",
         "leftTrendsDesc": "Hiển thị mục xu hướng ở thanh bên trái.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Bố cục trang hồ sơ cũ",
         "squareAvatars": "Hình đại diện vuông",
@@ -1522,7 +1522,7 @@
         "leftTrends": "Left sidebar trends",
         "leftTrendsDesc": "Show the trends in the left sidebar.",
         "moreTrends": "Show 10 trends",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnly": "Move everything from the right sidebar to the left",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Old Twitter layout for profile pages",
@@ -1614,7 +1614,7 @@
         "smallSidebarsDesc": "290px istället för 350px breda sidofält.",
         "leftTrends": "Trender i Vänster Sidofält",
         "leftTrendsDesc": "Visar trender i vänster sidofält.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfileDesc": "Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side.",
         "squareAvatars": "Fyrkantiga Visningsbilder",
@@ -1700,7 +1700,7 @@
         "hideTrends": "Сховати «Актуальні теми»",
         "leftTrends": "Актуальні теми зліва",
         "leftTrendsDesc": "Відображати актуальні теми в лівой боковій панелі",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Старий дизайн профіля",
         "squareAvatars": "Квадтратні аватари",
@@ -1791,7 +1791,7 @@
         "hideTrends": "Сакриј „Шта је ново?“",
         "leftTrends": "Трендови на левој бочној траци",
         "leftTrendsDesc": "Прикажите трендове на левој бочној траци.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "Стари изглед профила",
         "squareAvatars": "Квадратни аватари",
@@ -1880,7 +1880,7 @@
         "hideTrends": "트렌드 숨기기",
         "leftTrends": "왼쪽 사이드바 트렌드",
         "leftTrendsDesc": "왼쪽 사이드바에 트렌드를 표시합니다.",
-        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The number of posts is not shown for the added ones.",
+        "moreTrendsDesc": "Shows 10 trends in the sidebar instead of about 3 (not counting ads). The added ones are the top trends of the Trending tab on the Explore page, without the number of posts.",
         "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
         "legacyProfile": "예전 프로필 레이아웃",
         "squareAvatars": "사각형 프로필 사진",
@@ -12601,7 +12601,8 @@
 	}
 
 	/**
-	 * Gets the trends for the current user, the same kind as in the sidebar of x.com.
+	 * Gets the top trends, as ranked on the "Trending" tab of the explore page.
+	 * (candidate_source=trends would give personalized ones, in which the top trends may be missing)
 	 * @param count how many trends to request
 	 * @param callback the function to execute on success. The trends don't contain ads
 	 */
@@ -12610,7 +12611,7 @@
 	    method: "GET",
 	    url: getRequestURL("https://api.x.com/2/guide.json", {
 	      count,
-	      candidate_source: "trends",
+	      tab_category: "objective_trends",
 	      include_page_configuration: false,
 	      entity_tokens: false
 	    }),
@@ -15000,7 +15001,7 @@
 	let _requestedAt = 0;
 
 	/**
-	 * Adds more trends below those that x.com shows in the sidebar.
+	 * Adds more trends below those that x.com shows in the sidebar: the top ones of the "Trending" tab.
 	 *
 	 * They are in an own box after the last trend of x.com, so that the elements of x.com stay as
 	 * they are. If the request fails, only the trends of x.com are shown.
