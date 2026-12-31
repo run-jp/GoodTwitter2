@@ -50,11 +50,13 @@ html.gt2-new-ui .gt2-left-sidebar {
         }
 
         [data-navigation-stop] {
+            border-radius: 0; // else the ends of the line are bent
             border-top: 1px solid var(--color-gray-dark);
         }
 
         > section {
             background-color: var(--color-elem);
+            background-image: none;
             border: 1px solid var(--color-gray-dark);
             border-radius: 4px;
             overflow: hidden;
@@ -225,6 +227,7 @@ html.gt2-new-ui[data-gt2-trends-title] :is(.gt2-left-trends, aside .sticky > sec
 
 // separators between trends, also when they stay in the right sidebar (narrow windows)
 html.gt2-new-ui aside .sticky > section:has(a[href^="/explore"]) [data-navigation-stop] {
+    border-radius: 0; // else the ends of the line are bent
     border-top: 1px solid var(--color-gray-dark);
 }
 
