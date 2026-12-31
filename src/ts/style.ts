@@ -5,7 +5,7 @@ import { Settings } from "./util/settings"
 import { Logger } from "./util/logger"
 import { initializeFont } from "./util/font"
 import { initializeMainWidth } from "./util/main-width"
-import { getFiber } from "./util/react-util"
+import { getStoreState } from "./util/react-util"
 import { keepAlive } from "./new-ui/keep-alive"
 import NotificationsActiveSvg from "@icon/2022/notifications-active.svg"
 import NotificationAddSvg from "@icon/2022/notification-add.svg"
@@ -19,17 +19,12 @@ const _logger = new Logger("style")
  */
 export function initializeStyle(): void {
     // user color
-    waitForElements(`header [href="/compose/post"], header [href="/compose/tweet"]`, e => {
-        let bgColor = getComputedStyle(e).backgroundColor.replace(/rgb\((.*)\)/, "$1")
-        // X now renders the post button near-black/white (e.g. 15, 20, 25): keep the default blue for grayish colors
-        let [r, g, b, a] = bgColor.replace(/rgba\((.*)\)/, "$1").split(",").map(v => parseFloat(v))
-        if (Math.max(r, g, b) - Math.min(r, g, b) < 40 || a === 0) {
-            _logger.debug(`ignored neutral accent color "${bgColor}"`)
-            return
-        }
-        document.documentElement.style.setProperty("--color-raw-accent-normal", bgColor)
-        _logger.debug(`set --color-raw-accent-normal to "${bgColor}"`)
-    }, { waitOnce: false })
+    waitForElements(`header [href="/compose/post"], header [href="/compose/tweet"]`, updateAccentColor, { waitOnce: false })
+    // chosen in the display settings: x.com changes the color without a reload
+    document.addEventListener("change", e => {
+        if ((e.target as HTMLInputElement).name?.includes("COLOR_PICKER"))
+            setTimeout(() => updateAccentColor(document.querySelector("main")), 100)
+    })
 
     // font size
     watchForElementChanges(`html[style*="font-size"]`, e => {
@@ -95,6 +90,44 @@ export function initializeStyle(): void {
 
     // additional rules
     setAdditionalStyleRules()
+}
+
+
+/** The colors of the display settings (the default blue is replaced with the classic one). */
+const X_ACCENT_COLORS = {
+    blue: null,
+    yellow: "255, 212, 0",
+    magenta: "249, 24, 128",
+    purple: "120, 86, 255",
+    orange: "255, 122, 0",
+    green: "0, 186, 124",
+}
+
+
+/**
+ * Uses the color chosen in the display settings of x.com for the GT2 elements, and
+ * marks it on <html> for the option colorOverride (see common/colors.scss).
+ *
+ * The color can't be taken from an element: the post button is black or white now.
+ * @param element any element of the app
+ */
+function updateAccentColor(element: Element): void {
+    const root = document.documentElement
+    let name = "blue"
+    try {
+        // e.g. "blue500"
+        const themeColor = String(getStoreState(element)?.settings?.local?.themeColor)
+        name = Object.keys(X_ACCENT_COLORS).find(c => themeColor.startsWith(c)) ?? name
+        _logger.debug(`accent color of x.com: "${themeColor}"`)
+    } catch (e) {
+        _logger.error("couldn't read the accent color of x.com", e)
+    }
+
+    root.dataset.gt2XAccent = name
+    if (X_ACCENT_COLORS[name])
+        root.style.setProperty("--color-raw-accent-normal", X_ACCENT_COLORS[name])
+    else
+        root.style.removeProperty("--color-raw-accent-normal")
 }
 
 
@@ -273,11 +306,8 @@ function showMediaWithContentWarningsOutsideTweets(): void {
  */
 function getContentWarnings(element: Element, tweetId: string): number {
     try {
-        let fiber = getFiber(element.closest("svg"))
-        while (fiber && !fiber.memoizedProps?.store?.getState && !fiber.memoizedProps?.value?.store?.getState)
-            fiber = fiber.return
-        const store = fiber?.memoizedProps.store ?? fiber?.memoizedProps.value.store
-        const media = store?.getState().entities.tweets.entities[tweetId]?.extended_entities?.media
+        const state = getStoreState(element.closest("svg"))
+        const media = state?.entities.tweets.entities[tweetId]?.extended_entities?.media
 
         let score = 0
         for (const { sensitive_media_warning: warning } of Array.from<any>(media ?? [])) {

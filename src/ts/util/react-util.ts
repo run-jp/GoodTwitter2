@@ -27,6 +27,20 @@ export function getFiber(element: Element): any {
 }
 
 
+/**
+ * Gets the current state of X's store.
+ * @param element any element of the app
+ * @returns the state (page data, see pageView), or null if it couldn't be found
+ */
+export function getStoreState(element: Element): any | null {
+    let fiber = element ? getFiber(element) : null
+    while (fiber && !fiber.memoizedProps?.store?.getState && !fiber.memoizedProps?.value?.store?.getState)
+        fiber = fiber.return
+    const store = fiber?.memoizedProps.store ?? fiber?.memoizedProps.value.store
+    return store?.getState() ?? null
+}
+
+
 export function reactPropExists(element: Element, propName: string): boolean {
     element = pageView(element)
     const key = Object.keys(element).find(e => e.startsWith("__reactProps"))

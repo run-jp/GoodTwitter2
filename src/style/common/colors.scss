@@ -2,6 +2,8 @@
 
 // theme color variables
 @use "sass:color";
+@use "sass:list";
+@use "sass:map";
 @use "../util/variables" as *;
 @use "./theme-vars";
 
@@ -186,7 +188,60 @@ body:not([data-page-pathname^="settings/"]) a[href*="/settings/direct_messages"]
     }
 }
 
-// color global override TODO
+// custom color: x.com sets its accent color inline (`style="color: rgb(29, 155, 240)"`)
+// or with the classes below.
+// Only the chosen color is replaced (data-gt2-x-accent, set in style.ts), since the others
+// are also used with a fixed meaning (e.g. likes, retweets).
+$x-accents: (
+    "blue": "29, 155, 240",
+    "yellow": "255, 212, 0",
+    "magenta": "249, 24, 128",
+    "purple": "120, 86, 255",
+    "orange": "255, 122, 0",
+    "green": "0, 186, 124"
+);
+// class names (made from the value) of radio buttons, checkboxes, the "new posts" button etc.:
+// background, border, bottom border, background with an opacity of 10 %, 20 % and 58 %
+$x-accent-classes: (
+    "blue": (".r-l5o3uw", ".r-vhj8yc", ".r-v35349", ".r-1peqgm7", ".r-r18ze4", ".r-eok2q2"),
+    "yellow": (".r-1to6hqq", ".r-snw56y", ".r-owk8i9", ".r-1rj6lp5", ".r-xzrxyu", ".r-qad675"),
+    "magenta": (".r-4nw3r4", ".r-b5kvu3", ".r-17xfi29", ".r-1krxqcr", ".r-uuique", ".r-1er0wu3"),
+    "purple": (".r-168457u", ".r-1blqq69", ".r-y8c9i", ".r-1fdfq3", ".r-xa15h5", ".r-p28cwa"),
+    "orange": (".r-2r9icm", ".r-14u09jm", ".r-drl63u", ".r-1nvazc9", ".r-gz9rms", ".r-1079r16"),
+    "green": (".r-s224ru", ".r-156p8rw", ".r-1t76722", ".r-15azkrj", ".r-1x669os", ".r-nyvfd3")
+);
+// reply/retweet/like/share, verified badge, color picker of the display settings
+$x-accent-ignore: ":not([data-gt2-color-override-ignore], [data-testid=tweet] [role=group] :is(button, a) *, [data-testid=icon-verified], [role=radiogroup]:has([name*=COLOR_PICKER]) *)";
+
+@each $name, $rgb in $x-accents {
+    $classes: map.get($x-accent-classes, $name);
+
+    [data-gt2-x-accent="#{$name}"] .gt2-opt-color-override {
+        :is([style^="color: rgb(#{$rgb})"], [style*=" color: rgb(#{$rgb})"])#{$x-accent-ignore} {
+            color: var(--color-accent) !important;
+        }
+
+        :is([style*="background-color: rgb(#{$rgb})"], #{list.nth($classes, 1)})#{$x-accent-ignore} {
+            background-color: var(--color-accent) !important;
+        }
+
+        :is([style*="border-color: rgb(#{$rgb})"], #{list.nth($classes, 2)})#{$x-accent-ignore} {
+            border-color: var(--color-accent) !important;
+        }
+
+        #{list.nth($classes, 3)}#{$x-accent-ignore} {
+            border-bottom-color: var(--color-accent) !important;
+        }
+
+        @each $i, $opacity in (4: .1, 5: .2, 6: .58) {
+            #{list.nth($classes, $i)}#{$x-accent-ignore} {
+                background-color: rgba(var(--color-raw-accent), $opacity) !important;
+            }
+        }
+    }
+}
+
+// custom color: class names of older versions of x.com
 .gt2-opt-color-override {
     // normal color
     *:not(#placeholder) {
