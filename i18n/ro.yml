@@ -103,6 +103,8 @@ settings:
     hideTrends: Ascunde Tendințele
     leftTrends: Bara laterală de Tendințe în stânga
     leftTrendsDesc: Arată tendințele în bara laterală de stânga.
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: Design de Profil Clasic

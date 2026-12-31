@@ -2,9 +2,16 @@
 @use "./util/mixins" as *;
 @use "./util/variables" as *;
 
+// @option leftSidebarOnly: the layout with only the right sidebar is used in wide windows, too, and
+// that sidebar is put on the left (at the end of this file). :where() keeps the specificity.
+// Not for the chat page, which has no sidebars.
+$one-sidebar: ":where(.gt2-opt-left-sidebar-only:not([data-page-type=messages]))";
+$two-sidebars: ":where(:not(.gt2-opt-left-sidebar-only:not([data-page-type=messages])))";
+
+
 // normal display
 @media only screen and (min-width: 1350px) {
-    body:not(.gt2-opt-small-sidebars) {
+    body:not(.gt2-opt-small-sidebars)#{$two-sidebars} {
         main > div,
         main > div > div > div {
             width: calc(720px + #{$main-width}) !important;
@@ -77,7 +84,7 @@
 
 // normal display (with smallSidebars enabled)
 @media only screen and (min-width: 1230px) {
-    .gt2-opt-small-sidebars {
+    .gt2-opt-small-sidebars#{$two-sidebars} {
         main > div {
             width: calc(600px + #{$main-width}) !important;
 
@@ -146,61 +153,73 @@
 }
 
 
+// right sidebar (for reuse)
+@mixin display-right-sidebar {
+    main > div {
+        width: calc(360px + #{$main-width}) !important;
+
+        > div > div {
+            left: 0 !important;
+            width: calc(360px + #{$main-width}) !important;
+        }
+    }
+
+    .gt2-nav-left,
+    .gt2-legacy-profile-nav-left,
+    .gt2-legacy-profile-nav-center {
+        margin-left: space-main(358px);
+    }
+
+    .gt2-nav-right,
+    .gt2-legacy-profile-nav-right {
+        margin-right: space-main(358px);
+    }
+
+    .gt2-navbar-dropdown {
+        right: space-main(360px) !important;
+    }
+
+    .gt2-search-overflow-hider {
+        right: calc(50% - #{$main-width} / 2 + 180px);
+    }
+
+    // hide sidebar
+    .gt2-left-sidebar-container {
+        display: none;
+    }
+
+    &[data-page-type="settings"] {
+        main {
+            section[aria-labelledby=root-header] {
+                margin-left: 0;
+                width: 360px;
+            }
+
+            section[aria-labelledby=detail-header] {
+                margin-left: 360px;
+            }
+        }
+    }
+
+    .gt2-legacy-profile-nav {
+        .gt2-legacy-profile-nav-right {
+            padding-right: 360px;
+        }
+    }
+}
+
+
 // only right sidebar
 @media only screen and (max-width: 1350px)
 and (min-width: 1095px) {
     body:not(.gt2-opt-small-sidebars) {
-        main > div {
-            width: calc(360px + #{$main-width}) !important;
+        @include display-right-sidebar;
+    }
+}
 
-            > div > div {
-                left: 0 !important;
-                width: calc(360px + #{$main-width}) !important;
-            }
-        }
-
-        .gt2-nav-left,
-        .gt2-legacy-profile-nav-left,
-        .gt2-legacy-profile-nav-center {
-            margin-left: space-main(358px);
-        }
-
-        .gt2-nav-right,
-        .gt2-legacy-profile-nav-right {
-            margin-right: space-main(358px);
-        }
-
-        .gt2-navbar-dropdown {
-            right: space-main(360px) !important;
-        }
-
-        .gt2-search-overflow-hider {
-            right: calc(50% - #{$main-width} / 2 + 180px);
-        }
-
-        // hide sidebar
-        .gt2-left-sidebar-container {
-            display: none;
-        }
-
-        &[data-page-type="settings"] {
-            main {
-                section[aria-labelledby=root-header] {
-                    margin-left: 0;
-                    width: 360px;
-                }
-
-                section[aria-labelledby=detail-header] {
-                    margin-left: 360px;
-                }
-            }
-        }
-
-        .gt2-legacy-profile-nav {
-            .gt2-legacy-profile-nav-right {
-                padding-right: 360px;
-            }
-        }
+@media only screen and (min-width: 1350px) {
+    body:not(.gt2-opt-small-sidebars)#{$one-sidebar} {
+        @include display-right-sidebar;
     }
 }
 
@@ -252,23 +271,33 @@ and (min-width: 1095px) {
 
 
 // only right sidebar (with smallSidebars enabled)
+@mixin display-right-small-sidebar-option {
+    @include display-right-small-sidebar;
+
+    &[data-page-type="settings"] {
+        main {
+            section[aria-labelledby=root-header] {
+                margin-left: 0;
+                width: 300px;
+            }
+
+            section[aria-labelledby=detail-header] {
+                margin-left: 300px;
+            }
+        }
+    }
+}
+
 @media only screen and (min-width: 1095px)
 and (max-width: 1230px) {
     .gt2-opt-small-sidebars {
-        @include display-right-small-sidebar;
+        @include display-right-small-sidebar-option;
+    }
+}
 
-        &[data-page-type="settings"] {
-            main {
-                section[aria-labelledby=root-header] {
-                    margin-left: 0;
-                    width: 300px;
-                }
-
-                section[aria-labelledby=detail-header] {
-                    margin-left: 300px;
-                }
-            }
-        }
+@media only screen and (min-width: 1230px) {
+    .gt2-opt-small-sidebars#{$one-sidebar} {
+        @include display-right-small-sidebar-option;
     }
 }
 
@@ -343,6 +372,13 @@ and (min-width: 1005px) {
                 }
             }
         }
+    }
+}
+
+
+@media only screen and (min-width: 1005px) {
+    body#{$one-sidebar} {
+        @include some-right-sidebar;
     }
 }
 
@@ -473,5 +509,60 @@ and (min-width: 1005px) {
         .gt2-search-overflow-hider {
             display: block;
         }
+    }
+}
+
+
+// @option leftSidebarOnly: put the right sidebar, which holds everything, on the left
+@mixin sidebar-on-the-left($sidebar) {
+    .gt2-legacy-profile-nav {
+        .gt2-legacy-profile-nav-center {
+            padding-left: $sidebar;
+        }
+    }
+
+    .gt2-search-overflow-hider {
+        right: calc(50% - #{$main-width} / 2 - #{$sidebar} / 2 - 10px);
+    }
+}
+
+@media only screen and (min-width: 1005px) {
+    body.gt2-opt-left-sidebar-only:not([data-page-type=messages]) {
+        div[data-testid=sidebarColumn] {
+            margin-left: 0;
+            margin-right: 10px;
+            order: -1;
+        }
+
+        div[data-testid=primaryColumn] {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .gt2-legacy-profile-nav {
+            .gt2-legacy-profile-nav-left {
+                padding-left: 0;
+            }
+
+            .gt2-legacy-profile-nav-right {
+                padding-right: 0;
+            }
+        }
+
+        &:not(.gt2-opt-small-sidebars) {
+            @include sidebar-on-the-left(360px);
+        }
+
+        &.gt2-opt-small-sidebars {
+            @include sidebar-on-the-left(300px);
+        }
+    }
+}
+
+// the sidebars are always small here
+@media only screen and (min-width: 1005px)
+and (max-width: 1095px) {
+    body.gt2-opt-left-sidebar-only:not([data-page-type=messages]):not(.gt2-opt-small-sidebars) {
+        @include sidebar-on-the-left(300px);
     }
 }

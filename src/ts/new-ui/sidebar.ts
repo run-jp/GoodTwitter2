@@ -73,8 +73,9 @@ export function initializeNewUiSidebar(): void {
     const threeColumns = window.matchMedia(`(min-width: ${THREE_COLUMNS_MIN_WIDTH}px)`)
     const threeColumnsSmall = window.matchMedia(`(min-width: ${THREE_COLUMNS_MIN_WIDTH_SMALL}px)`)
     const placeSidebar = () => {
+        // @option leftSidebarOnly: the right sidebar holds everything, the styles put it on the left
         // @option smallSidebars
-        if ((Settings.get("smallSidebars") ? threeColumnsSmall : threeColumns).matches) {
+        if (!Settings.get("leftSidebarOnly") && (Settings.get("smallSidebars") ? threeColumnsSmall : threeColumns).matches) {
             // the grid that holds the rail and the content column
             const grid = document.querySelector("[data-app-frame] > div")
             if (grid && sidebar.parentElement != grid) {

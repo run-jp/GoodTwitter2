@@ -38,13 +38,13 @@ body.gt2-opt-wider-main:not([data-page-type=messages]):not([data-gt2-page=messag
     }
 
     @media (min-width: 1230px) {
-        &.gt2-opt-small-sidebars {
+        &.gt2-opt-small-sidebars:not(.gt2-opt-left-sidebar-only) {
             --gt2-sidebars-space: #{2 * $sidebar-small};
         }
     }
 
     @media (min-width: 1350px) {
-        &:not(.gt2-opt-small-sidebars) {
+        &:not(.gt2-opt-small-sidebars):not(.gt2-opt-left-sidebar-only) {
             --gt2-sidebars-space: #{2 * $sidebar};
         }
     }

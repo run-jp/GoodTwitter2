@@ -19,6 +19,7 @@ const INITIAL_SETTINGS = {
     smallSidebars: false,
     hideTrends: false,
     leftTrends: true,
+    leftSidebarOnly: false,
 
     // profile
     legacyProfile: false,

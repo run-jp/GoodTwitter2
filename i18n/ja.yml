@@ -103,6 +103,8 @@ settings:
     hideTrends: トレンドを非表示にする
     leftTrends: トレンドを左に表示する
     leftTrendsDesc: トレンドを左サイドバーに表示します。
+    leftSidebarOnly: 右サイドバーの項目をすべて左サイドバーに移す
+    leftSidebarOnlyDesc: 「本日のニュース」やおすすめユーザーなどを、左サイドバーのプロフィールの下に並べます。右サイドバーはなくなり、左サイドバーと中央パネルの2列になります。
 
   profile:
     legacyProfile: プロフィールページを昔の Twitter のレイアウトにする

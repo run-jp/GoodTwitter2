@@ -103,6 +103,8 @@ settings:
     hideTrends: Hide trends # TODO translation missing!
     leftTrends: Trender i Vänster Sidofält
     leftTrendsDesc: Visar trender i vänster sidofält.
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: Legacy profile layout # TODO translation missing!

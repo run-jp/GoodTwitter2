@@ -106,6 +106,8 @@ settings:
     hideTrends: Hide trends
     leftTrends: Left sidebar trends
     leftTrendsDesc: Show the trends in the left sidebar.
+    leftSidebarOnly: Move everything from the right sidebar to the left
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.
 
   profile:
     legacyProfile: Old Twitter layout for profile pages

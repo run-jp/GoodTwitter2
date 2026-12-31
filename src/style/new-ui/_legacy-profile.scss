@@ -1,9 +1,9 @@
 @use "./variables" as *;
 
 // @option legacyProfile (src/ts/new-ui/legacy-profile.ts)
-$nav-height: 60px;
+$nav-height: $legacy-profile-nav-height;
 $avatar-size: 200px;
-$sticky-top: $navbar-height + $nav-height + $gap;
+$sticky-top: $legacy-profile-sticky-top;
 
 html.gt2-new-ui[data-gt2-legacy-profile] {
     // X's own header is only used to forward clicks

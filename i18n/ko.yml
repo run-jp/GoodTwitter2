@@ -103,6 +103,8 @@ settings:
     hideTrends: 트렌드 숨기기
     leftTrends: 왼쪽 사이드바 트렌드
     leftTrendsDesc: 왼쪽 사이드바에 트렌드를 표시합니다.
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: 예전 프로필 레이아웃

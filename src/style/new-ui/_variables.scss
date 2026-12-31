@@ -1,5 +1,8 @@
 $navbar-height: 46px;
 $gap: 10px;
+// bar below the banner of @option legacyProfile, and where the sidebars stick below it
+$legacy-profile-nav-height: 60px;
+$legacy-profile-sticky-top: $navbar-height + $legacy-profile-nav-height + $gap;
 // same widths as the sidebars of the classic GT2 layout, set in _layout.scss
 // (350px, or 290px with the option smallSidebars)
 $sidebar-width: var(--gt2-sidebar-width);
@@ -18,13 +21,16 @@ $content-width-2: calc(#{$main-width} + #{$gap} + #{$sidebar-width});
 $content-width-3: calc(#{$main-width} + #{2 * $gap} + 2 * #{$sidebar-width});
 
 // styles for windows with room for three columns, which need less with small sidebars
+// @option leftSidebarOnly: always two columns (:where() keeps the specificity)
 @mixin three-columns {
     @media (min-width: $three-columns-min-width) {
-        @content;
+        &:where(body:not(.gt2-opt-left-sidebar-only) *) {
+            @content;
+        }
     }
 
     @media (min-width: $three-columns-min-width-small) and (max-width: #{$three-columns-min-width - .02px}) {
-        &:is(body.gt2-opt-small-sidebars *) {
+        &:is(body.gt2-opt-small-sidebars:not(.gt2-opt-left-sidebar-only) *) {
             @content;
         }
     }

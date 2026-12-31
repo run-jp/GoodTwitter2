@@ -103,6 +103,8 @@ settings:
     hideTrends: 隐藏趋势
     leftTrends: 侧边栏趋势
     leftTrendsDesc: 在左侧的侧边栏显示趋势。
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: 以传统方式显示个人资料

@@ -103,6 +103,8 @@ settings:
     hideTrends: Ocultar las Tendencias
     leftTrends: Barra lateral de Tendencias hacia la izquierda
     leftTrendsDesc: Muestra las tendencias de la barra lateral hacia la izquierda.
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: Diseño Clásico de Perfil

@@ -293,6 +293,10 @@ export function getSidebarType(): ESidebar {
     let smallSidebars = Settings.get("smallSidebars")
     let width = window.innerWidth
 
+    // @option leftSidebarOnly: the right sidebar holds everything, the styles put it on the left
+    if (Settings.get("leftSidebarOnly"))
+        return width > BREAKPOINTS.MEDIUM ? ESidebar.Right : ESidebar.None
+
     if (!smallSidebars && width > BREAKPOINTS.EXTRA_EXTRA_LARGE ||
         smallSidebars && width > BREAKPOINTS.EXTRA_LARGE)
         return ESidebar.Both

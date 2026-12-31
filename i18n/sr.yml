@@ -106,6 +106,8 @@ settings:
     hideTrends: Сакриј „Шта је ново?“
     leftTrends: Трендови на левој бочној траци
     leftTrendsDesc: Прикажите трендове на левој бочној траци.
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: Стари изглед профила

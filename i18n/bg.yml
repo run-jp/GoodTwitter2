@@ -106,6 +106,8 @@ settings:
     hideTrends: Скрий тенденциите
     leftTrends: Актуални теми вляво
     leftTrendsDesc: Покажи актуалните теми в левият панел.
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
 
   profile:
     legacyProfile: Legacy profile layout

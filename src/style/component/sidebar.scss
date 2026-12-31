@@ -105,6 +105,15 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
     }
 }
 
+// @option leftSidebarOnly: the trends stay right below the profile card if they are shown on the left
+body.gt2-opt-left-sidebar-only.gt2-opt-left-trends:not([data-page-type=search]) .gt2-right-sidebar {
+    order: -2;
+
+    ~ .gt2-sidebar-element-trends {
+        order: -1;
+    }
+}
+
 .gt2-right-sidebar + div {
     padding-top: 0;
 

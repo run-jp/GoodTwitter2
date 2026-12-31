@@ -81,6 +81,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "fontStroke",
     "hideTrends",
     "leftTrends",
+    "leftSidebarOnly",
     "colorOverride",
     "birdIcon",
     "updateNotifications",
@@ -212,6 +213,7 @@ function getSettingsHtml(): string {
             ${getSettingToggleHtml("smallSidebars")}
             ${getSettingToggleHtml("hideTrends")}
             ${getSettingToggleHtml("leftTrends")}
+            ${getSettingToggleHtml("leftSidebarOnly")}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>

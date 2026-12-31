@@ -1,0 +1,62 @@
+@use "./variables" as *;
+
+// @option leftSidebarOnly: the right sidebar holds everything (like in narrow windows, see
+// src/ts/new-ui/sidebar.ts) and is put on the left. X's elements stay where they are.
+// The chat (DM) page has its own layout, and there are no sidebars below 1024px.
+@media (min-width: 1024px) {
+    html.gt2-new-ui:not([data-gt2-page=messages]) body.gt2-opt-left-sidebar-only {
+        [data-app-frame] > div > .col-start-2:has(> aside) {
+            grid-template-columns: $sidebar-width var(--x-main-column-width) !important;
+
+            > main {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            > aside {
+                grid-column: 1;
+                grid-row: 1;
+            }
+        }
+
+        // with everything in one sidebar it is often higher than the window, so it can be scrolled
+        // separately, like on the classic UI
+        &.gt2-opt-sticky-sidebars aside .sticky {
+            --gt2-sidebar-top: #{$navbar-height + $gap};
+            max-height: calc(100dvh - var(--gt2-sidebar-top));
+            overflow-x: hidden;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        &.gt2-opt-sticky-sidebars:is([data-gt2-legacy-profile] *) aside .sticky {
+            --gt2-sidebar-top: #{$legacy-profile-sticky-top};
+        }
+
+        // the trends stay right below the profile card if they are shown on the left
+        &.gt2-opt-left-trends aside .sticky {
+            > .gt2-left-sidebar {
+                order: -2;
+            }
+
+            > section:has(a[href^="/explore"]) {
+                order: -1;
+            }
+        }
+
+        // legacy profile: avatar | numbers | buttons
+        .gt2-legacy-profile-nav {
+            .gt2-legacy-profile-nav-left {
+                left: var(--gt2-content-left);
+            }
+
+            .gt2-legacy-profile-nav-center {
+                left: calc(var(--gt2-content-left) + #{$sidebar-width} + #{$gap});
+            }
+
+            .gt2-legacy-profile-nav-right {
+                right: calc(100% - var(--gt2-content-left) - #{$sidebar-width} - #{$gap} - #{$main-width});
+            }
+        }
+    }
+}
