@@ -295,6 +295,15 @@ html:not([data-gt2-font=original]) body {
     }
 }
 
+// hide the Grok icon of tweets: below the text, or at the top right on the page of a tweet
+.gt2-opt-hide-tweet-grok-icon [data-testid=tweet] {
+    // the whole cell, because it has a margin
+    [role=group] > div:has(button svg[viewBox="0 0 33 32"]),
+    button:has(svg[viewBox="0 0 33 32"]) {
+        display: none !important;
+    }
+}
+
 // bunch up tweet interactions
 .gt2-opt-tweet-icons-pull-left {
     [data-testid=primaryColumn] [data-testid=tweet] div[role=group]:has([data-testid=reply]) {

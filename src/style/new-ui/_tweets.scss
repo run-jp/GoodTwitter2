@@ -82,6 +82,20 @@ html.gt2-new-ui body.gt2-opt-tweet-icons-pull-left main article [role=group]:has
     }
 }
 
+// @option hideTweetGrokIcon
+// The brand name is part of the label in every language. The other icons of the row have a
+// data-engagement-action.
+html.gt2-new-ui body.gt2-opt-hide-tweet-grok-icon article {
+    :is(button, a):is([aria-label*="grok" i], :has(use[href*="grok" i])),
+    // the whole cell of the row, so that no gap remains
+    [role=group]:has(> [data-engagement-action]) > :not([data-engagement-action]):has(
+        :is(button, a)[aria-label*="grok" i],
+        :is(button, a) use[href*="grok" i]
+    ) {
+        display: none !important;
+    }
+}
+
 // @option hideMoreTweets
 // The section is one row of a virtual list, marked in src/ts/new-ui/timeline.ts.
 // A hidden row keeps its space, so it is shrunk to 1px (see _follow-suggestions.scss).

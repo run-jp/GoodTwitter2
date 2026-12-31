@@ -63,6 +63,7 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "biggerPreviews",
     "hideTranslateTweetButton",
     "tweetIconsPullLeft",
+    "hideTweetGrokIcon",
     "showMediaWithContentWarnings",
     "hideMoreTweets",
     "stickySidebars",
@@ -194,6 +195,7 @@ function getSettingsHtml(): string {
             ${getSettingToggleHtml("favoriteLikes")}
             ${getSettingToggleHtml("rosettaIcons")}
             ${getSettingToggleHtml("tweetIconsPullLeft")}
+            ${getSettingToggleHtml("hideTweetGrokIcon")}
             ${getSettingToggleHtml("showMediaWithContentWarnings", /*html*/`
                 <div
                     data-multi-selection-name="showMediaWithContentWarningsBox"

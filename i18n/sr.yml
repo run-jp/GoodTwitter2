@@ -90,6 +90,8 @@ settings:
       Check this box to hide those buttons.
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: Скупите дугмад за интеракцију са твитовима са леве стране
+    hideTweetGrokIcon: Hide the Grok icon of tweets # TODO translation missing!
+    hideTweetGrokIconDesc: Hides the icon below or at the top right of tweets that asks Grok to explain the tweet. # TODO translation missing!
     showMediaWithContentWarnings: Увек прикажите медије са упозорењима о садржају
     showMediaWithContentWarningsDesc: 'Images and videos hidden because of "Sensitive content" etc. are shown without having to press "Show". The kinds to show can be chosen after turning this on.' # TODO translation missing!
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!

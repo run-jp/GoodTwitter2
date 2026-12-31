@@ -87,6 +87,8 @@ settings:
       Check this box to hide those buttons.
       (“Show original” on automatically translated tweets stays)
     tweetIconsPullLeft: 트윗 아이콘을 왼쪽으로 옮기기
+    hideTweetGrokIcon: Hide the Grok icon of tweets # TODO translation missing!
+    hideTweetGrokIconDesc: Hides the icon below or at the top right of tweets that asks Grok to explain the tweet. # TODO translation missing!
     showMediaWithContentWarnings: 항상 콘텐츠 경고가 있는 미디어 표시
     showMediaWithContentWarningsDesc: 'Images and videos hidden because of "Sensitive content" etc. are shown without having to press "Show". The kinds to show can be chosen after turning this on.' # TODO translation missing!
     hideTweetAnalytics: Hide public analytics for tweets # TODO translation missing!

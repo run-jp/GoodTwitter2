@@ -87,6 +87,8 @@ settings:
       このチェックボックスをオンにすると、このボタンを隠します。
       (自動で訳されたツイートの「原文を表示」は隠しません)
     tweetIconsPullLeft: ツイート下部のアイコンを左に寄せる
+    hideTweetGrokIcon: ツイートの Grok アイコンを非表示にする
+    hideTweetGrokIconDesc: ツイートの下や右上に出る、Grok にツイートの解説を頼むアイコンを非表示にします。
     showMediaWithContentWarnings: コンテンツ警告のあるメディアを常に表示する
     showMediaWithContentWarningsDesc: 「センシティブな内容」などで非表示の画像や動画を、「表示」を押さなくても表示します。オンにすると、表示対象の種類を選べます。
     hideTweetAnalytics: ツイート下部のアナリティクス(インプレッション数)を非表示にする
