@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.31.01-test.007
+// @version       1.0.0-beta.6-run.2026.12.31.01-test.008
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -105,22 +105,22 @@
         "highlightLinkCards": "外部リンク画像を目立たせる",
         "highlightLinkCardsDesc": "外部リンク画像(押すと外部のサイトが開く画像)の角を直角にして色付きの枠を付け、「〜から」などのサイト名を「↗ 〜 へ」と行き先がわかる表示にします。写真と見分けやすくなります。",
         "leftSidebarOnly": "右サイドバーの項目をすべて左サイドバーに移す",
-        "leftSidebarOnlyDesc": "「本日のニュース」やおすすめユーザーなどを、左サイドバーのプロフィールの下に並べます。右サイドバーはなくなり、左サイドバーと中央パネルの2列になります。",
+        "leftSidebarOnlyDesc": "「本日のニュース」やおすすめユーザーなどを、左サイドバーのプロフィールの下に並べます。右サイドバーはなくなり、左サイドバーと中央パネルの2列になります。トレンドの表示場所が「左サイドバー」なら、プロフィールのすぐ下に並びます。",
         "stickySidebars": "スクロールしても左右のサイドバーを常に表示する",
         "stickySidebarsDesc": "オフにすると、左右のサイドバーもタイムラインと一緒にスクロールします。",
         "smallSidebars": "左右のサイドバーをコンパクトにする(幅350px→290px)",
         "smallSidebarsDesc": "ウィンドウの幅が少し狭くても、左右のサイドバーが両方表示されるようになります。",
-        "hideTrends": "おすすめトレンドを非表示にする",
+        "trendsPlace": "おすすめトレンドの表示場所",
+        "trendsPlaceDesc": "x.com があなた向けに選んだトレンドを、どこに表示するかを選びます。",
         "trendsCount": "おすすめトレンドの数を変える",
         "trendsCountDesc": "サイドバーに表示するおすすめトレンドの数(1〜20件)を入力してください(通常は3件ほど)。広告は数えません。増やした分には、ポスト数は表示されません。",
-        "leftTrends": "おすすめトレンドを左に表示する",
-        "leftTrendsDesc": "おすすめトレンドを左サイドバーに表示します。オフにすると、右サイドバーに表示します。",
-        "trendRanking": "トレンドランキングを表示する",
-        "trendRankingDesc": "「話題を検索」ページの「トレンド」タブの順位を、サイドバーの別の欄に1位から表示します。表示する数(1〜30件)を入力してください。「おすすめトレンドを非表示にする」をオンにすると、ランキングだけを表示できます。",
+        "trendRankingPlace": "トレンドランキングの表示場所",
+        "trendRankingPlaceDesc": "「話題を検索」ページの「トレンド」タブの順位を、おすすめトレンドとは別の欄に1位から表示します。場所と、表示する数(1〜30件)を選んでください。",
         "trendRankingTitle": "トレンドランキング",
-        "leftTrendRanking": "トレンドランキングを左に表示する",
-        "leftTrendRankingDesc": "トレンドランキングを左サイドバーに表示します。オフにすると、右サイドバーに表示します。",
         "trendsUnit": "件",
+        "placeLeft": "左サイドバー",
+        "placeRight": "右サイドバー",
+        "placeHidden": "表示しない",
         "legacyProfile": "プロフィールページを昔の Twitter のレイアウトにする",
         "legacyProfileDesc": "ヘッダー画像を画面の横幅いっぱいに表示し、そのすぐ下にツイート数、フォロー中、フォロワーの数を並べます。名前や自己紹介は左側に移ります。",
         "squareAvatars": "プロフィール画像を四角く表示する",
@@ -216,17 +216,15 @@
         "hideTweetAnalytics": "Ocultar el contador de vistas de los tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Fijar las barras laterales",
         "smallSidebars": "Hacer las barras laterales pequeñas",
         "smallSidebarsDesc": "Las barras laterales será 290px en lugar de 350px de ancho.",
-        "hideTrends": "Ocultar las Tendencias",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Barra lateral de Tendencias hacia la izquierda",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Muestra las tendencias de la barra lateral hacia la izquierda.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Diseño Clásico de Perfil",
         "squareAvatars": "Avatares Cuadrados",
         "profileMediaRedirect": "Redireccionar a \"Fotos y videos\" del perfil al visitar un perfil",
@@ -306,17 +304,15 @@
         "hideTweetAnalytics": "隱藏推文統計資料",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "固定側邊欄",
         "smallSidebars": "小的側邊欄",
         "smallSidebarsDesc": "使用 290px 的側邊欄 (預設 350px) ",
-        "hideTrends": "隱藏流行趨勢",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "側邊欄流行趨勢",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "在左側邊欄顯示流行趨勢",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "舊版個人資料外觀",
         "squareAvatars": "方形頭像",
         "enableQuickBlock": "啟用快速封鎖",
@@ -399,17 +395,15 @@
         "hideMoreTweets": "Скрыть секцию «Больше твитов» на страницах твитов",
         "hideMoreTweetsDesc": "Эти дополнительные твиты не имеют отношения к текущему твиту, а просто показывают популярные в данный момент твиты чтобы заполнить потенциально пустое место.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Фиксированные боковые панели",
         "smallSidebars": "Уменьшенные боковые панели",
         "smallSidebarsDesc": "Боковые панели шириной 290px вместо 350px.",
-        "hideTrends": "Скрыть «Что нового?» (тренды)",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "«Что нового?» слева",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Отображать «Что нового?» в левой колонке.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Старый дизайн профиля",
         "squareAvatars": "Квадратные аватары",
         "profileMediaRedirect": "Открывать сразу /media при посещении профилей пользователей",
@@ -489,17 +483,15 @@
         "hideTweetAnalytics": "Sembunyikan analitik publik untuk tweet",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Lengketkan bilah samping",
         "smallSidebars": "Bilah samping kecil",
         "smallSidebarsDesc": "290px alih-alih sidebar lebar 350px.",
-        "hideTrends": "Sembunyikan tren",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Bilah sisi tren kiri",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Tampilkan tren di bilah sisi kiri.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Tampilan profil lawas",
         "squareAvatars": "Avatar kotak",
         "profileMediaRedirect": "Alihkan ke /media ketika mengunjungi halaman profil.",
@@ -580,17 +572,15 @@
         "hideMoreTweets": "Amaga la secció “Més tuits” a les pàgines del tuits",
         "hideMoreTweetsDesc": "Aquests tuits adicionals no tenen res a veure amb el tuit actual i solament mostren tuits en tendència per omplir espai buit.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Barres laterals enganxoses",
         "smallSidebars": "Barres laterals petites",
         "smallSidebarsDesc": "Barres laterals de 290px en comptes de barres laterals amples de 350px.",
-        "hideTrends": "Amaga les tendències",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Tendències de la barra lateral esquerra",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Mostra les tendències a la barra lateral esquerra.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Antic disseny de perfil",
         "squareAvatars": "Avatars quadrats",
         "profileMediaRedirect": "Redirecciona a /media quan visitis pàgines de perfil",
@@ -665,17 +655,15 @@
         "showMediaWithContentWarningsDesc": "Images and videos hidden because of \"Sensitive content\" etc. are shown without having to press \"Show\". The kinds to show can be chosen after turning this on.",
         "hideMoreTweets": "Hide “More Tweets” section on tweet page",
         "highlightLinkCards": "Highlight external link images",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "固定侧边栏",
         "smallSidebars": "更窄的侧边栏",
         "smallSidebarsDesc": "侧边栏的宽度将从350px变为290px。",
-        "hideTrends": "隐藏趋势",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "侧边栏趋势",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "在左侧的侧边栏显示趋势。",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "以传统方式显示个人资料",
         "squareAvatars": "正方形头像",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
@@ -754,17 +742,15 @@
         "hideMoreTweets": "„Mehr Tweets“-Abschnitt auf Tweetseiten verstecken",
         "hideMoreTweetsDesc": "Diese zusätzlichen Tweets haben inhaltlich nichts mit dem aktuell betrachteten Tweet zu tun und sind nur dafür da, den evtl. leeren Raum unterhalb des Tweets zu füllen.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Feste Seitenleisten",
         "smallSidebars": "Schmalere Seitenleisten",
         "smallSidebarsDesc": "290px anstelle von 350px breiten Seitenleisten.",
-        "hideTrends": "Trends verstecken",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Trends in der linken Seitenleiste",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Verschiebt die Trends in die linke Seitenleiste.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Altes Profil-Layout",
         "squareAvatars": "Eckige Avatare",
         "profileMediaRedirect": "Umleiten auf /media beim Besuch von Profilen",
@@ -846,17 +832,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Статични панели",
         "smallSidebars": "Малки панели",
         "smallSidebarsDesc": "Панели с широчина 290px вместо 350px.",
-        "hideTrends": "Скрий тенденциите",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Актуални теми вляво",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Покажи актуалните теми в левият панел.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Legacy profile layout",
         "squareAvatars": "Квадратни снимки на профила",
         "enableQuickBlock": "Включване на Quickblock (бързо блокиране)",
@@ -938,17 +922,15 @@
         "hideTweetAnalytics": "Ascunde vizualizările publice pentru tweeturi",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Bare laterale lipicioase",
         "smallSidebars": "Bare laterale mai mici",
         "smallSidebarsDesc": "Bare laterale cu lățimea de 290 pixeli înloc de 350 pixeli.",
-        "hideTrends": "Ascunde Tendințele",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Bara laterală de Tendințe în stânga",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Arată tendințele în bara laterală de stânga.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Design de Profil Clasic",
         "squareAvatars": "Avatare Pătrate",
         "profileMediaRedirect": "Redirecționează către /media atunci când vizitați paginile de profil",
@@ -1028,17 +1010,15 @@
         "hideTweetAnalytics": "Cacher le nombre de vues sur les tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Barres latérales fixes",
         "smallSidebars": "Petites barres latérales",
         "smallSidebarsDesc": "Barres latérales de 290px au lieu de 350px de large.",
-        "hideTrends": "Cacher les Tendances",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Barre des Tendances à gauche",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Affiche les Tendances dans la barre de gauche.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Affichage du profil de l'ancien Twitter",
         "squareAvatars": "Avatars Carrés",
         "profileMediaRedirect": "Rediriger vers /media lorsque vous visitez un profil.",
@@ -1112,17 +1092,15 @@
         "showMediaWithContentWarningsDesc": "Images and videos hidden because of \"Sensitive content\" etc. are shown without having to press \"Show\". The kinds to show can be chosen after turning this on.",
         "hideMoreTweets": "Hide “More Tweets” section on tweet page",
         "highlightLinkCards": "Highlight external link images",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Przylepne paski boczne",
         "smallSidebars": "Węższe paski boczne",
         "smallSidebarsDesc": "Paski boczne o szerokości 290px zamiast 350px.",
-        "hideTrends": "Ukryj trendy",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Trendy na pasku po lewej",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Pokazuj trendy na pasku po lewej.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Stary układ profilu",
         "squareAvatars": "Kwadratowe awatary",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
@@ -1199,17 +1177,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Sticky Zijbalken",
         "smallSidebars": "Smalle Zijbalken",
         "smallSidebarsDesc": "290px in plaats van 350px wijde zijbalken.",
-        "hideTrends": "Verberg Trends",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Linker Zijbalk Trends",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Toon de trends in de linker zijbalk.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Verouderde profiellay-out",
         "squareAvatars": "Vierkante Avatars",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
@@ -1284,17 +1260,15 @@
         "showMediaWithContentWarningsDesc": "Images and videos hidden because of \"Sensitive content\" etc. are shown without having to press \"Show\". The kinds to show can be chosen after turning this on.",
         "hideMoreTweets": "Hide “More Tweets” section on tweet page",
         "highlightLinkCards": "Highlight external link images",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Barras laterais fixas",
         "smallSidebars": "Pequenas Barras laterais",
         "smallSidebarsDesc": "Barras laterais com 290 pixels de largura ao invés de 350px.",
-        "hideTrends": "Esconder Trends",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Barra lateral esquerda de Trends",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Mostre os trends na barra lateral esquerda.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Layout de Perfil Legado",
         "squareAvatars": "Avatares Quadrados",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
@@ -1373,17 +1347,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Yapışkan kenar çubukları",
         "smallSidebars": "Küçük kenar çubukları",
         "smallSidebarsDesc": "350px yerine 290px kenar çubukları.",
-        "hideTrends": "Trendleri gizle",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Trendler sol kenar çubuğunda",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Trendleri sol kenar çubuğunda göster.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Eski profil düzeni",
         "squareAvatars": "Kare avatarlar",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
@@ -1463,17 +1435,15 @@
         "hideTweetAnalytics": "Ẩn các số liệu công khai",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Ghim thanh bên",
         "smallSidebars": "Thanh bên nhỏ hơn",
         "smallSidebarsDesc": "Thanh bên hiển thị 290px thay vì 350px.",
-        "hideTrends": "Ẩn xu hướng",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Xu hướng ở bên trái",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Hiển thị mục xu hướng ở thanh bên trái.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Bố cục trang hồ sơ cũ",
         "squareAvatars": "Hình đại diện vuông",
         "profileMediaRedirect": "Chuyển hướng đến /media khi truy cập trang hồ sơ.",
@@ -1566,22 +1536,22 @@
         "highlightLinkCards": "Highlight external link images",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead, so they are easy to tell apart from photos.",
         "leftSidebarOnly": "Move everything from the right sidebar to the left",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Keep both sidebars visible while scrolling",
         "stickySidebarsDesc": "When turned off, both sidebars scroll together with the timeline.",
         "smallSidebars": "Compact sidebars (350px → 290px wide)",
         "smallSidebarsDesc": "Both sidebars also stay visible in somewhat narrower windows.",
-        "hideTrends": "Hide the recommended trends",
+        "trendsPlace": "Where to show the recommended trends",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCount": "Change the number of recommended trends",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "leftTrends": "Recommended trends on the left",
-        "leftTrendsDesc": "Shows the recommended trends in the left sidebar. If turned off, they are in the right one.",
-        "trendRanking": "Show the trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
+        "trendRankingPlace": "Where to show the trend ranking",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
         "trendRankingTitle": "Trend ranking",
-        "leftTrendRanking": "Trend ranking on the left",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
         "trendsUnit": "trends",
+        "placeLeft": "Left sidebar",
+        "placeRight": "Right sidebar",
+        "placeHidden": "Don't show",
         "legacyProfile": "Old Twitter layout for profile pages",
         "legacyProfileDesc": "Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side.",
         "squareAvatars": "Square avatars",
@@ -1666,16 +1636,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Orörliga Sidofält",
         "smallSidebars": "Små Sidofält",
         "smallSidebarsDesc": "290px istället för 350px breda sidofält.",
-        "trendsCount": "Change the number of recommended trends",
-        "trendRanking": "Show the trend ranking",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
+        "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
         "trendsUnit": "trends",
-        "leftTrends": "Trender i Vänster Sidofält",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Visar trender i vänster sidofält.",
+        "placeRight": "Right sidebar",
         "legacyProfileDesc": "Shows the header image over the full width of the page, with the numbers of tweets, following and followers right below it. Name and bio move to the left side.",
         "squareAvatars": "Fyrkantiga Visningsbilder",
         "profileMediaRedirect": "Redirect to /media when visiting profile pages.",
@@ -1754,17 +1723,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Фіксовані бокові панелі",
         "smallSidebars": "Зменшенні бокові панелі",
         "smallSidebarsDesc": "Бокові панелі шириной 290px замість 350px",
-        "hideTrends": "Сховати «Актуальні теми»",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Актуальні теми зліва",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Відображати актуальні теми в лівой боковій панелі",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Старий дизайн профіля",
         "squareAvatars": "Квадтратні аватари",
         "enableQuickBlock": "Увімкнути швидке блокування",
@@ -1848,17 +1815,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "Фиксне бочне плоче",
         "smallSidebars": "Смањене бочне плоче",
         "smallSidebarsDesc": "Бочне траке ширине 290 пиксела уместо 350 пиксела",
-        "hideTrends": "Сакриј „Шта је ново?“",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "Трендови на левој бочној траци",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "Прикажите трендове на левој бочној траци.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "Стари изглед профила",
         "squareAvatars": "Квадратни аватари",
         "enableQuickBlock": "Омогућите брзо блокирање",
@@ -1940,17 +1905,15 @@
         "hideTweetAnalytics": "Hide public analytics for tweets",
         "hideMoreTweetsDesc": "Below the replies, a tweet page may show a section titled “More Tweets” (“Discover more”) with recommended tweets that are not replies to the tweet. Turn this on to hide the whole section.",
         "highlightLinkCardsDesc": "Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos.",
-        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.",
+        "leftSidebarOnlyDesc": "The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.",
         "stickySidebars": "사이드바 고정",
         "smallSidebars": "작은 사이드바",
         "smallSidebarsDesc": "사이드바 크기를 350px에서 290px로 조정.",
-        "hideTrends": "트렌드 숨기기",
+        "trendsPlaceDesc": "The trends that x.com picks for you.",
         "trendsCountDesc": "Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.",
-        "trendRankingTitle": "Trend ranking",
-        "trendRankingDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box in the sidebar. Enter how many to show, from 1 to 30. Turn on \"Hide the recommended trends\" to show only the ranking.",
-        "leftTrends": "왼쪽 사이드바 트렌드",
-        "leftTrendRankingDesc": "Shows the trend ranking in the left sidebar. If turned off, it is in the right one.",
-        "leftTrendsDesc": "왼쪽 사이드바에 트렌드를 표시합니다.",
+        "trendRankingPlaceDesc": "Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.",
+        "trendsUnit": "trends",
+        "placeRight": "Right sidebar",
         "legacyProfile": "예전 프로필 레이아웃",
         "squareAvatars": "사각형 프로필 사진",
         "profileMediaRedirect": "프로필 페이지 방문시 /media 주소로 이동",
@@ -13456,6 +13419,8 @@
 
 	const _logger$j = new Logger("component", "page-settings");
 
+	/** settings of which exactly one choice is active */
+
 	/**
 	 * Inserts the GT2 settings menu item into the list of subsettings.
 	 */
@@ -13492,7 +13457,7 @@
 	 * @returns the HTML of the toggle setting
 	 */
 	// settings that also work on the new x.com web app
-	const NEW_UI_SETTINGS = ["forceLatest", "forceAllNotifications", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "hideTweetGrokIcon", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "widerMain", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideRelevantPeople", "hideAds", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "font", "fontStroke", "hideTrends", "leftTrends", "leftSidebarOnly", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards"];
+	const NEW_UI_SETTINGS = ["forceLatest", "forceAllNotifications", "biggerPreviews", "hideTranslateTweetButton", "tweetIconsPullLeft", "hideTweetGrokIcon", "showMediaWithContentWarnings", "hideMoreTweets", "stickySidebars", "smallSidebars", "widerMain", "profileMediaRedirect", "legacyProfile", "hideFollowSuggestions", "hideRelevantPeople", "hideAds", "hideGrokChatButtons", "favoriteLikes", "rosettaIcons", "squareAvatars", "font", "fontStroke", "leftSidebarOnly", "colorOverride", "birdIcon", "updateNotifications", "expandTcoShortlinks", "highlightLinkCards"];
 	function getSettingToggleHtml(name) {
 	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
 	  let description = "".concat(name, "Desc");
@@ -13527,13 +13492,44 @@
 	}
 
 	/**
-	 * Gets the HTML of the font setting, of which exactly one choice is active.
+	 * Gets the HTML of a setting of which exactly one choice is active.
+	 * @param name the name of the setting
+	 * @param active the active choice
+	 * @param choices the choices with their labels
+	 * @param additionalHtml additional HTML to add below the choices
+	 * @param isUnsupported if the setting does not work on the current web app
+	 * @returns the HTML of the setting
+	 */
+	function getRadioSettingHtml(name, active, choices) {
+	  let additionalHtml = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : "";
+	  let isUnsupported = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : false;
+	  const choicesHtml = choices.map(_ref => {
+	    let [choice, label] = _ref;
+	    return /*html*/"\n        <div\n            class=\"gt2-setting-radio ".concat(choice == active ? "gt2-active" : "", "\"\n            role=\"radio\"\n            aria-checked=\"").concat(choice == active, "\"\n            tabindex=\"0\"\n            data-choice=\"").concat(choice, "\"\n        >\n            <div></div>\n            <span>").concat(label, "</span>\n        </div>");
+	  });
+	  return /*html*/"\n        <div class=\"gt2-setting ".concat(isUnsupported ? "gt2-setting-new-ui-unsupported" : "", "\">\n            <div><span>").concat(getLocalizedString(name), "</span></div>\n            ").concat(isUnsupported ? /*html*/"<span class=\"gt2-setting-new-ui-note\">".concat(getLocalizedString("settingNotOnNewUi"), "</span>") : "", "\n            <span>").concat(getLocalizedString("".concat(name, "Desc")), "</span>\n            <div class=\"gt2-setting-radios\" role=\"radiogroup\" data-radio-name=\"").concat(name, "\">").concat(choicesHtml.join(""), "</div>\n            ").concat(additionalHtml, "\n        </div>");
+	}
+
+	/**
+	 * Gets the HTML of the font setting.
 	 * @option font
 	 * @returns the HTML of the setting
 	 */
 	function getFontSettingHtml() {
-	  const choices = FONTS.map(font => /*html*/"\n        <div\n            class=\"gt2-setting-radio ".concat(Settings.get("font") == font ? "gt2-active" : "", "\"\n            role=\"radio\"\n            aria-checked=\"").concat(Settings.get("font") == font, "\"\n            tabindex=\"0\"\n            data-font=\"").concat(font, "\"\n        >\n            <div></div>\n            <span>").concat(getLocalizedString("font".concat(font.charAt(0).toUpperCase()).concat(font.slice(1))), "\n                ").concat(font == "classic" ? /*html*/"<small>".concat(CLASSIC_FONTS, "</small>") : "", "\n            </span>\n        </div>"));
-	  return /*html*/"\n        <div class=\"gt2-setting\">\n            <div><span>".concat(getLocalizedString("font"), "</span></div>\n            <span>").concat(getLocalizedString("fontDesc"), "</span>\n            <div class=\"gt2-setting-radios\" role=\"radiogroup\">").concat(choices.join(""), "</div>\n            <div class=\"gt2-setting-input\" data-setting-name=\"fontOverrideValue\">\n                <input type=\"text\">\n            </div>\n        </div>");
+	  return getRadioSettingHtml("font", Settings.get("font"), FONTS.map(font => [font, getLocalizedString("font".concat(font.charAt(0).toUpperCase()).concat(font.slice(1))) + (font == "classic" ? /*html*/" <small>".concat(CLASSIC_FONTS, "</small>") : "")]), /*html*/"\n        <div class=\"gt2-setting-input\" data-setting-name=\"fontOverrideValue\">\n            <input type=\"text\">\n        </div>");
+	}
+
+	/**
+	 * Gets the HTML of the choice where the recommended trends or the trend ranking are shown.
+	 * @option hideTrends, leftTrends
+	 * @option trendRanking, leftTrendRanking
+	 * @returns the HTML of the setting
+	 */
+	function getPlaceSettingHtml(name) {
+	  let additionalHtml = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
+	  const isHidden = name == "trendsPlace" ? Settings.get("hideTrends") : !Settings.get("trendRanking");
+	  const isLeft = Settings.get(name == "trendsPlace" ? "leftTrends" : "leftTrendRanking");
+	  return getRadioSettingHtml(name, isHidden ? "hidden" : isLeft ? "left" : "right", [["left", getLocalizedString("placeLeft")], ["right", getLocalizedString("placeRight")], ["hidden", getLocalizedString("placeHidden")]], additionalHtml, name == "trendRankingPlace" && document.documentElement.classList.contains("gt2-new-ui"));
 	}
 
 	/**
@@ -13541,7 +13537,7 @@
 	 * @returns the HTML of the settings page
 	 */
 	function getSettingsHtml() {
-	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("forceAllNotifications"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("hideTweetGrokIcon"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("leftSidebarOnly"), "\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getSettingToggleHtml("hideTrends"), "\n            ").concat(getSettingToggleHtml("trendsCount", getTrendsInputHtml("trendsCountValue", MAX_TRENDS)), "\n            ").concat(getSettingToggleHtml("leftTrends"), "\n            ").concat(getSettingToggleHtml("trendRanking", getTrendsInputHtml("trendRankingCount", MAX_RANKED_TRENDS)), "\n            ").concat(getSettingToggleHtml("leftTrendRanking"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getSettingToggleHtml("widerMain", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"widerMainWidth\">\n                    <input type=\"number\" min=\"".concat(MIN_MAIN_WIDTH, "\" max=\"").concat(MAX_MAIN_WIDTH, "\" step=\"10\" value=\"").concat(Settings.get("widerMainWidth"), "\">px\n                </div>")), "\n            ").concat(getFontSettingHtml(), "\n            ").concat(getSettingToggleHtml("fontStroke", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontStrokeValue\">\n                    <input type=\"number\" min=\"0\" max=\"2\" step=\"0.1\" value=\"".concat(Settings.get("fontStrokeValue"), "\">px\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("panelCenterTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("panelRight"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("panelCenterProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            ").concat(getSettingToggleHtml("hideRelevantPeople", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideRelevantPeopleBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideRelevantPeople") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("hideRelevantPeopleSel", ["panelCenter", "panelRight"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideAds"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n        </div>");
+	  return /*html*/"\n        <div class=\"gt2-settings-header\">\n            <div class=\"gt2-settings-back\">\n                <div class=\"gt2-icon-hover-dummy\"></div>\n                ".concat(WestSvg, "\n            </div>\n            GoodTwitter2 v").concat(GM_info.script.version, "\n        </div>\n        <div class=\"gt2-settings\">\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderTimeline"), "</div>\n            ").concat(getSettingToggleHtml("forceLatest"), "\n            ").concat(getSettingToggleHtml("forceAllNotifications"), "\n            ").concat(getSettingToggleHtml("biggerPreviews"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("statsTweets"), "</div>\n            ").concat(getSettingToggleHtml("hideMoreTweets"), "\n            ").concat(getSettingToggleHtml("expandTcoShortlinks"), "\n            ").concat(getSettingToggleHtml("highlightLinkCards"), "\n            ").concat(getSettingToggleHtml("favoriteLikes"), "\n            ").concat(getSettingToggleHtml("rosettaIcons"), "\n            ").concat(getSettingToggleHtml("tweetIconsPullLeft"), "\n            ").concat(getSettingToggleHtml("hideTweetGrokIcon"), "\n            ").concat(getSettingToggleHtml("showMediaWithContentWarnings", /*html*/"\n                <div\n                    data-multi-selection-name=\"showMediaWithContentWarningsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("showMediaWithContentWarnings") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("showMediaWithContentWarningsSel", ["contentWarningNudity", "contentWarningViolence", "contentWarningSensitiveContent"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideTranslateTweetButton"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderSidebars"), "</div>\n            ").concat(getSettingToggleHtml("leftSidebarOnly"), "\n            ").concat(getSettingToggleHtml("stickySidebars"), "\n            ").concat(getSettingToggleHtml("smallSidebars"), "\n            ").concat(getPlaceSettingHtml("trendsPlace"), "\n            ").concat(getSettingToggleHtml("trendsCount", getTrendsInputHtml("trendsCountValue", MAX_TRENDS)), "\n            ").concat(getPlaceSettingHtml("trendRankingPlace", getTrendsInputHtml("trendRankingCount", MAX_RANKED_TRENDS)), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("navProfile"), "</div>\n            ").concat(getSettingToggleHtml("legacyProfile"), "\n            ").concat(getSettingToggleHtml("squareAvatars"), "\n            ").concat(getSettingToggleHtml("profileMediaRedirect"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">\n                ").concat(getLocalizedString("settingsHeaderGlobalLook"), "\n            </div>\n            ").concat(getSettingToggleHtml("widerMain", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"widerMainWidth\">\n                    <input type=\"number\" min=\"".concat(MIN_MAIN_WIDTH, "\" max=\"").concat(MAX_MAIN_WIDTH, "\" step=\"10\" value=\"").concat(Settings.get("widerMainWidth"), "\">px\n                </div>")), "\n            ").concat(getFontSettingHtml(), "\n            ").concat(getSettingToggleHtml("fontStroke", /*html*/"\n                <div class=\"gt2-setting-input\" data-setting-name=\"fontStrokeValue\">\n                    <input type=\"number\" min=\"0\" max=\"2\" step=\"0.1\" value=\"".concat(Settings.get("fontStrokeValue"), "\">px\n                </div>")), "\n            ").concat(getSettingToggleHtml("colorOverride", "<div class=\"gt2-pickr\"></div>"), "\n            ").concat(getSettingToggleHtml("hideFollowSuggestions", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideFollowSuggestionsBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideFollowSuggestions") ? "" : "gt2-hidden", "\"\n                >\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("panelCenterTimeline"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsTimelineSel", ["users", "topics", "navLists"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("panelRight"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsSidebarSel", ["users", "topics"]), "\n                </div>\n\n                <div>\n                    <div class=\"gt2-settings-selection-header\">\n                        ").concat(getLocalizedString("panelCenterProfile"), "\n                    </div>\n                    ").concat(getSettingSelectionHtml("hideFollowSuggestionsProfileSel", ["users"]), "\n                </div>\n            </div>")), "\n            ").concat(getSettingToggleHtml("hideRelevantPeople", /*html*/"\n                <div\n                    data-multi-selection-name=\"hideRelevantPeopleBox\"\n                    class=\"gt2-settings-multi-selection ".concat(Settings.get("hideRelevantPeople") ? "" : "gt2-hidden", "\"\n                >\n                    ").concat(getSettingSelectionHtml("hideRelevantPeopleSel", ["panelCenter", "panelRight"]), "\n                </div>")), "\n            ").concat(getSettingToggleHtml("hideAds"), "\n            ").concat(getSettingToggleHtml("hideGrokChatButtons"), "\n            ").concat(getSettingToggleHtml("birdIcon"), "\n            <div class=\"gt2-settings-separator\"></div>\n\n            <div class=\"gt2-settings-sub-header\">").concat(getLocalizedString("settingsHeaderOther"), "</div>\n            ").concat(getSettingToggleHtml("updateNotifications"), "\n        </div>");
 	}
 
 	/**
@@ -13590,13 +13586,13 @@
 	  // handler for the toggles
 	  document.querySelectorAll(".gt2-setting-toggle").forEach(e => e.addEventListener("click", toggleClickHandler));
 
-	  // handler for the font choices
+	  // handler for the choices
 	  document.querySelectorAll(".gt2-setting-radio").forEach(e => {
-	    e.addEventListener("click", () => selectFont(e.getAttribute("data-font")));
+	    e.addEventListener("click", () => selectRadio(e));
 	    e.addEventListener("keydown", event => {
 	      if (event.key == " " || event.key == "Enter") {
 	        event.preventDefault();
-	        selectFont(e.getAttribute("data-font"));
+	        selectRadio(e);
 	      }
 	    });
 	  });
@@ -13651,15 +13647,9 @@
 	 * Disables toggles and elements if they are not needed.
 	 */
 	function disableTogglesIfNeeded() {
-	  var _document$querySelect3;
-	  // toggles that are not needed when the recommended trends or the trend ranking aren't shown
-	  const disableToggle = (name, disabled) => {
-	    var _document$querySelect2;
-	    return (_document$querySelect2 = document.querySelector("div.gt2-setting-toggle[data-setting-name=".concat(name, "]"))) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.classList.toggle("gt2-disabled", disabled);
-	  };
-	  disableToggle("trendsCount", Settings.get("hideTrends"));
-	  disableToggle("leftTrends", Settings.get("hideTrends"));
-	  disableToggle("leftTrendRanking", !Settings.get("trendRanking"));
+	  var _document$querySelect2, _document$querySelect3;
+	  // the number of recommended trends is not needed when they are hidden
+	  (_document$querySelect2 = document.querySelector("div.gt2-setting-toggle[data-setting-name=trendsCount]")) === null || _document$querySelect2 === void 0 || _document$querySelect2.classList.toggle("gt2-disabled", Settings.get("hideTrends"));
 
 	  // @option trendsCount
 	  hideBasedOnToggle("trendsCount", "[data-setting-name=trendsCountValue]");
@@ -13743,17 +13733,30 @@
 	}
 
 	/**
-	 * Selects a font.
-	 * @option font
-	 * @param font the font
+	 * Selects one of several choices.
+	 * @param radio the element of the choice
 	 */
-	function selectFont(font) {
-	  Settings.set("font", font);
-	  document.querySelectorAll(".gt2-setting-radio").forEach(e => {
-	    const isActive = e.getAttribute("data-font") == font;
-	    e.classList.toggle("gt2-active", isActive);
-	    e.setAttribute("aria-checked", isActive.toString());
+	function selectRadio(radio) {
+	  const group = radio.closest("[data-radio-name]");
+	  const choice = radio.getAttribute("data-choice");
+	  group.querySelectorAll(".gt2-setting-radio").forEach(e => {
+	    e.classList.toggle("gt2-active", e == radio);
+	    e.setAttribute("aria-checked", (e == radio).toString());
 	  });
+	  switch (group.getAttribute("data-radio-name")) {
+	    case "font":
+	      Settings.set("font", choice);
+	      break;
+	    // the side is kept when the box is hidden
+	    case "trendsPlace":
+	      if (choice != "hidden") Settings.set("leftTrends", choice == "left");
+	      Settings.set("hideTrends", choice == "hidden");
+	      break;
+	    case "trendRankingPlace":
+	      if (choice != "hidden") Settings.set("leftTrendRanking", choice == "left");
+	      Settings.set("trendRanking", choice != "hidden");
+	      break;
+	  }
 	  disableTogglesIfNeeded();
 	}
 
