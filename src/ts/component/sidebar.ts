@@ -307,14 +307,8 @@ function handleTrends(): void {
         if (!trendSection.classList.contains("gt2-trends-handled")
             && trends.closest("div[data-testid=sidebarColumn]")) {
 
-            // hide trends
-            if (Settings.get("hideTrends")) {
-                trendContainer.remove()
-                _logger.debug("removed trends")
-                return
-            }
-
             trendSection.classList.add("gt2-trends-handled")
+            // @option hideTrends: hidden by css, because the trend ranking is placed next to it
             trendContainer.classList.add("gt2-sidebar-element-trends")
 
             // move trends

@@ -9,6 +9,7 @@ import "./util/extension"
 import "../style/main.scss"
 import { globalLogger } from "./util/logger"
 import { initializeNavbar } from "./component/navbar"
+import { initializeMoreTrends } from "./component/more-trends"
 import { initializeSidebar } from "./component/sidebar"
 import { watchForTweets } from "./util/timeline"
 import { addResizeHandler, addScrollHandler, addVisibilityChangeHandler } from "./util/responsive"
@@ -45,6 +46,7 @@ import { addUiIndicatorToFooter } from "./util/ui-indicator"
     initializeLinkCardHighlight()
     initializeNavbar()
     initializeSidebar()
+    initializeMoreTrends()
     applyClassicTrendsTitle()
     initializeProfile()
     waitForElements(`nav:has(a[href*="/tos"]):not(:has(.gt2-ui-indicator))`, () => addUiIndicatorToFooter(false), { waitOnce: false })

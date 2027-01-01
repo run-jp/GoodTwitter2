@@ -101,15 +101,23 @@ settings:
     highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead, so they are easy to tell apart from photos.
 
   sidebars:
+    leftSidebarOnly: Move everything from the right sidebar to the left
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.
     stickySidebars: Keep both sidebars visible while scrolling
     stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline.
     smallSidebars: Compact sidebars (350px → 290px wide)
     smallSidebarsDesc: Both sidebars also stay visible in somewhat narrower windows.
-    hideTrends: Hide trends
-    leftTrends: Left sidebar trends
-    leftTrendsDesc: Show the trends in the left sidebar.
-    leftSidebarOnly: Move everything from the right sidebar to the left
-    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore.
+    trendsPlace: Where to show the recommended trends
+    trendsPlaceDesc: The trends that x.com picks for you.
+    trendsCount: Change the number of recommended trends
+    trendsCountDesc: Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones.
+    trendRankingPlace: Where to show the trend ranking
+    trendRankingPlaceDesc: Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30.
+    trendRankingTitle: Trend ranking
+    trendsUnit: trends
+    placeLeft: Left sidebar
+    placeRight: Right sidebar
+    placeHidden: Don't show
 
   profile:
     legacyProfile: Old Twitter layout for profile pages

@@ -98,15 +98,23 @@ settings:
     highlightLinkCardsDesc: Gives external link images (images that open an external site) square corners and a colored border, and shows where they lead below them, so they are easy to tell apart from photos. # TODO translation missing!
 
   sidebars:
+    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile. # TODO translation missing!
     stickySidebars: Fijar las barras laterales
     stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: Hacer las barras laterales pequeñas
     smallSidebarsDesc: Las barras laterales será 290px en lugar de 350px de ancho.
-    hideTrends: Ocultar las Tendencias
-    leftTrends: Barra lateral de Tendencias hacia la izquierda
-    leftTrendsDesc: Muestra las tendencias de la barra lateral hacia la izquierda.
-    leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
-    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. # TODO translation missing!
+    trendsPlace: Where to show the recommended trends # TODO translation missing!
+    trendsPlaceDesc: The trends that x.com picks for you. # TODO translation missing!
+    trendsCount: Change the number of recommended trends # TODO translation missing!
+    trendsCountDesc: Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones. # TODO translation missing!
+    trendRankingPlace: Where to show the trend ranking # TODO translation missing!
+    trendRankingPlaceDesc: Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30. # TODO translation missing!
+    trendRankingTitle: Trend ranking # TODO translation missing!
+    trendsUnit: trends # TODO translation missing!
+    placeLeft: Left sidebar # TODO translation missing!
+    placeRight: Right sidebar # TODO translation missing!
+    placeHidden: Don't show # TODO translation missing!
 
   profile:
     legacyProfile: Diseño Clásico de Perfil

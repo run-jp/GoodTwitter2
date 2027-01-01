@@ -32,6 +32,7 @@
     }
 
     // moved elements
+    .gt2-trend-ranking,
     .gt2-sidebar-element-trends {
         background-color: var(--color-elem);
         border: solid 1px var(--color-gray-dark);
@@ -51,6 +52,7 @@
         order: 4;
     }
 
+    .gt2-trend-ranking,
     .gt2-sidebar-element-trends {
         margin-left: 0;
         margin-right: 0;
@@ -87,6 +89,7 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
         order: 1;
     }
 
+    &.gt2-trend-ranking,
     &.gt2-sidebar-element-trends {
         order: 2;
     }
@@ -122,11 +125,18 @@ body[data-page-pathname="search"] .gt2-right-sidebar + div > div {
     border-bottom-width: 1px !important;
 }
 
-// @option leftSidebarOnly: the trends stay right below the profile card if they are shown on the left
-body.gt2-opt-left-sidebar-only.gt2-opt-left-trends:not([data-page-type=search]) .gt2-right-sidebar {
-    order: -2;
+// @option leftSidebarOnly: the trends and the trend ranking stay right below the profile card
+// if they are shown on the left
+body.gt2-opt-left-sidebar-only:not([data-page-type=search]) {
+    &.gt2-opt-left-trends,
+    &.gt2-opt-left-trend-ranking {
+        .gt2-right-sidebar {
+            order: -2;
+        }
+    }
 
-    ~ .gt2-sidebar-element-trends {
+    &.gt2-opt-left-trends .gt2-right-sidebar ~ .gt2-sidebar-element-trends,
+    &.gt2-opt-left-trend-ranking .gt2-right-sidebar ~ .gt2-trend-ranking {
         order: -1;
     }
 }
@@ -365,6 +375,111 @@ a.gt2-trend {
         &:nth-child(n+3) {
             @include separator-top;
         }
+    }
+}
+
+// @option hideTrends
+body.gt2-opt-hide-trends .gt2-sidebar-element-trends {
+    display: none;
+}
+
+// @option trendsCount: trends of x.com over the chosen number
+.gt2-sidebar-element-trends section > div > div > div:has([data-gt2-surplus]) {
+    display: none;
+}
+
+// @option trendRanking
+.gt2-trend-ranking {
+    background-color: var(--color-elem);
+    border: solid 1px var(--color-gray-dark);
+    // like the boxes of x.com in the right sidebar (none in the left one, see above)
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+
+    > h2 {
+        color: var(--name-color, var(--color-text));
+        font-size: incr(20px);
+        font-weight: 800;
+        @include separator-bottom;
+        line-height: 24px;
+        margin: 0 0 6px;
+        padding: 12px 16px;
+    }
+
+    > a {
+        align-items: baseline;
+        color: var(--color-text);
+        display: flex;
+        gap: 8px;
+        padding: 6px 16px;
+        text-decoration: none;
+
+        &:hover {
+            background-color: var(--color-elem-sel);
+        }
+
+        > span {
+            overflow-wrap: anywhere;
+        }
+
+        > .gt2-more-trends-rank {
+            color: var(--context-color, var(--color-gray));
+            flex: none;
+            font-size: var(--context-size, 13px);
+            font-variant-numeric: tabular-nums;
+            line-height: var(--name-line-height, 20px);
+            min-width: 2ch;
+            text-align: right;
+        }
+
+        > .gt2-more-trends-name {
+            min-width: 0;
+        }
+    }
+
+    > .gt2-trend-ranking-more {
+        @include separator-top;
+        margin-top: 6px;
+        color: var(--color-accent);
+        font-size: var(--name-size, 15px);
+        line-height: var(--name-line-height, 20px);
+        padding: 12px 16px;
+    }
+}
+
+.gt2-more-trends-name {
+    color: var(--name-color, var(--color-text));
+    font-size: var(--name-size, 15px);
+    font-weight: 700;
+    line-height: var(--name-line-height, 20px);
+}
+
+// @option trendsCount: trends added by GT2, like those of x.com
+.gt2-more-trends > a {
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    text-decoration: none;
+
+    &:hover {
+        background-color: var(--color-elem-sel);
+    }
+
+    + a {
+        @include separator-top;
+    }
+
+    > span {
+        overflow-wrap: anywhere;
+    }
+
+    > .gt2-more-trends-context {
+        color: var(--context-color, var(--color-gray));
+        font-size: var(--context-size, 13px);
+        line-height: var(--context-line-height, 16px);
     }
 }
 

@@ -188,3 +188,7 @@ export const CLASSIC_FONTS = `system-ui, -apple-system, BlinkMacSystemFont, "Seg
  */
 export const MIN_MAIN_WIDTH = 600
 export const MAX_MAIN_WIDTH = 2000
+
+/** how many trends can be chosen at most, as many as x.com delivers (@option trendsCount, trendRanking) */
+export const MAX_TRENDS = 20
+export const MAX_RANKED_TRENDS = 30

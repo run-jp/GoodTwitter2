@@ -31,6 +31,34 @@ declare namespace TwitterApi {
             }
         }
 
+        /** response of GET https://api.x.com/2/guide.json */
+        interface Guide {
+            timeline?: {
+                instructions?: {
+                    addEntries?: {
+                        entries: {
+                            content?: {
+                                timelineModule?: {
+                                    items: { item?: { content?: { trend?: Trend } } }[]
+                                }
+                            }
+                        }[]
+                    }
+                }[]
+            }
+        }
+
+        interface Trend {
+            name: string
+            promotedMetadata?: object
+            trendMetadata?: {
+                /** e.g. "Music · Trending" */
+                domainContext?: string
+                /** e.g. "12,345 posts", usually missing */
+                metaDescription?: string
+            }
+        }
+
         namespace search {
             interface adaptive {
                 globalObjects: {

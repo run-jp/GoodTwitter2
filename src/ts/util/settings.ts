@@ -16,11 +16,16 @@ const INITIAL_SETTINGS = {
     highlightLinkCards: false,
 
     // sidebars
+    leftSidebarOnly: false,
     stickySidebars: true,
     smallSidebars: false,
     hideTrends: false,
+    trendsCount: false,
+    trendsCountValue: "10",
     leftTrends: true,
-    leftSidebarOnly: false,
+    trendRanking: false,
+    trendRankingCount: "10",
+    leftTrendRanking: true,
 
     // profile
     legacyProfile: false,

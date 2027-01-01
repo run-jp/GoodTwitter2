@@ -5,6 +5,8 @@ import { Logger } from "./logger"
 
 const _logger = new Logger("request")
 
+export type TrendsType = "personalized" | "ranking"
+
 
 /**
  * Gets the default request headers.
@@ -178,6 +180,46 @@ export function getTweetTranslation(
             _logger.error("Error occurred while translating.", res)
             callback(null)
         }
+    })
+}
+
+
+/**
+ * Gets trends.
+ * @param type "personalized": chosen for the user, like those in the sidebar of x.com. The top trends
+ *             may be missing. "ranking": as ranked on the "Trending" tab of the explore page
+ * @param callback the function to execute on success. The trends don't contain ads
+ */
+export function requestTrends(type: TrendsType, callback: (trends: TwitterApi.v2.Trend[]) => void): void {
+    GM_xmlhttpRequest({
+        method: "GET",
+        url: getRequestURL("https://api.x.com/2/guide.json", {
+            count: 30,
+            ...(type == "ranking" ? { tab_category: "objective_trends" } : { candidate_source: "trends" }),
+            include_page_configuration: false,
+            entity_tokens: false
+        }),
+        headers: getRequestHeaders({
+            origin: "https://x.com",
+            "x-twitter-auth-type": "OAuth2Session"
+        }),
+        timeout: 30000,
+        onload: function(res) {
+            try {
+                if (res.status != 200)
+                    throw new Error(`status ${res.status}`)
+                const guide = JSON.parse(res.responseText) as TwitterApi.v2.Guide
+                callback(guide.timeline.instructions
+                    .flatMap(i => i.addEntries?.entries ?? [])
+                    .flatMap(e => e.content?.timelineModule?.items ?? [])
+                    .map(i => i.item?.content?.trend)
+                    .filter(t => t?.name && !t.promotedMetadata))
+            } catch (e) {
+                _logger.error("couldn't get the trends", e)
+            }
+        },
+        ontimeout: () => _logger.error("timeout while getting the trends"),
+        onerror: res => _logger.error("couldn't get the trends", res)
     })
 }
 

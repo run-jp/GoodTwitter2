@@ -1,7 +1,7 @@
 import { Settings, SettingsKey } from "../util/settings"
 import { getLocalizedString, hasLocalizedString, waitForElements } from "../util/util"
 import Pickr from "@simonwep/pickr"
-import { CLASSIC_FONTS, Font, FONTS, MAX_MAIN_WIDTH, MIN_MAIN_WIDTH } from "../constants"
+import { CLASSIC_FONTS, Font, FONTS, MAX_MAIN_WIDTH, MAX_RANKED_TRENDS, MAX_TRENDS, MIN_MAIN_WIDTH } from "../constants"
 import { Logger } from "../util/logger"
 import CheckSvg from "@icon/2022/check.svg"
 import ChevronRightSvg from "@icon/2022/chevron-right.svg"
@@ -9,6 +9,9 @@ import WestSvg from "@icon/2022/west.svg"
 
 
 const _logger = new Logger("component", "page-settings")
+
+/** settings of which exactly one choice is active */
+type RadioSetting = "font" | "trendsPlace" | "trendRankingPlace"
 
 /**
  * Inserts the GT2 settings menu item into the list of subsettings.
@@ -80,8 +83,6 @@ const NEW_UI_SETTINGS: SettingsKey[] = [
     "squareAvatars",
     "font",
     "fontStroke",
-    "hideTrends",
-    "leftTrends",
     "leftSidebarOnly",
     "colorOverride",
     "birdIcon",
@@ -137,34 +138,85 @@ function getSettingSelectionHtml(settingName: SettingsKey, options: string[]): s
 
 
 /**
- * Gets the HTML of the font setting, of which exactly one choice is active.
+ * Gets the HTML of an input for a number of trends.
+ * @param settingName the name of the setting
+ * @param max the largest number
+ * @returns the HTML of the input
+ */
+function getTrendsInputHtml(settingName: SettingsKey, max: number): string {
+    return /*html*/`
+        <div class="gt2-setting-input" data-setting-name="${settingName}">
+            <input type="number" min="1" max="${max}" step="1" value="${Settings.get(settingName)}">${getLocalizedString("trendsUnit")}
+        </div>`
+}
+
+
+/**
+ * Gets the HTML of a setting of which exactly one choice is active.
+ * @param name the name of the setting
+ * @param active the active choice
+ * @param choices the choices with their labels
+ * @param additionalHtml additional HTML to add below the choices
+ * @param isUnsupported if the setting does not work on the current web app
+ * @returns the HTML of the setting
+ */
+function getRadioSettingHtml(
+    name: RadioSetting, active: string, choices: [string, string][], additionalHtml="", isUnsupported=false
+): string {
+    const choicesHtml = choices.map(([choice, label]) => /*html*/`
+        <div
+            class="gt2-setting-radio ${choice == active ? "gt2-active" : ""}"
+            role="radio"
+            aria-checked="${choice == active}"
+            tabindex="0"
+            data-choice="${choice}"
+        >
+            <div></div>
+            <span>${label}</span>
+        </div>`)
+
+    return /*html*/`
+        <div class="gt2-setting ${isUnsupported ? "gt2-setting-new-ui-unsupported" : ""}">
+            <div><span>${getLocalizedString(name)}</span></div>
+            ${isUnsupported ? /*html*/`<span class="gt2-setting-new-ui-note">${getLocalizedString("settingNotOnNewUi")}</span>` : ""}
+            <span>${getLocalizedString(`${name}Desc`)}</span>
+            <div class="gt2-setting-radios" role="radiogroup" data-radio-name="${name}">${choicesHtml.join("")}</div>
+            ${additionalHtml}
+        </div>`
+}
+
+
+/**
+ * Gets the HTML of the font setting.
  * @option font
  * @returns the HTML of the setting
  */
 function getFontSettingHtml(): string {
-    const choices = FONTS.map(font => /*html*/`
-        <div
-            class="gt2-setting-radio ${Settings.get("font") == font ? "gt2-active" : ""}"
-            role="radio"
-            aria-checked="${Settings.get("font") == font}"
-            tabindex="0"
-            data-font="${font}"
-        >
-            <div></div>
-            <span>${getLocalizedString(`font${font.charAt(0).toUpperCase()}${font.slice(1)}`)}
-                ${font == "classic" ? /*html*/`<small>${CLASSIC_FONTS}</small>` : ""}
-            </span>
+    return getRadioSettingHtml("font", Settings.get("font"), FONTS.map(font => [
+        font,
+        getLocalizedString(`font${font.charAt(0).toUpperCase()}${font.slice(1)}`)
+            + (font == "classic" ? /*html*/` <small>${CLASSIC_FONTS}</small>` : "")
+    ]), /*html*/`
+        <div class="gt2-setting-input" data-setting-name="fontOverrideValue">
+            <input type="text">
         </div>`)
+}
 
-    return /*html*/`
-        <div class="gt2-setting">
-            <div><span>${getLocalizedString("font")}</span></div>
-            <span>${getLocalizedString("fontDesc")}</span>
-            <div class="gt2-setting-radios" role="radiogroup">${choices.join("")}</div>
-            <div class="gt2-setting-input" data-setting-name="fontOverrideValue">
-                <input type="text">
-            </div>
-        </div>`
+
+/**
+ * Gets the HTML of the choice where the recommended trends or the trend ranking are shown.
+ * @option hideTrends, leftTrends
+ * @option trendRanking, leftTrendRanking
+ * @returns the HTML of the setting
+ */
+function getPlaceSettingHtml(name: "trendsPlace" | "trendRankingPlace", additionalHtml=""): string {
+    const isHidden = name == "trendsPlace" ? Settings.get("hideTrends") : !Settings.get("trendRanking")
+    const isLeft = Settings.get(name == "trendsPlace" ? "leftTrends" : "leftTrendRanking")
+    return getRadioSettingHtml(name, isHidden ? "hidden" : isLeft ? "left" : "right", [
+        ["left", getLocalizedString("placeLeft")],
+        ["right", getLocalizedString("placeRight")],
+        ["hidden", getLocalizedString("placeHidden")]
+    ], additionalHtml, name == "trendRankingPlace" && document.documentElement.classList.contains("gt2-new-ui"))
 }
 
 
@@ -211,11 +263,12 @@ function getSettingsHtml(): string {
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderSidebars")}</div>
+            ${getSettingToggleHtml("leftSidebarOnly")}
             ${getSettingToggleHtml("stickySidebars")}
             ${getSettingToggleHtml("smallSidebars")}
-            ${getSettingToggleHtml("hideTrends")}
-            ${getSettingToggleHtml("leftTrends")}
-            ${getSettingToggleHtml("leftSidebarOnly")}
+            ${getPlaceSettingHtml("trendsPlace")}
+            ${getSettingToggleHtml("trendsCount", getTrendsInputHtml("trendsCountValue", MAX_TRENDS))}
+            ${getPlaceSettingHtml("trendRankingPlace", getTrendsInputHtml("trendRankingCount", MAX_RANKED_TRENDS))}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
@@ -344,13 +397,13 @@ export function renderSettings(container: Element, position: InsertPosition): vo
     document.querySelectorAll(".gt2-setting-toggle")
         .forEach(e => e.addEventListener("click", toggleClickHandler))
 
-    // handler for the font choices
+    // handler for the choices
     document.querySelectorAll(".gt2-setting-radio").forEach(e => {
-        e.addEventListener("click", () => selectFont(e.getAttribute("data-font") as Font))
+        e.addEventListener("click", () => selectRadio(e))
         e.addEventListener("keydown", (event: KeyboardEvent) => {
             if (event.key == " " || event.key == "Enter") {
                 event.preventDefault()
-                selectFont(e.getAttribute("data-font") as Font)
+                selectRadio(e)
             }
         })
     })
@@ -413,19 +466,15 @@ function initializeColorPickr(): void {
  * Disables toggles and elements if they are not needed.
  */
 function disableTogglesIfNeeded(): void {
-    // other trend related toggles are not needed when the trends are disabled
-    document.querySelectorAll("div[data-setting-name=leftTrends]")
-        .forEach(e => {
-            let isDisabled = e.classList.contains("gt2-disabled")
+    // the number of recommended trends is not needed when they are hidden
+    document.querySelector("div.gt2-setting-toggle[data-setting-name=trendsCount]")
+        ?.classList.toggle("gt2-disabled", Settings.get("hideTrends"))
 
-            if (Settings.get("hideTrends") && !isDisabled) {
-                e.classList.add("gt2-disabled")
-                _logger.debug(`disabled component `, e)
-            } else if (!Settings.get("hideTrends") && isDisabled) {
-                e.classList.remove("gt2-disabled")
-                _logger.debug(`enabled component `, e)
-            }
-        })
+    // @option trendsCount
+    hideBasedOnToggle("trendsCount", "[data-setting-name=trendsCountValue]")
+
+    // @option trendRanking
+    hideBasedOnToggle("trendRanking", "[data-setting-name=trendRankingCount]")
 
     // @option font: the font name is only needed for a custom font
     document.querySelector("[data-setting-name=fontOverrideValue]")
@@ -512,17 +561,33 @@ function toggleClickHandler(event: MouseEvent): void {
 
 
 /**
- * Selects a font.
- * @option font
- * @param font the font
+ * Selects one of several choices.
+ * @param radio the element of the choice
  */
-function selectFont(font: Font): void {
-    Settings.set("font", font)
-    document.querySelectorAll(".gt2-setting-radio").forEach(e => {
-        const isActive = e.getAttribute("data-font") == font
-        e.classList.toggle("gt2-active", isActive)
-        e.setAttribute("aria-checked", isActive.toString())
+function selectRadio(radio: Element): void {
+    const group = radio.closest("[data-radio-name]")
+    const choice = radio.getAttribute("data-choice")
+    group.querySelectorAll(".gt2-setting-radio").forEach(e => {
+        e.classList.toggle("gt2-active", e == radio)
+        e.setAttribute("aria-checked", (e == radio).toString())
     })
+
+    switch (group.getAttribute("data-radio-name") as RadioSetting) {
+        case "font":
+            Settings.set("font", choice as Font)
+            break
+        // the side is kept when the box is hidden
+        case "trendsPlace":
+            if (choice != "hidden")
+                Settings.set("leftTrends", choice == "left")
+            Settings.set("hideTrends", choice == "hidden")
+            break
+        case "trendRankingPlace":
+            if (choice != "hidden")
+                Settings.set("leftTrendRanking", choice == "left")
+            Settings.set("trendRanking", choice != "hidden")
+            break
+    }
     disableTogglesIfNeeded()
 }
 
