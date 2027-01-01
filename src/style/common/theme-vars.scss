@@ -105,8 +105,10 @@ $themes: (
 
 
 // create color schemes from theme
+// only from <html>: the explore page of x.com also marks <body> and doesn't update that mark,
+// so the old colors stayed after a change of the theme
 @each $theme, $map in $themes {
-    [data-theme="#{$theme}"] {
+    :where(html)[data-theme="#{$theme}"] {
         // the base colors are only defined for the light theme
         @if $theme == "dim" or $theme == "dark" {
             @each $color in ("blue", "green", "red", "red-dark", "yellow") {
