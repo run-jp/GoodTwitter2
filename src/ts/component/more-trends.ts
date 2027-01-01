@@ -8,8 +8,11 @@ import { getLocalizedString, getSidebarType, isSet } from "../util/util"
 
 const _logger = new Logger("component/more-trends")
 
-/** the trends are requested again after this time (ms), when the sidebar is rendered anew */
+/** the trends are requested again after this time (ms), like x.com does it with its own trends */
 const MAX_AGE = 5 * 60 * 1000
+
+/** x.com also does it each time the tab is shown again, here at least this time (ms) has to be between */
+const MIN_AGE = 30 * 1000
 
 const _cache: Record<TrendsType, { trends: TwitterApi.v2.Trend[], requestedAt: number }> = {
     personalized: { trends: [], requestedAt: 0 },
@@ -35,20 +38,50 @@ export function initializeMoreTrends(): void {
     Settings.onChange(update)
     update()
 
+    // keep the trends up to date, but not while the tab is hidden
+    setInterval(() => refresh(MAX_AGE), 10 * 1000)
+    document.addEventListener("visibilitychange", () => refresh(MIN_AGE))
+
     /**
-     * Gets the trends, and updates the sidebar once they were requested.
+     * Requests the trends that are shown again.
+     * @param age only if the last request is at least this time (ms) ago
+     */
+    function refresh(age: number): void {
+        if (document.hidden)
+            return
+        if (document.querySelector(".gt2-more-trends"))
+            request("personalized", age)
+        if (document.querySelector(".gt2-trend-ranking"))
+            request("ranking", age)
+    }
+
+
+    /**
+     * Requests trends, and updates the sidebar with them.
+     * @param age only if the last request is at least this time (ms) ago
+     */
+    function request(type: TrendsType, age: number): void {
+        const cache = _cache[type]
+        if (Date.now() - cache.requestedAt < age)
+            return
+        cache.requestedAt = Date.now()
+        requestTrends(type, trends => {
+            // rather keep outdated trends than none
+            if (trends.length > 0)
+                cache.trends = trends
+            update()
+        })
+    }
+
+
+    /**
+     * Gets the trends of the last request.
      * @param isNew if the sidebar was rendered anew, so that outdated trends are requested again
      */
     function getTrends(type: TrendsType, isNew: boolean): TwitterApi.v2.Trend[] {
-        const cache = _cache[type]
-        if (isNew && Date.now() - cache.requestedAt > MAX_AGE) {
-            cache.requestedAt = Date.now()
-            requestTrends(type, trends => {
-                cache.trends = trends
-                update()
-            })
-        }
-        return cache.trends
+        if (isNew)
+            request(type, MAX_AGE)
+        return _cache[type].trends
     }
 
 
