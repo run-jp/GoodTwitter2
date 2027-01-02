@@ -67,7 +67,7 @@ settings:
     panelCenter: Center panel # TODO translation missing!
     panelCenterTimeline: Center panel (timelines) # TODO translation missing!
     panelCenterProfile: Center panel (profile pages) # TODO translation missing!
-    panelRight: Right panel # TODO translation missing!
+    panelRight: Right sidebar # TODO translation missing!
 
   timeline:
     forceLatest: Forcer les tout derniers Tweets
@@ -148,10 +148,10 @@ settings:
     widerMain: Make the center panel wider # TODO translation missing!
     widerMainDesc: Enter the width of the center panel with the tweets in pixels (600 is the normal width, about 700 to 1000 is recommended). In narrow windows it only gets as wide as fits next to the sidebars. # TODO translation missing!
     hideFollowSuggestions: Cacher Suggestions et Vous pourriez aimer
-    hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide. # TODO translation missing!
+    hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right sidebar) and what to hide. # TODO translation missing!
     hideFollowSuggestionsBox: Cacher $type$ de $location$
     hideRelevantPeople: Hide relevant people # TODO translation missing!
-    hideRelevantPeopleDesc: Hides the “Relevant people” shown when opening a news story or a tweet. After turning this on, you can choose where to hide them (center panel, right panel). # TODO translation missing!
+    hideRelevantPeopleDesc: Hides the “Relevant people” shown when opening a news story or a tweet. After turning this on, you can choose where to hide them (center panel, right sidebar). # TODO translation missing!
     font: Display font # TODO translation missing!
     fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font. # TODO translation missing!
     fontClassic: Same fonts as GoodTwitter2 so far # TODO translation missing!

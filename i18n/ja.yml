@@ -67,7 +67,7 @@ settings:
     panelCenter: 中央パネル
     panelCenterTimeline: 中央パネル (タイムライン)
     panelCenterProfile: 中央パネル (プロフィールページ)
-    panelRight: 右パネル
+    panelRight: 右サイドバー
 
   timeline:
     forceLatest: ホームを開いたとき、いつも「フォロー中」タブを表示する
@@ -148,10 +148,10 @@ settings:
     widerMain: 中央パネルの幅を広げる
     widerMainDesc: ツイートが並ぶ中央パネルの幅を、ピクセル単位で入力してください (通常は600、おすすめは700〜1000くらい)。ウィンドウの幅が足りないときは、左右のサイドバーと並べて収まる幅までになります。
     hideFollowSuggestions: おすすめユーザーを非表示にする
-    hideFollowSuggestionsDesc: オンにすると、非表示にする場所 (中央パネル、右パネル) と項目を選べます。
+    hideFollowSuggestionsDesc: オンにすると、非表示にする場所 (中央パネル、右サイドバー) と項目を選べます。
     hideFollowSuggestionsBox: 項目 $type$ 場所 $location$
     hideRelevantPeople: 関連性の高いユーザーを非表示にする
-    hideRelevantPeopleDesc: ニュースやツイートを開いたときに出る「関連性の高いユーザー」(「関連性の高いアカウント」) を非表示にします。オンにすると、非表示にする場所 (中央パネル、右パネル) を選べます。
+    hideRelevantPeopleDesc: ニュースやツイートを開いたときに出る「関連性の高いユーザー」(「関連性の高いアカウント」) を非表示にします。オンにすると、非表示にする場所 (中央パネル、右サイドバー) を選べます。
     font: 表示フォント
     fontDesc: x.com 全体の表示フォントを選びます。「x.com が指定するフォントから変更しない」以外は、旧UIと新UIで同じフォントになります。
     fontClassic: 従来の GoodTwitter2 と同じフォント
@@ -162,7 +162,7 @@ settings:
     fontStrokeDesc: 文字の輪郭を太らせる幅を、ピクセル単位で入力してください (0.1〜1 くらい)。どのフォントでも、少しずつ調整できます。
     colorOverride: カスタムカラーを使用する
     colorOverrideDesc: リンクやボタンなどの表示色を変更できます。チェックボックスをオンにして、表示色を選択してください。
-    hideAds: 広告を非表示
+    hideAds: 広告を非表示にする
     hideAdsDesc: タイムライン、返信、トレンドに出る広告(「広告」「プロモーション」と書かれたもの)と、右サイドバーの上に出る x.com 自身の宣伝を非表示にします。x.com を開いた直後に有料プランの案内が画面いっぱいに出たときは、自動で閉じます。すべての広告を消せるわけではなく、表示されたまま残ることもあります。
     hideGrokChatButtons: Grok とチャットのボタンを非表示にする
     hideGrokChatButtonsDesc: 画面の右下に出る Grok とチャットのボタンを非表示にします。

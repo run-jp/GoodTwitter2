@@ -70,7 +70,7 @@ settings:
     panelCenter: Center panel
     panelCenterTimeline: Center panel (timelines)
     panelCenterProfile: Center panel (profile pages)
-    panelRight: Right panel
+    panelRight: Right sidebar
 
   timeline:
     forceLatest: Force “Following” as default timeline
@@ -151,10 +151,10 @@ settings:
     widerMain: Make the center panel wider
     widerMainDesc: Enter the width of the center panel with the tweets in pixels (600 is the normal width, about 700 to 1000 is recommended). In narrow windows it only gets as wide as fits next to the sidebars.
     hideFollowSuggestions: Hide follow suggestions (Topics, Users & Lists)
-    hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right panel) and what to hide.
+    hideFollowSuggestionsDesc: After turning this on, you can choose where (center panel, right sidebar) and what to hide.
     hideFollowSuggestionsBox: Hide $type$ from $location$
     hideRelevantPeople: Hide relevant people
-    hideRelevantPeopleDesc: Hides the “Relevant people” shown when opening a news story or a tweet. After turning this on, you can choose where to hide them (center panel, right panel).
+    hideRelevantPeopleDesc: Hides the “Relevant people” shown when opening a news story or a tweet. After turning this on, you can choose where to hide them (center panel, right sidebar).
     font: Display font
     fontDesc: Choose the font for all of x.com. Except for “Don't change the fonts set by x.com”, the classic UI and the new UI show the same font.
     fontClassic: Same fonts as GoodTwitter2 so far
