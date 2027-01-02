@@ -110,16 +110,17 @@ settings:
     smallSidebars: 左右のサイドバーをコンパクトにする(幅350px→290px)
     smallSidebarsDesc: ウィンドウの幅が少し狭くても、左右のサイドバーが両方表示されるようになります。
     trendsPlace: おすすめトレンドの表示場所
-    trendsPlaceDesc: x.com があなた向けに選んだトレンドを、どこに表示するかを選びます。
+    trendsPlaceDesc: x.com があなた向けに選んだトレンドを、どこに表示するかを選びます。x.com の元の表示場所は、右サイドバーです。
     trendsCount: おすすめトレンドの数を変える
     trendsCountDesc: サイドバーに表示するおすすめトレンドの数(1〜20件)を入力してください(通常は3件ほど)。広告は数えません。増やした分には、ポスト数は表示されません。
     trendRankingPlace: トレンドランキングの表示場所
-    trendRankingPlaceDesc: 「話題を検索」ページの「トレンド」タブの順位を、おすすめトレンドとは別の欄に1位から表示します。場所と、表示する数(1〜30件)を選んでください。
+    trendRankingPlaceDesc: x.com のサイドバーにはない、GoodTwitter2 が独自に追加する欄です(旧UI・新UIとも)。「話題を検索」ページの「トレンド」タブの順位を、おすすめトレンドとは別の欄に1位から表示します。場所と、表示する数(1〜30件)を選んでください。
     trendRankingTitle: トレンドランキング
     trendsUnit: 件
     placeLeft: 左サイドバー
     placeRight: 右サイドバー
     placeHidden: 表示しない
+    defaultChoice: (デフォルト)
     sidebarOrder: サイドバーの欄の並び順
     sidebarOrderDesc: ▲▼で順番を変えられます。左右どちらのサイドバーでも、そこにある欄が上からこの順に並びます。表示していない欄は飛ばします。
     sidebarOrderReset: 最初の並び順に戻す

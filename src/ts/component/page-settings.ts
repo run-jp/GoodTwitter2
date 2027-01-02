@@ -213,11 +213,16 @@ function getFontSettingHtml(): string {
 function getPlaceSettingHtml(name: "trendsPlace" | "trendRankingPlace", additionalHtml=""): string {
     const isHidden = name == "trendsPlace" ? Settings.get("hideTrends") : !Settings.get("trendRanking")
     const isLeft = Settings.get(name == "trendsPlace" ? "leftTrends" : "leftTrendRanking")
-    return getRadioSettingHtml(name, isHidden ? "hidden" : isLeft ? "left" : "right", [
+    const defaultChoice = name == "trendsPlace" ? "left" : "hidden"
+    const choices: [string, string][] = [
         ["left", getLocalizedString("placeLeft")],
         ["right", getLocalizedString("placeRight")],
         ["hidden", getLocalizedString("placeHidden")]
-    ], additionalHtml, name == "trendRankingPlace" && document.documentElement.classList.contains("gt2-new-ui"))
+    ]
+    return getRadioSettingHtml(name, isHidden ? "hidden" : isLeft ? "left" : "right", choices.map(([choice, label]) => [
+        choice,
+        choice == defaultChoice ? `${label} ${getLocalizedString("defaultChoice")}` : label
+    ]), additionalHtml, name == "trendRankingPlace" && document.documentElement.classList.contains("gt2-new-ui"))
 }
 
 

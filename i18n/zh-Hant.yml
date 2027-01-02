@@ -110,16 +110,17 @@ settings:
     smallSidebars: 小的側邊欄
     smallSidebarsDesc: "使用 290px 的側邊欄 (預設 350px) "
     trendsPlace: Where to show the recommended trends # TODO translation missing!
-    trendsPlaceDesc: The trends that x.com picks for you. # TODO translation missing!
+    trendsPlaceDesc: The trends that x.com picks for you. x.com itself shows them in the right sidebar. # TODO translation missing!
     trendsCount: Change the number of recommended trends # TODO translation missing!
     trendsCountDesc: Enter how many recommended trends the sidebar shows, from 1 to 20 (usually about 3). Ads don't count. The number of posts is not shown for the added ones. # TODO translation missing!
     trendRankingPlace: Where to show the trend ranking # TODO translation missing!
-    trendRankingPlaceDesc: Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30. # TODO translation missing!
+    trendRankingPlaceDesc: A box added by GoodTwitter2, x.com doesn't have it. Shows the trends of the Trending tab on the Explore page in their order, in a separate box. Choose the place and how many to show, from 1 to 30. # TODO translation missing!
     trendRankingTitle: Trend ranking # TODO translation missing!
     trendsUnit: trends # TODO translation missing!
     placeLeft: Left sidebar # TODO translation missing!
     placeRight: Right sidebar # TODO translation missing!
     placeHidden: Don't show # TODO translation missing!
+    defaultChoice: (default) # TODO translation missing!
     sidebarOrder: Order of the sidebar boxes # TODO translation missing!
     sidebarOrderDesc: Change the order with ▲ and ▼. Each sidebar shows the boxes it has in this order, from top to bottom. Boxes that are not shown are skipped. # TODO translation missing!
     sidebarOrderReset: Reset the order # TODO translation missing!
