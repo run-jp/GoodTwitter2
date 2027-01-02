@@ -123,7 +123,7 @@ settings:
     defaultChoice: (デフォルト)
     sidebarOrder: サイドバーの欄の並び順
     sidebarOrderDesc: ▲▼で順番を変えられます。左右どちらのサイドバーでも、そこにある欄が上からこの順に並びます。表示していない欄は飛ばします。
-    sidebarOrderReset: 最初の並び順に戻す
+    sidebarOrderReset: デフォルトの並び順に戻す
     moveUp: 上へ
     moveDown: 下へ
     sidebarBoxFilters: 検索フィルター
