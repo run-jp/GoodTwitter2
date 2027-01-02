@@ -58,14 +58,19 @@ script:
 # these strings are for the gt2 settings page.
 settings:
   headers:
-    settingsHeaderTimeline: Timeline
+    settingsHeaderFontColor: Fonts / colors
+    settingsHeaderIcons: Icons / buttons
+    settingsHeaderImagesLinks: Images / links
+    settingsHeaderWidth: Panel width
     settingsHeaderSidebars: Sidebars
+    settingsHeaderTrends: Trends
+    settingsHeaderSuggestions: Suggestions by x.com / ads
+    settingsHeaderPages: Home / notifications / profile pages
+    settingsHeaderNotices: GoodTwitter2 notices
     panelCenter: Center panel
     panelCenterTimeline: Center panel (timelines)
     panelCenterProfile: Center panel (profile pages)
     panelRight: Right panel
-    settingsHeaderGlobalLook: Global Look
-    settingsHeaderOther: Other
 
   timeline:
     forceLatest: Force “Following” as default timeline

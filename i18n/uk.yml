@@ -58,14 +58,19 @@ script:
 # these strings are for the gt2 settings page.
 settings:
   headers:
-    settingsHeaderTimeline: Стрічка
+    settingsHeaderFontColor: Fonts / colors # TODO translation missing!
+    settingsHeaderIcons: Icons / buttons # TODO translation missing!
+    settingsHeaderImagesLinks: Images / links # TODO translation missing!
+    settingsHeaderWidth: Panel width # TODO translation missing!
     settingsHeaderSidebars: Бокові панелі
+    settingsHeaderTrends: Trends # TODO translation missing!
+    settingsHeaderSuggestions: Suggestions by x.com / ads # TODO translation missing!
+    settingsHeaderPages: Home / notifications / profile pages # TODO translation missing!
+    settingsHeaderNotices: GoodTwitter2 notices # TODO translation missing!
     panelCenter: Center panel # TODO translation missing!
     panelCenterTimeline: Center panel (timelines) # TODO translation missing!
     panelCenterProfile: Center panel (profile pages) # TODO translation missing!
     panelRight: Right panel # TODO translation missing!
-    settingsHeaderGlobalLook: Загальне оформлення
-    settingsHeaderOther: Друге
 
   timeline:
     forceLatest: Завжди останні твіти

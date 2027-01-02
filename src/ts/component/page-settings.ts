@@ -302,20 +302,30 @@ function getSettingsHtml(): string {
             GoodTwitter2 v${GM_info.script.version}
         </div>
         <div class="gt2-settings">
-            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderTimeline")}</div>
-            ${getSettingToggleHtml("forceLatest")}
-            ${getSettingToggleHtml("forceAllNotifications")}
-            ${getSettingToggleHtml("biggerPreviews")}
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderFontColor")}</div>
+            ${getFontSettingHtml()}
+            ${getSettingToggleHtml("fontStroke", /*html*/`
+                <div class="gt2-setting-input" data-setting-name="fontStrokeValue">
+                    <input type="number" min="0" max="2" step="0.1" value="${Settings.get("fontStrokeValue")}">px
+                </div>`)}
+            ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
             <div class="gt2-settings-separator"></div>
 
-            <div class="gt2-settings-sub-header">${getLocalizedString("statsTweets")}</div>
-            ${getSettingToggleHtml("hideMoreTweets")}
-            ${getSettingToggleHtml("expandTcoShortlinks")}
-            ${getSettingToggleHtml("highlightLinkCards")}
-            ${getSettingToggleHtml("favoriteLikes")}
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderIcons")}</div>
+            ${getSettingToggleHtml("birdIcon")}
+            ${getSettingToggleHtml("squareAvatars")}
             ${getSettingToggleHtml("rosettaIcons")}
+            ${getSettingToggleHtml("favoriteLikes")}
             ${getSettingToggleHtml("tweetIconsPullLeft")}
             ${getSettingToggleHtml("hideTweetGrokIcon")}
+            ${getSettingToggleHtml("hideGrokChatButtons")}
+            ${getSettingToggleHtml("hideTranslateTweetButton")}
+            <div class="gt2-settings-separator"></div>
+
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderImagesLinks")}</div>
+            ${getSettingToggleHtml("expandTcoShortlinks")}
+            ${getSettingToggleHtml("highlightLinkCards")}
+            ${getSettingToggleHtml("biggerPreviews")}
             ${getSettingToggleHtml("showMediaWithContentWarnings", /*html*/`
                 <div
                     data-multi-selection-name="showMediaWithContentWarningsBox"
@@ -327,38 +337,29 @@ function getSettingsHtml(): string {
                         "contentWarningSensitiveContent"
                     ])}
                 </div>`)}
-            ${getSettingToggleHtml("hideTranslateTweetButton")}
+            <div class="gt2-settings-separator"></div>
+
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderWidth")}</div>
+            ${getSettingToggleHtml("widerMain", /*html*/`
+                <div class="gt2-setting-input" data-setting-name="widerMainWidth">
+                    <input type="number" min="${MIN_MAIN_WIDTH}" max="${MAX_MAIN_WIDTH}" step="10" value="${Settings.get("widerMainWidth")}">px
+                </div>`)}
+            ${getSettingToggleHtml("smallSidebars")}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderSidebars")}</div>
             ${getSettingToggleHtml("leftSidebarOnly")}
             ${getSettingToggleHtml("stickySidebars")}
-            ${getSettingToggleHtml("smallSidebars")}
-            ${getPlaceSettingHtml("trendsPlace")}
-            ${getSettingToggleHtml("trendsCount", getTrendsInputHtml("trendsCountValue", MAX_TRENDS))}
-            ${getPlaceSettingHtml("trendRankingPlace", getTrendsInputHtml("trendRankingCount", MAX_RANKED_TRENDS))}
             ${getSidebarOrderHtml()}
             <div class="gt2-settings-separator"></div>
 
-            <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
-            ${getSettingToggleHtml("legacyProfile")}
-            ${getSettingToggleHtml("squareAvatars")}
-            ${getSettingToggleHtml("profileMediaRedirect")}
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderTrends")}</div>
+            ${getPlaceSettingHtml("trendsPlace")}
+            ${getSettingToggleHtml("trendsCount", getTrendsInputHtml("trendsCountValue", MAX_TRENDS))}
+            ${getPlaceSettingHtml("trendRankingPlace", getTrendsInputHtml("trendRankingCount", MAX_RANKED_TRENDS))}
             <div class="gt2-settings-separator"></div>
 
-            <div class="gt2-settings-sub-header">
-                ${getLocalizedString("settingsHeaderGlobalLook")}
-            </div>
-            ${getSettingToggleHtml("widerMain", /*html*/`
-                <div class="gt2-setting-input" data-setting-name="widerMainWidth">
-                    <input type="number" min="${MIN_MAIN_WIDTH}" max="${MAX_MAIN_WIDTH}" step="10" value="${Settings.get("widerMainWidth")}">px
-                </div>`)}
-            ${getFontSettingHtml()}
-            ${getSettingToggleHtml("fontStroke", /*html*/`
-                <div class="gt2-setting-input" data-setting-name="fontStrokeValue">
-                    <input type="number" min="0" max="2" step="0.1" value="${Settings.get("fontStrokeValue")}">px
-                </div>`)}
-            ${getSettingToggleHtml("colorOverride", `<div class="gt2-pickr"></div>`)}
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderSuggestions")}</div>
             ${getSettingToggleHtml("hideFollowSuggestions", /*html*/`
                 <div
                     data-multi-selection-name="hideFollowSuggestionsBox"
@@ -404,12 +405,18 @@ function getSettingsHtml(): string {
                         "panelRight"
                     ])}
                 </div>`)}
+            ${getSettingToggleHtml("hideMoreTweets")}
             ${getSettingToggleHtml("hideAds")}
-            ${getSettingToggleHtml("hideGrokChatButtons")}
-            ${getSettingToggleHtml("birdIcon")}
             <div class="gt2-settings-separator"></div>
 
-            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderOther")}</div>
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderPages")}</div>
+            ${getSettingToggleHtml("forceLatest")}
+            ${getSettingToggleHtml("forceAllNotifications")}
+            ${getSettingToggleHtml("profileMediaRedirect")}
+            ${getSettingToggleHtml("legacyProfile")}
+            <div class="gt2-settings-separator"></div>
+
+            <div class="gt2-settings-sub-header">${getLocalizedString("settingsHeaderNotices")}</div>
             ${getSettingToggleHtml("updateNotifications")}
         </div>`
 }

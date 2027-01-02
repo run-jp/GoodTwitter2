@@ -55,14 +55,19 @@ script:
 # these strings are for the gt2 settings page.
 settings:
   headers:
-    settingsHeaderTimeline: タイムライン
+    settingsHeaderFontColor: フォント / 色
+    settingsHeaderIcons: アイコン / ボタン
+    settingsHeaderImagesLinks: 画像 / リンク
+    settingsHeaderWidth: 画面の幅
     settingsHeaderSidebars: サイドバー
+    settingsHeaderTrends: トレンド
+    settingsHeaderSuggestions: x.com のおすすめ / 広告
+    settingsHeaderPages: ホーム / 通知 / プロフィールページ
+    settingsHeaderNotices: GoodTwitter2 のお知らせ
     panelCenter: 中央パネル
     panelCenterTimeline: 中央パネル (タイムライン)
     panelCenterProfile: 中央パネル (プロフィールページ)
     panelRight: 右パネル
-    settingsHeaderGlobalLook: 全体的な見た目
-    settingsHeaderOther: その他
 
   timeline:
     forceLatest: ホームを開いたとき、いつも「フォロー中」タブを表示する
