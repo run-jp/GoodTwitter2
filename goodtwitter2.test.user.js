@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name          GoodTwitter2 (test)
-// @version       1.0.0-beta.6-run.2026.12.31.01-test.014
+// @version       1.0.0-beta.6-run.2026.12.31.01-test.015
 // @author        schwarzkatz
 // @description   A try to make Twitter look good again.
 // @license       MIT
@@ -129,7 +129,7 @@
         "defaultChoice": "(デフォルト)",
         "sidebarOrder": "サイドバーの欄の並び順",
         "sidebarOrderDesc": "▲▼で順番を変えられます。左右どちらのサイドバーでも、そこにある欄が上からこの順に並びます。表示していない欄は飛ばします。",
-        "sidebarOrderReset": "最初の並び順に戻す",
+        "sidebarOrderReset": "デフォルトの並び順に戻す",
         "moveUp": "上へ",
         "moveDown": "下へ",
         "sidebarBoxFilters": "検索フィルター",
