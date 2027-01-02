@@ -189,13 +189,16 @@ function getUpdateNoticeHtml(): string {
                 </div>
             </div>
             <div class="gt2-sidebar-notice-content">
-                ${CheckSvg} ${getLocalizedString("updatedInfo").replace("$version$", `v${version}`)}<br />
-                <a
-                    href="${getChangelogUrl(version)}"
-                    target="_blank"
-                >
-                    ${getLocalizedString("updatedInfoChangelog")}
-                </a>
+                ${CheckSvg}
+                <div>
+                    ${getLocalizedString("updatedInfo").replace("$version$", `v${version}`)}<br />
+                    <a
+                        href="${getChangelogUrl(version)}"
+                        target="_blank"
+                    >
+                        ${getLocalizedString("updatedInfoChangelog")}
+                    </a>
+                </div>
             </div>
         </div>`
 }
