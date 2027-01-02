@@ -213,7 +213,10 @@ function getFontSettingHtml(): string {
 function getPlaceSettingHtml(name: "trendsPlace" | "trendRankingPlace", additionalHtml=""): string {
     const isHidden = name == "trendsPlace" ? Settings.get("hideTrends") : !Settings.get("trendRanking")
     const isLeft = Settings.get(name == "trendsPlace" ? "leftTrends" : "leftTrendRanking")
-    const defaultChoice = name == "trendsPlace" ? "left" : "hidden"
+    // x.com itself has no trend ranking in the sidebar
+    const defaults: Record<string, string> = name == "trendsPlace"
+        ? { left: "defaultOfGt2", right: "defaultOfX" }
+        : { hidden: "defaultOfGt2" }
     const choices: [string, string][] = [
         ["left", getLocalizedString("placeLeft")],
         ["right", getLocalizedString("placeRight")],
@@ -221,7 +224,7 @@ function getPlaceSettingHtml(name: "trendsPlace" | "trendRankingPlace", addition
     ]
     return getRadioSettingHtml(name, isHidden ? "hidden" : isLeft ? "left" : "right", choices.map(([choice, label]) => [
         choice,
-        choice == defaultChoice ? `${label} ${getLocalizedString("defaultChoice")}` : label
+        defaults[choice] ? `${label} ${getLocalizedString(defaults[choice])}` : label
     ]), additionalHtml, name == "trendRankingPlace" && document.documentElement.classList.contains("gt2-new-ui"))
 }
 
