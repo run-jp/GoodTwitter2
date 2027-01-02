@@ -11,6 +11,7 @@ import { globalLogger } from "./util/logger"
 import { initializeNavbar } from "./component/navbar"
 import { initializeMoreTrends } from "./component/more-trends"
 import { initializeSidebar } from "./component/sidebar"
+import { initializeSidebarOrder } from "./component/sidebar-order"
 import { watchForTweets } from "./util/timeline"
 import { addResizeHandler, addScrollHandler, addVisibilityChangeHandler } from "./util/responsive"
 import { initializeProfile } from "./component/profile"
@@ -46,6 +47,7 @@ import { addUiIndicatorToFooter } from "./util/ui-indicator"
     initializeLinkCardHighlight()
     initializeNavbar()
     initializeSidebar()
+    initializeSidebarOrder()
     initializeMoreTrends()
     applyClassicTrendsTitle()
     initializeProfile()

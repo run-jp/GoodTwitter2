@@ -39,17 +39,18 @@
         border-radius: 0;
     }
 
-    // content order
+    // content order (@option sidebarOrder, see src/ts/component/sidebar-order.ts)
     .gt2-legacy-profile-info {
-        order: 1;
+        order: calc(var(--gt2-order-profile) + 1);
     }
 
+    // the update notice is always at the top (the order of the boxes starts at 10)
     .gt2-sidebar-notice {
-        order: 3;
+        order: 0;
     }
 
     .gt2-dashboard-profile {
-        order: 4;
+        order: calc(var(--gt2-order-profile) + 2);
     }
 
     .gt2-trend-ranking,
@@ -57,7 +58,14 @@
         margin-left: 0;
         margin-right: 0;
         margin-top: 0;
-        order: 5;
+    }
+
+    .gt2-sidebar-element-trends {
+        order: var(--gt2-order-trends);
+    }
+
+    .gt2-trend-ranking {
+        order: var(--gt2-order-ranking);
     }
 }
 
@@ -75,9 +83,18 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
     }
 }
 
-// right sidebar: keep the order of X (news, trends, who to follow, footer).
-// The trends are moved to the left sidebar, after which X may insert the news
-// at the end of the column, below the footer.
+// right sidebar: it holds the profile, too, if there is only one sidebar.
+// The order is always set, because X may insert the news at the end of the column, below the
+// footer, after the trends were moved to the left sidebar.
+.gt2-right-sidebar {
+    // its elements are lined up with the other boxes, because the update notice is not next to the profile
+    display: contents;
+
+    ~ * {
+        order: var(--gt2-order-other);
+    }
+}
+
 .gt2-right-sidebar ~ div {
     // boxes without content: the spacer left behind by the search box, or an empty box between the
     // others, which would show as a line with a gap. They may hold an empty text node, so not :empty.
@@ -86,20 +103,29 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
     }
 
     &:has([data-testid=news_sidebar]) {
-        order: 1;
+        order: var(--gt2-order-news);
     }
 
-    &.gt2-trend-ranking,
     &.gt2-sidebar-element-trends {
-        order: 2;
+        order: var(--gt2-order-trends);
+    }
+
+    &.gt2-trend-ranking {
+        order: var(--gt2-order-ranking);
     }
 
     &:has([data-testid=UserCell]) {
-        order: 3;
+        order: var(--gt2-order-users);
     }
 
     &:has(nav) {
-        order: 4;
+        order: var(--gt2-order-footer);
+    }
+
+    // the heading and the filters are two boxes
+    &:has(input[type=radio]),
+    &:has(+ div input[type=radio]) {
+        order: var(--gt2-order-filters);
     }
 
     // no premium upsell
@@ -123,22 +149,6 @@ html[data-gt2-trends-title] .gt2-sidebar-element-trends h2 {
 // the line below the heading of the search filters
 body[data-page-pathname="search"] .gt2-right-sidebar + div > div {
     border-bottom-width: 1px !important;
-}
-
-// @option leftSidebarOnly: the trends and the trend ranking stay right below the profile card
-// if they are shown on the left
-body.gt2-opt-left-sidebar-only:not([data-page-type=search]) {
-    &.gt2-opt-left-trends,
-    &.gt2-opt-left-trend-ranking {
-        .gt2-right-sidebar {
-            order: -2;
-        }
-    }
-
-    &.gt2-opt-left-trends .gt2-right-sidebar ~ .gt2-sidebar-element-trends,
-    &.gt2-opt-left-trend-ranking .gt2-right-sidebar ~ .gt2-trend-ranking {
-        order: -1;
-    }
 }
 
 .gt2-right-sidebar + div {

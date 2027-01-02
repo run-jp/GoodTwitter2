@@ -102,7 +102,7 @@ settings:
 
   sidebars:
     leftSidebarOnly: Move everything from the right sidebar to the left
-    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile.
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. You can change their order with "Order of the sidebar boxes".
     stickySidebars: Keep both sidebars visible while scrolling
     stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline.
     smallSidebars: Compact sidebars (350px → 290px wide)
@@ -118,6 +118,19 @@ settings:
     placeLeft: Left sidebar
     placeRight: Right sidebar
     placeHidden: Don't show
+    sidebarOrder: Order of the sidebar boxes
+    sidebarOrderDesc: Change the order with ▲ and ▼. Each sidebar shows the boxes it has in this order, from top to bottom. Boxes that are not shown are skipped.
+    sidebarOrderReset: Reset the order
+    moveUp: move up
+    moveDown: move down
+    sidebarBoxFilters: Search filters
+    sidebarBoxProfile: Profile
+    sidebarBoxOther: Promotions of x.com, other boxes
+    sidebarBoxNews: Today's news
+    sidebarBoxTrends: Recommended trends
+    sidebarBoxRanking: Trend ranking
+    sidebarBoxUsers: Who to follow, relevant people
+    sidebarBoxFooter: Footer (terms of service etc.)
 
   profile:
     legacyProfile: Old Twitter layout for profile pages

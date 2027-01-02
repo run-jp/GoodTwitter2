@@ -192,3 +192,10 @@ export const MAX_MAIN_WIDTH = 2000
 /** how many trends can be chosen at most, as many as x.com delivers (@option trendsCount, trendRanking) */
 export const MAX_TRENDS = 20
 export const MAX_RANKED_TRENDS = 30
+
+
+/** the boxes of the sidebars in their default order (@option sidebarOrder). "other": boxes of x.com promoting itself etc. */
+export const SIDEBAR_BOXES = [
+    "filters", "profile", "other", "news", "trends", "ranking", "users", "footer"
+] as const
+export type SidebarBox = typeof SIDEBAR_BOXES[number]

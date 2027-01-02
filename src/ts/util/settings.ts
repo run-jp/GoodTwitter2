@@ -26,6 +26,7 @@ const INITIAL_SETTINGS = {
     trendRanking: false,
     trendRankingCount: "10",
     leftTrendRanking: true,
+    sidebarOrder: "",
 
     // profile
     legacyProfile: false,

@@ -31,19 +31,10 @@ body[data-page-type="search"] {
         }
     }
 
-    // sidebar ordering
-    .gt2-right-sidebar {
-        order: -1;
-
-        + div {
-            border-bottom-width: 0 !important;
-            margin-bottom: 0 !important;
-            order: -3;
-
-            + div {
-                order: -2;
-            }
-        }
+    // heading of the search filters
+    .gt2-right-sidebar + div {
+        border-bottom-width: 0 !important;
+        margin-bottom: 0 !important;
     }
 }
 

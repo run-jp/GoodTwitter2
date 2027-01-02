@@ -99,7 +99,7 @@ settings:
 
   sidebars:
     leftSidebarOnly: Move everything from the right sidebar to the left # TODO translation missing!
-    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. Trends that are set to the left sidebar are right below your profile. # TODO translation missing!
+    leftSidebarOnlyDesc: The news, suggested users, footer, etc. are shown in the left sidebar below your profile, and there is no right sidebar anymore. You can change their order with "Order of the sidebar boxes". # TODO translation missing!
     stickySidebars: Фиксированные боковые панели
     stickySidebarsDesc: When turned off, both sidebars scroll together with the timeline. # TODO translation missing!
     smallSidebars: Уменьшенные боковые панели
@@ -115,6 +115,19 @@ settings:
     placeLeft: Left sidebar # TODO translation missing!
     placeRight: Right sidebar # TODO translation missing!
     placeHidden: Don't show # TODO translation missing!
+    sidebarOrder: Order of the sidebar boxes # TODO translation missing!
+    sidebarOrderDesc: Change the order with ▲ and ▼. Each sidebar shows the boxes it has in this order, from top to bottom. Boxes that are not shown are skipped. # TODO translation missing!
+    sidebarOrderReset: Reset the order # TODO translation missing!
+    moveUp: move up # TODO translation missing!
+    moveDown: move down # TODO translation missing!
+    sidebarBoxFilters: Search filters # TODO translation missing!
+    sidebarBoxProfile: Profile # TODO translation missing!
+    sidebarBoxOther: Promotions of x.com, other boxes # TODO translation missing!
+    sidebarBoxNews: Today's news # TODO translation missing!
+    sidebarBoxTrends: Recommended trends # TODO translation missing!
+    sidebarBoxRanking: Trend ranking # TODO translation missing!
+    sidebarBoxUsers: Who to follow, relevant people # TODO translation missing!
+    sidebarBoxFooter: Footer (terms of service etc.) # TODO translation missing!
 
   profile:
     legacyProfile: Старый дизайн профиля

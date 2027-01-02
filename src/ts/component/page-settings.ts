@@ -1,8 +1,9 @@
 import { Settings, SettingsKey } from "../util/settings"
 import { getLocalizedString, hasLocalizedString, waitForElements } from "../util/util"
 import Pickr from "@simonwep/pickr"
-import { CLASSIC_FONTS, Font, FONTS, MAX_MAIN_WIDTH, MAX_RANKED_TRENDS, MAX_TRENDS, MIN_MAIN_WIDTH } from "../constants"
+import { CLASSIC_FONTS, Font, FONTS, MAX_MAIN_WIDTH, MAX_RANKED_TRENDS, MAX_TRENDS, MIN_MAIN_WIDTH, SidebarBox } from "../constants"
 import { Logger } from "../util/logger"
+import { getSidebarOrder, moveSidebarBox } from "./sidebar-order"
 import CheckSvg from "@icon/2022/check.svg"
 import ChevronRightSvg from "@icon/2022/chevron-right.svg"
 import WestSvg from "@icon/2022/west.svg"
@@ -221,6 +222,73 @@ function getPlaceSettingHtml(name: "trendsPlace" | "trendRankingPlace", addition
 
 
 /**
+ * Gets the HTML of the setting for the order of the sidebar boxes.
+ * @option sidebarOrder
+ * @returns the HTML of the setting
+ */
+function getSidebarOrderHtml(): string {
+    const unsupported = document.documentElement.classList.contains("gt2-new-ui")
+    return /*html*/`
+        <div class="gt2-setting ${unsupported ? "gt2-setting-new-ui-unsupported" : ""}">
+            <div><span>${getLocalizedString("sidebarOrder")}</span></div>
+            ${unsupported ? /*html*/`<span class="gt2-setting-new-ui-note">${getLocalizedString("settingNotOnNewUi")}</span>` : ""}
+            <span>${getLocalizedString("sidebarOrderDesc")}</span>
+            <div class="gt2-setting-order">
+                <ol></ol>
+                <button type="button" data-action="reset">${getLocalizedString("sidebarOrderReset")}</button>
+            </div>
+        </div>`
+}
+
+
+/**
+ * Shows the current order of the sidebar boxes in the settings.
+ * @option sidebarOrder
+ */
+function updateSidebarOrderList(): void {
+    const setting = document.querySelector(".gt2-setting-order")
+    if (!setting)
+        return
+    const order = getSidebarOrder()
+    setting.querySelector("ol").innerHTML = order.map((box, i) => {
+        const label = getLocalizedString(`sidebarBox${box.charAt(0).toUpperCase()}${box.slice(1)}`)
+        return /*html*/`
+            <li data-box="${box}">
+                <span>${label}</span>
+                <button type="button" data-action="up" aria-label="${label}: ${getLocalizedString("moveUp")}" ${i == 0 ? "disabled" : ""}>▲</button>
+                <button type="button" data-action="down" aria-label="${label}: ${getLocalizedString("moveDown")}" ${i == order.length - 1 ? "disabled" : ""}>▼</button>
+            </li>`
+    }).join("")
+    setting.querySelector<HTMLButtonElement>("[data-action=reset]").disabled = !Settings.get("sidebarOrder")
+}
+
+
+/**
+ * Handler for clicks on the buttons of the order of the sidebar boxes.
+ * @option sidebarOrder
+ * @param event the mouse event
+ */
+function sidebarOrderClickHandler(event: MouseEvent): void {
+    const action = (event.target as Element).closest("button")?.getAttribute("data-action")
+    if (!action)
+        return
+    if (action == "reset") {
+        Settings.set("sidebarOrder", "")
+        updateSidebarOrderList()
+        return
+    }
+
+    const box = (event.target as Element).closest("li").getAttribute("data-box") as SidebarBox
+    moveSidebarBox(box, action == "up" ? -1 : 1)
+    updateSidebarOrderList()
+    // the list is rendered anew: keep the focus, so that a box can be moved on with the keyboard
+    const buttons = document.querySelectorAll<HTMLButtonElement>(`.gt2-setting-order [data-box=${box}] button`)
+    const button = Array.from(buttons).find(b => b.getAttribute("data-action") == action)
+    ;(button.disabled ? Array.from(buttons).find(b => b != button) : button).focus()
+}
+
+
+/**
  * Gets the HTML of the GT2 settings page.
  * @returns the HTML of the settings page
  */
@@ -269,6 +337,7 @@ function getSettingsHtml(): string {
             ${getPlaceSettingHtml("trendsPlace")}
             ${getSettingToggleHtml("trendsCount", getTrendsInputHtml("trendsCountValue", MAX_TRENDS))}
             ${getPlaceSettingHtml("trendRankingPlace", getTrendsInputHtml("trendRankingCount", MAX_RANKED_TRENDS))}
+            ${getSidebarOrderHtml()}
             <div class="gt2-settings-separator"></div>
 
             <div class="gt2-settings-sub-header">${getLocalizedString("navProfile")}</div>
@@ -408,6 +477,10 @@ export function renderSettings(container: Element, position: InsertPosition): vo
         })
     })
 
+    // handler for the order of the sidebar boxes
+    document.querySelector(".gt2-setting-order")
+        ?.addEventListener("click", sidebarOrderClickHandler)
+
     // set as a property, because a font name can have quotes
     document.querySelectorAll<HTMLInputElement>("[data-setting-name=fontOverrideValue] input")
         .forEach(e => e.value = Settings.get("fontOverrideValue"))
@@ -466,6 +539,9 @@ function initializeColorPickr(): void {
  * Disables toggles and elements if they are not needed.
  */
 function disableTogglesIfNeeded(): void {
+    // the default order depends on other settings
+    updateSidebarOrderList()
+
     // the number of recommended trends is not needed when they are hidden
     document.querySelector("div.gt2-setting-toggle[data-setting-name=trendsCount]")
         ?.classList.toggle("gt2-disabled", Settings.get("hideTrends"))

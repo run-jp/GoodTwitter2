@@ -99,7 +99,7 @@ settings:
 
   sidebars:
     leftSidebarOnly: 右サイドバーの項目をすべて左サイドバーに移す
-    leftSidebarOnlyDesc: 「本日のニュース」やおすすめユーザーなどを、左サイドバーのプロフィールの下に並べます。右サイドバーはなくなり、左サイドバーと中央パネルの2列になります。トレンドの表示場所が「左サイドバー」なら、プロフィールのすぐ下に並びます。
+    leftSidebarOnlyDesc: 「本日のニュース」やおすすめユーザーなどを、左サイドバーのプロフィールの下に並べます。右サイドバーはなくなり、左サイドバーと中央パネルの2列になります。並び順は「サイドバーの欄の並び順」で変えられます。
     stickySidebars: スクロールしても左右のサイドバーを常に表示する
     stickySidebarsDesc: オフにすると、左右のサイドバーもタイムラインと一緒にスクロールします。
     smallSidebars: 左右のサイドバーをコンパクトにする(幅350px→290px)
@@ -115,6 +115,19 @@ settings:
     placeLeft: 左サイドバー
     placeRight: 右サイドバー
     placeHidden: 表示しない
+    sidebarOrder: サイドバーの欄の並び順
+    sidebarOrderDesc: ▲▼で順番を変えられます。左右どちらのサイドバーでも、そこにある欄が上からこの順に並びます。表示していない欄は飛ばします。
+    sidebarOrderReset: 最初の並び順に戻す
+    moveUp: 上へ
+    moveDown: 下へ
+    sidebarBoxFilters: 検索フィルター
+    sidebarBoxProfile: プロフィール
+    sidebarBoxOther: x.com の宣伝、その他の欄
+    sidebarBoxNews: 本日のニュース
+    sidebarBoxTrends: おすすめトレンド
+    sidebarBoxRanking: トレンドランキング
+    sidebarBoxUsers: おすすめユーザー、関連性の高いユーザー
+    sidebarBoxFooter: フッター (利用規約など)
 
   profile:
     legacyProfile: プロフィールページを昔の Twitter のレイアウトにする

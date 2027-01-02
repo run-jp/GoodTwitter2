@@ -163,6 +163,59 @@
             }
         }
 
+        // @option sidebarOrder
+        .gt2-setting-order {
+            align-items: flex-start;
+            flex-direction: column;
+            margin-top: 10px;
+
+            ol {
+                border: 1px solid var(--color-gray-dark);
+                box-sizing: border-box;
+                list-style: none;
+                margin: 0 0 10px;
+                padding: 0;
+                width: 100%;
+            }
+
+            li {
+                align-items: center;
+                display: flex;
+                gap: 6px;
+                padding: 5px 10px;
+
+                + li {
+                    border-top: 1px solid var(--color-gray-dark);
+                }
+
+                > span {
+                    flex: 1;
+                }
+            }
+
+            button {
+                background: transparent;
+                border: 1px solid var(--color-gray-dark-2);
+                border-radius: 4px;
+                color: var(--color-accent);
+                cursor: pointer;
+                font: inherit;
+                font-size: incr(13px);
+                padding: 4px 10px;
+
+                &:hover:not(:disabled),
+                &:focus-visible {
+                    border-color: var(--color-accent);
+                }
+
+                &:disabled {
+                    color: var(--color-gray);
+                    cursor: default;
+                    opacity: .4;
+                }
+            }
+        }
+
         .gt2-setting-input {
             backface-visibility: hidden;
             border: solid 1px var(--color-gray-dark-2);
